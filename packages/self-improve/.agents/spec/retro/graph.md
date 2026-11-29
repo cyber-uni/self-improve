@@ -10,12 +10,13 @@ The decisions the [retro spec](./README.md) makes, as an observer sees them. Dou
 flowchart TD
   start([A run starts]) -->|E1 not inside a git repository| stopped[[Stopped, nothing written]]
   start -->|E19 no user, and waiting proposals are unreviewed| skipped[[Skipped, the skip recorded]]
-  start -->|E2 otherwise: read the sources since the last run| grade{Earlier accepted changes: signal seen?}
+  start -->|E2 otherwise: read what no earlier run read| grade{Earlier accepted changes: signal seen?}
   grade -->|E4 seen, or cannot be told yet| graded[Graded in the report]
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
   found -->|E3 no| report
-  found -->|E34 yes| cand{Challenge the candidate}
+  found -->|E34 yes| merge[Combine candidates that show the same friction]
+  merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
   cand -->|E8 matches a rejection, no newer evidence| dropped
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one rules out an always-loaded line]
@@ -52,8 +53,8 @@ flowchart TD
   due([An agent finishing a task checks]) -->|E20 no user in the run| quiet[[Nothing said]]
   due -->|E35 a user| setting{Can the retro setting be read?}
   setting -->|E22 unreadable or invalid: the default applies, and the agent says so| mode
-  setting -->|E32 none set: remind, 7 days| mode
-  setting -->|E36 readable| mode{Mode, and the opt-out}
+  setting -->|E32 neither layer set: remind, 7 days| mode
+  setting -->|E36 readable: the user-local value over the repository default| mode{Mode, and the opt-out}
   mode -->|E21 off, or opted out| quiet
   mode -->|E37 remind or offer| wait{Are proposals waiting?}
   wait -->|E23 yes| named[[Waiting proposals named; offered in offer mode]]

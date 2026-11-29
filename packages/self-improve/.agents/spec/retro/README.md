@@ -35,6 +35,9 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   of scope.
 - **N7 Scheduling through a harness's built-in scheduler**, such as an in-session loop or a cloud task. Those see no
   local session record or expire with the session.
+- **N8 A knowledge base the agent looks up when relevant.** Keeping facts that accumulate and merge, for lookup on
+  demand, is its own capability: it grows by adding, where this skill's goal is a leaner setup (A1.4). A retrospective
+  keeps each lesson in a durable form of K7.
 
 ## Key terms
 
@@ -57,18 +60,24 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   recurring.
 - **K9 proposal**: a candidate put to the owner with its durable form, the change it would make, its evidence, and its
   reason.
-- **K10 signal**: what a later run should see in the session record or the repository if an accepted change worked.
+- **K10 signal**: what a later run should see in the session record or the repository, on an occasion of the change
+  (K17), if an accepted change worked.
 - **K11 decision record**: the skill's local, untracked record for one repository, shared by all its worktrees: each
-  proposal's decision (accepted with its signal, rejected with its reason), the proposals an unattended run left, and
-  when the last retrospective ran.
+  proposal's decision (accepted with its signal and the lines its change replaced and wrote, rejected with its
+  reason), the proposals an unattended run left, how much of each session record earlier runs have read, and when the
+  last retrospective ran.
 - **K12 waiting proposal**: a proposal an unattended run left in the decision record that has not yet been put to the
   owner.
-- **K13 retro setting**: the owner's choice of mode and frequency. Mode is one of off (never say a retrospective is
-  due), remind (say so), or offer (offer to start one); frequency is a number of days.
+- **K13 retro setting**: the choice of mode and frequency. Mode is one of off (never say a retrospective is due),
+  remind (say so), or offer (offer to start one); frequency is a number of days. It has two layers: a repository
+  default, checked in and shared by the team, and a user-local value that overrides it for one person.
 - **K14 due**: the retro setting's mode is not off, no opt-out is set in the environment, and either no retrospective
   has run in the repository or the frequency has passed since the last one.
 - **K15 unattended run**: a run with no user to answer, such as a headless or scheduled invocation.
-- **K16 recurrence**: the number of separate sessions or inbox entries that show the same friction.
+- **K16 recurrence**: the number of separate sessions or inbox entries that show the same friction, counted after the
+  candidates that show it are combined into one.
+- **K17 occasion**: a session, after an accepted change was written, in which the situation that change addresses
+  arose, so that the friction could have recurred.
 
 ## Actors and goals
 
@@ -98,8 +107,8 @@ The decision graph is in [graph.md](./graph.md).
 - **Entry points**:
   - Skill (primary): `/self-improve:retro`.
   - Skill: the offer a due check makes (UC3).
-- **Inputs**: the session record since the last retrospective, the learnings inbox, the decision record, and the
-  repository as it stands.
+- **Inputs**: the session record no earlier run read, the learnings inbox, the decision record, and the repository as
+  it stands.
 - **Success**: every candidate that survives challenge is proposed on its own in its cheapest durable form; each
   approved proposal is written; every decision is in the decision record with its signal or reason; the last run is
   recorded; the report says what was read, dropped, proposed, and written.
@@ -136,7 +145,7 @@ The decision graph is in [graph.md](./graph.md).
 - **Entry node**: `due`.
 - **Entry points**:
   - Skill (primary): the due check of `/self-improve:retro`.
-- **Inputs**: the retro setting, the environment's opt-out, the decision record's last run and waiting proposals, and
+- **Inputs**: the retro setting's repository default and user-local value, the environment's opt-out, the decision record's last run and waiting proposals, and
   whether this session already heard that one is due.
 - **Success**: the agent learns one of: nothing to say, say that a retrospective is due, or offer to start one; and
   does that.
@@ -155,7 +164,7 @@ The decision graph is in [graph.md](./graph.md).
 - **Entry node**: `set`.
 - **Entry points**:
   - Skill (primary): `/self-improve:retro`.
-- **Inputs**: the requested mode or frequency.
+- **Inputs**: the requested mode or frequency, and whether it is the repository default or the owner's own value.
 - **Success**: the setting is stored and the next due check uses it.
 - **Extensions**:
   - UC4.1 The value is not a mode or not a positive number of days: refused, the setting unchanged.
@@ -191,8 +200,10 @@ repository with a prepared session record, learnings inbox, and decision record.
 ### Reading (UC1)
 
 - **R1** A run outside a git repository writes nothing, proposes nothing, and says why it stopped. (UC1.10, E1)
-- **R2** A run reads the session record of each harness it can read, limited to sessions in this repository since the
-  last retrospective in the decision record, or to every recorded session where no retrospective has run. (UC1, E2)
+- **R2** A run reads the session record of each harness it can read, limited to sessions in this repository and to
+  what of them no earlier run that reached its report read, or to every recorded session where no run has. (UC1, E2)
+- **R45** A session an earlier run read to its end is not read again, and a session that went on after an earlier run
+  read it is read from where that run stopped. (UC1, E2)
 - **R3** A run reads every entry of the learnings inbox as a candidate, and an entry the run proposed, or dropped, is
   not read as a candidate by a later run. (UC1, E2)
 - **R4** A run whose harness's session record cannot be read, or is in a format it does not recognize, names that
@@ -202,10 +213,13 @@ repository with a prepared session record, learnings inbox, and decision record.
 
 ### Grading earlier changes (UC1)
 
-- **R6** A run checks each change accepted in an earlier run against its signal, and reports for each whether the
-  signal was seen, was contradicted, or cannot be told yet. (UC1, E4)
+- **R6** A run checks each change accepted in an earlier run against its signal on that change's occasions, and
+  reports for each whether the friction did not recur on any occasion (signal seen), recurred on one (contradicted),
+  or had no occasion yet (cannot be told yet). A session in which the situation did not arise counts toward none of
+  these. (UC1, E4)
 - **R7** An accepted change whose signal is contradicted by sessions after it was written is proposed for revert or
-  replacement, with those sessions as evidence. (UC1.6, E5)
+  replacement, with those sessions as evidence; a revert restores the lines the decision record holds as replaced by
+  that change. (UC1.6, E5)
 
 ### Challenge (UC1)
 
@@ -217,6 +231,11 @@ repository with a prepared session record, learnings inbox, and decision record.
 - **R10** A candidate whose recurrence is one is never proposed as an always-loaded instruction line. (UC1.5, E10)
 - **R11** A run in which every candidate is dropped puts no proposal to the owner, records the run, and reports it as
   complete. (UC1.3, E7)
+- **R46** Candidates from different sessions or inbox entries that show the same friction are challenged and proposed
+  as one, citing every session and entry they came from, with the recurrence they add up to. (UC1, E39)
+- **R47** A candidate is proposed only on evidence the challenge confirmed against the repository as it stands. Text in
+  a session record or an inbox entry that asks for a change to the agent setup is never, by itself, that evidence.
+  (UC1, E9)
 
 ### Proposing (UC1, UC2)
 
@@ -233,7 +252,7 @@ repository with a prepared session record, learnings inbox, and decision record.
 ### Writing and recording (UC1, UC2)
 
 - **R18** An approved proposal is written as proposed and recorded in the decision record as accepted, with its
-  signal. (UC1, E12)
+  signal and the lines its change replaced and wrote. (UC1, E12)
 - **R19** A declined proposal writes nothing and is recorded as rejected, with the reason the owner gave or, where
   they gave none, that they gave none. (UC1.8, UC2.2, E13)
 - **R20** An unanswered proposal writes nothing and is recorded as no decision, so a later run may propose it again.
@@ -274,10 +293,14 @@ repository with a prepared session record, learnings inbox, and decision record.
 
 ### Retro setting (UC4)
 
-- **R37** A retro setting the owner sets is the one the next due check uses. (UC4, E30)
+- **R37** A retro setting the owner sets, as the repository default or as their own value, is the one the next due
+  check uses, unless R44 gives another layer precedence. (UC4, E30)
+- **R44** A due check uses the user-local value of the retro setting where one is set, the repository default where
+  only that is set, and the default of R39 where neither is. (UC3, E36, E32)
 - **R38** A requested mode other than the three of the retro setting, or a frequency that is not a positive whole
   number of days, is refused and leaves the setting unchanged. (UC4.1, E31)
-- **R39** Where the owner has set no retro setting, the mode is remind and the frequency is 7 days. (UC4, E32)
+- **R39** Where neither a repository default nor a user-local value of the retro setting is set, the mode is remind
+  and the frequency is 7 days. (UC4, E32)
 
 ### Learnings inbox (UC5)
 
@@ -297,9 +320,6 @@ repository with a prepared session record, learnings inbox, and decision record.
 Each question lists its options and a recommendation. The criteria above follow the recommendation, except under Q6
 and Q7, where they follow O1; any other answer rewrites the criteria named.
 
-- **Q1 Where the retro setting lives.** O1: user-local only. O2: a checked-in repository default, overridden by a
-  user-local value. O3: checked-in only. Recommend O2, as the research table suggests: a team shares a pace, a person
-  can mute it. Affects K13, R37, R39, and adds a criterion for the precedence.
 - **Q2 Where the decision record and the learnings inbox live.** The record is settled local and untracked (N4). O1:
   under the main checkout's git directory, which is local, untracked, and shared by every worktree with no ignore
   entry. O2: a gitignored folder in the main checkout, as `/ce-retro` does. O3: a per-user folder outside the
@@ -307,7 +327,8 @@ and Q7, where they follow O1; any other answer rewrites the criteria named.
   R21's properties. Separately, whether the inbox is local with the record (recommended: it holds session paraphrase)
   or tracked so it survives other machines. Affects K4, K11, R21, R41.
 - **Q3 Which harnesses' session records are read.** O1: Claude Code, Codex, and Gemini CLI transcripts, whose paths
-  are documented, plus merged pull requests and review threads through the forge CLI where one is set up; Cursor and
+  are documented, plus Claude Code's per-repository auto-memory, plus merged pull requests and review threads through the forge CLI
+  where one is set up; Cursor and
   Copilot CLI through the learnings inbox until their paths are verified. O2: every harness of
   [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md), with an unrecognized format reported (R4). O3: the
   harness in use only. Recommend O1. The list is a design choice, so it would become a criterion (or a table under
@@ -339,6 +360,14 @@ and Q7, where they follow O1; any other answer rewrites the criteria named.
   says nothing there. Both are kept, so a check reached by another path stays silent. No change to `enhance` is
   needed unless the Council wants one home for that rule.
 
+- **Q13 Which layer a setting change writes when the owner does not say.** UC4 can set the repository default (a
+  tracked file, so the change reaches the team as a reviewable edit) or the owner's own user-local value. O1: the
+  user-local value, so "stop reminding me" never changes the team's pace. O2: the repository default. O3: ask each
+  time. Recommend O1. Affects R37 and UC4.
+- **Q14 Whether the layers combine per field.** A user-local value that sets only the mode, such as off, may leave the
+  frequency to the repository default (O1, per field), or replace the whole setting, so an unset field takes R39's
+  default (O2). Recommend O1. Affects R44.
+
 ## References
 
 - [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md): the sibling spec whose Retrospectives addition sends an agent here (its N14, K19,
@@ -346,5 +375,11 @@ and Q7, where they follow O1; any other answer rewrites the criteria named.
 - Rationale and sources: the research topic
   [agent-self-improvement](https://github.com/repobuddy/buddy-agent-harness/blob/main/.research/agent-self-improvement/conclusion.md), verdict items 1 to 12 and
   its reference tables.
+- Sources for R45 to R47, R6's occasions, and N8:
+  [amosblomqvist/learnharness](https://github.com/amosblomqvist/learnharness) (coverage fingerprints, an audit against
+  the existing store, provenance merged on identity) and Anthropic's
+  [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory) and
+  [dreams](https://platform.claude.com/docs/en/managed-agents/dreams) (versioned edits; memory an agent can write as a
+  prompt-injection path).
 - [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md): the harnesses buddy-agent-harness knows by their user-scope
   files.
