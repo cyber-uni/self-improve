@@ -96,7 +96,7 @@ The decision graph is in [graph.md](./graph.md).
   week?", or "turn these corrections into rules", or accepts an offer from UC3.
 - **Entry node**: `start`.
 - **Entry points**:
-  - Skill (primary): `/cyber-kaizen:retro`.
+  - Skill (primary): `/self-improve:retro`.
   - Skill: the offer a due check makes (UC3).
 - **Inputs**: the session record since the last retrospective, the learnings inbox, the decision record, and the
   repository as it stands.
@@ -121,7 +121,7 @@ The decision graph is in [graph.md](./graph.md).
 - **Trigger**: a retrospective runs (UC1).
 - **Entry node**: `prune`.
 - **Entry points**:
-  - Skill (primary): `/cyber-kaizen:retro`, as part of each run.
+  - Skill (primary): `/self-improve:retro`, as part of each run.
 - **Inputs**: the repository's instruction files and the standards a reviewer reads, its checks, and its code.
 - **Success**: each instruction that a check now enforces, or that the code contradicts, is proposed for deletion on
   its own, with the check or the code that shows it.
@@ -135,7 +135,7 @@ The decision graph is in [graph.md](./graph.md).
   retrospective is due.
 - **Entry node**: `due`.
 - **Entry points**:
-  - Skill (primary): the due check of `/cyber-kaizen:retro`.
+  - Skill (primary): the due check of `/self-improve:retro`.
 - **Inputs**: the retro setting, the environment's opt-out, the decision record's last run and waiting proposals, and
   whether this session already heard that one is due.
 - **Success**: the agent learns one of: nothing to say, say that a retrospective is due, or offer to start one; and
@@ -154,7 +154,7 @@ The decision graph is in [graph.md](./graph.md).
   about retros" or "offer a retro every two weeks".
 - **Entry node**: `set`.
 - **Entry points**:
-  - Skill (primary): `/cyber-kaizen:retro`.
+  - Skill (primary): `/self-improve:retro`.
 - **Inputs**: the requested mode or frequency.
 - **Success**: the setting is stored and the next due check uses it.
 - **Extensions**:
@@ -166,7 +166,7 @@ The decision graph is in [graph.md](./graph.md).
   directs it to leave one rather than write it into the setup.
 - **Entry node**: `inbox`.
 - **Entry points**:
-  - Skill (primary): `/cyber-kaizen:retro`, asked to note a lesson.
+  - Skill (primary): `/self-improve:retro`, asked to note a lesson.
 - **Inputs**: the lesson and its evidence.
 - **Success**: the lesson is in the learnings inbox, and the next retrospective reads it as a candidate.
 - **Extensions**: none, because leaving a lesson changes no setup and needs no decision.
@@ -176,7 +176,7 @@ The decision graph is in [graph.md](./graph.md).
 - **Trigger**: the skill is invoked in an unattended run.
 - **Entry node**: `start`.
 - **Entry points**:
-  - Headless (primary): a harness's non-interactive mode invoking `/cyber-kaizen:retro`.
+  - Headless (primary): a harness's non-interactive mode invoking `/self-improve:retro`.
 - **Inputs**: as UC1.
 - **Success**: every candidate that survives challenge is left as a waiting proposal; nothing in the agent setup is
   written and no decision is recorded.
