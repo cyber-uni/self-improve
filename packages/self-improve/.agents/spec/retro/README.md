@@ -68,15 +68,17 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K11 decision record**: the skill's local, untracked record for one repository, kept per user outside the
   repository and shared by all its worktrees: each
   proposal's decision (accepted with its signal and the lines its change replaced and wrote, rejected with its
-  reason), the proposals an unattended run left, how much of each session record earlier runs have read, and when the
-  last retrospective ran.
+  reason), the proposals an unattended run left, how much of each session record earlier runs have read, when the
+  last retrospective ran, when the first due check ran, and when a retrospective was last raised.
 - **K12 waiting proposal**: a proposal an unattended run left in the decision record that has not yet been put to the
   owner.
 - **K13 retro setting**: the choice of mode and frequency. Mode is one of off (never say a retrospective is due),
   remind (say so), or offer (offer to start one); frequency is a number of days. It has two layers: a repository
   default, checked in and shared by the team, and a user-local value that overrides it for one person.
-- **K14 due**: the retro setting's mode is not off, no opt-out is set in the environment, and either no retrospective
-  has run in the repository or the frequency has passed since the last one.
+- **K14 due**: the retro setting's mode is not off, no opt-out is set in the environment, the frequency has passed
+  since the last retrospective or, where none has run in the repository, since the first due check, and the frequency
+  has passed since a retrospective was last raised, if one was.
+- **K18 raised**: a due check told the user a retrospective is due, or offered to start one.
 - **K15 unattended run**: a run with no user to answer, such as a headless or scheduled invocation.
 - **K16 recurrence**: the number of separate sessions or inbox entries that show the same friction, counted after the
   candidates that show it are combined into one.
@@ -149,15 +151,17 @@ The decision graph is in [graph.md](./graph.md).
 - **Entry node**: `due`.
 - **Entry points**:
   - Skill (primary): the due check of `/self-improve:retro`.
-- **Inputs**: the retro setting's repository default and user-local value, the environment's opt-out, the decision record's last run and waiting proposals, and
-  whether this session already heard that one is due.
+- **Inputs**: the retro setting's repository default and user-local value, the environment's opt-out, the decision record's last run, first due check, last raise,
+  and waiting proposals.
 - **Success**: the agent learns one of: nothing to say, say that a retrospective is due, or offer to start one; and
   does that.
 - **Extensions**:
   - UC3.1 Mode off, or the opt-out set: nothing said.
   - UC3.2 Not due: nothing said.
   - UC3.3 Waiting proposals exist: the agent names them instead of a new retrospective.
-  - UC3.4 This session already heard it is due: nothing said again.
+  - UC3.4 A retrospective was raised, in this session or another, and the frequency has not passed since: nothing
+    said again, whether the user declined it or ignored it.
+  - UC3.7 No retrospective and no due check has run in the repository: the clock starts, nothing said.
   - UC3.5 No user in the run: nothing said.
   - UC3.6 The retro setting cannot be read or holds an invalid value: the default applies and the agent says so.
 
@@ -256,6 +260,10 @@ repository with a prepared session record, learnings inbox, and decision record.
 - **R15** A proposal changes the agent setup by an itemized edit of named lines, never a rewrite of a whole file.
   (UC1, E10)
 - **R16** Waiting proposals are put to the owner before any candidate the current run drew. (UC1.7, E6)
+- **R50** A proposal that changes a skill for which the repository has an eval names that eval as its gate, and is
+  written only once the eval, run on the changed skill, shows no criterion worse than on the skill before the change.
+  Where it shows one worse, nothing is written, the report names that criterion, and no decision is recorded. A skill
+  with no eval is proposed like any other. (UC1, E12)
 - **R17** No proposal changes a file outside the agent setup. (UC1, E10)
 
 ### Writing and recording (UC1, UC2)
@@ -286,19 +294,21 @@ repository with a prepared session record, learnings inbox, and decision record.
 - **R27** A due check in a run with no user says nothing. (UC3.5, E20)
 - **R28** A due check where the mode is off, or the environment's opt-out is set, says nothing. (UC3.1, E21)
 - **R29** A due check where the frequency has not passed since the last retrospective says nothing. (UC3.2, E24)
-- **R30** A due check where no retrospective has ever run in the repository, and the mode is not off, treats one as
-  due. (UC3, E25)
+- **R30** A due check where no retrospective and no earlier due check has run in the repository, and the mode is not
+  off, says nothing and starts the clock: a retrospective becomes due once the frequency has passed since that check.
+  (UC3.7, E40, E25)
 - **R31** A due check where waiting proposals exist and the mode is not off names how many wait, instead of saying a
   new retrospective is due; in offer mode it also offers to put them. (UC3.3, E23)
 - **R32** A due check, with a retrospective due, in remind mode tells the user one is due and how to start it, and
   starts nothing. (UC3, E27)
 - **R33** A due check, with a retrospective due, in offer mode offers to start one, and starts it only on a yes.
   (UC3, E28)
-- **R34** A session in which the user has already been told a retrospective is due, or offered one, hears nothing
-  further about it from a later due check in that session. (UC3.4, E26)
+- **R34** Once a retrospective has been raised, no due check raises one again, in that session or another, until the
+  frequency has passed since that raise, whatever the user answered. (UC3.4, E26)
 - **R35** A due check whose retro setting cannot be read, or holds an invalid value, applies the default mode and
   frequency and says that it did. (UC3.6, E22)
-- **R36** A due check writes nothing. (UC3, E20)
+- **R36** A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it
+  raised a retrospective (R34). (UC3, E20, E40, E27, E28)
 
 ### Retro setting (UC4)
 
@@ -328,21 +338,9 @@ repository with a prepared session record, learnings inbox, and decision record.
 
 ## Open questions
 
-Each question lists its options and a recommendation. The criteria above follow the recommendation, except under Q6
-and Q7, where they follow O1; any other answer rewrites the criteria named.
+Each question lists its options and a recommendation. The criteria above follow the recommendation; any other
+answer rewrites the criteria named.
 
-- **Q5 When the prune pass runs.** O1: in every retrospective (as drafted, UC2). O2: only when asked. O3: every Nth
-  retrospective. Recommend O1, limited to instruction lines and standards (R24, R25), since a stale line costs every
-  turn.
-- **Q6 The first due check.** R30 treats a repository with no recorded retrospective as due, so the first task after
-  installing raises one. O1: keep it. O2: start the clock at the first due check, so the first is raised one
-  frequency later. Recommend O2, so installing the addition does not raise a retrospective with little to read.
-- **Q7 Declining an offer or a reminder.** R34 silences only the rest of the session; the next session raises it
-  again until a retrospective runs. O1: keep it. O2: a decline defers the next raise by the frequency, which needs the
-  decision record to hold the last raise. Recommend O2, as update-notifier waits an interval after notifying.
-- **Q8 A candidate that changes a skill.** O1: proposed like any other. O2: proposed with the skill's eval named as
-  its gate, and accepted only after that eval shows no criterion worse, as the research's verdict 11 does for
-  `/skill enhance`. Recommend O2 where the repository has an eval for that skill, O1 where it has none.
 - **Q9 A lesson about how the agent works in every repository**, such as one that belongs in the owner's global
   instruction file. O1: proposed into the repository like any other. O2: handed over with the global instruction file
   named, never written. O3: proposed for the global instruction file and written there on approval, as

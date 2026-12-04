@@ -46,7 +46,7 @@ flowchart TD
 
 ## The due check
 
-UC3. Nothing on this graph writes a file.
+UC3. Only E40, E27, and E28 write, and only to the decision record: the clock's start and the raise.
 
 ```mermaid
 flowchart TD
@@ -58,10 +58,11 @@ flowchart TD
   mode -->|E21 off, or opted out| quiet
   mode -->|E37 remind or offer| wait{Are proposals waiting?}
   wait -->|E23 yes| named[[Waiting proposals named; offered in offer mode]]
-  wait -->|E38 no| last{Last retrospective}
+  wait -->|E38 no| last{Last retrospective, or the first due check}
+  last -->|E40 neither recorded: the clock starts| quiet
   last -->|E24 within the frequency| quiet
-  last -->|E25 none recorded, or the frequency has passed| heard{Already heard this session?}
-  heard -->|E26 yes| quiet
+  last -->|E25 the frequency has passed| heard{Raised within the frequency?}
+  heard -->|E26 yes, in any session| quiet
   heard -->|E27 no, remind| reminded[[Told one is due and how to start it]]
   heard -->|E28 no, offer| offered[[Offered; starts only on a yes]]
 ```
