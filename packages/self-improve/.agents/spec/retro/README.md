@@ -38,6 +38,9 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **N8 A knowledge base the agent looks up when relevant.** Keeping facts that accumulate and merge, for lookup on
   demand, is its own capability: it grows by adding, where this skill's goal is a leaner setup (A1.4). A retrospective
   keeps each lesson in a durable form of K7.
+- **N9 Installing an operating-system scheduler entry**, such as a cron, systemd, launchd, or Task Scheduler job. An
+  unattended run (UC6) is for a scheduler the owner sets up; harnesses' headless modes differ in how they read cost
+  caps and approvals.
 
 ## Key terms
 
@@ -48,7 +51,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
 - **K4 learnings inbox**: where an agent leaves a lesson it notices during a session, with its evidence, for the next
-  retrospective. It is read as input and never loaded as instructions.
+  retrospective. It is kept with the decision record, read as input, and never loaded as instructions.
 - **K5 candidate**: a lesson drawn from the session record or the learnings inbox, with the evidence it rests on.
 - **K6 challenge**: checking a candidate against the repository as it stands and dropping it when the friction is
   already resolved, the agent setup already covers it, or nothing would change if it were left out.
@@ -62,7 +65,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   reason.
 - **K10 signal**: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
-- **K11 decision record**: the skill's local, untracked record for one repository, shared by all its worktrees: each
+- **K11 decision record**: the skill's local, untracked record for one repository, kept per user outside the
+  repository and shared by all its worktrees: each
   proposal's decision (accepted with its signal and the lines its change replaced and wrote, rejected with its
   reason), the proposals an unattended run left, how much of each session record earlier runs have read, and when the
   last retrospective ran.
@@ -206,6 +210,11 @@ repository with a prepared session record, learnings inbox, and decision record.
   read it is read from where that run stopped. (UC1, E2)
 - **R3** A run reads every entry of the learnings inbox as a candidate, and an entry the run proposed, or dropped, is
   not read as a candidate by a later run. (UC1, E2)
+- **R48** A run reads, where each is present: the Claude Code, Codex, and Gemini CLI transcripts of sessions in this
+  repository; Claude Code's auto-memory for this repository; and, where a forge CLI is set up, the repository's merged
+  pull requests with their review threads. It also tries the session record of every other harness that
+  [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md)
+  names, under R4 where it cannot read one. (UC1, E2)
 - **R4** A run whose harness's session record cannot be read, or is in a format it does not recognize, names that
   harness as not read in its report and still reads every other source. (UC1.1, E2)
 - **R5** A run that finds nothing in any source since the last retrospective proposes nothing, records the run, and
@@ -297,6 +306,8 @@ repository with a prepared session record, learnings inbox, and decision record.
   check uses, unless R44 gives another layer precedence. (UC4, E30)
 - **R44** A due check uses the user-local value of the retro setting where one is set, the repository default where
   only that is set, and the default of R39 where neither is. (UC3, E36, E32)
+- **R49** A request to change the retro setting that does not say whether it is for the repository or for the owner
+  changes the owner's user-local value and leaves the repository default unchanged. (UC4, E30)
 - **R38** A requested mode other than the three of the retro setting, or a frequency that is not a positive whole
   number of days, is refused and leaves the setting unchanged. (UC4.1, E31)
 - **R39** Where neither a repository default nor a user-local value of the retro setting is set, the mode is remind
@@ -320,23 +331,6 @@ repository with a prepared session record, learnings inbox, and decision record.
 Each question lists its options and a recommendation. The criteria above follow the recommendation, except under Q6
 and Q7, where they follow O1; any other answer rewrites the criteria named.
 
-- **Q2 Where the decision record and the learnings inbox live.** The record is settled local and untracked (N4). O1:
-  under the main checkout's git directory, which is local, untracked, and shared by every worktree with no ignore
-  entry. O2: a gitignored folder in the main checkout, as `/ce-retro` does. O3: a per-user folder outside the
-  repository, keyed by repository. Recommend O1; the location itself is a lower-rung encoding, so the spec keeps only
-  R21's properties. Separately, whether the inbox is local with the record (recommended: it holds session paraphrase)
-  or tracked so it survives other machines. Affects K4, K11, R21, R41.
-- **Q3 Which harnesses' session records are read.** O1: Claude Code, Codex, and Gemini CLI transcripts, whose paths
-  are documented, plus Claude Code's per-repository auto-memory, plus merged pull requests and review threads through the forge CLI
-  where one is set up; Cursor and
-  Copilot CLI through the learnings inbox until their paths are verified. O2: every harness of
-  [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md), with an unrecognized format reported (R4). O3: the
-  harness in use only. Recommend O1. The list is a design choice, so it would become a criterion (or a table under
-  Key terms).
-- **Q4 Whether an installer for an operating-system scheduler is in scope.** O1: out of scope: a non-goal, and UC6
-  stays for a scheduler the owner sets up. O2: a use case that installs and removes a cron, systemd, launchd, or
-  Task Scheduler entry running a headless retro with a cost cap. Recommend O1 for the first version: no harness's
-  headless mode reads cost caps and approvals the same way, and the research marks scheduling opt-in.
 - **Q5 When the prune pass runs.** O1: in every retrospective (as drafted, UC2). O2: only when asked. O3: every Nth
   retrospective. Recommend O1, limited to instruction lines and standards (R24, R25), since a stale line costs every
   turn.
@@ -360,10 +354,6 @@ and Q7, where they follow O1; any other answer rewrites the criteria named.
   says nothing there. Both are kept, so a check reached by another path stays silent. No change to `enhance` is
   needed unless the Council wants one home for that rule.
 
-- **Q13 Which layer a setting change writes when the owner does not say.** UC4 can set the repository default (a
-  tracked file, so the change reaches the team as a reviewable edit) or the owner's own user-local value. O1: the
-  user-local value, so "stop reminding me" never changes the team's pace. O2: the repository default. O3: ask each
-  time. Recommend O1. Affects R37 and UC4.
 - **Q14 Whether the layers combine per field.** A user-local value that sets only the mode, such as off, may leave the
   frequency to the repository default (O1, per field), or replace the whole setting, so an unset field takes R39's
   default (O2). Recommend O1. Affects R44.
