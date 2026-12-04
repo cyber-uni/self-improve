@@ -344,8 +344,8 @@ repository with a prepared session record, learnings inbox, and decision record.
 
 - **R37** A retro setting the owner sets, as the repository default or as their own value, is the one the next due
   check uses, unless R44 gives another layer precedence. (UC4, E30)
-- **R44** A due check uses the user-local value of the retro setting where one is set, the repository default where
-  only that is set, and the default of R39 where neither is. (UC3, E36, E32)
+- **R44** A due check takes each of the retro setting's mode and frequency from the user-local value where that sets
+  it, from the repository default where only that sets it, and from R39's default where neither does. (UC3, E36, E32)
 - **R49** A request to change the retro setting that does not say whether it is for the repository or for the owner
   changes the owner's user-local value and leaves the repository default unchanged. (UC4, E30)
 - **R38** A requested mode other than the three of the retro setting, or a frequency that is not a positive whole
@@ -372,19 +372,9 @@ Each question lists its options and a recommendation. The criteria above follow 
 answer rewrites the criteria named.
 
 - **Q9 A lesson about how the agent works in every repository**, such as one that belongs in the owner's global
-  instruction file. O1: proposed into the repository like any other. O2: handed over with the global instruction file
+  instruction file. On hold by the owner. O1: proposed into the repository like any other. O2: handed over with the global instruction file
   named, never written. O3: proposed for the global instruction file and written there on approval, as
   [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md) does. Recommend O2: this skill's write scope stays the repository (R17).
-- **Q10 Whether this is one spec or a parent with children.** The due check (UC3, UC4) and the retrospective (UC1,
-  UC2, UC5, UC6) change for different reasons and are read by different tasks. Recommend keeping one spec until the
-  questions above settle, then splitting into `due` and `retrospective` children if most tasks need less than half.
-- **Q11 Enhance's R91 and this spec's UC3.** R91 has the agent skip the due check in a run with no user; R27 also
-  says nothing there. Both are kept, so a check reached by another path stays silent. No change to `enhance` is
-  needed unless the Council wants one home for that rule.
-
-- **Q14 Whether the layers combine per field.** A user-local value that sets only the mode, such as off, may leave the
-  frequency to the repository default (O1, per field), or replace the whole setting, so an unset field takes R39's
-  default (O2). Recommend O1. Affects R44.
 
 ## References
 
