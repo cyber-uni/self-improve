@@ -151,6 +151,9 @@ The decision graph is in [graph.md](./graph.md).
   sessions its evidence came from. (UC1, E12)
 - **R19** A declined proposal writes nothing and is recorded as rejected, with the friction it addresses and the
   reason the owner gave or, where they gave none, that they gave none. (UC1.8, UC2.2, E13)
+- **R54** Every decision recorded keeps, for each session or inbox entry it cites, a short paraphrase of that evidence
+  with its date and source, so a later run can still grade the decision (R6) or match it as a rejection (R9) after
+  the session's transcript is gone. The paraphrase is never loaded into a session as instructions. (UC1, E12, E13)
 - **R20** An unanswered proposal writes nothing and is recorded as no decision, so a later run may propose it again.
   (UC1.9, E14)
 - **R21** The decision record lives outside every tracked file of the repository, is never staged or committed by a

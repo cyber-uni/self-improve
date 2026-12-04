@@ -67,8 +67,9 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K10 signal**: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
 - **K11 decision record**: the skill's local, untracked record for one repository, kept per user outside the
-  repository and shared by all its worktrees: each proposal's decision, with the friction it addresses and the
-  models and harnesses of the sessions its evidence came from (accepted with its signal and the lines its change
+  repository and shared by all its worktrees: each proposal's decision, with the friction it addresses, the
+  models and harnesses of the sessions its evidence came from, and a short paraphrase of each piece of evidence it
+  cites with its date and source (accepted with its signal and the lines its change
   replaced and wrote, rejected with its reason), the proposals an unattended run left, how much of each session record
   earlier runs have read, each use (K19) counted so far and when counting began for each kind, when the last
   retrospective ran, when the first due check ran, and when a retrospective was last raised.
@@ -138,6 +139,8 @@ None here; each child holds its own.
   the research topic
   [agent-self-improvement-papers-nov-2026](../../../../../.research/agent-self-improvement-papers-nov-2026/conclusion.md),
   verdict items 3 and 5.
+- Source for R54: the research topic above, its reference table's SoMem row (removing source links cost about 8.6
+  points; Claude Code transcripts expire after 30 days).
 - Sources for R45 to R47, R6's occasions, and N8:
   [amosblomqvist/learnharness](https://github.com/amosblomqvist/learnharness) (coverage fingerprints, an audit against
   the existing store, provenance merged on identity) and Anthropic's
