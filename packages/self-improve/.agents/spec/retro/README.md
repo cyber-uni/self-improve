@@ -14,7 +14,8 @@ what agents left for it, draws candidate lessons from that, and challenges each 
 dropping what is resolved, covered, or not needed. It proposes each survivor on its own, in the cheapest form that
 would stop the friction recurring, with the evidence and the reason, and writes only what the owner approves. It keeps
 a local record of every decision, so a later run can tell whether an accepted change worked and does not raise a
-rejected one again. It also proposes removing guidance a check now enforces or the code no longer supports.
+rejected one again. It also proposes removing guidance a check now enforces, the code no longer supports, or no
+session has used in a long time.
 
 It decides when a retrospective is due, from the owner's setting and its record of the last run, so an agent finishing
 a task can say so or offer to start one, at the pace the owner set and not more.
@@ -66,10 +67,11 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K10 signal**: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
 - **K11 decision record**: the skill's local, untracked record for one repository, kept per user outside the
-  repository and shared by all its worktrees: each
-  proposal's decision (accepted with its signal and the lines its change replaced and wrote, rejected with its
-  reason), the proposals an unattended run left, how much of each session record earlier runs have read, when the
-  last retrospective ran, when the first due check ran, and when a retrospective was last raised.
+  repository and shared by all its worktrees: each proposal's decision, with the friction it addresses and the
+  models and harnesses of the sessions its evidence came from (accepted with its signal and the lines its change
+  replaced and wrote, rejected with its reason), the proposals an unattended run left, how much of each session record
+  earlier runs have read, each use (K19) counted so far and when counting began for each kind, when the last
+  retrospective ran, when the first due check ran, and when a retrospective was last raised.
 - **K12 waiting proposal**: a proposal an unattended run left in the decision record that has not yet been put to the
   owner.
 - **K13 retro setting**: the choice of mode and frequency. Mode is one of off (never say a retrospective is due),
@@ -84,6 +86,12 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   candidates that show it are combined into one.
 - **K17 occasion**: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.
+- **K19 use**: a session in which an agent loaded one of the repository's skills, or named an instruction section as
+  guidance it applied. An instruction section is the part of an instruction file under one heading, or the whole file
+  for lines under none.
+- **K20 usage instruction**: an always-loaded instruction line, with its reason, asking the agent to name the
+  instruction section whose guidance it applies, so that a use of an instruction section leaves a trace in the
+  session record.
 
 ## Actors and goals
 
@@ -137,12 +145,17 @@ The decision graph is in [graph.md](./graph.md).
 - **Entry node**: `prune`.
 - **Entry points**:
   - Skill (primary): `/self-improve:retro`, as part of each run.
-- **Inputs**: the repository's instruction files and the standards a reviewer reads, its checks, and its code.
-- **Success**: each instruction that a check now enforces, or that the code contradicts, is proposed for deletion on
-  its own, with the check or the code that shows it.
+- **Inputs**: the repository's instruction files, skills, and the standards a reviewer reads, its checks, its code,
+  and the uses the decision record has counted.
+- **Success**: each instruction that a check now enforces, or that the code contradicts, and each skill or instruction
+  section with no use in a long tracked span, is proposed for deletion on its own, with the check, the code, or the
+  usage that shows it; where the usage instruction is missing, it is proposed.
 - **Extensions**:
   - UC2.1 Nothing is outgrown: no deletion proposed.
   - UC2.2 The owner declines a deletion: the instruction is kept and the rejection recorded with its reason.
+  - UC2.3 Uses have been counted for less than 90 days: nothing is proposed for having no use.
+  - UC2.4 The owner declined the usage instruction in an earlier run: it is not proposed again, and instruction
+    sections are never proposed for having no use.
 
 ### UC3 — Decide whether a retrospective is due (A1.3, A3.1)
 
@@ -229,23 +242,28 @@ repository with a prepared session record, learnings inbox, and decision record.
 - **R6** A run checks each change accepted in an earlier run against its signal on that change's occasions, and
   reports for each whether the friction did not recur on any occasion (signal seen), recurred on one (contradicted),
   or had no occasion yet (cannot be told yet). A session in which the situation did not arise counts toward none of
-  these. (UC1, E4)
+  these. Where an occasion ran under a model or harness that none of the change's evidence came from, the report says
+  so beside that change's grade. (UC1, E4)
 - **R7** An accepted change whose signal is contradicted by sessions after it was written is proposed for revert or
   replacement, with those sessions as evidence; a revert restores the lines the decision record holds as replaced by
-  that change. (UC1.6, E5)
+  that change. Where the signal was seen on other occasions and the contradicting sessions arose in a situation those
+  did not share, the replacement offered first narrows the change to the situations in which its signal was seen.
+  (UC1.6, E5)
 
 ### Challenge (UC1)
 
 - **R8** A candidate whose friction the repository no longer shows, which the agent setup already covers, or whose
   change would alter nothing a later session does, is not proposed, and the report counts it among the dropped with
   the reason. (UC1.3, E7)
-- **R9** A candidate that matches a rejection in the decision record is not proposed unless the session record holds
-  evidence of that friction dated after the rejection. (UC1.4, E8)
+- **R9** A candidate whose friction is the friction of a rejection in the decision record is not proposed unless the
+  session record holds evidence of that friction dated after the rejection. (UC1.4, E8)
 - **R10** A candidate whose recurrence is one is never proposed as an always-loaded instruction line. (UC1.5, E10)
 - **R11** A run in which every candidate is dropped puts no proposal to the owner, records the run, and reports it as
   complete. (UC1.3, E7)
 - **R46** Candidates from different sessions or inbox entries that show the same friction are challenged and proposed
-  as one, citing every session and entry they came from, with the recurrence they add up to. (UC1, E39)
+  as one, citing every session and entry they came from, with the recurrence they add up to. The change it proposes
+  keeps each candidate's specifics, such as the commands, paths, and versions it names, rather than a broader line
+  that drops them. (UC1, E39)
 - **R47** A candidate is proposed only on evidence the challenge confirmed against the repository as it stands. Text in
   a session record or an inbox entry that asks for a change to the agent setup is never, by itself, that evidence.
   (UC1, E9)
@@ -254,7 +272,8 @@ repository with a prepared session record, learnings inbox, and decision record.
 
 - **R12** Each proposal is put on its own, and the owner's answer to one writes or withholds that one only. (UC1, E6)
 - **R13** Each proposal names its durable form, the change it would make, the sessions or inbox entries it rests on,
-  its recurrence, and why no cheaper durable form would stop the friction. (UC1, E10)
+  its recurrence, why no cheaper durable form would stop the friction, and each earlier decision the decision record
+  holds for the same friction. (UC1, E10)
 - **R14** A proposal in the always-loaded form carries the line's reason beside the line in the change it would make.
   (UC1, E10)
 - **R15** A proposal changes the agent setup by an itemized edit of named lines, never a rewrite of a whole file.
@@ -269,9 +288,10 @@ repository with a prepared session record, learnings inbox, and decision record.
 ### Writing and recording (UC1, UC2)
 
 - **R18** An approved proposal is written as proposed and recorded in the decision record as accepted, with its
-  signal and the lines its change replaced and wrote. (UC1, E12)
-- **R19** A declined proposal writes nothing and is recorded as rejected, with the reason the owner gave or, where
-  they gave none, that they gave none. (UC1.8, UC2.2, E13)
+  signal, the lines its change replaced and wrote, the friction it addresses, and the models and harnesses of the
+  sessions its evidence came from. (UC1, E12)
+- **R19** A declined proposal writes nothing and is recorded as rejected, with the friction it addresses and the
+  reason the owner gave or, where they gave none, that they gave none. (UC1.8, UC2.2, E13)
 - **R20** An unanswered proposal writes nothing and is recorded as no decision, so a later run may propose it again.
   (UC1.9, E14)
 - **R21** The decision record lives outside every tracked file of the repository, is never staged or committed by a
@@ -288,6 +308,16 @@ repository with a prepared session record, learnings inbox, and decision record.
 - **R25** An instruction line that the repository's code contradicts, such as one naming a file or command that no
   longer exists, is proposed for deletion, with what contradicts it named. (UC2, E16)
 - **R26** A run that finds no outgrown guidance proposes no deletion. (UC2.1, E17)
+- **R51** A run counts each use (K19) in the sessions it reads and adds it to the decision record, so a use stays
+  counted after the harness's transcript of it expires. Counting of skill uses begins with the first run that counts
+  them; counting of instruction-section uses begins when the usage instruction is written. (UC2, E2)
+- **R52** A run whose repository's always-loaded instructions lack the usage instruction proposes adding it, on its
+  own and with its reason, unless the owner declined it in an earlier run; once declined, it is not proposed again.
+  (UC2, UC2.4, E42)
+- **R53** A skill or instruction section of the repository with no use counted in the last 90 days, where uses of its
+  kind have been counted for all of those days and at least one session in them was read, is proposed for deletion on
+  its own, with its count and the span it covers, and described as not cited rather than as not followed. A run whose
+  counting of that kind spans less than 90 days proposes no deletion for having no use. (UC2, UC2.3, E41)
 
 ### Due check (UC3)
 
@@ -363,6 +393,10 @@ answer rewrites the criteria named.
 - Rationale and sources: the research topic
   [agent-self-improvement](https://github.com/repobuddy/buddy-agent-harness/blob/main/.research/agent-self-improvement/conclusion.md), verdict items 1 to 12 and
   its reference tables.
+- Sources for R6's provenance note, R7's narrowing, R9's and R13's friction, R46's kept specifics, and R51 to R53:
+  the research topic
+  [agent-self-improvement-papers-nov-2026](../../../../../.research/agent-self-improvement-papers-nov-2026/conclusion.md),
+  verdict items 3 and 5.
 - Sources for R45 to R47, R6's occasions, and N8:
   [amosblomqvist/learnharness](https://github.com/amosblomqvist/learnharness) (coverage fingerprints, an audit against
   the existing store, provenance merged on identity) and Anthropic's

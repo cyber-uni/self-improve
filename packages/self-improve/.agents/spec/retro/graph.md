@@ -40,7 +40,9 @@ Part of every attended run (UC2), before the report.
 
 ```mermaid
 flowchart TD
-  prune([Read the instruction lines and standards]) -->|E16 a check enforces it, or the code contradicts it| del[Proposed for deletion, then answered as in E12 to E14]
+  prune([Read the instruction lines, standards, skills, and counted uses]) -->|E16 a check enforces it, or the code contradicts it| del[Proposed for deletion, then answered as in E12 to E14]
+  prune -->|E41 no use counted in 90 fully counted days| del
+  prune -->|E42 the usage instruction is missing and was never declined| usage[Usage instruction proposed, then answered as in E12 to E14]
   prune -->|E17 nothing outgrown| none[[No deletion proposed]]
 ```
 
