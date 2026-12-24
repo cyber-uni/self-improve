@@ -20,9 +20,15 @@ flowchart TD
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
   cand -->|E8 matches a rejection, no newer evidence| dropped
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one rules out an always-loaded line]
+  form -->|E45 a check that cannot be shown failing on its past mistake: the next form| form
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E18 no| waiting[[Left as a waiting proposal]]
-  who -->|E6 yes, waiting proposals first| ask{The owner's answer to this proposal}
+  who -->|E6 yes, waiting proposals first| route{Does the skill write at this lesson's scope and owner?}
+  route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
+  route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
+  where -->|named, the location recorded| ask
+  where -->|not named| handed
+  route -->|yes| ask{The owner's answer to this proposal}
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded]]
@@ -31,6 +37,7 @@ flowchart TD
   undecided --> report
   dropped --> report
   waiting --> report
+  handed --> report
   report[[Run recorded, report given]]
 ```
 

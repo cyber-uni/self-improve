@@ -36,9 +36,9 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   of scope.
 - **N7 Scheduling through a harness's built-in scheduler**, such as an in-session loop or a cloud task. Those see no
   local session record or expire with the session.
-- **N8 A knowledge base the agent looks up when relevant.** Keeping facts that accumulate and merge, for lookup on
-  demand, is its own capability: it grows by adding, where this skill's goal is a leaner setup (A1.4). A retrospective
-  keeps each lesson in a durable form of K7.
+- **N8 Keeping a knowledge base.** Storing facts that accumulate and merge, and looking them up on demand, is its own
+  capability: it grows by adding, where this skill's goal is a leaner setup (A1.4). A retrospective only adds a
+  knowledge lesson to the owner's knowledge store (K21); it never builds, merges, or searches one.
 - **N9 Installing an operating-system scheduler entry**, such as a cron, systemd, launchd, or Task Scheduler job. An
   unattended run (UC6) is for a scheduler the owner sets up; harnesses' headless modes differ in how they read cost
   caps and approvals.
@@ -47,7 +47,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 - **K1 harness**: a coding-agent runtime with its own skill discovery location.
 - **K2 agent setup**: what guides the repository's agents: its instruction files, skills, deterministic checks (lint
-  rules, tests, CI jobs), standards a reviewer reads, and docs the agent reads.
+  rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and the customizations (K22) of the skills
+  it uses.
 - **K3 session record**: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
@@ -57,9 +58,11 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K6 challenge**: checking a candidate against the repository as it stands and dropping it when the friction is
   already resolved, the agent setup already covers it, or nothing would change if it were left out.
 - **K7 durable form**: where a lesson is kept, in this order from cheapest: a deterministic check; a standard only the
-  reviewer reads; a pointer in a file the agent already reads; a skill or script for a workflow repeated by hand; an
-  always-loaded instruction line with its reason. Deletion is the form for guidance a check now covers or the code no
-  longer supports.
+  reviewer reads; the skill whose workflow the friction arose in, or its customization (K22); a pointer in a file the
+  agent already reads; a skill or script for a workflow repeated by hand; an always-loaded instruction line with its
+  reason. A lesson goes to the part of the setup responsible for the behavior it corrects, and a lesson tied to one
+  skill loads only when that skill runs. A knowledge lesson (K23) is kept in the owner's knowledge store (K21) instead.
+  Deletion is the form for guidance a check now covers or the code no longer supports.
 - **K8 cheapest durable form**: the earliest durable form in K7's order that would stop the candidate's friction
   recurring.
 - **K9 proposal**: a candidate put to the owner with its durable form, the change it would make, its evidence, and its
@@ -72,7 +75,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   cites with its date and source (accepted with its signal and the lines its change
   replaced and wrote, rejected with its reason), the proposals an unattended run left, how much of each session record
   earlier runs have read, each use (K19) counted so far and when counting began for each kind, when the last
-  retrospective ran, when the first due check ran, and when a retrospective was last raised.
+  retrospective ran, when the first due check ran, and when a retrospective was last raised. A hand-over (K25) is
+  recorded with where it was sent.
 - **K12 waiting proposal**: a proposal an unattended run left in the decision record that has not yet been put to the
   owner.
 - **K13 retro setting**: the choice of mode and frequency. Mode is one of off (never say a retrospective is due),
@@ -93,6 +97,21 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K20 usage instruction**: an always-loaded instruction line, with its reason, asking the agent to name the
   instruction section whose guidance it applies, so that a use of an instruction section leaves a trace in the
   session record.
+- **K21 knowledge store**: the owner's own store of knowledge, such as a second brain, read on demand when a question
+  needs it, whatever keeps it. The skill depends only on adding a note to it at the location the owner named, never
+  on how it is kept.
+- **K22 customization**: a skill's reference, in the reference system of
+  [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit), written at a tier: `repo`, which reaches everyone
+  working in the repository, or `user`, which reaches only the owner, in every repository. It changes how the skill
+  works without editing the skill.
+- **K23 knowledge lesson**: a lesson that is a fact rather than a correction of behavior, such as which tool fits a
+  job, how a system behaves, or a technique that worked.
+- **K24 scope**: who a lesson reaches. The skill writes at four: repository personal (the owner, in this repository),
+  repository team (everyone working in it), user (the owner, in every repository), and the knowledge store. It
+  writes the first only once the customization system has a tier for it, and none wider: a team across repositories
+  or a company.
+- **K25 hand-over**: a lesson the skill does not write. It gives the owner the change and names where it would go and
+  who curates that place.
 
 ## Actors and goals
 
@@ -103,6 +122,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 | A1.3 | repository owner | I hear that a retrospective is due at the pace I set, and not otherwise |
 | A1.4 | repository owner | my always-loaded instructions stay lean: lessons go to cheaper forms first, and outgrown guidance goes |
 | A1.5 | repository owner | a retrospective that has nothing to teach costs me no decisions |
+| A1.6 | repository owner | each lesson reaches only whom it concerns: what is mine stays mine, and what is wider reaches others only through whoever curates it |
 | A2.1 | invoking agent | propose only what the record and the current repository support, never a guess |
 | A3.1 | agent finishing a task | learn whether a retrospective is due and what to do about it |
 | A3.2 | agent in a session | leave a lesson I notice for the next retrospective instead of writing it into the setup myself |
@@ -147,5 +167,9 @@ None here; each child holds its own.
   [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory) and
   [dreams](https://platform.claude.com/docs/en/managed-agents/dreams) (versioned edits; memory an agent can write as a
   prompt-injection path).
+- Sources for K7's skill rung, K21 to K25, N8, and R55 to R67: the research topic
+  [lesson-destinations](../../../../../.research/lesson-destinations/conclusion.md), verdict items 1 to 12 and its
+  reference tables. A tier personal to one repository is requested in
+  [cyber-agentkit#805](https://github.com/cyber-uni/cyber-agentkit/issues/805).
 - [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md): the harnesses buddy-agent-harness knows by their user-scope
   files.

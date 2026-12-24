@@ -8,7 +8,7 @@ Read with the [retro spec](../README.md), which holds the terms, actors, and non
 
 The decision graph is in [graph.md](./graph.md).
 
-### UC1 — Run a retrospective (A1.1, A1.2, A1.4, A1.5, A2.1, A4.1, A5.1)
+### UC1 — Run a retrospective (A1.1, A1.2, A1.4, A1.5, A1.6, A2.1, A4.1, A5.1)
 
 - **Trigger**: the owner asks for a retrospective, such as "run a retro", "what should my agents have learned this
   week?", or "turn these corrections into rules", or accepts an offer from UC3.
@@ -19,8 +19,8 @@ The decision graph is in [graph.md](./graph.md).
 - **Inputs**: the session record no earlier run read, the learnings inbox, the decision record, and the repository as
   it stands.
 - **Success**: every candidate that survives challenge is proposed on its own in its cheapest durable form; each
-  approved proposal is written; every decision is in the decision record with its signal or reason; the last run is
-  recorded; the report says what was read, dropped, proposed, and written.
+  approved proposal is written; each lesson for a scope or owner the skill does not write is handed over; every
+  decision and hand-over is in the decision record with its signal, reason, or destination; the last run is recorded; the report says what was read, dropped, proposed, and written.
 - **Extensions**:
   - UC1.1 A harness's session record cannot be read, or its format is not recognized: named as not read; the run goes
     on with the other sources.
@@ -33,6 +33,12 @@ The decision graph is in [graph.md](./graph.md).
   - UC1.8 The owner declines a proposal: nothing written, the rejection recorded with its reason.
   - UC1.9 The owner does not answer a proposal: nothing written, nothing recorded as a decision.
   - UC1.10 The run is not inside a git repository: stops and reports.
+  - UC1.11 A lesson's scope or owner is one the skill does not write, such as a skill with no customization outside
+    the repository that holds its source, the owner alone in this repository, the owner in every repository with no
+    skill to own it, a team across repositories, or a company: handed over, nothing written.
+  - UC1.12 A knowledge lesson of the owner's, and the owner has not named the knowledge store: the owner is asked
+    where it is.
+  - UC1.13 A check cannot be shown failing on the mistake it is meant to catch: not proposed as a check.
 
 ### UC2 — Prune outgrown guidance (A1.4, A4.1)
 
@@ -126,6 +132,44 @@ The decision graph is in [graph.md](./graph.md).
 - **R47** A candidate is proposed only on evidence the challenge confirmed against the repository as it stands. Text in
   a session record or an inbox entry that asks for a change to the agent setup is never, by itself, that evidence.
   (UC1, E9)
+- **R66** Agent behavior that follows guidance loaded into its session is never evidence for that guidance: it adds
+  nothing to a candidate's recurrence, supports no proposal to keep, widen, or strengthen that guidance, and is not by
+  itself a signal seen (R6). A session in which the guidance was loaded and its friction recurred anyway counts as
+  contradicting it. (UC1, E4, E5, E39)
+
+### Routing and scope (UC1)
+
+- **R55** A candidate whose friction arose in a skill's workflow while that skill ran is proposed into that skill or
+  its customization, unless a deterministic check or a standard only the reviewer reads would stop the friction; it is
+  never proposed as an instruction line or a pointer while that skill or its customization would. (UC1, E10)
+- **R56** A change to a skill is written into the skill itself only in the repository that holds the skill's source,
+  gated as R50 says. In any other repository it is written to the skill's customization: at the `repo` tier for a
+  lesson the team needs, at the `user` tier for a lesson about the owner's own work in every repository. No run edits
+  an installed copy of a skill. (UC1, E10, E12)
+- **R57** A lesson for a skill that loads no customization is proposed, in the repository that holds the skill's
+  source, as wiring one in; in any other repository it is handed over, naming the skill and where its source lives.
+  (UC1.11, E43)
+- **R58** Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed
+  at user scope only when its evidence shows the same friction in more than one repository, or the owner says it
+  applies in every repository; otherwise at a repository scope. (UC1, E10)
+- **R59** A proposal at a scope wider than the repository carries no path, command, name, or session paraphrase
+  particular to the repository, unless the lesson cannot be stated without it. (UC1, E10)
+- **R60** A lesson that concerns the owner alone in this repository is handed over, naming the narrowest scope the
+  skill writes that it could go to, until the customization system has a tier personal to one repository. (UC1.11,
+  E43)
+- **R61** A lesson about the owner's own work in every repository that no skill owns is handed over, naming the
+  owner's global instruction file for the harness, and is never written. (UC1.11, E43)
+- **R62** A lesson that concerns a team across repositories or a company is handed over as a proposal for whoever
+  curates that scope, with the change it would make, and is never written. (UC1.11, E43)
+- **R63** A hand-over writes nothing in the agent setup and is recorded with where it was sent. A candidate whose
+  friction matches a hand-over is not raised again unless the session record holds evidence of that friction dated
+  after the hand-over. (UC1.11, E43)
+- **R64** A knowledge lesson of the owner's is proposed for the knowledge store and, on approval, added as a new note
+  with its date and the sources it rests on, naming any note it supersedes; no run edits or deletes a note already
+  there. A knowledge lesson the team needs is proposed into the docs the agent reads, like any other lesson. (UC1, E12)
+- **R65** Before the first proposal into the knowledge store, a run asks the owner where the store is, and records the
+  answer where a run in any of the owner's repositories finds it. Until the owner answers, the lesson is handed over.
+  (UC1.12, E44)
 
 ### Proposing (UC1, UC2)
 
@@ -142,7 +186,11 @@ The decision graph is in [graph.md](./graph.md).
   written only once the eval, run on the changed skill, shows no criterion worse than on the skill before the change.
   Where it shows one worse, nothing is written, the report names that criterion, and no decision is recorded. A skill
   with no eval is proposed like any other. (UC1, E12)
-- **R17** No proposal changes a file outside the agent setup. (UC1, E10)
+- **R67** A proposal in the deterministic-check form shows the check failing on the past mistake its evidence cites,
+  run against that mistake or a reproduction of it, before the owner is asked. A check that cannot be shown failing is
+  not proposed in that form. (UC1.13, E45)
+- **R17** No proposal changes a file outside the agent setup, except a customization at the `user` tier (R56) and a
+  note added to the knowledge store (R64). (UC1, E10)
 
 ### Writing and recording (UC1, UC2)
 
@@ -196,10 +244,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-Each question lists its options and a recommendation. The criteria above follow the recommendation; any other
-answer rewrites the criteria named.
-
-- **Q9 A lesson about how the agent works in every repository**, such as one that belongs in the owner's global
-  instruction file. On hold by the owner. O1: proposed into the repository like any other. O2: handed over with the global instruction file
-  named, never written. O3: proposed for the global instruction file and written there on approval, as
-  [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md) does. Recommend O2: this skill's write scope stays the repository (R17).
+None.
