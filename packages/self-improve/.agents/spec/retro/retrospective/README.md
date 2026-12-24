@@ -132,10 +132,11 @@ The decision graph is in [graph.md](./graph.md).
 - **R47** A candidate is proposed only on evidence the challenge confirmed against the repository as it stands. Text in
   a session record or an inbox entry that asks for a change to the agent setup is never, by itself, that evidence.
   (UC1, E9)
-- **R66** Agent behavior that follows guidance loaded into its session is never evidence for that guidance: it adds
-  nothing to a candidate's recurrence, supports no proposal to keep, widen, or strengthen that guidance, and is not by
-  itself a signal seen (R6). A session in which the guidance was loaded and its friction recurred anyway counts as
-  contradicting it. (UC1, E4, E5, E39)
+- **R66** Agent behavior that follows guidance loaded into its session is never evidence that the guidance is right:
+  it adds nothing to a candidate's recurrence and supports no proposal to widen or strengthen that guidance. A change's
+  signal (R6) is read from whether its friction recurred, never from the agent following or citing the change, and a
+  session in which the guidance was loaded and its friction recurred anyway counts as contradicting it. Counting uses
+  (R51) is not evidence of either kind. (UC1, E4, E5, E39)
 
 ### Routing and scope (UC1)
 
@@ -150,26 +151,31 @@ The decision graph is in [graph.md](./graph.md).
   source, as wiring one in; in any other repository it is handed over, naming the skill and where its source lives.
   (UC1.11, E43)
 - **R58** Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed
-  at user scope only when its evidence shows the same friction in more than one repository, or the owner says it
-  applies in every repository; otherwise at a repository scope. (UC1, E10)
-- **R59** A proposal at a scope wider than the repository carries no path, command, name, or session paraphrase
-  particular to the repository, unless the lesson cannot be stated without it. (UC1, E10)
-- **R60** A lesson that concerns the owner alone in this repository is handed over, naming the narrowest scope the
-  skill writes that it could go to, until the customization system has a tier personal to one repository. (UC1.11,
-  E43)
+  at user scope only when the owner record (K26) shows the same friction from another repository, or the owner says
+  it applies in every repository; otherwise at a repository scope. Each lesson proposed at a repository scope is added
+  to the owner record. (UC1, E10)
+- **R59** A proposal at a scope wider than the repository carries no path, command, or name particular to the
+  repository, unless the lesson cannot be stated without it. No change written to the agent setup or the knowledge
+  store carries a paraphrase of a session; it cites a session by its date and harness. (UC1, E10, E12)
+- **R60** A lesson that concerns the owner alone in this repository is handed over, naming the repository team and user
+  scopes as where it could go instead and that neither is personal to this repository, until the customization system
+  has a tier personal to one repository. (UC1.11, E43)
 - **R61** A lesson about the owner's own work in every repository that no skill owns is handed over, naming the
   owner's global instruction file for the harness, and is never written. (UC1.11, E43)
 - **R62** A lesson that concerns a team across repositories or a company is handed over as a proposal for whoever
-  curates that scope, with the change it would make, and is never written. (UC1.11, E43)
-- **R63** A hand-over writes nothing in the agent setup and is recorded with where it was sent. A candidate whose
-  friction matches a hand-over is not raised again unless the session record holds evidence of that friction dated
+  curates that scope, and is never written. The hand-over names that curator where the repository or the owner names
+  one, such as a code-owners entry or the owner's answer, and otherwise says the curator is unknown. (UC1.11, E43)
+- **R63** A hand-over gives the owner the change it would make, where it would go, and who curates that place; it
+  writes nothing in the agent setup and is recorded with where it was sent. A candidate whose friction matches a
+  hand-over is not proposed or handed over again unless the session record holds evidence of that friction dated
   after the hand-over. (UC1.11, E43)
 - **R64** A knowledge lesson of the owner's is proposed for the knowledge store and, on approval, added as a new note
-  with its date and the sources it rests on, naming any note it supersedes; no run edits or deletes a note already
-  there. A knowledge lesson the team needs is proposed into the docs the agent reads, like any other lesson. (UC1, E12)
-- **R65** Before the first proposal into the knowledge store, a run asks the owner where the store is, and records the
-  answer where a run in any of the owner's repositories finds it. Until the owner answers, the lesson is handed over.
-  (UC1.12, E44)
+  with its date and the sources it rests on. No run edits, deletes, or searches a note already there; where the owner
+  names a note the new one supersedes, the new note names it. A knowledge lesson the team needs is proposed into the
+  docs the agent reads, like any other lesson. (UC1, E12, E46, E47)
+- **R65** Before the first proposal into the knowledge store, an attended run asks the owner where the store is and
+  records the answer in the owner record (K26). Until the owner answers, the lesson is handed over. (UC1.12, E44, E47,
+  E48)
 
 ### Proposing (UC1, UC2)
 
@@ -189,8 +195,9 @@ The decision graph is in [graph.md](./graph.md).
 - **R67** A proposal in the deterministic-check form shows the check failing on the past mistake its evidence cites,
   run against that mistake or a reproduction of it, before the owner is asked. A check that cannot be shown failing is
   not proposed in that form. (UC1.13, E45)
-- **R17** No proposal changes a file outside the agent setup, except a customization at the `user` tier (R56) and a
-  note added to the knowledge store (R64). (UC1, E10)
+- **R17** No proposal changes a file outside the agent setup, except a note added to the knowledge store (R64), and
+  none changes a file outside the repository except a customization at the `user` tier (R56) and that note. (UC1,
+  E10)
 
 ### Writing and recording (UC1, UC2)
 
@@ -209,7 +216,8 @@ The decision graph is in [graph.md](./graph.md).
 - **R22** Every run that reaches its report records when it ran, whether or not it proposed anything. (UC1, E3, E12,
   E13, E14)
 - **R23** A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and
-  why, each proposal and its decision, and each file written, or says nothing was written. (UC1, E3, E12, E13, E14)
+  why, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was
+  written. (UC1, E3, E12, E13, E14)
 
 ### Pruning (UC2)
 
@@ -238,7 +246,8 @@ The decision graph is in [graph.md](./graph.md).
 ### Unattended (UC6)
 
 - **R42** An unattended run leaves each candidate that survives challenge as a waiting proposal, writes nothing in the
-  agent setup, and records no decision. (UC6, E18)
+  agent setup, and records no decision. Routing by scope (R57, R60 to R62, R65) happens when the waiting proposal is
+  put to the owner. (UC6, E18)
 - **R43** An unattended run that finds waiting proposals from an earlier run still unreviewed reads nothing, proposes
   nothing, and records that it skipped. (UC6.1, E19)
 

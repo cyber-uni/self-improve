@@ -47,8 +47,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 - **K1 harness**: a coding-agent runtime with its own skill discovery location.
 - **K2 agent setup**: what guides the repository's agents: its instruction files, skills, deterministic checks (lint
-  rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and the customizations (K22) of the skills
-  it uses.
+  rules, tests, CI jobs), standards a reviewer reads, and docs the agent reads, in the repository, plus the
+  customizations (K22) of the skills it uses, at any tier.
 - **K3 session record**: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
@@ -61,7 +61,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   reviewer reads; the skill whose workflow the friction arose in, or its customization (K22); a pointer in a file the
   agent already reads; a skill or script for a workflow repeated by hand; an always-loaded instruction line with its
   reason. A lesson goes to the part of the setup responsible for the behavior it corrects, and a lesson tied to one
-  skill loads only when that skill runs. A knowledge lesson (K23) is kept in the owner's knowledge store (K21) instead.
+  skill loads only when that skill runs. A knowledge lesson (K23) of the owner's is kept in the owner's knowledge store
+  (K21) instead.
   Deletion is the form for guidance a check now covers or the code no longer supports.
 - **K8 cheapest durable form**: the earliest durable form in K7's order that would stop the candidate's friction
   recurring.
@@ -106,12 +107,15 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   works without editing the skill.
 - **K23 knowledge lesson**: a lesson that is a fact rather than a correction of behavior, such as which tool fits a
   job, how a system behaves, or a technique that worked.
-- **K24 scope**: who a lesson reaches. The skill writes at four: repository personal (the owner, in this repository),
-  repository team (everyone working in it), user (the owner, in every repository), and the knowledge store. It
-  writes the first only once the customization system has a tier for it, and none wider: a team across repositories
-  or a company.
+- **K24 scope**: who a lesson reaches: repository personal (the owner, in this repository), repository team (everyone
+  working in it), user (the owner, in every repository), the knowledge store, a team across repositories, or a
+  company. The skill writes at three: repository team, user, and the knowledge store. It writes at repository
+  personal once the customization system has a tier for it, and never at the two widest.
 - **K25 hand-over**: a lesson the skill does not write. It gives the owner the change and names where it would go and
   who curates that place.
+- **K26 owner record**: the skill's local, untracked record for one user, outside every repository and shared by all
+  of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope,
+  its friction and the repository it came from, so a run in another repository can see the same friction.
 
 ## Actors and goals
 
@@ -167,7 +171,7 @@ None here; each child holds its own.
   [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory) and
   [dreams](https://platform.claude.com/docs/en/managed-agents/dreams) (versioned edits; memory an agent can write as a
   prompt-injection path).
-- Sources for K7's skill rung, K21 to K25, N8, and R55 to R67: the research topic
+- Sources for K7's skill rung, K21 to K26, N8, and R55 to R67: the research topic
   [lesson-destinations](../../../../../.research/lesson-destinations/conclusion.md), verdict items 1 to 12 and its
   reference tables. A tier personal to one repository is requested in
   [cyber-agentkit#805](https://github.com/cyber-uni/cyber-agentkit/issues/805).

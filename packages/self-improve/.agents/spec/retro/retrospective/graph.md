@@ -26,9 +26,9 @@ flowchart TD
   who -->|E6 yes, waiting proposals first| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
   route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
-  where -->|named, the location recorded| ask
-  where -->|not named| handed
-  route -->|yes| ask{The owner's answer to this proposal}
+  where -->|E47 named, the location recorded| ask
+  where -->|E48 not named| handed
+  route -->|E46 yes| ask{The owner's answer to this proposal}
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded]]
