@@ -305,3 +305,7 @@ Round-9 cold judge (claude-sonnet-5-6), finding F117 (C6): cites the graph branc
 Round-10 cold judge (claude-sonnet-5-6), finding F118 (C7): UC1.2 had no criterion in this spec and the graph no edge for a declined deletion; this points to R80 and R53, which settle it, without restating them. Assumed: the wording is the agent's.
 
 Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72 for the no-use case it points to.
+
+## R93
+
+Council 2026-12-25, round-11 card F122 O1 ("ok" to the recommended option): an unused installed skill is proposed for removal as an ordinary deletion of its install; the wording is the agent's, so the state is accepted.
