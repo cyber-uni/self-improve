@@ -45,5 +45,6 @@ flowchart TD
   dropped --> report
   waiting --> report
   handed --> report
-  report[[Run recorded, report given]]
+  report{Record the run} -->|E65 recorded| reported[[Run recorded, report given]]
+  report -->|E66 the decision record cannot be written| unrecorded[[Report given, with the failed write and its source]]
 ```

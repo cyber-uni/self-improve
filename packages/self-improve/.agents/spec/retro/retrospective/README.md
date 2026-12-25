@@ -244,8 +244,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.9 -->
 - **R21** (assumed) The decision record lives outside the repository and every one of its worktrees, is never staged or committed by a run, and is the same record from every worktree of the repository. (UC1, E12)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R22** (assumed) Every run that reaches its report records when it ran, whether or not it proposed anything. (UC1, E3, E12,
-  E13, E14)
+- **R22** (assumed) Every run that reaches its report records when it ran, whether or not it proposed anything. (UC1, E3, E12, E13, E14, E65)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R23** (assumed) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and
   why, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was
@@ -257,9 +256,9 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 - **R81** (decided) A run attributes each failure (R77), each failed write of the decision record, and each corrupt decision record, owner record, or learnings inbox to one source: the harness, only where a limit the harness imposes shows it, such as a permission or sandbox denial, a tool the harness lacks, or a session cut off mid-write; the retro skill itself, where the failure follows from what the skill did or gave a tool, such as a wrong path, even when the error came through the harness's tool; or unknown, where nothing shows which. One whose source is the harness is reported as the harness's and never becomes a proposal. (UC1.1, UC1.14, UC1.15, UC1.16, UC1.17, E2, E54, E55, E60, E64)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14, UC1.15 -->
-- **R82** (decided) A run whose own write of the decision record fails says so in its report, with its source (R81); a later run that finds the file exists and cannot read it treats it as corrupt (R78). (UC1)
+- **R82** (decided) A run whose own write of the decision record fails says so in its report, with its source (R81); a later run that finds the file exists and cannot read it treats it as corrupt (R78). (UC1, E66)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
-- **R84** (decided) A failure whose source is the retro skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the retro skill itself behaves: it cites the recorded failures by their dates, alongside any sessions and inbox entries that show the same friction, and its recurrence is counted as K16 says. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E55)
+- **R84** (decided) A failure whose source is the retro skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the retro skill itself behaves: it cites the recorded failures by their dates, alongside any sessions and inbox entries that show the same friction, and its recurrence is counted as K16 says. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E34, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 
 ### Unattended (UC6)

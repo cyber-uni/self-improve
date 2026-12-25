@@ -126,6 +126,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cit
 
 Council 2026-12-24, round-3 card F69 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): "first seen" is when a tracking run first saw the skill or section, recorded then, not taken from git history. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E62. No behavior changes.
+
 ## R52
 
 Record before 2026-12-24: (assumed, from c3c3899, serves UC2, UC2.4)
@@ -253,3 +255,5 @@ Round-5 cold judge (claude-sonnet-5-6), finding F93 (C5): "put once" could not h
 ## R87
 
 Round-3 cold judge (claude-sonnet-5-6), finding F76 (C6): only a due check (due R35) handled an invalid or unreadable usage-tracking layer; a run now follows the same fallback. Assumed by the agent, by analogy with R35.
+
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E67. No behavior changes.

@@ -84,21 +84,19 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC3.5 -->
 - **R28** (assumed) A due check where the mode is off, or the environment opt-out is set, says nothing. (UC3.1, E21, E20)
   <!-- ail sdd.from: a482967; sdd.serves: UC3.1 -->
-- **R29** (assumed) A due check where the frequency has not passed since the last retrospective says nothing about a retrospective. (UC3.2, E24)
+- **R29** (assumed) A due check where the frequency has not passed since the last retrospective says nothing about a retrospective. (UC3.2, E58, E24)
   <!-- ail sdd.from: a482967; sdd.serves: UC3.2 -->
 - **R30** (decided) A due check where no retrospective and no earlier due check has run in the repository, and the mode is not off, starts the clock whether or not the run has a user and whether or not the environment opt-out is set, and says nothing about a retrospective: a retrospective becomes due once the frequency has passed since that check. (UC3.7, E40, E25)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.7 -->
-- **R31** (decided) A due check in a run with a user, where the mode is not off, the opt-out is not set, waiting proposals exist, and nothing has been raised within the frequency, names how many wait, instead of saying a new retrospective is due; in offer mode it also offers to put them, and a yes starts a retrospective (R16). Naming them counts as a raise. (UC3.3, E23)
+- **R31** (decided) A due check in a run with a user, where the mode is not off, the opt-out is not set, waiting proposals exist, and nothing has been raised within the frequency, names how many wait, instead of saying a new retrospective is due; in offer mode it also offers to put them, and a yes starts a retrospective (R16). Naming them counts as a raise. (UC3.3, E59, E23)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.3 -->
-- **R32** (assumed) A due check, with a retrospective due, in remind mode tells the user one is due and how to start it, and
-  starts nothing. (UC3, E27)
+- **R32** (assumed) A due check, with a retrospective due, in remind mode tells the user one is due and how to start it, and starts nothing. (UC3, E37, E59, E38, E27)
   <!-- ail sdd.from: a482967; sdd.serves: UC3 -->
-- **R33** (assumed) A due check, with a retrospective due, in offer mode offers to start one, and starts it only on a yes.
-  (UC3, E28)
+- **R33** (assumed) A due check, with a retrospective due, in offer mode offers to start one, and starts it only on a yes. (UC3, E37, E59, E38, E28)
   <!-- ail sdd.from: a482967; sdd.serves: UC3 -->
 - **R34** (decided) Once a due check has raised, no due check raises again, neither a retrospective nor waiting proposals, in that session or another, until the frequency has passed since that raise, whatever the user answered. (UC3.4, E26, E56)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.4 -->
-- **R35** (decided) A due check in a run with a user, inside a git repository and with a decision record it can read and write, that finds an invalid value in the retro setting, or a layer of it it cannot read, takes only that value, or that layer's values, from the next layer and then the default, and says that it did, on every such check, whether or not a retrospective is due; where the mode that then applies is off, or the opt-out is set, it says nothing. (UC3.6, E22)
+- **R35** (decided) A due check in a run with a user, inside a git repository and with a decision record it can read and write, that finds an invalid value in the retro setting, or a layer of it it cannot read, takes only that value, or that layer's values, from the next layer and then the default, and says that it did, on every such check, whether or not a retrospective is due; where the mode that then applies is off, or the opt-out is set, it says nothing. (UC3.6, E35, E22)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.6 -->
 - **R36** (decided) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E23, E27, E28)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->

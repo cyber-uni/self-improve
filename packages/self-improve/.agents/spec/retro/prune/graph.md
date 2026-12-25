@@ -9,8 +9,9 @@ proposals.
 
 ```mermaid
 flowchart TD
-  prune([The prune pass starts]) -->|E61 usage tracking on: the uses in the sessions read are counted, with the span each harness's record covers| scan
-  prune -->|E62 usage tracking off: nothing counted| scan{Read the instruction lines, standards, skills, and counted uses}
+  prune([The prune pass starts]) -->|E67 usage tracking read from the retro setting; an invalid value, or a layer that cannot be read, falls back to the next layer, then the default, and the report says so| track{Usage tracking on?}
+  track -->|E61 usage tracking on: the uses in the sessions read are counted, with the span each harness's record covers| scan
+  track -->|E62 usage tracking off: nothing counted| scan{Read the instruction lines, standards, skills, and counted uses}
   scan -->|E16 a check enforces it, or the code contradicts it, and it is not already waiting| del[Proposed for deletion, then answered as in E12 to E14 and E55]
   scan -->|E41 usage tracking on, a skill or section unused as R53 says, and not already waiting| del
   scan -->|E42 usage tracking on, the usage instruction missing, never declined, and not already waiting| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]

@@ -410,6 +410,8 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (ver
 
 Record before 2026-12-24: (assumed, from a482967, serves UC1)
 
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E65. No behavior changes.
+
 ## R23
 
 Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
@@ -560,6 +562,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F38 (C5): aligned with R78's scope to a record that exists. Updated through the command: text.
 
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E66. No behavior changes.
+
 ## UC1.16
 
 Council 2026-12-24, round-2 card F39 O1 (the owner answered "ok" to the recommended option on all eleven cards): with a corrupt owner record the run carries on at repository scopes and reports it. Finding F39 (C6).
@@ -583,6 +587,8 @@ Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to 
 Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F87 (C7): the recurrence rule has one home, K16. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F98 (C7): failures are cited alongside sessions and entries, as K16 and R46 count and cite them. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E34. No behavior changes.
 
 ## R85
 

@@ -52,7 +52,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R26** (approved) A run that finds no outgrown guidance proposes no deletion. (UC1.1, E17)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
-- **R51** (decided) With usage tracking on, a run counts each use (K19) in the sessions it reads and adds it to the decision record, with the counted sessions each skill and instruction section was available to load in, and records when a run with usage tracking on first saw each skill and instruction section; a counted use stays counted after the harness's transcript of it expires. A read of a skill's file counts as a load where the harness's record shows that load no other way. A use of an instruction section is counted only from what the agent names under the usage instruction (K20). Counting of skill uses begins with the first run that counts them; counting of instruction-section uses begins when the usage instruction is written. With usage tracking off, a run counts no use. (UC1, E61)
+- **R51** (decided) With usage tracking on, a run counts each use (K19) in the sessions it reads and adds it to the decision record, with the counted sessions each skill and instruction section was available to load in, and records when a run with usage tracking on first saw each skill and instruction section; a counted use stays counted after the harness's transcript of it expires. A read of a skill's file counts as a load where the harness's record shows that load no other way. A use of an instruction section is counted only from what the agent names under the usage instruction (K20). Counting of skill uses begins with the first run that counts them; counting of instruction-section uses begins when the usage instruction is written. With usage tracking off, a run counts no use. (UC1, E61, E62)
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R52** (decided) A run with usage tracking on, whose repository's always-loaded instructions lack the usage instruction, proposes adding it, on its own and with its reason, unless the owner declined it in an earlier run; once declined, it is not proposed again. With usage tracking off, it is not proposed. (UC1, UC1.4, E42)
   <!-- ail sdd.from: c3c3899, UC1.4; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
@@ -66,7 +66,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R86** (assumed) A prune pass does not propose again a deletion, or the usage instruction, that is already a waiting proposal; it stays the one waiting proposal, handled as R16 says. (UC1, E63)
   <!-- ail sdd.serves: UC1 -->
-- **R87** (assumed) A run that finds the retro setting's usage tracking invalid, or a layer of it it cannot read, takes it from the next layer and then the default, as a due check does, and its report says so. (UC1)
+- **R87** (assumed) A run that finds the retro setting's usage tracking invalid, or a layer of it it cannot read, takes it from the next layer and then the default, as a due check does, and its report says so. (UC1, E67)
   <!-- ail sdd.serves: UC1 -->
 
 ## Open questions

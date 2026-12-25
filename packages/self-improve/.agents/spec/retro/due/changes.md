@@ -64,6 +64,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC3.2)
 
 Revised by a subagent on 2026-12-24 to settle round-2 judge finding F28 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
 
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E58. No behavior changes.
+
 ## R30
 
 Record before 2026-12-24: (assumed, from b1d3461, serves UC3.7)
@@ -86,13 +88,19 @@ Council 2026-12-24, round-2 card F55 O1 (the owner answered "ok" to the recommen
 
 Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F68 (C7): cites R16 instead of restating its ordering. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E59. No behavior changes.
+
 ## R32
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3)
 
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E37, E59, E38. No behavior changes.
+
 ## R33
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3)
+
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E37, E59, E38. No behavior changes.
 
 ## R34
 
@@ -113,6 +121,8 @@ Revised by a subagent on 2026-12-24 to settle round-3 judge finding F32 (verdict
 Revised by a subagent on 2026-12-24 from the Council's answer to Q29 (O1: only the invalid field falls back, to the next layer, then the default, and a valid `off` or the opt-out still wins): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E35. No behavior changes.
 
 ## R36
 
