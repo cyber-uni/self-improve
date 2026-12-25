@@ -1,6 +1,8 @@
+<!-- ail 1.0 -->
+
 # due
 
-An agent finishing a task learns, at the pace the owner set, whether to say a retrospective is due or to offer one.
+An agent finishing a task learns, at the pace the owner set, whether to say a retrospective is due or to offer one, and the owner changes the retro setting that sets that pace and usage tracking.
 
 Read with the [retro spec](../README.md), which holds the terms, actors, and non-goals this one uses.
 
@@ -8,75 +10,111 @@ Read with the [retro spec](../README.md), which holds the terms, actors, and non
 
 The decision graph is in [graph.md](./graph.md).
 
-### UC3 — Decide whether a retrospective is due (A1.3, A3.1)
+### **UC3** (assumed) — Decide whether a retrospective is due (A1.3, A3.1)
+<!-- ail -->
 
-- **Trigger**: an agent finishing a task for the user checks, as the Retrospectives addition directs, whether a
+- Trigger (assumed) an agent finishing a task for the user checks, as the Retrospectives addition directs, whether a
   retrospective is due.
-- **Entry node**: `due`.
-- **Entry points**:
+  <!-- ail sdd.from: a482967 -->
+- Entry node (assumed) `due`.
+  <!-- ail sdd.from: a482967 -->
+- Entry points (assumed):
   - Skill (primary): the due check of `/self-improve:retro`.
-- **Inputs**: the retro setting's repository default and user-local value, the environment's opt-out, the decision record's last run, first due check, last raise,
-  and waiting proposals.
-- **Success**: the agent learns one of: nothing to say, say that a retrospective is due, or offer to start one; and
+  <!-- ail sdd.from: a482967 -->
+- Inputs (assumed) the retro setting's repository default and the owner's two user-local values, the environment's opt-out, the decision record's last run, first due check, last raise, and waiting proposals.
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
+- Success (assumed) the agent learns one of: nothing to say, say that a retrospective is due, or offer to start one; and
   does that.
-- **Extensions**:
-  - UC3.1 Mode off, or the opt-out set: nothing said.
-  - UC3.2 Not due: nothing said.
-  - UC3.3 Waiting proposals exist: the agent names them instead of a new retrospective.
-  - UC3.4 A retrospective was raised, in this session or another, and the frequency has not passed since: nothing
-    said again, whether the user declined it or ignored it.
-  - UC3.7 No retrospective and no due check has run in the repository: the clock starts, nothing said.
-  - UC3.5 No user in the run: nothing said.
-  - UC3.6 The retro setting cannot be read or holds an invalid value: the default applies and the agent says so.
+  <!-- ail sdd.from: a482967 -->
+- Extensions (assumed):
+  - **UC3.1** (assumed) Mode off, or the opt-out set: nothing said.
+    <!-- ail sdd.from: a482967 -->
+  - **UC3.2** (assumed) Not due: nothing said.
+    <!-- ail sdd.from: a482967 -->
+  - **UC3.3** (assumed) Waiting proposals exist, and nothing has been raised within the frequency: the agent names them instead of a new retrospective; in offer mode, a yes starts a retrospective that puts them first.
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+  - **UC3.4** (assumed) A retrospective or the waiting proposals were raised, in this session or another, and the frequency has not passed since: nothing said again, whether the user declined it or ignored it.
+    <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
+  - **UC3.7** (assumed) No retrospective and no due check has run in the repository, and the mode is not off: the clock starts, with or without a user and whether or not the opt-out is set; nothing said.
+    <!-- ail sdd.from: b1d3461 -->
+  - **UC3.5** (assumed) No user in the run: nothing said.
+    <!-- ail sdd.from: a482967 -->
+  - **UC3.6** (assumed) A value of the retro setting is invalid, or a layer of it cannot be read: only that falls back, to the next layer and then the default, and the agent says so; a valid off or the opt-out still wins.
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+  - **UC3.8** (assumed) The check is not inside a git repository: nothing said.
+    <!-- ail -->
+  - **UC3.9** (assumed) The decision record exists and cannot be read, or cannot be written where the check would write it: nothing said. A record that does not exist yet is read as empty.
+    <!-- ail -->
+  <!-- ail sdd.from: a482967 -->
 
-### UC4 — Change the retro setting (A1.3)
+### **UC4** (assumed) — Change the retro setting (A1.3)
+<!-- ail -->
 
-- **Trigger**: the owner asks to change how often, or whether, a retrospective is raised, such as "stop reminding me
+- Trigger (assumed) the owner asks to change how often, or whether, a retrospective is raised, such as "stop reminding me
   about retros" or "offer a retro every two weeks".
-- **Entry node**: `set`.
-- **Entry points**:
+  <!-- ail sdd.from: a482967 -->
+- Entry node (assumed) `set`.
+  <!-- ail sdd.from: a482967 -->
+- Entry points (assumed):
   - Skill (primary): `/self-improve:retro`.
-- **Inputs**: the requested mode or frequency, and whether it is the repository default or the owner's own value.
-- **Success**: the setting is stored and the next due check uses it.
-- **Extensions**:
-  - UC4.1 The value is not a mode or not a positive number of days: refused, the setting unchanged.
+  <!-- ail sdd.from: a482967 -->
+- Inputs (assumed) the requested mode, frequency, or usage tracking, and whether it is the repository default, or the owner's own value for this repository or for all repositories.
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
+- Success (assumed) the setting is stored and the next due check uses it.
+  <!-- ail sdd.from: a482967 -->
+- Extensions (assumed):
+  - **UC4.1** (assumed) The value is not a mode, not a positive number of days, or not on or off for usage tracking: refused, the setting unchanged.
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+  - **UC4.2** (assumed) The setting cannot be stored, or the repository default is asked for outside a git repository: the setting is unchanged, and the owner is told it was not stored and why.
+    <!-- ail -->
+  <!-- ail sdd.from: a482967 -->
 
 ## Criteria
 
+- **R71** (assumed) A due check outside a git repository says nothing and writes nothing. (UC3.8, E50)
+  <!-- ail sdd.serves: UC3.8 -->
+- **R72** (assumed) A due check whose decision record exists and cannot be read, or cannot be written where R30 or R34 would write it, raises nothing, says nothing about a retrospective, and writes nothing. A record that does not exist yet is read as empty, and is created when the clock starts (R30). (UC3.9, E51)
+  <!-- ail sdd.serves: UC3.9 -->
+- **R74** (assumed) A request to change the retro setting that cannot be stored, or that names the repository default outside a git repository, leaves the setting unchanged, and the reply says it was not stored and why. (UC4.2, E53)
+  <!-- ail sdd.serves: UC4.2 -->
+
 ### Due check (UC3)
 
-- **R27** A due check in a run with no user says nothing. (UC3.5, E20)
-- **R28** A due check where the mode is off, or the environment's opt-out is set, says nothing. (UC3.1, E21)
-- **R29** A due check where the frequency has not passed since the last retrospective says nothing. (UC3.2, E24)
-- **R30** A due check where no retrospective and no earlier due check has run in the repository, and the mode is not
-  off, says nothing and starts the clock: a retrospective becomes due once the frequency has passed since that check.
-  (UC3.7, E40, E25)
-- **R31** A due check where waiting proposals exist and the mode is not off names how many wait, instead of saying a
-  new retrospective is due; in offer mode it also offers to put them. (UC3.3, E23)
-- **R32** A due check, with a retrospective due, in remind mode tells the user one is due and how to start it, and
+- **R27** (approved) A due check in a run with no user says nothing. (UC3.5, E20)
+  <!-- ail sdd.from: a482967; sdd.serves: UC3.5 -->
+- **R28** (assumed) A due check where the mode is off, or the environment opt-out is set, says nothing. (UC3.1, E21, E20)
+  <!-- ail sdd.from: a482967; sdd.serves: UC3.1 -->
+- **R29** (assumed) A due check where the frequency has not passed since the last retrospective says nothing about a retrospective. (UC3.2, E24)
+  <!-- ail sdd.from: a482967; sdd.serves: UC3.2 -->
+- **R30** (directed) A due check where no retrospective and no earlier due check has run in the repository, and the mode is not off, starts the clock whether or not the run has a user and whether or not the environment opt-out is set, and says nothing about a retrospective: a retrospective becomes due once the frequency has passed since that check. (UC3.7, E40, E25)
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.7 -->
+- **R31** (directed) A due check in a run with a user, where the mode is not off, the opt-out is not set, waiting proposals exist, and nothing has been raised within the frequency, names how many wait, instead of saying a new retrospective is due; in offer mode it also offers to put them, and a yes starts a retrospective that puts them before any new candidate. Naming them counts as a raise. (UC3.3, E23)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.3 -->
+- **R32** (assumed) A due check, with a retrospective due, in remind mode tells the user one is due and how to start it, and
   starts nothing. (UC3, E27)
-- **R33** A due check, with a retrospective due, in offer mode offers to start one, and starts it only on a yes.
+  <!-- ail sdd.from: a482967; sdd.serves: UC3 -->
+- **R33** (assumed) A due check, with a retrospective due, in offer mode offers to start one, and starts it only on a yes.
   (UC3, E28)
-- **R34** Once a retrospective has been raised, no due check raises one again, in that session or another, until the
-  frequency has passed since that raise, whatever the user answered. (UC3.4, E26)
-- **R35** A due check whose retro setting cannot be read, or holds an invalid value, applies the default mode and
-  frequency and says that it did. (UC3.6, E22)
-- **R36** A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it
-  raised a retrospective (R34). (UC3, E20, E40, E27, E28)
+  <!-- ail sdd.from: a482967; sdd.serves: UC3 -->
+- **R34** (directed) Once a due check has raised, no due check raises again, neither a retrospective nor waiting proposals, in that session or another, until the frequency has passed since that raise, whatever the user answered. (UC3.4, E26, E56)
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.4 -->
+- **R35** (directed) A due check in a run with a user, inside a git repository and with a decision record it can read and write, that finds an invalid value in the retro setting, or a layer of it it cannot read, takes only that value, or that layer's values, from the next layer and then the default, and says that it did, on every such check, whether or not a retrospective is due; where the mode that then applies is off, or the opt-out is set, it says nothing. (UC3.6, E22)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.6 -->
+- **R36** (directed) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E23, E27, E28)
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
 
 ### Retro setting (UC4)
 
-- **R37** A retro setting the owner sets, as the repository default or as their own value, is the one the next due
-  check uses, unless R44 gives another layer precedence. (UC4, E30)
-- **R44** A due check takes each of the retro setting's mode and frequency from the user-local value where that sets
-  it, from the repository default where only that sets it, and from R39's default where neither does. (UC3, E36, E32)
-- **R49** A request to change the retro setting that does not say whether it is for the repository or for the owner
-  changes the owner's user-local value and leaves the repository default unchanged. (UC4, E30)
-- **R38** A requested mode other than the three of the retro setting, or a frequency that is not a positive whole
-  number of days, is refused and leaves the setting unchanged. (UC4.1, E31)
-- **R39** Where neither a repository default nor a user-local value of the retro setting is set, the mode is remind
-  and the frequency is 7 days. (UC4, E32)
+- **R37** (directed) A retro setting the owner sets, as the repository default or as either of their own user-local values, is the one the next due check or retrospective uses, unless R44 gives another layer precedence. (UC4, E30)
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
+- **R44** (directed) Each of the retro setting's mode, frequency, and usage tracking is taken from the owner's value for this repository where that sets it, otherwise from the owner's value for all repositories, otherwise from the repository default, and otherwise from R39's default. (UC3, E36, E32)
+  <!-- ail sdd.from: 028a65d; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
+- **R49** (directed) A request to change the retro setting that names no layer changes the owner's user-local value for this repository, and leaves the repository default and the owner's value for all repositories unchanged. (UC4, E30)
+  <!-- ail sdd.from: 397ddd7; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
+- **R38** (directed) A requested mode other than the three of the retro setting, a frequency that is not a positive whole number of days, or a usage tracking value other than on or off is refused and leaves the setting unchanged. (UC4.1, E31)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4.1 -->
+- **R39** (directed) Where no layer of the retro setting sets a value, the mode is remind, the frequency is 7 days, and usage tracking is off. (UC4, E32)
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
 
 ## Open questions
-
-None.
+None open.

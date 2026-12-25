@@ -1,3 +1,9 @@
+---
+metadata:
+  ail: "1.0"
+  ail.imports.conclusion: https://github.com/repobuddy/buddy-agent-harness/blob/main/.research/agent-self-improvement/conclusion.md
+---
+
 # retro
 
 The `retro` skill turns what happened in a repository's agent sessions into owner-approved changes to its agent setup.
@@ -14,125 +20,160 @@ what agents left for it, draws candidate lessons from that, and challenges each 
 dropping what is resolved, covered, or not needed. It proposes each survivor on its own, in the cheapest form that
 would stop the friction recurring, with the evidence and the reason, and writes only what the owner approves. It keeps
 a local record of every decision, so a later run can tell whether an accepted change worked and does not raise a
-rejected one again. It also proposes removing guidance a check now enforces, the code no longer supports, or no
-session has used in a long time.
+rejected one again. It also proposes removing guidance a check now enforces, the code no longer supports, or, where the
+owner turns usage tracking on, no session has used in a long time.
 
 It decides when a retrospective is due, from the owner's setting and its record of the last run, so an agent finishing
 a task can say so or offer to start one, at the pace the owner set and not more.
 
-## Non-goals
-
-- **N1 Capturing sessions as they happen.** The skill installs no hook and reads only what a harness or the project
-  already records, after the fact.
-- **N2 Applying a change without the owner's word on that change.** No run, attended or not, writes a change to the
-  agent setup that the owner has not approved on its own.
-- **N3 Telling an agent when to check whether a retrospective is due.** That instruction is the Retrospectives
-  addition of [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md) (its N14, R91); this skill answers the check.
-- **N4 Committing the decision record.** It stays local and untracked, because it holds paraphrase of private
-  sessions.
-- **N5 Fixing the work a session got wrong.** A defect in the product is not a lesson about the agent setup; the run
-  changes only what guides later sessions.
-- **N6 A session reader for other tools.** Reading each harness's record is this skill's own; a shared reader is out
-  of scope.
-- **N7 Scheduling through a harness's built-in scheduler**, such as an in-session loop or a cloud task. Those see no
-  local session record or expire with the session.
-- **N8 Keeping a knowledge base.** Storing facts that accumulate and merge, and looking them up on demand, is its own
-  capability: it grows by adding, where this skill's goal is a leaner setup (A1.4). A retrospective only adds a
-  knowledge lesson to the owner's knowledge store (K21); it never builds, merges, or searches one.
-- **N9 Installing an operating-system scheduler entry**, such as a cron, systemd, launchd, or Task Scheduler job. An
-  unattended run (UC6) is for a scheduler the owner sets up; harnesses' headless modes differ in how they read cost
-  caps and approvals.
-
 ## Key terms
 
-- **K1 harness**: a coding-agent runtime with its own skill discovery location.
-- **K2 agent setup**: what guides the repository's agents: its instruction files, skills, deterministic checks (lint
+- **K1** (assumed) harness: a coding-agent runtime with its own skill discovery location.
+  <!-- ail sdd.from: a482967 -->
+- **K2** (assumed) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint
   rules, tests, CI jobs), standards a reviewer reads, and docs the agent reads, in the repository, plus the
   customizations (K22) of the skills it uses, at any tier.
-- **K3 session record**: what is already recorded of past agent work in the repository without a hook: a harness's
+  <!-- ail sdd.from: a482967, 4da2a95 -->
+- **K3** (assumed) session record: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
-- **K4 learnings inbox**: where an agent leaves a lesson it notices during a session, with its evidence, for the next
+  <!-- ail sdd.from: a482967 -->
+- **K4** (approved) learnings inbox: where an agent leaves a lesson it notices during a session, with its evidence, for the next
   retrospective. It is kept with the decision record, read as input, and never loaded as instructions.
-- **K5 candidate**: a lesson drawn from the session record or the learnings inbox, with the evidence it rests on.
-- **K6 challenge**: checking a candidate against the repository as it stands and dropping it when the friction is
+  <!-- ail sdd.from: a482967, 397ddd7 -->
+- **K5** (assumed) candidate: a lesson drawn from the session record or the learnings inbox, with the evidence it rests on.
+  <!-- ail sdd.from: a482967 -->
+- **K6** (assumed) challenge: checking a candidate against the repository as it stands and dropping it when the friction is
   already resolved, the agent setup already covers it, or nothing would change if it were left out.
-- **K7 durable form**: where a lesson is kept, in this order from cheapest: a deterministic check; a standard only the
+  <!-- ail sdd.from: a482967 -->
+- **K7** (approved) durable form: where a lesson is kept, in this order from cheapest: a deterministic check; a standard only the
   reviewer reads; the skill whose workflow the friction arose in, or its customization (K22); a pointer in a file the
   agent already reads; a skill or script for a workflow repeated by hand; an always-loaded instruction line with its
   reason. A lesson goes to the part of the setup responsible for the behavior it corrects, and a lesson tied to one
   skill loads only when that skill runs. A knowledge lesson (K23) of the owner's is kept in the owner's knowledge store
   (K21) instead.
   Deletion is the form for guidance a check now covers or the code no longer supports.
-- **K8 cheapest durable form**: the earliest durable form in K7's order that would stop the candidate's friction
+  <!-- ail sdd.from: a482967, f853138, 4da2a95 -->
+- **K8** (assumed) cheapest durable form: the earliest durable form in K7's order that would stop the candidate's friction
   recurring.
-- **K9 proposal**: a candidate put to the owner with its durable form, the change it would make, its evidence, and its
+  <!-- ail sdd.from: a482967 -->
+- **K9** (assumed) proposal: a candidate put to the owner with its durable form, the change it would make, its evidence, and its
   reason.
-- **K10 signal**: what a later run should see in the session record or the repository, on an occasion of the change
+  <!-- ail sdd.from: a482967 -->
+- **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
-- **K11 decision record**: the skill's local, untracked record for one repository, kept per user outside the
-  repository and shared by all its worktrees: each proposal's decision, with the friction it addresses, the
-  models and harnesses of the sessions its evidence came from, and a short paraphrase of each piece of evidence it
-  cites with its date and source (accepted with its signal and the lines its change
-  replaced and wrote, rejected with its reason), the proposals an unattended run left, how much of each session record
-  earlier runs have read, each use (K19) counted so far and when counting began for each kind, when the last
-  retrospective ran, when the first due check ran, and when a retrospective was last raised. A hand-over (K25) is
-  recorded with where it was sent.
-- **K12 waiting proposal**: a proposal an unattended run left in the decision record that has not yet been put to the
-  owner.
-- **K13 retro setting**: the choice of mode and frequency. Mode is one of off (never say a retrospective is due),
-  remind (say so), or offer (offer to start one); frequency is a number of days. It has two layers: a repository
-  default, checked in and shared by the team, and a user-local value that overrides it for one person.
-- **K14 due**: the retro setting's mode is not off, no opt-out is set in the environment, the frequency has passed
-  since the last retrospective or, where none has run in the repository, since the first due check, and the frequency
-  has passed since a retrospective was last raised, if one was.
-- **K18 raised**: a due check told the user a retrospective is due, or offered to start one.
-- **K15 unattended run**: a run with no user to answer, such as a headless or scheduled invocation.
-- **K16 recurrence**: the number of separate sessions or inbox entries that show the same friction, counted after the
-  candidates that show it are combined into one.
-- **K17 occasion**: a session, after an accepted change was written, in which the situation that change addresses
+  <!-- ail sdd.from: 258835e -->
+- **K11** (directed) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. What it holds is set by the criteria that write it (R18, R19, R21, R36, R51, R54, R68, R73, R77, R79), and a hand-over (K25) is recorded in it with where it was sent.
+  <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
+- **K12** (directed) waiting proposal: a proposal kept in the decision record until the owner answers it: one an unattended run left, one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+- **K13** (directed) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. Valid values, defaults, precedence, and what usage tracking turns on are set by R38, R39, R44, and R51 to R53.
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
+- **K14** (directed) due: the retro setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last retrospective or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
+- **K18** (directed) raised: a due check told the user a retrospective is due, offered to start one, or named the waiting proposals.
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
+- **K15** (assumed) unattended run: a run with no user to answer, such as a headless or scheduled invocation.
+  <!-- ail sdd.from: a482967 -->
+- **K16** (directed) recurrence: the number of separate sessions or inbox entries that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one; a learnings-inbox entry and the session it was left in count as one, and where that session cannot be identified, an entry counts as one with any session of the same date and harness showing the same friction.
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
+- **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.
-- **K19 use**: a session in which an agent loaded one of the repository's skills, or named an instruction section as
+  <!-- ail sdd.from: 258835e -->
+- **K19** (assumed) use: a session in which an agent loaded one of the repository's skills, or named an instruction section as
   guidance it applied. An instruction section is the part of an instruction file under one heading, or the whole file
   for lines under none.
-- **K20 usage instruction**: an always-loaded instruction line, with its reason, asking the agent to name the
-  instruction section whose guidance it applies, so that a use of an instruction section leaves a trace in the
-  session record.
-- **K21 knowledge store**: the owner's own store of knowledge, such as a second brain, read on demand when a question
+  <!-- ail sdd.from: c3c3899 -->
+- **K20** (assumed) usage instruction: an always-loaded instruction line, with its reason, asking the agent to name in the session the instruction section whose guidance it applies.
+  <!-- ail sdd.from: c3c3899 -->
+- **K21** (approved) knowledge store: the owner's own store of knowledge, such as a second brain, read on demand when a question
   needs it, whatever keeps it. The skill depends only on adding a note to it at the location the owner named, never
   on how it is kept.
-- **K22 customization**: a skill's reference, in the reference system of
-  [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit), written at a tier: `repo`, which reaches everyone
-  working in the repository, or `user`, which reaches only the owner, in every repository. It changes how the skill
-  works without editing the skill.
-- **K23 knowledge lesson**: a lesson that is a fact rather than a correction of behavior, such as which tool fits a
+  <!-- ail sdd.from: f853138 -->
+- **K22** (directed) customization: a skill's reference, in the reference system of [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit), written at a tier: `repo`, which reaches everyone working in the repository; `local`, which reaches only the owner, in this repository; or `user`, which reaches only the owner, in every repository. It changes how the skill works without editing the skill.
+  <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24 -->
+- **K23** (approved) knowledge lesson: a lesson that is a fact rather than a correction of behavior, such as which tool fits a
   job, how a system behaves, or a technique that worked.
-- **K24 scope**: who a lesson reaches: repository personal (the owner, in this repository), repository team (everyone
-  working in it), user (the owner, in every repository), the knowledge store, a team across repositories, or a
-  company. The skill writes at three: repository team, user, and the knowledge store. It writes at repository
-  personal once the customization system has a tier for it, and never at the two widest.
-- **K25 hand-over**: a lesson the skill does not write. It gives the owner the change and names where it would go and
+  <!-- ail sdd.from: f853138 -->
+- **K24** (directed) scope: who a lesson reaches: repository personal (the owner, in this repository), repository team (everyone working in it), user (the owner, in every repository), the knowledge store, a team across repositories, or a company. The skill writes at repository team and the knowledge store, and at repository personal and user only into a skill's customization; it never writes at the two widest.
+  <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-24 -->
+- **K25** (approved) hand-over: a lesson the skill does not write. It gives the owner the change and names where it would go and
   who curates that place.
-- **K26 owner record**: the skill's local, untracked record for one user, outside every repository and shared by all
-  of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope,
-  its friction and the repository it came from, so a run in another repository can see the same friction.
+  <!-- ail sdd.from: f853138 -->
+- **K26** (approved) owner record: the skill's local, untracked record for one user, outside every repository and shared by all of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope, its friction and the repository it came from.
+  <!-- ail sdd.from: 4da2a95 -->
+- **K27** (directed) environment opt-out: the environment variable `RETRO_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
+  <!-- ail sdd.from: conclusion; sdd.decided-by: Council 2026-12-24 -->
 
-## Actors and goals
+## Non-goals
 
-| ID | Actor | Goal |
-| --- | --- | --- |
-| A1.1 | repository owner | friction my agents keep hitting stops recurring, through changes I approve one at a time |
-| A1.2 | repository owner | nothing in my agent setup changes without my word on that change |
-| A1.3 | repository owner | I hear that a retrospective is due at the pace I set, and not otherwise |
-| A1.4 | repository owner | my always-loaded instructions stay lean: lessons go to cheaper forms first, and outgrown guidance goes |
-| A1.5 | repository owner | a retrospective that has nothing to teach costs me no decisions |
-| A1.6 | repository owner | each lesson reaches only whom it concerns: what is mine stays mine, and what is wider reaches others only through whoever curates it |
-| A2.1 | invoking agent | propose only what the record and the current repository support, never a guess |
-| A3.1 | agent finishing a task | learn whether a retrospective is due and what to do about it |
-| A3.2 | agent in a session | leave a lesson I notice for the next retrospective instead of writing it into the setup myself |
-| A4.1 | downstream agent | the setup I load is correct, and grows only by changes that worked |
-| A5.1 | team member | the shared setup changes only by reviewable edits, and no paraphrase of anyone's session is committed |
-| A6.1 | scheduler | run a retrospective with no user and leave its proposals for the owner |
+- **N1** (assumed) Capturing sessions as they happen. The skill installs no hook and reads only what a harness or the project
+  already records, after the fact.
+  <!-- ail sdd.from: a482967 -->
+- **N2** (assumed) Applying a change without the owner's word on that change. No run, attended or not, writes a change to the
+  agent setup that the owner has not approved on its own.
+  <!-- ail sdd.from: a482967 -->
+- **N3** (assumed) Telling an agent when to check whether a retrospective is due. That instruction is the Retrospectives addition of [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md) (its N14, R98); this skill answers the check.
+  <!-- ail sdd.from: a482967 -->
+- **N4** (assumed) Committing the decision record. It stays local and untracked, because it holds paraphrase of private
+  sessions.
+  <!-- ail sdd.from: a482967 -->
+- **N5** (assumed) Fixing the work a session got wrong. A defect in the product is not a lesson about the agent setup; the run
+  changes only what guides later sessions.
+  <!-- ail sdd.from: a482967 -->
+- **N6** (assumed) A session reader for other tools. Reading each harness's record is this skill's own; a shared reader is out
+  of scope.
+  <!-- ail sdd.from: a482967 -->
+- **N7** (assumed) Scheduling through a harness's built-in scheduler, such as an in-session loop or a cloud task. Those see no
+  local session record or expire with the session.
+  <!-- ail sdd.from: a482967 -->
+- **N8** (approved) Keeping a knowledge base. Storing facts that accumulate and merge, and looking them up on demand, is its own
+  capability: it grows by adding, where this skill's goal is a leaner setup (A1.4). A retrospective only adds a
+  knowledge lesson to the owner's knowledge store (K21); it never builds, merges, or searches one.
+  <!-- ail sdd.from: f853138 -->
+- **N9** (approved) Installing an operating-system scheduler entry, such as a cron, systemd, launchd, or Task Scheduler job. An
+  unattended run (UC6) is for a scheduler the owner sets up; harnesses' headless modes differ in how they read cost
+  caps and approvals.
+  <!-- ail sdd.from: 397ddd7 -->
+
+## Actors
+
+- **A1** (assumed) The repository owner.
+  - **A1.1** (assumed) friction my agents keep hitting stops recurring, through changes I approve one at a time
+    <!-- ail sdd.from: a482967 -->
+  - **A1.2** (assumed) nothing in my agent setup changes without my word on that change
+    <!-- ail sdd.from: a482967 -->
+  - **A1.3** (assumed) I hear that a retrospective is due at the pace I set, and not otherwise
+    <!-- ail sdd.from: a482967 -->
+  - **A1.4** (assumed) my always-loaded instructions stay lean: lessons go to cheaper forms first, and outgrown guidance goes
+    <!-- ail sdd.from: a482967 -->
+  - **A1.5** (assumed) a retrospective that has nothing to teach costs me no decisions
+    <!-- ail sdd.from: a482967 -->
+  - **A1.6** (assumed) each lesson reaches only whom it concerns: what is mine stays mine, and what is wider reaches others only through whoever curates it
+    <!-- ail sdd.from: f853138 -->
+  <!-- ail sdd.from: a482967 -->
+- **A2** (assumed) The invoking agent.
+  - **A2.1** (assumed) propose only what the record and the current repository support, never a guess
+    <!-- ail sdd.from: a482967 -->
+  <!-- ail sdd.from: a482967 -->
+- **A3** (assumed) The agent at work in a session.
+  - **A3.1** (assumed) An agent finishing a task: learn whether a retrospective is due and what to do about it
+    <!-- ail sdd.from: a482967 -->
+  - **A3.2** (assumed) An agent in a session: leave a lesson I notice for the next retrospective instead of writing it into the setup myself
+    <!-- ail sdd.from: a482967 -->
+  <!-- ail sdd.from: a482967 -->
+- **A4** (assumed) A downstream agent.
+  - **A4.1** (assumed) the setup I load is correct, and grows only by changes that worked
+    <!-- ail sdd.from: a482967 -->
+  <!-- ail sdd.from: a482967 -->
+- **A5** (assumed) A team member.
+  - **A5.1** (assumed) the shared setup changes only by reviewable edits, and no paraphrase of anyone's session is committed
+    <!-- ail sdd.from: a482967 -->
+  <!-- ail sdd.from: a482967 -->
+- **A6** (assumed) A scheduler.
+  - **A6.1** (assumed) run a retrospective with no user and leave its proposals for the owner
+    <!-- ail sdd.from: a482967 -->
+  <!-- ail sdd.from: a482967 -->
 
 ## Use cases
 
@@ -150,30 +191,16 @@ repository with a prepared session record, learnings inbox, and decision record.
 
 ## Open questions
 
-None here; each child holds its own.
+None open. Each child holds its own questions.
 
 ## References
 
-- [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md): the sibling spec whose Retrospectives addition sends an agent here (its N14, K19,
-  R88 to R92).
-- Rationale and sources: the research topic
-  [agent-self-improvement](https://github.com/repobuddy/buddy-agent-harness/blob/main/.research/agent-self-improvement/conclusion.md), verdict items 1 to 12 and
-  its reference tables.
-- Sources for R6's provenance note, R7's narrowing, R9's and R13's friction, R46's kept specifics, and R51 to R53:
-  the research topic
-  [agent-self-improvement-papers-nov-2026](../../../../../.research/agent-self-improvement-papers-nov-2026/conclusion.md),
-  verdict items 3 and 5.
-- Source for R54: the research topic above, its reference table's SoMem row (removing source links cost about 8.6
-  points; Claude Code transcripts expire after 30 days).
-- Sources for R45 to R47, R6's occasions, and N8:
-  [amosblomqvist/learnharness](https://github.com/amosblomqvist/learnharness) (coverage fingerprints, an audit against
-  the existing store, provenance merged on identity) and Anthropic's
-  [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory) and
-  [dreams](https://platform.claude.com/docs/en/managed-agents/dreams) (versioned edits; memory an agent can write as a
-  prompt-injection path).
-- Sources for K7's skill rung, K21 to K26, N8, and R55 to R67: the research topic
-  [lesson-destinations](../../../../../.research/lesson-destinations/conclusion.md), verdict items 1 to 12 and its
-  reference tables. A tier personal to one repository is requested in
-  [cyber-agentkit#805](https://github.com/cyber-uni/cyber-agentkit/issues/805).
-- [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md): the harnesses buddy-agent-harness knows by their user-scope
-  files.
+- [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md): N14, K19, R95, R98, R100.
+- [agent-self-improvement](https://github.com/repobuddy/buddy-agent-harness/blob/main/.research/agent-self-improvement/conclusion.md)
+- [agent-self-improvement-papers-nov-2026](../../../../../.research/agent-self-improvement-papers-nov-2026/conclusion.md)
+- [lesson-destinations](../../../../../.research/lesson-destinations/conclusion.md)
+- [skill-usage-records](../../../../../.research/skill-usage-records/conclusion.md)
+- [amosblomqvist/learnharness](https://github.com/amosblomqvist/learnharness)
+- Anthropic [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory) and [dreams](https://platform.claude.com/docs/en/managed-agents/dreams)
+- [cyber-agentkit#805](https://github.com/cyber-uni/cyber-agentkit/issues/805)
+- [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md)
