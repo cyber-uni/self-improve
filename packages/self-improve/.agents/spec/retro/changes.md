@@ -158,6 +158,8 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 Record before 2026-12-24: (assumed, from c3c3899)
 
+Council 2026-12-25, P31 ("yes to both"): the skill half moves to skill-usage K28; this keeps the instruction-section half, the words divided and not changed in meaning, its state kept.
+
 ## K20
 
 Record before 2026-12-24: (assumed, from c3c3899)

@@ -79,9 +79,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.
   <!-- ail sdd.from: 258835e -->
-- **K19** (assumed) use: a session in which an agent loaded one of the repository's skills, or named an instruction section as
-  guidance it applied. An instruction section is the part of an instruction file under one heading, or the whole file
-  for lines under none.
+- **K19** (assumed) use: a session in which an agent named an instruction section as guidance it applied. An instruction section is the part of an instruction file under one heading, or the whole file for lines under none.
   <!-- ail sdd.from: c3c3899 -->
 - **K20** (assumed) usage instruction: an always-loaded instruction line, with its reason, asking the agent to name in the session the instruction section whose guidance it applies.
   <!-- ail sdd.from: c3c3899 -->
@@ -178,6 +176,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 | [due](./due/README.md) | UC3, UC4 |
 | [prune](./prune/spec.md) | UC1 |
 | [inbox](./inbox/spec.md) | UC1 |
+| [skill-usage](./skill-usage/spec.md) | UC1 |
 
 ## Criteria
 

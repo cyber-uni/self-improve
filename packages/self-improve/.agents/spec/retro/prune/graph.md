@@ -18,10 +18,9 @@ flowchart TD
   scan -->|E71 a deletion a check or the code showed, declined before, no newer evidence, and not already waiting| notproposed[[Not proposed again]]
   scan -->|E72 a deletion for having no use, not already waiting, declined before, every harness covering the 90 days (R70), whose 90 days and 20 sessions with no use have not passed again since the decline| notproposed
   scan -->|E73 the usage instruction, declined before| notproposed
-  scan -->|E41 usage tracking on, a skill or section unused as R53 says, every harness covering the 90 days (R70), for a skill installed with others every skill of that install unused (R93), and not already waiting| del
-  scan -->|E74 usage tracking on, a skill unused as R53 says, every harness covering the 90 days (R70), not already waiting, installed with others of which one is not unused as R53 says| sharednot[[Not proposed while its install brings a skill not unused]]
+  scan -->|E41 usage tracking on, an instruction section unused as R53 says, every harness covering the 90 days (R70), and not already waiting| del
   scan -->|E42 usage tracking on, the usage instruction missing, never declined, and not already waiting| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]
-  scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| nouse[[Nothing of that kind proposed for having no use]]
+  scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| nouse[[No instruction section proposed for having no use]]
   scan -->|E63 already a waiting proposal| waitingput[[Not proposed again; it stays the one waiting proposal]]
   scan -->|E17 nothing outgrown| none[[No deletion proposed]]
 ```
