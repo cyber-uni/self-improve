@@ -181,8 +181,10 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 | Child | Use cases |
 | --- | --- |
-| [retrospective](./retrospective/README.md) | UC1, UC2, UC5, UC6 |
+| [retrospective](./retrospective/README.md) | UC1, UC6 |
 | [due](./due/README.md) | UC3, UC4 |
+| [prune](./prune/spec.md) | UC1 |
+| [inbox](./inbox/spec.md) | UC1 |
 
 ## Criteria
 

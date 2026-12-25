@@ -68,28 +68,6 @@ Record before 2026-12-24: (assumed, from f853138)
 
 Council 2026-12-24, round-2 card F43 O1: a check that fails on the repository now drops to the next form. Updated through the command: text. Updated through the command: text.
 
-## UC2.1
-
-Record before 2026-12-24: (assumed, from a482967)
-
-## UC2.2
-
-Record before 2026-12-24: (assumed, from a482967)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q21 (O2: propose again only on evidence newer than the decline, such as a new check, a code change, or a new contradicting occasion): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-## UC2.3
-
-Record before 2026-12-24: (assumed, from c3c3899)
-
-Revised by a subagent on 2026-12-24 from the Council's words: on the gap the Council found in R51/R53, "What if the harness itself is sparsely used? In that case, you may flag all the skills has no one used in 90 days." and "agree with your recommendation", the recommendation being P14: a skill counts as unused only when it has had no load in 90 days and no load in its last 20 sessions where it was available to load (20 is a starting number), combined with the per-item counting of Q24 (O1). The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24 answered Q35 with O1: P14's 20-session condition applies to instruction sections as well as skills. The wording is the agent's. Updated through the command: text.
-
-## UC2.4
-
-Record before 2026-12-24: (assumed, from c3c3899)
-
 ## UC6.1
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -374,6 +352,8 @@ Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the
 
 Record before 2026-12-24: (assumed, from c3c3899, serves UC1.8, UC2.2)
 
+UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.from UC2.2 became prune#UC1.2.
+
 ## R54
 
 Record before 2026-12-24: (assumed, from f3713fc, serves UC1)
@@ -403,76 +383,6 @@ Record before 2026-12-24: (assumed, from a482967, serves UC1)
 ## R23
 
 Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
-
-## R24
-
-Record before 2026-12-24: (assumed, from a482967, serves UC2)
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-## R25
-
-Record before 2026-12-24: (assumed, from a482967, serves UC2)
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-## R26
-
-Record before 2026-12-24: (assumed, from a482967, serves UC2.1)
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-## R51
-
-Record before 2026-12-24: (assumed, from c3c3899, serves UC2)
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
-
-Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation", the recommendation being P15: usage tracking (R51, R52) and proposing deletion for disuse (R53) are optional, off unless the retro setting turns them on; R70 still applies when on. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24 answered Q35 with O1: P14's 20-session condition applies to instruction sections as well as skills. The wording is the agent's. The read-counts-as-load and section sentences are the agent's, from the research: counting a plain read errs toward keeping a skill. Source (outside the project root, so it cannot be an sdd.from item): research topic .research/skill-usage-records/conclusion.md: a skill load is recorded, inferred from a read of the skill's file, or unknown, and no harness records which instruction section was read. Updated through the command: text.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): the reason clause "so a use stays counted after..." is restated as the requirement it implies. Updated through the command: text.
-
-Council 2026-12-24, round-2 card F49 O1 (split the usage tracking out of the retrospective spec): cites the prune pass's counting edge E61 in place of the shared read edge E2, so the criterion moves with its use case; no behavior changes. Updated through the command: text. Updated through the command: text.
-
-## R52
-
-Record before 2026-12-24: (assumed, from c3c3899, serves UC2, UC2.4)
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
-
-Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation", the recommendation being P15: usage tracking (R51, R52) and proposing deletion for disuse (R53) are optional, off unless the retro setting turns them on; R70 still applies when on. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-## R53
-
-Record before 2026-12-24: (assumed, from c3c3899, serves UC2, UC2.3)
-
-Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F17 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
-
-Revised by a subagent on 2026-12-24 from the Council's words: on the gap the Council found in R51/R53, "What if the harness itself is sparsely used? In that case, you may flag all the skills has no one used in 90 days." and "agree with your recommendation", the recommendation being P14: a skill counts as unused only when it has had no load in 90 days and no load in its last 20 sessions where it was available to load (20 is a starting number), combined with the per-item counting of Q24 (O1). The wording is the agent's. Also from the Council's answer to Q24 (O1: count the 90 days from when each item was first seen): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24 answered Q35 with O1: P14's 20-session condition applies to instruction sections as well as skills. The wording is the agent's. Updated through the command: text.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-## R40
-
-Record before 2026-12-24: (assumed, from a482967, serves UC5)
-
-Revised by a subagent on 2026-12-24 to settle round-3 judge finding F31 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F46 (C7): the rule for counting an entry with a session moved to K16. Updated through the command: text.
-
-## R41
-
-Record before 2026-12-24: (assumed, from a482967, serves UC5)
 
 ## R42
 
@@ -506,38 +416,6 @@ Record before 2026-12-24: Success (assumed, from a482967, from f853138)
 
 Record before 2026-12-24: Extensions (assumed, from a482967)
 
-## UC2
-
-Record before 2026-12-24: Trigger (assumed, from a482967)
-
-Record before 2026-12-24: Entry node (assumed, from a482967)
-
-Record before 2026-12-24: Entry points (assumed, from a482967)
-
-Record before 2026-12-24: Inputs (assumed, from c3c3899)
-
-Record before 2026-12-24: Success (assumed, from c3c3899)
-
-Record before 2026-12-24: Extensions (assumed, from a482967)
-
-Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation", the recommendation being P15: usage tracking (R51, R52) and proposing deletion for disuse (R53) are optional, off unless the retro setting turns them on; R70 still applies when on. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Revised by a subagent on 2026-12-24 from the Council's words "keep it optional": usage tracking is a choice of the retro setting, so the prune pass reads it. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-## UC5
-
-Record before 2026-12-24: Trigger (assumed, from a482967)
-
-Record before 2026-12-24: Entry node (assumed, from a482967)
-
-Record before 2026-12-24: Entry points (assumed, from a482967)
-
-Record before 2026-12-24: Inputs (assumed, from a482967)
-
-Record before 2026-12-24: Success (assumed, from a482967)
-
-Record before 2026-12-24: Extensions (assumed, from a482967)
-
 ## UC6
 
 Record before 2026-12-24: Trigger (assumed, from a482967)
@@ -558,60 +436,6 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave 
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F8 (verdicts.md); assumed, with no owner words behind it.
 
-## UC5.1
-
-Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it. Replaced the line of UC5: "- Extensions (assumed):".
-
-## UC5.2
-
-Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it.
-
-## UC5.3
-
-Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it.
-
-## R69
-
-Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it.
-
-## UC2.5
-
-Added by a subagent on 2026-12-24 to settle round-1 readiness finding F17 (verdicts.md); assumed, with no owner words behind it.
-
-Revised by a subagent on 2026-12-24 to settle round-2 judge finding F23 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-## R70
-
-Added by a subagent on 2026-12-24 to settle round-1 readiness finding F17 (verdicts.md); assumed, with no owner words behind it.
-
-Revised by a subagent on 2026-12-24 to settle round-2 judge finding F23 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Revised by a subagent on 2026-12-24 to settle round-3 judge finding F30 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Decision by the Council on 2026-12-24, Q31 (O1, generalized): the Council said "check transcript, generalize to all harnesses, not only claude code", and of the option's "before the build" asked "\"before the build\"? Not following." Before the skill is built, real session transcripts of each harness the spec supports are checked for whether they record skill loads, and the result is linked from the retro spec's References; a separate research task produces it. The statement itself is unchanged: it stays the runtime guard. Updated through the command: added sdd.decided-by Council 2026-12-24.
-
-Revised by a subagent on 2026-12-24 as an agent's decision: an inferred record covers nothing, because the research does not support reading the absence of a load record in Codex or Cursor as non-use, and a wrong deletion costs more than a withheld one. Consequence: where such a harness has sessions in the repository, no skill is proposed for having no use. Source (outside the project root, so it cannot be an sdd.from item): research topic .research/skill-usage-records/conclusion.md: a skill load is recorded, inferred from a read of the skill's file, or unknown, and no harness records which instruction section was read. Updated through the command: text.
-
-Council 2026-12-24, Q43 O1 ("yes" to the recommended option): keep that a harness whose record shows skill loads only as inferred or unknown covers none of the 90 days, so a repository with such sessions gets no skill proposed for having no use. Text unchanged; state raised to directed (P17). Updated through the command: state assumed to directed.
-
-## R73
-
-Added by a subagent on 2026-12-24 to settle round-2 judge finding F23; assumed, with no owner words behind it.
-
-Renumbered through the command from R71 to R73.
-
-Revised by a subagent on 2026-12-24 to settle round-3 judge finding F30 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation", the recommendation being P15: usage tracking (R51, R52) and proposing deletion for disuse (R53) are optional, off unless the retro setting turns them on; R70 still applies when on. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Decision by the Council on 2026-12-24, Q31 (O1, generalized): the Council said "check transcript, generalize to all harnesses, not only claude code", and of the option's "before the build" asked "\"before the build\"? Not following." Before the skill is built, real session transcripts of each harness the spec supports are checked for whether they record skill loads, and the result is linked from the retro spec's References; a separate research task produces it. The statement itself is unchanged: it stays the runtime guard.
-
-Revised by a subagent on 2026-12-24 as an agent's decision: three values replace a yes or no, and no statement implies a harness records which section was read. Source (outside the project root, so it cannot be an sdd.from item): research topic .research/skill-usage-records/conclusion.md: a skill load is recorded, inferred from a read of the skill's file, or unknown, and no harness records which instruction section was read. Updated through the command: text.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, round-2 card F49 O1 (split the usage tracking out of the retrospective spec): cites the prune pass's counting edge E61 in place of the shared read edge E2, so the criterion moves with its use case; no behavior changes. Updated through the command: text. Updated through the command: text.
-
 ## R80
 
 Added by a subagent on 2026-12-24 from the Council's answer to Q21 (O2: propose again only on evidence newer than the decline, such as a new check, a code change, or a new contradicting occasion): the Council said "ok with others", accepting the recommended option. The wording is the agent's.
@@ -620,17 +444,7 @@ Renumbered from R74: the due spec already holds R74, and IDs are shared across t
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
-## R75
-
-Added by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that" and "agree with your recommendation", the recommendation being P16: where a harness already reports skill usage itself, a run reads that report instead of counting loads. The wording is the agent's.
-
-Council 2026-12-24 answered Q36 with O1 (where a harness's own usage report lacks what R53 and R70 need, loads are counted from its session record) and Q41 with O1, which revises P16: a harness's own usage report only adds uses, is never evidence that a skill was not used, and loads are still counted from the session record. Reason: the research found that only Claude Code reports unused skills, and its skillUsage counter counted fewer calls than the transcripts for 15 of 46 skills. The wording is the agent's. Research: .research/skill-usage-records/conclusion.md, verdict items 3 and 4. Updated through the command: text.
-
-Council 2026-12-24, Q42 O1 ("yes" to the recommended option): "only a use the report dates within that span, in this repository, counts." Added the condition that a reported use counts only where the report dates it and ties it to this repository; state raised to directed (P17). Updated through the command: state assumed to directed; text.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F45 (C5): a use both the session record and the report show was counted twice. Updated through the command: text.
-
-Council 2026-12-24, round-2 card F49 O1 (split the usage tracking out of the retrospective spec): cites the prune pass's counting edge E61 in place of the shared read edge E2, so the criterion moves with its use case; no behavior changes. Updated through the command: text. Updated through the command: text.
+UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.serves UC2.2 became prune#UC1.2.
 
 ## UC1.14
 

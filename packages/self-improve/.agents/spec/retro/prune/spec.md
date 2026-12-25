@@ -1,0 +1,70 @@
+---
+metadata:
+  ail: "1.0"
+---
+
+# prune
+
+(assumed) A retrospective proposes deleting guidance that a check now enforces, that the code contradicts, or that no session has used over a long tracked span.
+<!-- ail -->
+
+The terms of the parent project spec, [retro](../README.md), hold here.
+
+## Use cases
+
+The decision graph is in [graph.md](./graph.md).
+
+### **UC1** (assumed) — Prune outgrown guidance (A1.4, A4.1)
+<!-- ail -->
+
+- Trigger (assumed) a retrospective runs (UC1).
+  <!-- ail sdd.from: a482967 -->
+- Entry node (assumed) `prune`.
+  <!-- ail sdd.from: a482967 -->
+- Entry points (assumed):
+  - Skill (primary): `/self-improve:retro`, as part of each run.
+  <!-- ail sdd.from: a482967 -->
+- Inputs (assumed) the repository's instruction files, skills, and the standards a reviewer reads, its checks, its code, the retro setting's usage tracking, and the uses the decision record has counted.
+  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
+- Success (assumed) each instruction that a check now enforces, or that the code contradicts, is proposed for deletion on its own, with the check or the code that shows it; with usage tracking on, so is each skill or instruction section unused over a long tracked span, with the usage that shows it, and where the usage instruction is missing, it is proposed.
+  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
+- Extensions (assumed):
+  - **UC1.1** (assumed) Nothing is outgrown: no deletion proposed.
+    <!-- ail sdd.from: a482967 -->
+  - **UC1.2** (assumed) The owner declines a deletion: the instruction is kept, the rejection recorded with its reason, and the deletion proposed again only on evidence newer than the decline.
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+  - **UC1.3** (assumed) A skill or instruction section was first seen, or uses of its kind have been counted, less than 90 days ago, or it has been available in fewer than 20 counted sessions: it is not proposed for having no use.
+    <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
+  - **UC1.4** (assumed) The owner declined the usage instruction in an earlier run: it is not proposed again, and instruction
+    sections are never proposed for having no use.
+    <!-- ail sdd.from: c3c3899 -->
+  - **UC1.5** (assumed) The counted span is not fully covered for a harness, by uses that can be traced: nothing of that kind is proposed for having no use.
+    <!-- ail -->
+  <!-- ail sdd.from: a482967 -->
+
+## Criteria
+
+- **R24** (approved) An instruction line, in an instruction file or a standard a reviewer reads, whose rule a check in the
+  repository now enforces is proposed for deletion, with that check named. (UC2, E16)
+  <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
+- **R25** (approved) An instruction line that the repository's code contradicts, such as one naming a file or command that no
+  longer exists, is proposed for deletion, with what contradicts it named. (UC2, E16)
+  <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
+- **R26** (approved) A run that finds no outgrown guidance proposes no deletion. (UC2.1, E17)
+  <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
+- **R51** (directed) With usage tracking on, a run counts each use (K19) in the sessions it reads and adds it to the decision record, with the counted sessions each skill and instruction section was available to load in; a counted use stays counted after the harness's transcript of it expires. A read of a skill's file counts as a load where the harness's record shows that load no other way. A use of an instruction section is counted only from what the agent names under the usage instruction (K20). Counting of skill uses begins with the first run that counts them; counting of instruction-section uses begins when the usage instruction is written. With usage tracking off, a run counts no use. (UC2, E61)
+  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
+- **R52** (directed) A run with usage tracking on, whose repository's always-loaded instructions lack the usage instruction, proposes adding it, on its own and with its reason, unless the owner declined it in an earlier run; once declined, it is not proposed again. With usage tracking off, it is not proposed. (UC2, UC2.4, E42)
+  <!-- ail sdd.from: c3c3899, UC1.4; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
+- **R53** (directed) With usage tracking on, a skill or instruction section of the repository is proposed for deletion on its own for having no use only when it was first seen at least 90 days ago, uses of its kind have been counted for all of the last 90 days with at least one session in them read, no use of it was counted in those days, it has been available to load in at least 20 counted sessions, and no use of it was counted in the last 20 of them. R70 can still withhold it. The proposal gives its count and the span it covers, and describes it as not cited rather than as not followed. (UC2, UC2.3, E41)
+  <!-- ail sdd.from: c3c3899, UC1.3; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
+- **R70** (directed) A run proposes no deletion of a skill, or of an instruction section, for having no use unless, for every harness whose session record for this repository a run has found, readable or not, the whole 90 days is covered (R73) by a record that would show a use of that kind (R51) had there been one. For a skill, that is a record that shows skill loads as recorded: one where they are inferred or unknown covers none of the span, though a use it does show is counted. For an instruction section, it is a record that shows what the agent named under the usage instruction (K20). The report names the harness or the uncovered span as the reason. (UC2.5, E52)
+  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.5 -->
+- **R73** (directed) A run with usage tracking on records in the decision record, for each harness, the span of time whose sessions it read, whether that harness's record would show a skill load had there been one, as recorded (every load shows as a load), inferred (some or all loads show only as a read of the skill's file), or unknown, and whether it would show what the agent named under the usage instruction (K20), the only trace of an instruction section's use. The span starts where the last covered one ended only when the record still reaches back that far, and otherwise at the oldest session still there, leaving a gap that is not covered. Time whose sessions were read with usage tracking off is not covered. (UC2, E61)
+  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
+- **R75** (directed) With usage tracking on, a run counts each harness's skill loads from its session record, whether or not the harness also reports its skill usage. A use such a report shows is added to them where the session record does not already show that use, and only where the report dates it and ties it to this repository; a use it gives no date, or counts across repositories, is not counted. A report is never evidence that a skill was not used: what it leaves out, or lists as unused, removes no use and covers no span (R73). (UC2, E61)
+  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
+
+## Open questions
+
+None yet.

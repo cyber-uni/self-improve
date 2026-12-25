@@ -45,27 +45,3 @@ flowchart TD
   handed --> report
   report[[Run recorded, report given]]
 ```
-
-## The prune pass
-
-Part of every run (UC2), before the report. An unattended run leaves its deletions and the usage instruction as waiting
-proposals.
-
-```mermaid
-flowchart TD
-  prune([The prune pass starts]) -->|E61 usage tracking on: the uses in the sessions read are counted, with the span each harness's record covers| scan
-  prune -->|E62 usage tracking off: nothing counted| scan{Read the instruction lines, standards, skills, and counted uses}
-  scan -->|E16 a check enforces it, or the code contradicts it| del[Proposed for deletion, then answered as in E12 to E14 and E55]
-  scan -->|E41 usage tracking on, and a skill or section unused as R53 says| del
-  scan -->|E42 usage tracking on, and the usage instruction is missing and was never declined| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]
-  scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| none
-  scan -->|E17 nothing outgrown| none[[No deletion proposed]]
-```
-
-## Leaving a lesson
-
-```mermaid
-flowchart TD
-  inbox([An agent leaves a lesson]) -->|E33| noted[[In the learnings inbox; nothing in the setup written]]
-  inbox -->|E49 no git repository, no evidence, or an inbox that cannot be written| refused[[Not kept, the reason said]]
-```

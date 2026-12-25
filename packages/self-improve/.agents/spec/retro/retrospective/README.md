@@ -1,4 +1,9 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.prune: ../prune/spec.md
+  ail.imports.inbox: ../inbox/spec.md
+---
 
 # retrospective
 
@@ -66,57 +71,6 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-24 -->
   <!-- ail sdd.from: a482967 -->
 
-### **UC2** (assumed) — Prune outgrown guidance (A1.4, A4.1)
-<!-- ail -->
-
-- Trigger (assumed) a retrospective runs (UC1).
-  <!-- ail sdd.from: a482967 -->
-- Entry node (assumed) `prune`.
-  <!-- ail sdd.from: a482967 -->
-- Entry points (assumed):
-  - Skill (primary): `/self-improve:retro`, as part of each run.
-  <!-- ail sdd.from: a482967 -->
-- Inputs (assumed) the repository's instruction files, skills, and the standards a reviewer reads, its checks, its code, the retro setting's usage tracking, and the uses the decision record has counted.
-  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
-- Success (assumed) each instruction that a check now enforces, or that the code contradicts, is proposed for deletion on its own, with the check or the code that shows it; with usage tracking on, so is each skill or instruction section unused over a long tracked span, with the usage that shows it, and where the usage instruction is missing, it is proposed.
-  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
-- Extensions (assumed):
-  - **UC2.1** (assumed) Nothing is outgrown: no deletion proposed.
-    <!-- ail sdd.from: a482967 -->
-  - **UC2.2** (assumed) The owner declines a deletion: the instruction is kept, the rejection recorded with its reason, and the deletion proposed again only on evidence newer than the decline.
-    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
-  - **UC2.3** (assumed) A skill or instruction section was first seen, or uses of its kind have been counted, less than 90 days ago, or it has been available in fewer than 20 counted sessions: it is not proposed for having no use.
-    <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
-  - **UC2.4** (assumed) The owner declined the usage instruction in an earlier run: it is not proposed again, and instruction
-    sections are never proposed for having no use.
-    <!-- ail sdd.from: c3c3899 -->
-  - **UC2.5** (assumed) The counted span is not fully covered for a harness, by uses that can be traced: nothing of that kind is proposed for having no use.
-    <!-- ail -->
-  <!-- ail sdd.from: a482967 -->
-
-### **UC5** (assumed) — Leave a lesson for the next retrospective (A3.2)
-<!-- ail -->
-
-- Trigger (assumed) an agent notices, during a session, a lesson about the agent setup, as the Retrospectives addition
-  directs it to leave one rather than write it into the setup.
-  <!-- ail sdd.from: a482967 -->
-- Entry node (assumed) `inbox`.
-  <!-- ail sdd.from: a482967 -->
-- Entry points (assumed):
-  - Skill (primary): `/self-improve:retro`, asked to note a lesson.
-  <!-- ail sdd.from: a482967 -->
-- Inputs (assumed) the lesson and its evidence.
-  <!-- ail sdd.from: a482967 -->
-- Success (assumed) the lesson is in the learnings inbox, and the next retrospective reads it as a candidate.
-  <!-- ail sdd.from: a482967 -->
-- Extensions:
-  - **UC5.1** (assumed) The run is not inside a git repository: the lesson is not kept, and the agent is told why.
-    <!-- ail -->
-  - **UC5.2** (assumed) The lesson comes with no evidence: the lesson is not kept, and the agent is told that it needs evidence.
-    <!-- ail -->
-  - **UC5.3** (assumed) The learnings inbox cannot be written: the lesson is not kept, and the agent is told why.
-    <!-- ail -->
-
 ### **UC6** (assumed) — Run a retrospective with no user (A6.1, A1.2)
 <!-- ail -->
 
@@ -140,12 +94,6 @@ The decision graph is in [graph.md](./graph.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
-- **R69** (assumed) A lesson left outside a git repository, with no evidence, or while the learnings inbox cannot be written, is not added to the inbox, writes nothing in the agent setup, and the reply says why. (UC5.1, UC5.2, UC5.3, E49)
-  <!-- ail sdd.serves: UC5.1, UC5.2, UC5.3 -->
-- **R70** (directed) A run proposes no deletion of a skill, or of an instruction section, for having no use unless, for every harness whose session record for this repository a run has found, readable or not, the whole 90 days is covered (R73) by a record that would show a use of that kind (R51) had there been one. For a skill, that is a record that shows skill loads as recorded: one where they are inferred or unknown covers none of the span, though a use it does show is counted. For an instruction section, it is a record that shows what the agent named under the usage instruction (K20). The report names the harness or the uncovered span as the reason. (UC2.5, E52)
-  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC2.5 -->
-- **R73** (directed) A run with usage tracking on records in the decision record, for each harness, the span of time whose sessions it read, whether that harness's record would show a skill load had there been one, as recorded (every load shows as a load), inferred (some or all loads show only as a read of the skill's file), or unknown, and whether it would show what the agent named under the usage instruction (K20), the only trace of an instruction section's use. The span starts where the last covered one ended only when the record still reaches back that far, and otherwise at the oldest session still there, leaving a gap that is not covered. Time whose sessions were read with usage tracking off is not covered. (UC2, E61)
-  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC2 -->
 
 ### Reading (UC1)
 
@@ -279,7 +227,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R17** (directed) No proposal changes a file outside the agent setup, except a note added to the knowledge store (R64), and none changes a file outside the repository except a customization at the `user` or `local` tier (R56) and that note. (UC1, E10)
   <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R80** (directed) A deletion, revert, or replacement the owner declined is proposed again only on evidence dated after the decline, such as a new check, a code change, or a new contradicting occasion. (UC1.8, UC2.2, E13)
-  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC2.2, UC1.8 -->
+  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.8, prune#UC1.2 -->
 - **R85** (directed) A proposal in the deterministic-check form is not made when the check, run on the repository as it stands, fails: the lesson goes to the next durable form that would stop its friction, and the report names each place in the repository that already breaks the check. (UC1.13, E45)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.13 -->
 
@@ -291,7 +239,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967, c3c3899; sdd.serves: UC1 -->
 - **R19** (assumed) A declined proposal writes nothing and is recorded as rejected, with the friction it addresses and the
   reason the owner gave or, where they gave none, that they gave none. (UC1.8, UC2.2, E13)
-  <!-- ail sdd.from: c3c3899, UC2.2; sdd.serves: UC1.8 -->
+  <!-- ail sdd.from: c3c3899, prune#UC1.2; sdd.serves: UC1.8 -->
 - **R54** (assumed) Every decision recorded keeps, for each session or inbox entry it cites, a short paraphrase of the evidence with its date and source, enough to grade the decision (R6) and to match it as a rejection (R9) without the session's transcript. The paraphrase is never loaded into a session as instructions. (UC1, E12, E13)
   <!-- ail sdd.from: f3713fc; sdd.serves: UC1 -->
 - **R20** (directed) An unanswered proposal writes nothing and is recorded as no decision; it is kept as a waiting proposal until the owner answers, and does not make an unattended run skip. (UC1.9, E14)
@@ -315,32 +263,6 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R84** (directed) A failure whose source is the retro skill (R81), which the decision record shows recorded before (R77), becomes a candidate about how the retro skill itself behaves, with the recorded failures as its evidence: it is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-
-### Pruning (UC2)
-
-- **R24** (approved) An instruction line, in an instruction file or a standard a reviewer reads, whose rule a check in the
-  repository now enforces is proposed for deletion, with that check named. (UC2, E16)
-  <!-- ail sdd.from: a482967; sdd.serves: UC2 -->
-- **R25** (approved) An instruction line that the repository's code contradicts, such as one naming a file or command that no
-  longer exists, is proposed for deletion, with what contradicts it named. (UC2, E16)
-  <!-- ail sdd.from: a482967; sdd.serves: UC2 -->
-- **R26** (approved) A run that finds no outgrown guidance proposes no deletion. (UC2.1, E17)
-  <!-- ail sdd.from: a482967; sdd.serves: UC2.1 -->
-- **R51** (directed) With usage tracking on, a run counts each use (K19) in the sessions it reads and adds it to the decision record, with the counted sessions each skill and instruction section was available to load in; a counted use stays counted after the harness's transcript of it expires. A read of a skill's file counts as a load where the harness's record shows that load no other way. A use of an instruction section is counted only from what the agent names under the usage instruction (K20). Counting of skill uses begins with the first run that counts them; counting of instruction-section uses begins when the usage instruction is written. With usage tracking off, a run counts no use. (UC2, E61)
-  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC2 -->
-- **R52** (directed) A run with usage tracking on, whose repository's always-loaded instructions lack the usage instruction, proposes adding it, on its own and with its reason, unless the owner declined it in an earlier run; once declined, it is not proposed again. With usage tracking off, it is not proposed. (UC2, UC2.4, E42)
-  <!-- ail sdd.from: c3c3899, UC2.4; sdd.decided-by: Council 2026-12-24; sdd.serves: UC2 -->
-- **R53** (directed) With usage tracking on, a skill or instruction section of the repository is proposed for deletion on its own for having no use only when it was first seen at least 90 days ago, uses of its kind have been counted for all of the last 90 days with at least one session in them read, no use of it was counted in those days, it has been available to load in at least 20 counted sessions, and no use of it was counted in the last 20 of them. R70 can still withhold it. The proposal gives its count and the span it covers, and describes it as not cited rather than as not followed. (UC2, UC2.3, E41)
-  <!-- ail sdd.from: c3c3899, UC2.3; sdd.decided-by: Council 2026-12-24; sdd.serves: UC2 -->
-- **R75** (directed) With usage tracking on, a run counts each harness's skill loads from its session record, whether or not the harness also reports its skill usage. A use such a report shows is added to them where the session record does not already show that use, and only where the report dates it and ties it to this repository; a use it gives no date, or counts across repositories, is not counted. A report is never evidence that a skill was not used: what it leaves out, or lists as unused, removes no use and covers no span (R73). (UC2, E61)
-  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC2 -->
-
-### Learnings inbox (UC5)
-
-- **R40** (assumed) A lesson left for the next retrospective is added to the learnings inbox with its evidence and the session it was left in, or that session's date and harness where it cannot be identified, and nothing in the agent setup is written; it counts toward recurrence as K16 says. (UC5, E33)
-  <!-- ail sdd.from: a482967; sdd.serves: UC5 -->
-- **R41** (assumed) The learnings inbox is never loaded into a session as instructions. (UC5, E33)
-  <!-- ail sdd.from: a482967; sdd.serves: UC5 -->
 
 ### Unattended (UC6)
 
