@@ -16,7 +16,8 @@ flowchart TD
   grade -->|E4 seen, or cannot be told yet| graded[Graded in the report]
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
-  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| report
+  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| leftover[Waiting proposals put, as in E6; the prune pass runs]
+  leftover --> report
   found -->|E34 yes, or a repeated failure of the retro skill is pending (R84)| merge[Combine candidates that show the same friction]
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
@@ -30,6 +31,7 @@ flowchart TD
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
   route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
   where -->|E47 named, the location recorded| ask
+  where -->|E64 named, but the location or a friction cannot be saved in the owner record: the failure recorded and reported| ask
   where -->|E48 not named| handed
   route -->|E46 yes| ask{The owner's answer to this proposal}
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]

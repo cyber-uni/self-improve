@@ -2508,6 +2508,22 @@
 						}
 					]
 				},
+				"R88": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1.17",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#UC1.17"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -2670,6 +2686,15 @@
 						}
 					]
 				},
+				"UC1.17": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
 				"UC6": {
 					"references": []
 				},
@@ -2703,6 +2728,7 @@
 				"R73",
 				"R74",
 				"R75",
+				"R86",
 				"UC2",
 				"UC2.1",
 				"UC2.2",

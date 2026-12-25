@@ -8,11 +8,15 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Council 2026-12-24, round-3 card F79 O1: covers a corrupt learnings inbox. Updated through the command: text. Updated through the command: text.
 
+Round-6 cold judge (claude-sonnet-5-6), finding F99 (C6): follows R4. Updated through the command: text. Updated through the command: text.
+
 ## UC1.2
 
 Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+Round-6 cold judge (claude-sonnet-5-6), finding F95 (C7): a pending R84 failure draws a candidate, as R5 and E34 say. Updated through the command: text. Updated through the command: text.
 
 ## UC1.3
 
@@ -111,6 +115,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC1.1)
 Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a retrospective goes on without a corrupt inbox and reports it, not stopping as for a corrupt decision record. Updated through the command: text. Updated through the command: state assumed to directed; text.
 
 Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F84 (C6): an inbox in an unrecognized format is covered as UC1.1 says. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F99 (C6): a failed read of the merged pull requests is reported like an unreadable harness record. Updated through the command: text. Updated through the command: text.
 
 ## R5
 
@@ -346,6 +352,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, round-2 card F42 O1 (the owner answered "ok" to the recommended option on all eleven cards): a customization of a skill with an eval is gated by that eval, as an edit of the skill is. Finding F42 (C5). Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F96 (C7): the outcome of an eval that cannot run has one home, R76. Updated through the command: text. Updated through the command: text.
+
 ## R67
 
 Record before 2026-12-24: (assumed, from f853138, serves UC1.13)
@@ -514,6 +522,8 @@ Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the 
 
 Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F85 (C4, V7): "the same step" named an internal step; the sameness is now stated by observable operation and cause. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Updated through the command: text. Updated through the command: text.
+
 ## R78
 
 Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
@@ -539,6 +549,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 Council 2026-12-24, round-2 card F40 O1 (the owner answered "ok" to the recommended option on all eleven cards): a failure caused by what the skill gave a tool is the skill's, and the harness is blamed only for limits it imposes. Finding F40 (C5): an error the harness's tool returned made most failures the harness's. Also Council 2026-12-24, round-2 card F39 O1: a corrupt owner record is attributed the same way (R83). Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a corrupt learnings inbox is attributed the same way (R4). Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. The owner-record write failure is attributed the same way. Updated through the command: text. Updated through the command: text.
 
 ## R82
 
@@ -570,6 +582,18 @@ Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to 
 
 Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F87 (C7): the recurrence rule has one home, K16. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F98 (C7): failures are cited alongside sessions and entries, as K16 and R46 count and cite them. Updated through the command: text. Updated through the command: text.
+
 ## R85
 
 Council 2026-12-24, round-2 card F43 O1 (the owner answered "ok" to the recommended option on all eleven cards): propose a check only if it passes on the repository now; otherwise drop to the next form and report the existing breaks. Finding F43 (C6): R67 gave no behavior for a check that fails on the repository as it stands.
+
+## UC1.17
+
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Finding F97 (C6).
+
+## R88
+
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Finding F97 (C6): R58 and R65 gave no behavior for a failed write of the owner record.
+
+IDs are shared across the retro family and never reused (self-improve#8 Q10); R86 and R87 are the prune spec's, so it takes the family's next. Renumbered through the command from R86 to R88.

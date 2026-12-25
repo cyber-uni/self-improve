@@ -3,8 +3,8 @@
 | Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
 | --- | --- | --- | --- | --- | --- | --- |
 
-## Review rounds
+## Readiness
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md |  |  |  |  |  | Council 2026-12-24, in session: "yes" to O1, keep going, after being told of the stop |  | 2026-12-24 | 7b57846 |
+| Spec | Sections | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- |
+| README.md | all | claude-sonnet-5-6 | 2026-12-24 | 5d3ffbe | README.md@6cce7b70b579 |
