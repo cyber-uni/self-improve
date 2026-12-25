@@ -30,6 +30,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): the prune pass moved to the pru
 
 Council 2026-12-25, Q48 O1, carried through: round-8 cold judge (claude-sonnet-5-6), finding F113 (C6): UC1 Success names the hand-over outcome.
 
+Round-13 cold judge (claude-sonnet-5-6), finding F131 (C7): Success names the shared-install exception that card F127 O1 settled.
+
 ## UC1.1
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -313,3 +315,5 @@ Council 2026-12-25, round-11 card F122 O1 ("ok" to the recommended option): an u
 Council 2026-12-25, round-12 card F127 O1 ("Agree." to the recommended option): a shared install is proposed for removal only when every skill it brings is unused. The wording is the agent's and rests on agreement with a proposal, so it stays accepted.
 
 Agent self-check before round 13: cites the graph branch E74 for a skill whose shared install still brings a skill in use, which F127 O1 settled; E41 now excludes that case.
+
+Round-13 cold judge (claude-sonnet-5-6), finding F130 (C7): the earlier citation was left beside the new one; one is kept.

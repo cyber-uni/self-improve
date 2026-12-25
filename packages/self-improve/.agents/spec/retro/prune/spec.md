@@ -28,7 +28,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967 -->
 - Inputs (assumed) the repository's instruction files, skills, and the standards a reviewer reads, its checks, its code, the retro setting's usage tracking, and the uses the decision record has counted.
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
-- Success (assumed) each instruction that a check now enforces, or that the code contradicts, is proposed for deletion on its own, with the check or the code that shows it, or handed over where it is in a skill installed from elsewhere; with usage tracking on, so is each skill or instruction section unused over a long tracked span, with the usage that shows it, and where the usage instruction is missing, it is proposed.
+- Success (assumed) each instruction that a check now enforces, or that the code contradicts, is proposed for deletion on its own, with the check or the code that shows it, or handed over where it is in a skill installed from elsewhere; with usage tracking on, so is each skill or instruction section unused over a long tracked span, with the usage that shows it, except that a skill installed with others is proposed only as the removal of that whole install once every skill it brings is unused (R93); and where the usage instruction is missing, it is proposed.
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
 - Extensions (assumed):
   - **UC1.1** (assumed) Nothing is outgrown: no deletion proposed.
@@ -72,7 +72,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R92** (assumed) A deletion the owner declined is proposed again only as retrospective R80 says, and a deletion for having no use only as R53 says. (UC1.2, E71, E72)
   <!-- ail sdd.serves: UC1.2 -->
-- **R93** (accepted) For a skill installed in this repository from elsewhere that is unused as R53 says, the deletion proposed is the removal of the repository's install of it, its entry or its copy; nothing inside the skill is edited (R56). Where the skill was installed as part of a plugin or package that brings other skills, its removal is proposed only when every skill that install brings is unused as R53 says, and then as the removal of the whole install. (UC1, E41)(UC1, E41, E74)
+- **R93** (accepted) For a skill installed in this repository from elsewhere that is unused as R53 says, the deletion proposed is the removal of the repository's install of it, its entry or its copy; nothing inside the skill is edited (R56). Where the skill was installed as part of a plugin or package that brings other skills, its removal is proposed only when every skill that install brings is unused as R53 says, and then as the removal of the whole install. (UC1, E41, E74)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ## Open questions
