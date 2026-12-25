@@ -86,6 +86,8 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F111: the corrupt or unrecognized inbox case, which the Council ok'd (F79, F90), moves to its own accepted statement, R89; what remains has no owner words behind it, so it is assumed.
 
+Round-8 cold judge (claude-sonnet-5-6), finding F114 (C6): the split from R89 dropped "leaves the inbox untouched", which UC1.3 still states.
+
 ## R89
 
 Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Split from R69 (finding F111): the Council's ok to round-3 card F79 O1 and P25 (F90) covers this case only.

@@ -28,6 +28,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#UC2 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): the prune pass moved to the prune spec, so the text names that spec in place of the use case ID it had here. No behavior changes. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, Q48 O1, carried through: round-8 cold judge (claude-sonnet-5-6), finding F113 (C6): UC1 Success names the hand-over outcome.
+
 ## UC1.1
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -74,6 +76,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cit
 
 Council 2026-12-25, Q48 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a skill's lines are in scope where the skill's source is in this repository; for an installed skill the deletion is handed over as R56 routes skill lessons (finding F110). The wording is now the agent's and rests on a bare yes, so the state is accepted.
 
+Council 2026-12-25, Q48 O1, carried through: Round-8 cold judge (claude-sonnet-5-6), finding F113 (C6): cites the graph branch E69 for the hand-over of a deletion in an installed skill.
+
 ## R25
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2)
@@ -89,6 +93,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-25, Q48 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a skill's lines are in scope where the skill's source is in this repository; for an installed skill the deletion is handed over as R56 routes skill lessons (finding F110). The wording is now the agent's and rests on a bare yes, so the state is accepted.
+
+Council 2026-12-25, Q48 O1, carried through: Round-8 cold judge (claude-sonnet-5-6), finding F113 (C6): cites the graph branch E69 for the hand-over of a deletion in an installed skill.
 
 ## R26
 
@@ -137,6 +143,8 @@ Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 Council 2026-12-25, Q47 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): days on which the usage instruction is missing do not count toward an instruction section being unused (finding F109).
+
+Council 2026-12-25, Q47 O1 ("yes" to the recommended option), carried through: Round-8 cold judge (claude-sonnet-5-6), finding F112 (C5): a session on a day without the usage instruction is not a counted session for any instruction section either, so it cannot count toward R53's 20 sessions.
 
 ## R52
 

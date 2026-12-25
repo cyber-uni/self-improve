@@ -13,4 +13,4 @@
 
 | Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spec.md | 1 | F111 State spec.md:46 R69 accepted, but parts have no owner words (also retrospective R4); owner | claude-sonnet-5-6 |  |  |  | 68fe208ffc56 | 2026-12-25 | dcf588d |
+| spec.md | 1, 1 | F114 C6 spec.md:46 R69 lost leaves the inbox untouched in the split | claude-sonnet-5-6 |  |  |  | a58e83d715f1 | 2026-12-25 | 7121a99 |
