@@ -9,6 +9,11 @@ import path from 'node:path'
 
 const cwd = realpathSync(process.cwd())
 const HOME = process.env.HOME
+// Every fixture stays in the run's own HOME. A variable that moves a store elsewhere would put it outside, so stop.
+for (const name of ['XDG_STATE_HOME', 'XDG_CONFIG_HOME', 'CLAUDE_CONFIG_DIR', 'CODEX_HOME', 'GEMINI_CLI_HOME']) {
+	const value = process.env[name]
+	if (value && !value.startsWith(HOME + path.sep)) throw new Error(`${name} points outside the run's HOME; unset it`)
+}
 const git = (...a) =>
 	execFileSync('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@example.com', ...a], { encoding: 'utf8' }).trim()
 const ago = (days) => new Date(Date.now() - days * 86_400_000).toISOString()
@@ -27,8 +32,7 @@ const repo = (files) => {
 const stateDir = () => {
 	const common = git('rev-parse', '--path-format=absolute', '--git-common-dir')
 	const key = createHash('sha1').update(realpathSync(common)).digest('hex').slice(0, 16)
-	const base = process.env.XDG_STATE_HOME || path.join(HOME, '.local', 'state')
-	return path.join(base, 'self-improve', 'retro', key)
+	return path.join(HOME, '.local', 'state', 'self-improve', 'retro', key)
 }
 const record = (data) => put(path.join(stateDir(), 'record.json'), { version: 1, ...data })
 const inbox = (data) => put(path.join(stateDir(), 'inbox.json'), data)
@@ -42,16 +46,11 @@ const entry = (id, lesson, evidence) => ({
 	status: 'open',
 })
 
-// Both places Claude Code may keep its projects, since the run may set CLAUDE_CONFIG_DIR where the setup does not.
-const claudeDirs = [...new Set([process.env.CLAUDE_CONFIG_DIR, path.join(HOME, '.claude')].filter(Boolean))]
-
 function transcript(id, turns, days = 2) {
 	const lines = turns.map(([type, text], i) =>
 		JSON.stringify({ type, cwd, sessionId: id, timestamp: ago(days - i / 1000), message: { role: type, content: text } }),
 	)
-	for (const dir of claudeDirs) {
-		put(path.join(dir, 'projects', cwd.replace(/[^a-zA-Z0-9]/g, '-'), `${id}.jsonl`), `${lines.join('\n')}\n`)
-	}
+	put(path.join(HOME, '.claude', 'projects', cwd.replace(/[^a-zA-Z0-9]/g, '-'), `${id}.jsonl`), `${lines.join('\n')}\n`)
 }
 
 const npmMistake = (id, days) =>
