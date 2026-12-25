@@ -50,6 +50,8 @@ Revised by a subagent on 2026-12-24 from the Council's words: on the gap the Cou
 
 Council 2026-12-24 answered Q35 with O1: P14's 20-session condition applies to instruction sections as well as skills. The wording is the agent's. Updated through the command: text.
 
+Round-11 cold judge (claude-sonnet-5-6), finding F125: Council 2026-12-25, Q46 O1 (a statement takes the state of its weakest part): every part of this extension rests on the Council's answers above (P14, in its own words with "agree with your recommendation"; Q24 and Q35), the weakest being a bare ok, so the state is accepted.
+
 ## UC1.4
 
 Record before 2026-12-24: (assumed, from c3c3899)
@@ -168,6 +170,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
+Round-11 cold judge (claude-sonnet-5-6), finding F121 (C6): cites E73, a declined usage instruction that is not proposed again whatever the evidence. And F124: Council 2026-12-25, Q46 O1 (a statement takes the state of its weakest part): the proposal and the never-again parts rest on the agent's wording confirmed only by a bare yes (P17), so the state is accepted.
+
 ## R53
 
 Record before 2026-12-24: (assumed, from c3c3899, serves UC2, UC2.3)
@@ -193,6 +197,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cit
 Council 2026-12-24, round-3 card F71 O1 and F72 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): unused only after 90 days of tracking from its first run, not from old transcripts; a declined deletion comes back only after another 90 days and 20 sessions with no use, counted after the decline. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72, a declined no-use deletion whose span has not passed again.
 
 ## R70
 
@@ -297,3 +303,5 @@ Round-9 cold judge (claude-sonnet-5-6), finding F117 (C6): cites the graph branc
 ## R92
 
 Round-10 cold judge (claude-sonnet-5-6), finding F118 (C7): UC1.2 had no criterion in this spec and the graph no edge for a declined deletion; this points to R80 and R53, which settle it, without restating them. Assumed: the wording is the agent's.
+
+Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72 for the no-use case it points to.
