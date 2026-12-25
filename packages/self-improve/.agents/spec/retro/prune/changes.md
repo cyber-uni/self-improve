@@ -36,6 +36,8 @@ Round-13 cold judge (claude-sonnet-5-6), finding F131 (C7): Success names the sh
 
 Council 2026-12-25, P31 ("yes to both"): the skill half moves to skill-usage UC1; this keeps the instruction-section half, the words divided and not changed in meaning, its state kept.
 
+Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): Inputs name what R24 and R25 now cover.
+
 ## UC1.1
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -63,6 +65,8 @@ Council 2026-12-25, P31 ("yes to both"): the skill half moves to skill-usage UC1
 ## UC1.4
 
 Record before 2026-12-24: (assumed, from c3c3899)
+
+Round-15 cold judge (claude-sonnet-5-6), finding F136 (C7): "never" contradicted R51 and R53 where the owner later adds the instruction by hand.
 
 ## UC1.5
 
@@ -92,6 +96,8 @@ Council 2026-12-25, Q48 O1, carried through: Round-8 cold judge (claude-sonnet-5
 
 Round-9 cold judge (claude-sonnet-5-6), finding F115 (C7): the earlier citation was left beside the new one; one is kept.
 
+Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): docs the agent reads and customizations kept in this repository are pruned by the same rules.
+
 ## R25
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2)
@@ -111,6 +117,8 @@ Council 2026-12-25, Q48 O1 (the owner answered "yes" to P29 and the recommended 
 Council 2026-12-25, Q48 O1, carried through: Round-8 cold judge (claude-sonnet-5-6), finding F113 (C6): cites the graph branch E69 for the hand-over of a deletion in an installed skill.
 
 Round-9 cold judge (claude-sonnet-5-6), finding F115 (C7): the earlier citation was left beside the new one; one is kept.
+
+Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): docs the agent reads and customizations kept in this repository are pruned by the same rules.
 
 ## R26
 
@@ -214,6 +222,8 @@ Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72, a decline
 
 Council 2026-12-25, P31 ("yes to both"): the skill half moves to skill-usage R95; this keeps the instruction-section half, the words divided and not changed in meaning, its state kept.
 
+Round-15 cold judge (claude-sonnet-5-6), finding F137 (C6): cites E80, a section not yet unused.
+
 ## R70
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F17 (verdicts.md); assumed, with no owner words behind it.
@@ -299,3 +309,7 @@ Round-9 cold judge (claude-sonnet-5-6), finding F117 (C6): cites the graph branc
 Round-10 cold judge (claude-sonnet-5-6), finding F118 (C7): UC1.2 had no criterion in this spec and the graph no edge for a declined deletion; this points to R80 and R53, which settle it, without restating them. Assumed: the wording is the agent's.
 
 Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72 for the no-use case it points to.
+
+## R98
+
+Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): one repository's code or checks cannot show that a line is wrong everywhere.

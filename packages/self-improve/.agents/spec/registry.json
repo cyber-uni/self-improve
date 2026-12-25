@@ -566,6 +566,11 @@
 							"resolved": [
 								".agents/spec/retro/prune/spec.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -582,6 +587,11 @@
 							"resolved": [
 								".agents/spec/retro/prune/spec.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -759,6 +769,22 @@
 						}
 					]
 				},
+				"R98": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/retro/prune/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -825,7 +851,8 @@
 				"R75",
 				"R76",
 				"R88",
-				"R93"
+				"R93",
+				"R94"
 			]
 		},
 		".agents/spec/retro/prune/verdicts.md": {
