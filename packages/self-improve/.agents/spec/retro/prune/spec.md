@@ -28,8 +28,8 @@ The decision graph is in [graph.md](./graph.md).
 - Entry points (assumed):
   - Skill (primary): `/self-improve:retro`, as part of each run.
   <!-- ail sdd.from: a482967 -->
-- Inputs (assumed) the repository's instruction files, skills, the skill customizations kept in it, the docs the agent reads, and the standards a reviewer reads, its checks, its code, the retro setting's usage tracking, and the uses the decision record has counted.
-  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
+- Inputs (assumed) the repository's instruction files, skills, the skill customizations at the `repo` and `local` tiers, the docs the agent reads, and the standards a reviewer reads, its checks, its code, the retro setting's usage tracking, and the uses the decision record has counted.
+  <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - Success (assumed) each instruction that a check now enforces, or that the code contradicts, is proposed for deletion on its own, with the check or the code that shows it, or handed over where it is in a skill installed from elsewhere; with usage tracking on, so is each instruction section unused over a long tracked span, with the usage that shows it; and where the usage instruction is missing, it is proposed.
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24 -->
 - Extensions (assumed):
@@ -47,9 +47,9 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-- **R24** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) kept in this repository, whose rule a check in the repository now enforces is proposed for deletion, with that check named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
+- **R24** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) at the `repo` or `local` tier, whose rule a check in the repository now enforces is proposed for deletion, with that check named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
-- **R25** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) kept in this repository, that the repository's code contradicts, such as one naming a file or command that no longer exists, is proposed for deletion, with what contradicts it named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
+- **R25** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) at the `repo` or `local` tier, that the repository's code contradicts, such as one naming a file or command that no longer exists, is proposed for deletion, with what contradicts it named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R26** (approved) A run that finds no outgrown guidance proposes no deletion. (UC1.1, E17)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
@@ -71,7 +71,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R92** (assumed) A deletion the owner declined is proposed again only as retrospective R80 says, and a deletion for having no use only as R53 says. (UC1.2, E71, E72)
   <!-- ail sdd.serves: UC1.2 -->
-- **R98** (accepted) A run proposes no deletion in a skill's customization kept outside this repository, such as the owner's user-wide one. (UC1, E81)
+- **R98** (accepted) A prune pass proposes no deletion in a skill's customization at the `user` tier, which reaches the owner in every repository. (UC1, E81)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ## Open questions

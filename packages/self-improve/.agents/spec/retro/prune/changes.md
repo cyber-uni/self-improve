@@ -38,6 +38,8 @@ Council 2026-12-25, P31 ("yes to both"): the skill half moves to skill-usage UC1
 
 Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): Inputs name what R24 and R25 now cover.
 
+Council 2026-12-25, round-16 card F139 O1 and P34 ("ok" to both): Inputs name the tiers R24 and R25 cover.
+
 ## UC1.1
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -98,6 +100,8 @@ Round-9 cold judge (claude-sonnet-5-6), finding F115 (C7): the earlier citation 
 
 Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): docs the agent reads and customizations kept in this repository are pruned by the same rules.
 
+Council 2026-12-25, round-16 card F139 O1 and P34 ("ok" to both): the tiers that apply only in this repository are pruned.
+
 ## R25
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2)
@@ -119,6 +123,8 @@ Council 2026-12-25, Q48 O1, carried through: Round-8 cold judge (claude-sonnet-5
 Round-9 cold judge (claude-sonnet-5-6), finding F115 (C7): the earlier citation was left beside the new one; one is kept.
 
 Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): docs the agent reads and customizations kept in this repository are pruned by the same rules.
+
+Council 2026-12-25, round-16 card F139 O1 and P34 ("ok" to both): the tiers that apply only in this repository are pruned.
 
 ## R26
 
@@ -313,3 +319,5 @@ Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72 for the no
 ## R98
 
 Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): one repository's code or checks cannot show that a line is wrong everywhere.
+
+Council 2026-12-25, round-16 card F139 O1 and P34 ("ok" to both): only the user tier is left alone, and the rule is limited to the prune pass, so a revert (R7) is not barred (finding F140).

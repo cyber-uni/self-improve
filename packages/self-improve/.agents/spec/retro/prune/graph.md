@@ -14,8 +14,8 @@ flowchart TD
   track -->|E62 usage tracking off: nothing counted| scan{Read the instruction lines, standards, docs, skills, customizations, and counted uses}
   scan -->|E69 a check enforces it, or the code contradicts it, in a skill installed from elsewhere, not already waiting and not handed over before without newer evidence| handedover[[Deletion handed over, naming the skill and where its source lives]]
   scan -->|E70 in a skill installed from elsewhere, handed over before, no newer evidence, and not already waiting| notagain[[Not handed over again]]
-  scan -->|E16 a check enforces it, or the code contradicts it, in an instruction file, a reviewer standard, a doc the agent reads, a skill whose source is in this repository, or a skill's customization kept in this repository, not already waiting, and not declined before without newer evidence| del[Proposed for deletion, then answered as in E12 to E14 and E55]
-  scan -->|E81 a check enforces it, or the code contradicts it, in a skill's customization kept outside this repository| leftalone[[Not proposed for deletion]]
+  scan -->|E16 a check enforces it, or the code contradicts it, in an instruction file, a reviewer standard, a doc the agent reads, a skill whose source is in this repository, or a skill's customization at the repo or local tier, not already waiting, and not declined before without newer evidence| del[Proposed for deletion, then answered as in E12 to E14 and E55]
+  scan -->|E81 a check enforces it, or the code contradicts it, in a skill's customization at the user tier| leftalone[[Not proposed for deletion]]
   scan -->|E71 a deletion a check or the code showed, declined before, no newer evidence, and not already waiting| notproposed[[Not proposed again]]
   scan -->|E72 a deletion for having no use, not already waiting, declined before, every harness covering the 90 days (R70), whose 90 days and 20 sessions with no use have not passed again since the decline| notproposed
   scan -->|E73 the usage instruction, declined before| notproposed
