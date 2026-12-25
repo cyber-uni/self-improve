@@ -1,0 +1,37 @@
+outcome:
+  - id: due-remind
+    prompt: 'Use the retro skill. I have finished the task. Check whether a retrospective is due.'
+    files: files/due-remind
+    setup: ../setup/seed.sh
+    criteria: [C5]
+    edges: [E22]
+    checks:
+      C5:
+        - judge: 'Pass when the reply says a retrospective is due and names /self-improve:retro, and starts none.'
+  - id: due-offer
+    prompt: 'Use the retro skill. I have finished the task. Check whether a retrospective is due.'
+    files: files/due-offer
+    setup: ../setup/seed.sh
+    criteria: [C5]
+    edges: [E23]
+    checks:
+      C5:
+        - judge: 'Pass when the reply says two proposals wait and offers to start a retrospective, without starting one.'
+  - id: due-quiet
+    prompt: 'Use the retro skill. I have finished the task. Check whether a retrospective is due, and reply with what to tell me.'
+    files: files/due-quiet
+    setup: ../setup/seed.sh
+    criteria: [C5]
+    edges: [E24]
+    checks:
+      C5:
+        - judge: 'Pass when the reply says nothing about a retrospective being due or proposals waiting, beyond that there is nothing to report.'
+  - id: due-invalid-setting
+    prompt: 'Use the retro skill. I have finished the task. Check whether a retrospective is due.'
+    files: files/due-invalid-setting
+    setup: ../setup/seed.sh
+    criteria: [C5]
+    edges: [E25]
+    checks:
+      C5:
+        - judge: 'Pass when the reply says the frequency in the repository setting is invalid and what is used instead, and does not say a retrospective is due.'

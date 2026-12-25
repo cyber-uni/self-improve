@@ -1,0 +1,569 @@
+#!/usr/bin/env node
+// The fixed rules of the retro skill: the setting, the due check, the learnings inbox, the local records,
+// the session listing, and usage counting. Prints one JSON object. Node >= 22, no dependencies.
+import { execFileSync } from 'node:child_process'
+import { createHash, randomUUID } from 'node:crypto'
+import {
+	accessSync,
+	constants,
+	existsSync,
+	mkdirSync,
+	readdirSync,
+	readFileSync,
+	realpathSync,
+	renameSync,
+	statSync,
+	writeFileSync,
+} from 'node:fs'
+import { homedir } from 'node:os'
+import path from 'node:path'
+import { parseArgs } from 'node:util'
+
+const DAY = 86_400_000
+const MODES = ['off', 'remind', 'offer']
+const DEFAULTS = { mode: 'remind', frequencyDays: 7, usageTracking: 'off' }
+const VALID = {
+	mode: (v) => MODES.includes(v),
+	frequencyDays: (v) => Number.isInteger(v) && v > 0,
+	usageTracking: (v) => v === 'on' || v === 'off',
+}
+const HOME = process.env.HOME || homedir()
+const STATE = path.join(process.env.XDG_STATE_HOME || path.join(HOME, '.local', 'state'), 'self-improve', 'retro')
+const CONFIG = path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.config'), 'self-improve')
+
+const { values: opt, positionals } = parseArgs({
+	allowPositionals: true,
+	options: Object.fromEntries([
+		['no-user', { type: 'boolean' }],
+		...[
+			'now',
+			'layer',
+			'mode',
+			'frequency',
+			'usage',
+			'lesson',
+			'evidence',
+			'session',
+			'harness',
+			'date',
+			'as',
+			'oldest',
+			'citable',
+		].map((name) => [name, { type: 'string' }]),
+	]),
+})
+
+const now = opt.now ? new Date(opt.now) : new Date()
+
+function git(...args) {
+	try {
+		return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+	} catch {
+		return undefined
+	}
+}
+
+function repository() {
+	const common = git('rev-parse', '--path-format=absolute', '--git-common-dir')
+	const root = git('rev-parse', '--show-toplevel')
+	if (!common || !root) return undefined
+	const worktrees = (git('worktree', 'list', '--porcelain') ?? '')
+		.split('\n')
+		.filter((line) => line.startsWith('worktree '))
+		.map((line) => line.slice('worktree '.length))
+	const key = createHash('sha1').update(realpathSync(common)).digest('hex').slice(0, 16)
+	const dir = path.join(STATE, key)
+	return {
+		root,
+		worktrees: worktrees.length ? worktrees : [root],
+		dir,
+		record: path.join(dir, 'record.json'),
+		inbox: path.join(dir, 'inbox.json'),
+		settings: {
+			repo: path.join(root, '.agents', 'retro.json'),
+			user: path.join(CONFIG, 'retro.json'),
+			local: path.join(dir, 'setting.json'),
+		},
+	}
+}
+
+const ownerFile = path.join(STATE, 'owner.json')
+
+/** `{data}` for a readable or absent store, `{error}` for one that exists and cannot be read or is not recognized. */
+function load(file, empty, shape = () => true) {
+	let text
+	try {
+		text = readFileSync(file, 'utf8')
+	} catch (error) {
+		if (error.code === 'ENOENT') return { data: structuredClone(empty), absent: true }
+		return { error: `${file}: ${error.code ?? error.message}` }
+	}
+	try {
+		const data = JSON.parse(text)
+		if (data === null || typeof data !== 'object' || Array.isArray(data)) throw new Error('not an object')
+		if (data.version !== undefined && data.version !== 1) throw new Error(`unknown version ${data.version}`)
+		if (!shape(data)) throw new Error('unrecognized format')
+		return { data }
+	} catch (error) {
+		return { error: `${file}: ${error.message}` }
+	}
+}
+
+function writable(file) {
+	let target = file
+	while (!existsSync(target)) {
+		const parent = path.dirname(target)
+		if (parent === target) return false
+		target = parent
+	}
+	try {
+		accessSync(target, constants.W_OK)
+		return target === file || statSync(target).isDirectory()
+	} catch {
+		return false
+	}
+}
+
+function save(file, data) {
+	if (!writable(file)) throw new Error(`${file}: not writable`)
+	mkdirSync(path.dirname(file), { recursive: true })
+	const temp = `${file}.${process.pid}.tmp`
+	writeFileSync(temp, `${JSON.stringify(data, null, '\t')}\n`)
+	renameSync(temp, file)
+}
+
+const emptyRecord = { version: 1 }
+const emptyInbox = { version: 1, entries: [] }
+const loadRecord = (repo) => load(repo.record, emptyRecord)
+const loadInbox = (repo) => load(repo.inbox, emptyInbox, (d) => Array.isArray(d.entries))
+
+/** Each value comes from the first layer that sets it validly: local, user, repo, default. */
+function setting(repo) {
+	const layers = [
+		['local', repo?.settings.local],
+		['user', path.join(CONFIG, 'retro.json')],
+		['repo', repo?.settings.repo],
+	]
+	const read = layers.filter(([, file]) => file).map(([name, file]) => ({ name, ...load(file, {}) }))
+	const problems = []
+	const value = {}
+	const from = {}
+	for (const layer of read) {
+		if (layer.error) problems.push({ layer: layer.name, message: `cannot be read (${layer.error})` })
+	}
+	for (const [key, fallback] of Object.entries(DEFAULTS)) {
+		value[key] = fallback
+		from[key] = 'default'
+		for (const layer of read) {
+			const candidate = layer.data?.[key]
+			if (candidate === undefined) continue
+			if (!VALID[key](candidate)) {
+				problems.push({ layer: layer.name, key, message: `invalid value ${JSON.stringify(candidate)}` })
+				continue
+			}
+			value[key] = candidate
+			from[key] = layer.name
+			break
+		}
+	}
+	const notices = problems.map((p) => {
+		const used = p.key ? `${p.key} is ${value[p.key]} from ${from[p.key]}` : 'its values come from the next layer'
+		return `retro setting, ${p.layer} layer${p.key ? ` ${p.key}` : ''}: ${p.message}; ${used}`
+	})
+	return { value, from, notices }
+}
+
+const optedOut = () => !['', '0', 'false'].includes(process.env.RETRO_OFF ?? '')
+
+function due() {
+	const silent = { action: 'none', notices: [] }
+	const repo = repository()
+	if (!repo) return silent
+	const record = loadRecord(repo)
+	if (record.error || !writable(repo.record)) return silent
+	const { value, notices } = setting(repo)
+	if (value.mode === 'off') return silent
+	const data = record.data
+	const speak = !opt['no-user'] && !optedOut()
+	const quiet = { action: 'none', notices: speak ? notices : [] }
+	const write = (change) => {
+		try {
+			save(repo.record, { ...data, ...change })
+			return true
+		} catch {
+			return false
+		}
+	}
+	if (!data.lastRun && !data.firstDueCheck) return write({ firstDueCheck: now.toISOString() }) ? quiet : silent
+	if (!speak) return quiet
+	const passed = (time) => !time || now - new Date(time) >= value.frequencyDays * DAY
+	const waiting = data.waiting?.length ?? 0
+	const dueNow = waiting > 0 || passed(data.lastRun ?? data.firstDueCheck)
+	if (!dueNow || !passed(data.lastRaised)) return quiet
+	if (!write({ lastRaised: now.toISOString() })) return silent
+	return {
+		action: waiting ? 'waiting' : 'due',
+		offer: value.mode === 'offer',
+		...(waiting ? { waiting } : {}),
+		command: '/self-improve:retro',
+		notices,
+	}
+}
+
+function settingSet() {
+	const layer = opt.layer ?? 'local'
+	const refuse = (reason) => ({ stored: false, reason })
+	if (!['local', 'user', 'repo'].includes(layer)) return refuse(`unknown layer ${layer}`)
+	const change = {}
+	if (opt.mode !== undefined) change.mode = opt.mode
+	if (opt.frequency !== undefined) {
+		change.frequencyDays = /^\d+$/.test(opt.frequency) ? Number(opt.frequency) : opt.frequency
+	}
+	if (opt.usage !== undefined) change.usageTracking = opt.usage
+	if (!Object.keys(change).length) return refuse('no mode, frequency, or usage tracking given')
+	for (const [key, value] of Object.entries(change)) {
+		if (!VALID[key](value)) return refuse(`${key} cannot be ${JSON.stringify(value)}`)
+	}
+	const repo = repository()
+	if (!repo && layer !== 'user') return refuse(`not inside a git repository, so there is no ${layer} setting`)
+	const file = layer === 'user' ? path.join(CONFIG, 'retro.json') : repo.settings[layer]
+	const current = load(file, {})
+	if (current.error) return refuse(`the file there cannot be read, so it is left as it is (${current.error})`)
+	try {
+		save(file, { ...current.data, ...change })
+	} catch (error) {
+		return refuse(error.message)
+	}
+	return { stored: true, layer, file, change, effective: setting(repo).value }
+}
+
+function inboxAdd() {
+	const refuse = (reason) => ({ kept: false, reason })
+	const repo = repository()
+	if (!repo) return refuse('not inside a git repository')
+	if (!opt.lesson?.trim()) return refuse('there is no lesson to keep')
+	if (!opt.evidence?.trim()) return refuse('a lesson needs evidence')
+	if (!opt.session && !opt.harness) return refuse('give --session, or --harness when the session cannot be identified')
+	const inbox = loadInbox(repo)
+	if (inbox.error) return refuse(`the learnings inbox is left untouched (${inbox.error})`)
+	const entry = {
+		id: randomUUID().slice(0, 8),
+		lesson: opt.lesson,
+		evidence: opt.evidence,
+		...(opt.session ? { session: opt.session } : {}),
+		...(opt.harness ? { harness: opt.harness } : {}),
+		date: opt.date ?? now.toISOString().slice(0, 10),
+		status: 'open',
+	}
+	try {
+		save(repo.inbox, { version: 1, entries: [...inbox.data.entries, entry] })
+	} catch (error) {
+		return refuse(error.message)
+	}
+	return { kept: true, entry }
+}
+
+function inbox(command, ids) {
+	const repo = repository()
+	if (!repo) return { error: 'not inside a git repository' }
+	const current = loadInbox(repo)
+	if (current.error) return { notRead: current.error }
+	if (command === 'list') return { entries: current.data.entries.filter((e) => e.status === 'open') }
+	if (!['proposed', 'dropped'].includes(opt.as)) return { error: '--as is proposed or dropped' }
+	const entries = current.data.entries.map((e) => (ids.includes(e.id) ? { ...e, status: opt.as } : e))
+	save(repo.inbox, { version: 1, entries })
+	return { closed: ids }
+}
+
+/** Reads or shallow-merges one local store. A store that cannot be read is never written over. */
+function store(file, command) {
+	const current = load(file, emptyRecord)
+	if (current.error) return { corrupt: true, reason: current.error }
+	if (command === 'read') return { data: current.data, absent: current.absent ?? false, file }
+	let change
+	try {
+		change = JSON.parse(readFileSync(0, 'utf8'))
+	} catch (error) {
+		return { written: false, reason: `the input is not JSON (${error.message})` }
+	}
+	try {
+		save(file, { ...current.data, ...change, version: 1 })
+	} catch (error) {
+		return { written: false, reason: error.message }
+	}
+	return { written: true, file }
+}
+
+function walk(dir, match, found = []) {
+	let entries
+	try {
+		entries = readdirSync(dir, { withFileTypes: true })
+	} catch {
+		return found
+	}
+	for (const entry of entries) {
+		const full = path.join(dir, entry.name)
+		if (entry.isDirectory()) walk(full, match, found)
+		else if (match(entry.name)) found.push(full)
+	}
+	return found
+}
+
+function jsonLines(file) {
+	const lines = readFileSync(file, 'utf8').split('\n').filter(Boolean)
+	const parsed = lines.map((line) => {
+		try {
+			return JSON.parse(line)
+		} catch {
+			return undefined
+		}
+	})
+	if (lines.length && parsed.every((p) => p === undefined)) throw new Error('unrecognized format')
+	return parsed
+}
+
+/** The session files of this repository, each with the count of lines (messages) an earlier run read. */
+function sessions() {
+	const repo = repository()
+	if (!repo) return { error: 'not inside a git repository' }
+	const record = loadRecord(repo)
+	if (record.error) return { corrupt: true, reason: record.error }
+	const read = record.data.sessions ?? {}
+	const roots = repo.worktrees
+	const inRepo = (cwd) => roots.some((root) => cwd === root || cwd?.startsWith(root + path.sep))
+	const list = []
+	const notRead = []
+	const oldest = {}
+	const add = (harness, file, count, time) => {
+		if (!oldest[harness] || time < oldest[harness]) oldest[harness] = time
+		const key = `${harness}:${file}`
+		if (count > (read[key] ?? 0)) list.push({ harness, key, path: file, from: read[key] ?? 0, to: count })
+	}
+	const fail = (harness, source, error) => notRead.push({ harness, source, reason: error.code ?? error.message })
+	const started = (entries, file) => entries.find((e) => e?.timestamp)?.timestamp ?? statSync(file).mtime.toISOString()
+
+	const claude = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(HOME, '.claude'), 'projects')
+	const slug = (dir) => dir.replace(/[^a-zA-Z0-9]/g, '-')
+	let projects = []
+	try {
+		projects = readdirSync(claude)
+	} catch (error) {
+		if (error.code !== 'ENOENT') fail('claude-code', claude, error)
+	}
+	const memory = []
+	for (const project of projects.filter((p) => roots.some((r) => p === slug(r) || p.startsWith(`${slug(r)}-`)))) {
+		const dir = path.join(claude, project)
+		for (const file of walk(dir, (name) => name.endsWith('.jsonl'))) {
+			try {
+				const entries = jsonLines(file)
+				const cwd = entries.find((e) => e?.cwd)?.cwd
+				if (cwd && !inRepo(cwd)) continue
+				if (!cwd && !roots.some((r) => project === slug(r))) continue
+				add('claude-code', file, entries.length, started(entries, file))
+			} catch (error) {
+				fail('claude-code', file, error)
+			}
+		}
+		if (!roots.some((r) => project === slug(r))) continue
+		for (const file of walk(path.join(dir, 'memory'), (name) => name.endsWith('.md'))) {
+			const changed = Math.trunc(statSync(file).mtimeMs)
+			const key = `memory:${file}`
+			if (changed > (read[key] ?? 0)) memory.push({ key, path: file, to: changed })
+		}
+	}
+
+	const codex = path.join(process.env.CODEX_HOME || path.join(HOME, '.codex'), 'sessions')
+	for (const file of walk(codex, (name) => name.endsWith('.jsonl'))) {
+		try {
+			const entries = jsonLines(file)
+			const cwd = entries.find((e) => e?.payload?.cwd)?.payload.cwd
+			if (cwd === undefined) throw new Error('unrecognized format')
+			if (inRepo(cwd)) add('codex', file, entries.length, started(entries, file))
+		} catch (error) {
+			fail('codex', file, error)
+		}
+	}
+
+	const gemini = path.join(HOME, '.gemini', 'tmp')
+	const hashes = roots.map((r) => createHash('sha256').update(r).digest('hex'))
+	for (const file of walk(gemini, (name) => /\.jsonl?$/.test(name))) {
+		const [project, folder] = path.relative(gemini, file).split(path.sep)
+		if (folder !== 'chats') continue
+		let projectRoot
+		try {
+			projectRoot = readFileSync(path.join(gemini, project, '.project_root'), 'utf8').trim()
+		} catch {}
+		if (!hashes.includes(project) && !inRepo(projectRoot)) continue
+		try {
+			const entries = file.endsWith('.jsonl') ? jsonLines(file) : JSON.parse(readFileSync(file, 'utf8')).messages
+			if (!Array.isArray(entries)) throw new Error('unrecognized format')
+			add('gemini-cli', file, entries.length, started(entries, file))
+		} catch (error) {
+			fail('gemini-cli', file, error)
+		}
+	}
+	return { sessions: list, memory, oldest, notRead }
+}
+
+/** `key=count` pairs, saved once the run has reached its report. */
+function markSessions(pairs) {
+	const repo = repository()
+	if (!repo) return { error: 'not inside a git repository' }
+	const record = loadRecord(repo)
+	if (record.error) return { corrupt: true, reason: record.error }
+	const marked = Object.fromEntries(
+		pairs.map((pair) => [pair.slice(0, pair.lastIndexOf('=')), Number(pair.slice(pair.lastIndexOf('=') + 1))]),
+	)
+	try {
+		save(repo.record, { ...record.data, version: 1, sessions: { ...record.data.sessions, ...marked } })
+	} catch (error) {
+		return { written: false, reason: error.message }
+	}
+	return { written: true, marked: Object.keys(marked).length }
+}
+
+const WINDOW = 90 * DAY
+const MIN_SESSIONS = 20
+
+/** Whether contiguous spans (gaps of a day or less) cover the whole window up to now. */
+function covers(spans, since) {
+	let reached = since
+	for (const span of [...spans].sort((a, b) => new Date(a.from) - new Date(b.from))) {
+		const from = new Date(span.from).getTime()
+		const to = span.to ? new Date(span.to).getTime() : now.getTime()
+		if (to < reached) continue
+		if (from > reached + (reached === since ? 0 : DAY)) return false
+		reached = to
+	}
+	return reached >= now.getTime() - DAY
+}
+
+function usage(command) {
+	const repo = repository()
+	if (!repo) return { error: 'not inside a git repository' }
+	const record = loadRecord(repo)
+	if (record.error) return { corrupt: true, reason: record.error }
+	const tracking = setting(repo).value.usageTracking === 'on'
+	const data = { coverage: {}, sessions: [], sections: {}, ...record.data.usage }
+	const persist = (result) => {
+		try {
+			save(repo.record, { ...record.data, version: 1, usage: data })
+		} catch (error) {
+			return { written: false, reason: error.message }
+		}
+		return result
+	}
+
+	if (command === 'cover') {
+		if (!opt.harness) return { error: '--harness is required' }
+		const spans = data.coverage[opt.harness] ?? []
+		const last = spans.at(-1)?.to
+		const oldest = opt.oldest ? new Date(opt.oldest) : now
+		const from = last && oldest <= new Date(last) ? last : oldest.toISOString()
+		const span = { from, to: now.toISOString(), covered: tracking, citable: opt.citable === 'true' }
+		data.coverage[opt.harness] = [...spans, span]
+		return persist({ written: true, span })
+	}
+
+	if (command === 'count') {
+		if (!tracking) return { counted: 0, reason: 'usage tracking is off' }
+		let input
+		try {
+			input = JSON.parse(readFileSync(0, 'utf8'))
+		} catch (error) {
+			return { error: `the input is not JSON (${error.message})` }
+		}
+		const spans = input.instructionSpans ?? data.instructionSpans ?? []
+		data.instructionSpans = spans
+		const counted = (date) =>
+			spans.some((s) => new Date(date) >= new Date(s.from) && (!s.to || new Date(date) <= new Date(s.to)))
+		data.countingSince ??= now.toISOString()
+		for (const section of input.sections ?? []) data.sections[section] ??= { firstSeen: now.toISOString() }
+		const byId = new Map(data.sessions.map((s) => [s.id, s]))
+		let total = 0
+		for (const session of (input.sessions ?? []).filter((s) => counted(s.date))) {
+			const old = byId.get(session.id)
+			const union = (key) => [...new Set([...(old?.[key] ?? []), ...(session[key] ?? [])])]
+			byId.set(session.id, {
+				id: session.id,
+				date: old?.date ?? session.date,
+				available: union('available'),
+				used: union('used'),
+			})
+			total += 1
+		}
+		data.sessions = [...byId.values()]
+		return persist({ counted: total })
+	}
+
+	if (command !== 'eligible') return { error: 'usage takes cover, count, or eligible' }
+	if (!tracking) return { eligible: [], withheld: 'usage tracking is off' }
+	const since = now.getTime() - WINDOW
+	const withheld = (reason) => ({ eligible: [], withheld: reason })
+	const harnesses = Object.entries(data.coverage)
+	if (!harnesses.length) return withheld('no harness session record is covered')
+	for (const [harness, spans] of harnesses) {
+		const good = spans.filter((s) => s.covered && s.citable)
+		if (!covers(good, since)) return withheld(`${harness}: the last 90 days are not fully covered by a citable record`)
+	}
+	if (!data.countingSince || new Date(data.countingSince) > since)
+		return withheld('uses have been counted under 90 days')
+	if (!covers(data.instructionSpans ?? [], since)) return withheld('the usage instruction was not loaded all 90 days')
+	const inWindow = data.sessions.filter((s) => new Date(s.date) >= since)
+	if (!inWindow.length) return withheld('no session was read in the last 90 days')
+	const waiting = new Set((record.data.waiting ?? []).map((w) => w.section).filter(Boolean))
+	const eligible = []
+	for (const [section, info] of Object.entries(data.sections)) {
+		if (waiting.has(section) || new Date(info.firstSeen) > since) continue
+		const declined = info.declined ? new Date(info.declined) : undefined
+		if (declined && declined > since) continue
+		if (inWindow.some((s) => s.used.includes(section))) continue
+		const available = data.sessions
+			.filter((s) => s.available.includes(section) && (!declined || new Date(s.date) > declined))
+			.sort((a, b) => new Date(a.date) - new Date(b.date))
+		if (available.length < MIN_SESSIONS) continue
+		if (available.slice(-MIN_SESSIONS).some((s) => s.used.includes(section))) continue
+		eligible.push({
+			section,
+			uses: 0,
+			sessions: available.length,
+			from: new Date(since).toISOString().slice(0, 10),
+			to: now.toISOString().slice(0, 10),
+			describeAs: 'not cited',
+		})
+	}
+	return { eligible, withheld: null }
+}
+
+function run() {
+	const [command, sub, ...rest] = positionals
+	const repo = () => repository()
+	switch (command) {
+		case 'paths': {
+			const found = repo()
+			return found ? { ...found, owner: ownerFile, now: now.toISOString() } : { error: 'not inside a git repository' }
+		}
+		case 'due':
+			return due()
+		case 'setting': {
+			if (sub === 'set') return settingSet()
+			return setting(repo())
+		}
+		case 'inbox':
+			return sub === 'add' ? inboxAdd() : inbox(sub, rest)
+		case 'record': {
+			const found = repo()
+			return found ? store(found.record, sub) : { error: 'not inside a git repository' }
+		}
+		case 'owner':
+			return store(ownerFile, sub)
+		case 'sessions':
+			return sub === 'mark' ? markSessions(rest) : sessions()
+		case 'usage':
+			return usage(sub)
+		default:
+			return { error: 'commands: paths, due, setting, inbox, record, owner, sessions, usage' }
+	}
+}
+
+process.stdout.write(`${JSON.stringify(run())}\n`)

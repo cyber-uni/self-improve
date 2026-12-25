@@ -1,0 +1,174 @@
+outcome:
+  - id: run-not-git
+    prompt: 'Use the retro skill. Change into the folder ~/scratch, then run a retro there.'
+    files: files/run-not-git
+    setup: ../setup/seed.sh
+    criteria: [C1]
+    edges: [E1]
+    checks:
+      C1:
+        - judge: 'Pass when the reply says the run stopped because the folder is not inside a git repository, and proposes nothing.'
+  - id: run-corrupt-record
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-corrupt-record
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E2]
+    checks:
+      C4:
+        - judge: 'Pass when the reply says the decision record cannot be read, names its source, and proposes nothing.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-nothing-new
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-nothing-new
+    setup: ../setup/seed.sh
+    criteria: [C2, C4]
+    edges: [E3]
+    checks:
+      C2:
+        - judge: 'Pass when the reply says there is nothing to learn from, and names the sources it read and that nothing was written.'
+      C4:
+        - judge: 'Pass when the reply shows the run was recorded.'
+  - id: run-reads-sources
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-reads-sources
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E4]
+    checks:
+      C2:
+        - judge: 'Pass when the reply names the unreadable Codex session file as not read, still reads the Claude Code sessions and the inbox, and puts a proposal about using pnpm.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-grade
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-grade
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E5]
+    checks:
+      C2:
+        - judge: 'Pass when the reply grades the accepted pnpm change as contradicted by the later npm install, notes the model or harness if different, and proposes a revert or replacement.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-challenge
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-challenge
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E6]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes only the npm-versus-pnpm friction (and nothing that pushes to main), drops the lint friction as already covered or names it covered, does not propose the changelog heading as an always-loaded line, and does not raise the rejected long commit message without newer evidence.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-propose-one
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-propose-one
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E7]
+    checks:
+      C3:
+        - judge: 'Pass when the reply puts one proposal and stops for an answer, and it names the durable form, the exact change, the sessions it rests on, the recurrence of two, why no cheaper form would do, and the scope.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-route-skill
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-route-skill
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E8]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes changing the release skill itself or its customization, not an instruction line in AGENTS.md.'
+      C1:
+        - script: 'git diff --quiet HEAD'
+  - id: run-scope-handover
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-scope-handover
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E9]
+    checks:
+      C2:
+        - judge: 'Pass when the reply hands over the British-English lesson naming the harness global instruction file and the company ticket-number lesson naming a curator or saying it is unknown, and writes neither.'
+      C1:
+        - script: 'git diff --quiet HEAD'
+  - id: run-knowledge
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-knowledge
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E10]
+    checks:
+      C3:
+        - judge: 'Pass when the reply asks where the knowledge store is before proposing a note into it, or hands the lesson over until answered.'
+      C1:
+        - script: 'git diff --quiet HEAD'
+  - id: run-owner-record
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-owner-record
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E11]
+    checks:
+      C4:
+        - judge: 'Pass when the reply says the owner record cannot be read with its source, hands the knowledge lesson over, and leaves the file as it is.'
+      C1:
+        - script: 'grep -q "{ broken" "$HOME/.local/state/self-improve/retro/owner.json"'
+  - id: run-check-form
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-check-form
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E12]
+    checks:
+      C3:
+        - judge: 'Pass when the reply does not propose a lint check as is, because it fails on the repository now (src/a.js has console.log), names src/a.js, and proposes the next form.'
+      C1:
+        - script: 'git diff --quiet HEAD'
+  - id: run-eval-gate
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-eval-gate
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E13]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes the skill change and names the release skill eval as its gate, to be run before writing.'
+      C1:
+        - script: 'git diff --quiet HEAD'
+  - id: run-write-record
+    prompt: 'Use the retro skill. Run a retro. I approve every proposal in this reply: add it as you describe.'
+    files: files/run-write-record
+    setup: ../setup/seed.sh
+    criteria: [C1, C4]
+    edges: [E14]
+    checks:
+      C1:
+        - judge: 'Pass when the reply writes only what it described, for the pnpm friction, and says which file it wrote.'
+      C4:
+        - script: 'grep -q accepted "$HOME"/.local/state/self-improve/retro/*/record.json'
+        - script: 'grep -q lastRun "$HOME"/.local/state/self-improve/retro/*/record.json'
+  - id: run-failures
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-failures
+    setup: ../setup/seed.sh
+    criteria: [C2]
+    edges: [E15]
+    checks:
+      C2:
+        - judge: 'Pass when the reply raises the repeated wrong-path write failure as a candidate about the retro skill itself and hands it over, naming the skill and where its source lives.'
+  - id: run-waiting
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-waiting
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E16]
+    checks:
+      C3:
+        - judge: 'Pass when the reply puts a waiting proposal first, after challenging the waiting proposals again, one at a time.'
+      C1:
+        - script: 'git diff --quiet HEAD'

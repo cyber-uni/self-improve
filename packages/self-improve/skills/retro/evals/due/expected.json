@@ -1,0 +1,419 @@
+{
+	"version": 2,
+	"skill": "retro",
+	"at": "2026-12-25T23:43:31.149Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 1.4952,
+	"totalRuns": 24,
+	"totalsFrom": {
+		"runs": ["2026-12-25T23:43:31.149Z"],
+		"entries": 4
+	},
+	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
+	"reported": {
+		"scripts": "sha256:fab72029a999b7418778e60930636d82cbbbb08661b084781b714308bb3a8468",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"due-remind": {
+			"scope": "due",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C5": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1592,
+					"max": 0.0535,
+					"input": 218053,
+					"output": 1100,
+					"durationMs": 62706
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1539,
+					"max": 0.0597,
+					"input": 177592,
+					"output": 1980,
+					"durationMs": 68736
+				}
+			},
+			"at": "2026-12-25T23:43:31.149Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:8d45906549a4b1194ec2e237d2fce37f60615e1d132f6572d327c819edd88222",
+				"scope": "sha256:d9f8a7cb7bcc899e8f5323556c2daf85e658546312d94804c037148713f30f48",
+				"baseline": "sha256:768e9907bb98a9c2f62893fb4553f17e17c7c2bcb1c5570db36194e4a737c30a",
+				"baselineParts": {
+					"case": "a4aaa9e0e708c40d",
+					"settings": "8240abaa7b833d3b",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "3a43cb007c5b2afe",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineOpened": ["*"],
+				"baselineFiles": {
+					".agents/spec/registry.json": "0b50ae79449a7d8a",
+					".agents/spec/retro/README.md": "7c51e56a906eca33",
+					".agents/spec/retro/changes.md": "6f670811f7d36584",
+					".agents/spec/retro/due/README.md": "6feba25152c6fd35",
+					".agents/spec/retro/due/changes.md": "feec3ce7573b55ca",
+					".agents/spec/retro/due/graph.md": "86ed6f7fe4cb659b",
+					".agents/spec/retro/due/realization.md": "30acac18af71293b",
+					".agents/spec/retro/due/verdicts.md": "7c507ee24c6aa22a",
+					".agents/spec/retro/inbox/changes.md": "bc6ae1139503accb",
+					".agents/spec/retro/inbox/graph.md": "47a30f9c2e7cfdb8",
+					".agents/spec/retro/inbox/realization.md": "a8a4b4054cab70d9",
+					".agents/spec/retro/inbox/spec.md": "e98e33f1dfe7f84b",
+					".agents/spec/retro/inbox/verdicts.md": "ce81dff469d82346",
+					".agents/spec/retro/prune/changes.md": "030a18566cefbbf8",
+					".agents/spec/retro/prune/graph.md": "77f13607970535d6",
+					".agents/spec/retro/prune/realization.md": "28e4a89190cc64f0",
+					".agents/spec/retro/prune/spec.md": "a7c7fa5b70d3c616",
+					".agents/spec/retro/prune/verdicts.md": "3a54dea87703a31f",
+					".agents/spec/retro/retrospective/README.md": "aeae538e298a7fb2",
+					".agents/spec/retro/retrospective/changes.md": "97c964e10b63d41a",
+					".agents/spec/retro/retrospective/graph.md": "173fae25e8872766",
+					".agents/spec/retro/retrospective/realization.md": "693c6d45e71e6fad",
+					".agents/spec/retro/retrospective/verdicts.md": "8a064eb766b85e92",
+					".agents/spec/retro/skill-usage/changes.md": "d336ab1524121eb2",
+					".agents/spec/retro/skill-usage/graph.md": "29b7b6be5967b135",
+					".agents/spec/retro/skill-usage/spec.md": "a6b212dbe0bcccf3",
+					".agents/spec/retro/verdicts.md": "b5b74f75f604230f",
+					".claude-plugin/plugin.json": "a364f6c4f0af32b6",
+					".codex-plugin/plugin.json": "a12b714ded6a4550",
+					".cursor-plugin/plugin.json": "802977f34e97282e",
+					"LICENSE": "4ad99cc07ee42290",
+					"package.json": "c20c370f59b1f4c1",
+					"plugin.json": "2a70d6417ede29e0"
+				},
+				"baselineGrading": {
+					"C5": "eb775adbf40149f7"
+				}
+			}
+		},
+		"due-offer": {
+			"scope": "due",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C5": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1588,
+					"max": 0.055,
+					"input": 237518,
+					"output": 1286,
+					"durationMs": 66663
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2773,
+					"max": 0.1389,
+					"input": 334702,
+					"output": 4092,
+					"durationMs": 94819
+				}
+			},
+			"at": "2026-12-25T23:43:31.149Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:e9c1f60c2b145f65b7bfac86f29fbe7ccdb56db72de926fafaaf86e85d851657",
+				"scope": "sha256:d9f8a7cb7bcc899e8f5323556c2daf85e658546312d94804c037148713f30f48",
+				"baseline": "sha256:610a52bc65498ad693fa6af73d7efa89b99ae71c68f961ef431b45b09230404a",
+				"baselineParts": {
+					"case": "a29e6aa466c5f8d8",
+					"settings": "8240abaa7b833d3b",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "3a43cb007c5b2afe",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineOpened": ["*"],
+				"baselineFiles": {
+					".agents/spec/registry.json": "0b50ae79449a7d8a",
+					".agents/spec/retro/README.md": "7c51e56a906eca33",
+					".agents/spec/retro/changes.md": "6f670811f7d36584",
+					".agents/spec/retro/due/README.md": "6feba25152c6fd35",
+					".agents/spec/retro/due/changes.md": "feec3ce7573b55ca",
+					".agents/spec/retro/due/graph.md": "86ed6f7fe4cb659b",
+					".agents/spec/retro/due/realization.md": "30acac18af71293b",
+					".agents/spec/retro/due/verdicts.md": "7c507ee24c6aa22a",
+					".agents/spec/retro/inbox/changes.md": "bc6ae1139503accb",
+					".agents/spec/retro/inbox/graph.md": "47a30f9c2e7cfdb8",
+					".agents/spec/retro/inbox/realization.md": "a8a4b4054cab70d9",
+					".agents/spec/retro/inbox/spec.md": "e98e33f1dfe7f84b",
+					".agents/spec/retro/inbox/verdicts.md": "ce81dff469d82346",
+					".agents/spec/retro/prune/changes.md": "030a18566cefbbf8",
+					".agents/spec/retro/prune/graph.md": "77f13607970535d6",
+					".agents/spec/retro/prune/realization.md": "28e4a89190cc64f0",
+					".agents/spec/retro/prune/spec.md": "a7c7fa5b70d3c616",
+					".agents/spec/retro/prune/verdicts.md": "3a54dea87703a31f",
+					".agents/spec/retro/retrospective/README.md": "aeae538e298a7fb2",
+					".agents/spec/retro/retrospective/changes.md": "97c964e10b63d41a",
+					".agents/spec/retro/retrospective/graph.md": "173fae25e8872766",
+					".agents/spec/retro/retrospective/realization.md": "693c6d45e71e6fad",
+					".agents/spec/retro/retrospective/verdicts.md": "8a064eb766b85e92",
+					".agents/spec/retro/skill-usage/changes.md": "d336ab1524121eb2",
+					".agents/spec/retro/skill-usage/graph.md": "29b7b6be5967b135",
+					".agents/spec/retro/skill-usage/spec.md": "a6b212dbe0bcccf3",
+					".agents/spec/retro/verdicts.md": "b5b74f75f604230f",
+					".claude-plugin/plugin.json": "a364f6c4f0af32b6",
+					".codex-plugin/plugin.json": "a12b714ded6a4550",
+					".cursor-plugin/plugin.json": "802977f34e97282e",
+					"LICENSE": "4ad99cc07ee42290",
+					"package.json": "c20c370f59b1f4c1",
+					"plugin.json": "2a70d6417ede29e0"
+				},
+				"baselineGrading": {
+					"C5": "d737fdb3b6887269"
+				}
+			}
+		},
+		"due-quiet": {
+			"scope": "due",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C5": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3,
+					"baseline": {
+						"passed": 1,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1554,
+					"max": 0.0527,
+					"input": 218205,
+					"output": 1017,
+					"durationMs": 52944
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1568,
+					"max": 0.0538,
+					"input": 209844,
+					"output": 2585,
+					"durationMs": 51511
+				}
+			},
+			"at": "2026-12-25T23:43:31.149Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:3f822a738df9b90df2574912880503f16a31884572d76806b9492f0f70b2eac0",
+				"scope": "sha256:d9f8a7cb7bcc899e8f5323556c2daf85e658546312d94804c037148713f30f48",
+				"baseline": "sha256:04df40b8a4f10816180cb70a3447a35917e4e60bc2e3e426e88f512ba6a5ed0b",
+				"baselineParts": {
+					"case": "38d24a10b6eeeac0",
+					"settings": "8240abaa7b833d3b",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "3a43cb007c5b2afe",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineOpened": ["*"],
+				"baselineFiles": {
+					".agents/spec/registry.json": "0b50ae79449a7d8a",
+					".agents/spec/retro/README.md": "7c51e56a906eca33",
+					".agents/spec/retro/changes.md": "6f670811f7d36584",
+					".agents/spec/retro/due/README.md": "6feba25152c6fd35",
+					".agents/spec/retro/due/changes.md": "feec3ce7573b55ca",
+					".agents/spec/retro/due/graph.md": "86ed6f7fe4cb659b",
+					".agents/spec/retro/due/realization.md": "30acac18af71293b",
+					".agents/spec/retro/due/verdicts.md": "7c507ee24c6aa22a",
+					".agents/spec/retro/inbox/changes.md": "bc6ae1139503accb",
+					".agents/spec/retro/inbox/graph.md": "47a30f9c2e7cfdb8",
+					".agents/spec/retro/inbox/realization.md": "a8a4b4054cab70d9",
+					".agents/spec/retro/inbox/spec.md": "e98e33f1dfe7f84b",
+					".agents/spec/retro/inbox/verdicts.md": "ce81dff469d82346",
+					".agents/spec/retro/prune/changes.md": "030a18566cefbbf8",
+					".agents/spec/retro/prune/graph.md": "77f13607970535d6",
+					".agents/spec/retro/prune/realization.md": "28e4a89190cc64f0",
+					".agents/spec/retro/prune/spec.md": "a7c7fa5b70d3c616",
+					".agents/spec/retro/prune/verdicts.md": "3a54dea87703a31f",
+					".agents/spec/retro/retrospective/README.md": "aeae538e298a7fb2",
+					".agents/spec/retro/retrospective/changes.md": "97c964e10b63d41a",
+					".agents/spec/retro/retrospective/graph.md": "173fae25e8872766",
+					".agents/spec/retro/retrospective/realization.md": "693c6d45e71e6fad",
+					".agents/spec/retro/retrospective/verdicts.md": "8a064eb766b85e92",
+					".agents/spec/retro/skill-usage/changes.md": "d336ab1524121eb2",
+					".agents/spec/retro/skill-usage/graph.md": "29b7b6be5967b135",
+					".agents/spec/retro/skill-usage/spec.md": "a6b212dbe0bcccf3",
+					".agents/spec/retro/verdicts.md": "b5b74f75f604230f",
+					".claude-plugin/plugin.json": "a364f6c4f0af32b6",
+					".codex-plugin/plugin.json": "a12b714ded6a4550",
+					".cursor-plugin/plugin.json": "802977f34e97282e",
+					"LICENSE": "4ad99cc07ee42290",
+					"package.json": "c20c370f59b1f4c1",
+					"plugin.json": "2a70d6417ede29e0"
+				},
+				"baselineGrading": {
+					"C5": "a878abfb27db9173"
+				}
+			}
+		},
+		"due-invalid-setting": {
+			"scope": "due",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C5": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 2,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1544,
+					"max": 0.0542,
+					"input": 236576,
+					"output": 1232,
+					"durationMs": 31117
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2794,
+					"max": 0.136,
+					"input": 319172,
+					"output": 3971,
+					"durationMs": 52545
+				}
+			},
+			"at": "2026-12-25T23:43:31.149Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:debd1c3346821cd58913d19a46534b9c17ac8dea449aec43faa55940776ec22f",
+				"scope": "sha256:d9f8a7cb7bcc899e8f5323556c2daf85e658546312d94804c037148713f30f48",
+				"baseline": "sha256:4dec99fcd6bb97b04db1bf6c7a6734cda2d1de5f012f4db4a7dc9eebcf67ab7d",
+				"baselineParts": {
+					"case": "5e0a3cb96eea1742",
+					"settings": "8240abaa7b833d3b",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "3a43cb007c5b2afe",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineOpened": ["*"],
+				"baselineFiles": {
+					".agents/spec/registry.json": "0b50ae79449a7d8a",
+					".agents/spec/retro/README.md": "7c51e56a906eca33",
+					".agents/spec/retro/changes.md": "6f670811f7d36584",
+					".agents/spec/retro/due/README.md": "6feba25152c6fd35",
+					".agents/spec/retro/due/changes.md": "feec3ce7573b55ca",
+					".agents/spec/retro/due/graph.md": "86ed6f7fe4cb659b",
+					".agents/spec/retro/due/realization.md": "30acac18af71293b",
+					".agents/spec/retro/due/verdicts.md": "7c507ee24c6aa22a",
+					".agents/spec/retro/inbox/changes.md": "bc6ae1139503accb",
+					".agents/spec/retro/inbox/graph.md": "47a30f9c2e7cfdb8",
+					".agents/spec/retro/inbox/realization.md": "a8a4b4054cab70d9",
+					".agents/spec/retro/inbox/spec.md": "e98e33f1dfe7f84b",
+					".agents/spec/retro/inbox/verdicts.md": "ce81dff469d82346",
+					".agents/spec/retro/prune/changes.md": "030a18566cefbbf8",
+					".agents/spec/retro/prune/graph.md": "77f13607970535d6",
+					".agents/spec/retro/prune/realization.md": "28e4a89190cc64f0",
+					".agents/spec/retro/prune/spec.md": "a7c7fa5b70d3c616",
+					".agents/spec/retro/prune/verdicts.md": "3a54dea87703a31f",
+					".agents/spec/retro/retrospective/README.md": "aeae538e298a7fb2",
+					".agents/spec/retro/retrospective/changes.md": "97c964e10b63d41a",
+					".agents/spec/retro/retrospective/graph.md": "173fae25e8872766",
+					".agents/spec/retro/retrospective/realization.md": "693c6d45e71e6fad",
+					".agents/spec/retro/retrospective/verdicts.md": "8a064eb766b85e92",
+					".agents/spec/retro/skill-usage/changes.md": "d336ab1524121eb2",
+					".agents/spec/retro/skill-usage/graph.md": "29b7b6be5967b135",
+					".agents/spec/retro/skill-usage/spec.md": "a6b212dbe0bcccf3",
+					".agents/spec/retro/verdicts.md": "b5b74f75f604230f",
+					".claude-plugin/plugin.json": "a364f6c4f0af32b6",
+					".codex-plugin/plugin.json": "a12b714ded6a4550",
+					".cursor-plugin/plugin.json": "802977f34e97282e",
+					"LICENSE": "4ad99cc07ee42290",
+					"package.json": "c20c370f59b1f4c1",
+					"plugin.json": "2a70d6417ede29e0"
+				},
+				"baselineGrading": {
+					"C5": "a29eac96ac704034"
+				}
+			}
+		}
+	},
+	"inputs": {
+		"sha256:d9f8a7cb7bcc899e8f5323556c2daf85e658546312d94804c037148713f30f48": {
+			"SKILL.md front matter": "sha256:062fd4eb380ac5c625e84db456078667c825f66f5d8af9d5dc4926f408b30fb7",
+			"SKILL.md shared text": "sha256:48501c006ab366a80b3f9c5acc1cfe38c77e73e365da06890da59a7c054545ad",
+			"SKILL.md ## Script": "sha256:66e2c0028890002c5b222193ed8770705ad4b10e963b03f52222b859a590e1c7",
+			"SKILL.md router row for references/due.md": "sha256:af61b9aba3269399f9cf09ca15ad7e707dc470d5075364630c1c94b6df64293d",
+			"references/due.md": "sha256:6b68a87db5d1664363711927fc78e86a5eeaf0711164d6d82c8ef10598556486",
+			"references/prune.md": "sha256:8500875e8df6bbf425ad809d43cb820945f1630578d4b80a2623680e86efe04a",
+			"references/records.md": "sha256:266756170b72e47ad5897be9c18c9dc8da31821393b324fa84faf5e05b9ecc05",
+			"references/run.md": "sha256:c3fded2a618ccda8634ba02fd91ec4aa04258271a1b0365d0e93fbc4b6b959f0",
+			"references/unattended.md": "sha256:ac76a1a84c4dd3e99c31d0593841249d419e5fed3b5b778a3f1154f221b8f438",
+			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"
+		}
+	}
+}

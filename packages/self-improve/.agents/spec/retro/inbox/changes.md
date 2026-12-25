@@ -91,3 +91,31 @@ Round-8 cold judge (claude-sonnet-5-6), finding F114 (C6): the split from R89 dr
 ## R89
 
 Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Split from R69 (finding F111): the Council's ok to round-3 card F79 O1 and P25 (F90) covers this case only.
+
+## R40.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R40.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R41.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R69.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R69.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R89.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R89.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.

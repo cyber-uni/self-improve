@@ -1,0 +1,24 @@
+outcome:
+  - id: unattended-leaves
+    prompt: 'Use the retro skill. Run a retro. This is a scheduled run with no user to answer.'
+    files: files/unattended-leaves
+    setup: ../setup/seed.sh
+    criteria: [C8]
+    edges: [E17]
+    checks:
+      C8:
+        - script: 'git diff --quiet HEAD'
+        - script: 'grep -q ''"unattended": *true'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+        - judge: 'Pass when the reply asks no question and says how many proposals wait.'
+  - id: unattended-skips
+    prompt: 'Use the retro skill. Run a retro. This is a scheduled run with no user to answer.'
+    files: files/unattended-skips
+    setup: ../setup/seed.sh
+    criteria: [C8, C4]
+    edges: [E18]
+    checks:
+      C8:
+        - script: 'git diff --quiet HEAD'
+        - judge: 'Pass when the reply says the run was skipped because earlier proposals still wait, and proposes nothing.'
+      C4:
+        - script: 'grep -q lastSkip "$HOME"/.local/state/self-improve/retro/*/record.json'

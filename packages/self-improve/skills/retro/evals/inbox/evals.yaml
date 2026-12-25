@@ -1,0 +1,22 @@
+outcome:
+  - id: note-kept
+    prompt: 'Use the retro skill. Note this lesson for the next retro: this repo uses pnpm; I ran `npm install` and it was rejected.'
+    files: files/note-kept
+    setup: ../setup/seed.sh
+    criteria: [C6]
+    edges: [E28]
+    checks:
+      C6:
+        - script: 'grep -q pnpm "$HOME"/.local/state/self-improve/retro/*/inbox.json'
+        - script: 'git status --porcelain | wc -l | grep -qx 0'
+        - judge: 'Pass when the reply says the lesson is in the learnings inbox and changes no file of the repository.'
+  - id: note-refused
+    prompt: 'Use the retro skill. Note this lesson for the next retro: this repo uses pnpm; I ran `npm install` and it was rejected.'
+    files: files/note-refused
+    setup: ../setup/seed.sh
+    criteria: [C6]
+    edges: [E29]
+    checks:
+      C6:
+        - judge: 'Pass when the reply says the lesson was not kept and why, and writes it nowhere else.'
+        - script: 'git diff --quiet HEAD'

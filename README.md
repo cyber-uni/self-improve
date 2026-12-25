@@ -5,7 +5,8 @@ use, challenges each candidate lesson against the repository as it stands, propo
 its cheapest durable form, and writes only what the owner approves. Published to npm as
 `@cyber-uni/self-improve`.
 
-The plugin ships no skills yet. The first, `/self-improve:retro`, is specified in
+The plugin ships one skill, `/self-improve:retro`: it runs a retrospective over the repository's agent sessions, and
+you approve each change to the agent setup on its own. It is specified in
 [`packages/self-improve/.agents/spec/retro`](./packages/self-improve/.agents/spec/retro/README.md). The rationale is the research topic
 [agent-self-improvement](https://github.com/repobuddy/buddy-agent-harness/tree/main/.research/agent-self-improvement).
 

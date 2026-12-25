@@ -1,0 +1,150 @@
+---
+tests:
+  - ../../tests/retro-script.test.ts
+metadata:
+  ail: "1.0"
+  ail.implements.retrospective: ../../.agents/spec/retro/retrospective/README.md
+  ail.implements.due: ../../.agents/spec/retro/due/README.md
+  ail.implements.prune: ../../.agents/spec/retro/prune/spec.md
+  ail.implements.inbox: ../../.agents/spec/retro/inbox/spec.md
+---
+
+# retro: the script
+
+The code spec of `scripts/retro.mjs`, which holds the rules that need no judgment, so that the skill does not work
+them out in prose. Node with no dependencies; it prints one JSON object and keeps every record outside the
+repository.
+
+- **A1** (assumed) The agent that loads the skill.
+  <!-- ail -->
+
+## Use cases
+
+### **UC1** (assumed) — Answer a due check (A1)
+<!-- ail -->
+
+The `retro.mjs` commands for this.
+
+- **E1** (derived) A due check outside a git repository says nothing and writes nothing.
+  <!-- ail sdd.from: due#R71; sdd.serves: due#R71 -->
+- **E2** (derived) A due check whose decision record cannot be read or written says nothing and writes nothing.
+  <!-- ail sdd.from: due#R72; sdd.serves: due#R72 -->
+- **E3** (derived) The first due check where no run is recorded, with the mode not off, records when it ran and raises nothing, with or without a user or the opt-out.
+  <!-- ail sdd.from: due#R30; sdd.serves: due#R30 -->
+- **E4** (derived) A due check with the mode off says nothing and writes nothing.
+  <!-- ail sdd.from: due#{R28, R36}; sdd.serves: due#{R28, R36} -->
+- **E5** (derived) The opt-out `RETRO_OFF` silences a due check when its value is not empty, `0`, or `false`.
+  <!-- ail sdd.from: due#R28; sdd.serves: due#R28 -->
+- **E6** (derived) A due check with no user raises nothing.
+  <!-- ail sdd.from: due#{R27, R36}; sdd.serves: due#{R27, R36} -->
+- **E7** (derived) A retrospective is due once the frequency has passed since the last run, or since the first due check where none has run; the check records the raise and says whether to offer.
+  <!-- ail sdd.from: due#{R29, R32, R33}; sdd.serves: due#{R29, R32, R33} -->
+- **E8** (derived) Nothing is raised within the frequency of the last raise.
+  <!-- ail sdd.from: due#R34; sdd.serves: due#R34 -->
+- **E9** (derived) Waiting proposals are named instead of a new retrospective, even before one is due.
+  <!-- ail sdd.from: due#R31; sdd.serves: due#R31 -->
+- **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
+  <!-- ail sdd.from: due#R35; sdd.serves: due#R35 -->
+
+### **UC2** (assumed) — Read and store the setting (A1)
+<!-- ail -->
+
+The `retro.mjs` commands for this.
+
+- **E11** (derived) Each value comes from the local, then user, then repository layer, then the default, and a change with no layer named is stored in the local one.
+  <!-- ail sdd.from: due#{R44, R49}; sdd.serves: due#{R44, R49} -->
+- **E12** (derived) With no layer set the mode is remind, the frequency 7 days, and usage tracking off.
+  <!-- ail sdd.from: due#R39; sdd.serves: due#R39 -->
+- **E13** (derived) A mode, frequency, or usage value outside the allowed ones is refused and changes nothing.
+  <!-- ail sdd.from: due#R38; sdd.serves: due#R38 -->
+- **E14** (derived) A change that cannot be stored says why and leaves the file as it is.
+  <!-- ail sdd.from: due#R74; sdd.serves: due#R74 -->
+
+### **UC3** (assumed) — Keep the inbox (A1)
+<!-- ail -->
+
+The `retro.mjs` commands for this.
+
+- **E15** (derived) A lesson is kept with its evidence and its session, or its date and harness, and nothing else is written.
+  <!-- ail sdd.from: inbox#R40; sdd.serves: inbox#R40 -->
+- **E16** (derived) An entry closed as proposed or dropped is not listed again.
+  <!-- ail sdd.from: retrospective#R3; sdd.serves: retrospective#R3 -->
+- **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read is refused with the reason, and the inbox is left as it is.
+  <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
+
+### **UC4** (assumed) — Keep the records (A1)
+<!-- ail -->
+
+The `retro.mjs` commands for this.
+
+- **E18** (derived) A record write replaces the keys it is given and keeps the others.
+  <!-- ail sdd.from: retrospective#R18; sdd.serves: retrospective#R18 -->
+- **E19** (derived) A record that exists and cannot be read is reported and never written over.
+  <!-- ail sdd.from: retrospective#R78; sdd.serves: retrospective#R78 -->
+- **E20** (derived) Every worktree of a repository reads one record, outside the repository.
+  <!-- ail sdd.from: retrospective#R21; sdd.serves: retrospective#R21 -->
+- **E21** (derived) The owner record is one for every repository.
+  <!-- ail sdd.from: retrospective#R58; sdd.serves: retrospective#R58 -->
+
+### **UC5** (assumed) — List unread sessions (A1)
+<!-- ail -->
+
+The `retro.mjs` commands for this.
+
+- **E22** (derived) Only sessions of this repository are listed, each from where the last marked run stopped.
+  <!-- ail sdd.from: retrospective#{R2, R45}; sdd.serves: retrospective#{R2, R45} -->
+- **E23** (derived) A session file that cannot be read is named as not read, and the others are still listed.
+  <!-- ail sdd.from: retrospective#R4; sdd.serves: retrospective#R4 -->
+
+### **UC6** (assumed) — Count uses (A1)
+<!-- ail -->
+
+The `retro.mjs` commands for this.
+
+- **E24** (derived) A section unused over 90 days and 20 counted sessions is eligible.
+  <!-- ail sdd.from: prune#R53; sdd.serves: prune#R53 -->
+- **E25** (derived) A section first seen under 90 days ago, available in under 20 sessions, or used in the window is not eligible.
+  <!-- ail sdd.from: prune#R53; sdd.serves: prune#R53 -->
+- **E26** (derived) While a harness leaves any of the 90 days uncovered, no section is eligible, and the harness is named.
+  <!-- ail sdd.from: prune#R70; sdd.serves: prune#R70 -->
+- **E27** (derived) After a declined deletion, only days and sessions after the decline count.
+  <!-- ail sdd.from: prune#R53; sdd.serves: prune#R53 -->
+- **E28** (derived) A covered span starts where the last ended only when the record still reaches back that far.
+  <!-- ail sdd.from: prune#R73; sdd.serves: prune#R73 -->
+- **E29** (derived) Uses are counted only on days the usage instruction was loaded, and not at all with usage tracking off.
+  <!-- ail sdd.from: prune#R51; sdd.serves: prune#R51 -->
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  s0([UC1]) -->|E1| t1[Test 1]
+  s0([UC1]) -->|E2| t2[Test 2]
+  s0([UC1]) -->|E3| t3[Test 3]
+  s0([UC1]) -->|E4| t4[Test 4]
+  s0([UC1]) -->|E5| t5[Test 5]
+  s0([UC1]) -->|E6| t6[Test 6]
+  s0([UC1]) -->|E7| t7[Test 7]
+  s0([UC1]) -->|E8| t8[Test 8]
+  s0([UC1]) -->|E9| t9[Test 9]
+  s0([UC1]) -->|E10| t10[Test 10]
+  s1([UC2]) -->|E11| t11[Test 11]
+  s1([UC2]) -->|E12| t12[Test 12]
+  s1([UC2]) -->|E13| t13[Test 13]
+  s1([UC2]) -->|E14| t14[Test 14]
+  s2([UC3]) -->|E15| t15[Test 15]
+  s2([UC3]) -->|E16| t16[Test 16]
+  s2([UC3]) -->|E17| t17[Test 17]
+  s3([UC4]) -->|E18| t18[Test 18]
+  s3([UC4]) -->|E19| t19[Test 19]
+  s3([UC4]) -->|E20| t20[Test 20]
+  s3([UC4]) -->|E21| t21[Test 21]
+  s4([UC5]) -->|E22| t22[Test 22]
+  s4([UC5]) -->|E23| t23[Test 23]
+  s5([UC6]) -->|E24| t24[Test 24]
+  s5([UC6]) -->|E25| t25[Test 25]
+  s5([UC6]) -->|E26| t26[Test 26]
+  s5([UC6]) -->|E27| t27[Test 27]
+  s5([UC6]) -->|E28| t28[Test 28]
+  s5([UC6]) -->|E29| t29[Test 29]
+```

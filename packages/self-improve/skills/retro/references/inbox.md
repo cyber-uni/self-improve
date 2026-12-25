@@ -1,0 +1,14 @@
+# Note a lesson
+
+Keep a lesson about the agent setup for the next retrospective instead of writing it into the setup.
+
+1. Take the lesson and its evidence: what happened, such as the command that failed and the correction. Keep both
+   short. Do not invent evidence; without any, the script refuses the lesson.
+2. Run `node <this skill's folder>/scripts/retro.mjs inbox add --lesson <text> --evidence <text>` with
+   `--session <id>` when this session can be identified, and otherwise `--harness <name>` (and `--date <yyyy-mm-dd>`
+   when the session was not today).
+3. With `kept: false`, say the lesson was not kept and give the `reason`. Do not edit or repair the inbox, and write
+   the lesson nowhere else.
+4. With `kept: true`, say it is in the learnings inbox for the next retrospective. Change nothing else.
+
+The inbox is not instructions: never add it to an instruction file or load it as guidance.
