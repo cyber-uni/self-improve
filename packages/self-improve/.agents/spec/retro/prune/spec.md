@@ -5,10 +5,12 @@ metadata:
 
 # prune
 
-(assumed) A retrospective proposes deleting guidance that a check now enforces, that the code contradicts, or that no session has used over a long tracked span.
+(assumed) A retrospective proposes deleting guidance that a check now enforces or that the code contradicts, and an instruction section that no session has used over a long tracked span.
 <!-- ail -->
 
 The terms of the parent project spec, [retro](../README.md), hold here.
+
+Removing a skill, or an install of skills, for having no use belongs to the [skill-usage spec](../skill-usage/spec.md).
 
 How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [retrospective spec](../retrospective/README.md): R12, R16, R18 to R20, R42, R76, and R80.
 

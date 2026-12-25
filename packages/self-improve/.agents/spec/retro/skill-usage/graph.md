@@ -14,5 +14,5 @@ flowchart TD
   scan -->|E77 a skill unused as R95 says, every harness covering the 90 days as R96 says, for a skill installed with others every skill of that install unused as R93 says, and not already waiting| del[Proposed for deletion, then answered as in E12 to E14 and E55]
   scan -->|E74 a skill unused as R95 says, every harness covering the 90 days as R96 says, not already waiting, installed with others of which one is not unused as R95 says| sharednot[[Not proposed while its install brings a skill not unused]]
   scan -->|E78 a deletion for having no use, not already waiting, declined before, every harness covering the 90 days as R96 says, whose 90 days and 20 sessions with no use have not passed again since the decline| notproposed[[Not proposed again]]
-  scan -->|E79 skill uses cannot be traced for a harness, or the 90 days are not fully covered| nouse[[No skill proposed for having no use]]
+  scan -->|E79 a skill with no use counted and not already waiting, where skill uses cannot be traced for a harness or the 90 days are not fully covered| nouse[[No skill proposed for having no use]]
 ```

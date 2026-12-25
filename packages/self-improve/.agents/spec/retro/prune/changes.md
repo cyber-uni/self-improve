@@ -6,6 +6,8 @@ The record of the statements of `spec.md`.
 
 Created through the command (assumed), from the agent.
 
+Round-14 cold judge (claude-sonnet-5-6), finding F134 (C2): the outcome covers instruction sections only for having no use, since P31 split skill usage into skill-usage.
+
 ## UC1
 
 Record before 2026-12-24: Trigger (assumed, from a482967)
