@@ -130,6 +130,8 @@ Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no b
 
 Council 2026-12-24, round-3 card F58 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): an inbox note that cannot be tied to its session adds nothing when a same-day, same-harness session already shows the friction; two such sessions still count as two. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Findings F80 (C7): R84 counts recorded failures, which K16 now names; F81 (C5): the rule holds whatever the counting order. Updated through the command: text. Updated through the command: text.
+
 ## K17
 
 Record before 2026-12-24: (assumed, from 258835e)

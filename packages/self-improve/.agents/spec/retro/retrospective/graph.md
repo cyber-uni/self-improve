@@ -16,7 +16,7 @@ flowchart TD
   grade -->|E4 seen, or cannot be told yet| graded[Graded in the report]
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
-  found -->|E3 no| report
+  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| report
   found -->|E34 yes| merge[Combine candidates that show the same friction]
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]

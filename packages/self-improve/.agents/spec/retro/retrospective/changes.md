@@ -110,6 +110,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC1.1)
 
 Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a retrospective goes on without a corrupt inbox and reports it, not stopping as for a corrupt decision record. Updated through the command: text. Updated through the command: state assumed to directed; text.
 
+Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F84 (C6): an inbox in an unrecognized format is covered as UC1.1 says. Updated through the command: text. Updated through the command: text.
+
 ## R5
 
 Record before 2026-12-24: (assumed, from a482967, serves UC1.2)
@@ -117,6 +119,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC1.2)
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
 
 Council 2026-12-24, round-2 card F49 O1 (split): the prune pass moved to the prune spec, so the text names that spec in place of the use case ID it had here. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Round-4 cold judge (claude-sonnet-5-6), finding F82 (C7): a pending R84 failure is a source of candidates, so a run with one is not a run that found nothing. Updated through the command: text. Updated through the command: text.
 
 ## R6
 
@@ -151,6 +155,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 Revised by a subagent on 2026-12-24 from the Council's answer to Q23 (O1: either a newer session or a newer learnings-inbox entry reopens): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, round-4 card F83 O1 (the owner answered "approve" to P24 and the recommended option): failures recorded after a decline or a hand-over are newer evidence, so a declined lesson about the retro skill comes back once they are recorded. Finding F83 (C6). Updated through the command: text. Updated through the command: text.
 
 ## R10
 
@@ -277,6 +283,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 Revised by a subagent on 2026-12-24 from the Council's answer to Q23 (O1: either a newer session or a newer learnings-inbox entry reopens): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, round-4 card F83 O1 (the owner answered "approve" to P24 and the recommended option): failures recorded after a decline or a hand-over are newer evidence, so a declined lesson about the retro skill comes back once they are recorded. Finding F83 (C6): the same holds for a hand-over. Updated through the command: text. Updated through the command: text.
 
 ## R64
 
@@ -498,6 +506,8 @@ Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no b
 
 Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the same step failing for the same reason is the same failure, whichever file. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F85 (C4, V7): "the same step" named an internal step; the sameness is now stated by observable operation and cause. Updated through the command: text. Updated through the command: text.
+
 ## R78
 
 Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
@@ -549,6 +559,8 @@ Council 2026-12-24, round-3 card F62 O1 (the owner answered "ok" to P23 and the 
 Council 2026-12-24, round-2 card F41 O2 (the owner answered "ok" to the recommended option on all eleven cards) (the card recommended O2): a failure the retro skill keeps causing goes to retro's own source as a lesson, not only recorded and reported. Finding F41 (C5): R81 implied a skill-caused failure could become a proposal, and no criterion said how.
 
 Council 2026-12-24, round-3 card F63 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the next retrospective raises it, citing the dates of the recorded failures and their count as recurrence. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F82 (C7): a run that skips (R43) draws no candidate, so the failure waits for the next run that does. Updated through the command: text. Updated through the command: text.
 
 ## R85
 

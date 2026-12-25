@@ -74,7 +74,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K15** (assumed) unattended run: a run with no user to answer, such as a headless or scheduled invocation.
   <!-- ail sdd.from: a482967 -->
-- **K16** (directed) recurrence: the number of separate sessions or inbox entries that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one; a learnings-inbox entry and the session it was left in count as one, and where that session cannot be identified, an entry adds nothing when a session of the same date and harness showing the same friction is already counted.
+- **K16** (directed) recurrence: the number of separate sessions or inbox entries that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one; for a candidate about the retro skill, the number of its recorded failures (R84). A learnings-inbox entry and the session it was left in count as one, and where that session cannot be identified, an entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
 - **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.

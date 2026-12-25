@@ -113,9 +113,9 @@ The decision graph is in [graph.md](./graph.md).
   [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md)
   names, under R4 where it cannot read one. (UC1, E2)
   <!-- ail sdd.from: 397ddd7; sdd.serves: UC1 -->
-- **R4** (directed) A run whose harness's session record cannot be read, or is in a format it does not recognize, names that harness as not read in its report and still reads every other source. A learnings inbox that exists and cannot be read is named as not read, with its source (R81), and left untouched, and the run reads every other source; one that does not exist yet is read as empty. (UC1.1, E2)
+- **R4** (directed) A run whose harness's session record cannot be read, or is in a format it does not recognize, names that harness as not read in its report and still reads every other source. A learnings inbox that exists and cannot be read, or is in a format the run does not recognize, is named as not read, with its source (R81), and left untouched, and the run reads every other source; one that does not exist yet is read as empty. (UC1.1, E2)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
-- **R5** (assumed) A run that finds nothing in any source since the last retrospective draws no candidate, records the run, and reports that it found nothing to learn from; it still handles waiting proposals (R16, R43) and runs its prune pass, as their criteria and the prune spec say. (UC1.2, E3)
+- **R5** (assumed) A run that finds nothing in any source since the last retrospective, and no repeated failure of the retro skill pending as R84 says, draws no candidate, records the run, and reports that it found nothing to learn from; it still handles waiting proposals (R16, R43) and runs its prune pass, as their criteria and the prune spec say. (UC1.2, E3)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.2 -->
 - **R78** (directed) A run that finds a decision record that exists and cannot be read finds it corrupt: it stops before proposing anything, keeps the file untouched, records nothing, and its report says what could not be read and the source of the corruption (R81). A decision record that does not exist yet is read as empty. (UC1.15, E54)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.15 -->
@@ -137,7 +137,7 @@ The decision graph is in [graph.md](./graph.md).
   change would alter nothing a later session does, is not proposed, and the report counts it among the dropped with
   the reason. (UC1.3, E7)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
-- **R9** (directed) A candidate whose friction is the friction of a rejection in the decision record is not proposed unless the session record or the learnings inbox holds evidence of that friction dated after the rejection. (UC1.4, E8)
+- **R9** (directed) A candidate whose friction is the friction of a rejection in the decision record is not proposed unless the session record or the learnings inbox holds evidence of that friction dated after the rejection, or, for a candidate about the retro skill (R84), the decision record holds a failure of it recorded after the rejection. (UC1.4, E8)
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.4 -->
 - **R10** (assumed) A candidate whose recurrence is one is never proposed as an always-loaded instruction line. (UC1.5, E10)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.5 -->
@@ -184,7 +184,7 @@ The decision graph is in [graph.md](./graph.md).
   curates that scope, and is never written. The hand-over names that curator where the repository or the owner names
   one, such as a code-owners entry or the owner's answer, and otherwise says the curator is unknown. (UC1.11, E43)
   <!-- ail sdd.from: f853138, 4da2a95; sdd.serves: UC1.11 -->
-- **R63** (directed) A hand-over gives the owner the change it would make, where it would go, and who curates that place; it writes nothing in the agent setup and is recorded with where it was sent. A candidate whose friction matches a hand-over is not proposed or handed over again unless the session record or the learnings inbox holds evidence of that friction dated after the hand-over. (UC1.11, E43)
+- **R63** (directed) A hand-over gives the owner the change it would make, where it would go, and who curates that place; it writes nothing in the agent setup and is recorded with where it was sent. A candidate whose friction matches a hand-over is not proposed or handed over again unless the session record or the learnings inbox holds evidence of that friction dated after the hand-over, or, for a candidate about the retro skill (R84), the decision record holds a failure of it recorded after the hand-over. (UC1.11, E43)
   <!-- ail sdd.from: 4da2a95, f853138; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.11 -->
 - **R64** (approved) A knowledge lesson of the owner's is proposed for the knowledge store and, on approval, added as a new note
   with its date and the sources it rests on. No run edits, deletes, or searches a note already there; where the owner
@@ -249,13 +249,13 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967, 4da2a95; sdd.serves: UC1 -->
 - **R76** (directed) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report says what failed and its source (R81). (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-- **R77** (directed) Each write of an approved change that fails, and each skill eval that cannot be run, is recorded in the decision record with what failed, when, and its source (R81), and the report says whether the same failure was recorded before. Two failures are the same when the same step of the retro skill failed for the same reason, whatever file it acted on; only failures whose source is the retro skill or unknown count as the same failure recorded before. (UC1.14, E55)
+- **R77** (directed) Each write of an approved change that fails, and each skill eval that cannot be run, is recorded in the decision record with what failed, when, and its source (R81), and the report says whether the same failure was recorded before. Two failures are the same when the same operation, such as writing a change or running a skill's eval, failed for the same cause, whatever file it acted on; only failures whose source is the retro skill or unknown count as the same failure recorded before. (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 - **R81** (directed) A run attributes each failure (R77), each failed write of the decision record, and each corrupt decision record, owner record, or learnings inbox to one source: the harness, only where a limit the harness imposes shows it, such as a permission or sandbox denial, a tool the harness lacks, or a session cut off mid-write; the retro skill itself, where the failure follows from what the skill did or gave a tool, such as a wrong path, even when the error came through the harness's tool; or unknown, where nothing shows which. One whose source is the harness is reported as the harness's and never becomes a proposal. (UC1.1, UC1.14, UC1.15, UC1.16, E2, E54, E55, E60)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14, UC1.15 -->
 - **R82** (directed) A run whose own write of the decision record fails says so in its report, with its source (R81); a later run that finds the file exists and cannot read it treats it as corrupt (R78). (UC1)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
-- **R84** (directed) A failure whose source is the retro skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run about how the retro skill itself behaves: it cites the recorded failures by their dates in place of sessions, and its recurrence is how many were recorded. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E55)
+- **R84** (directed) A failure whose source is the retro skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the retro skill itself behaves: it cites the recorded failures by their dates in place of sessions, and its recurrence is how many were recorded. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 
 ### Unattended (UC6)

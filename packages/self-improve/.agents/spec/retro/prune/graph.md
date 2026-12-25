@@ -15,5 +15,6 @@ flowchart TD
   scan -->|E41 usage tracking on, and a skill or section unused as R53 says| del
   scan -->|E42 usage tracking on, and the usage instruction is missing and was never declined| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]
   scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| nouse[[Nothing of that kind proposed for having no use]]
+  scan -->|E63 already a waiting proposal| waitingput[[Not proposed again; put once, as a waiting proposal]]
   scan -->|E17 nothing outgrown| none[[No deletion proposed]]
 ```
