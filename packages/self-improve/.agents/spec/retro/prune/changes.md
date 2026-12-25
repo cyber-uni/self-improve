@@ -321,3 +321,5 @@ Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72 for the no
 Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): one repository's code or checks cannot show that a line is wrong everywhere.
 
 Council 2026-12-25, round-16 card F139 O1 and P34 ("ok" to both): only the user tier is left alone, and the rule is limited to the prune pass, so a revert (R7) is not barred (finding F140).
+
+Council 2026-12-25, P35 ("yes", shown both wordings in full): the clause restating the user tier is dropped, since K22 defines it (finding F141).

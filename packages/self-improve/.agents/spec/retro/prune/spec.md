@@ -71,7 +71,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R92** (assumed) A deletion the owner declined is proposed again only as retrospective R80 says, and a deletion for having no use only as R53 says. (UC1.2, E71, E72)
   <!-- ail sdd.serves: UC1.2 -->
-- **R98** (accepted) A prune pass proposes no deletion in a skill's customization at the `user` tier, which reaches the owner in every repository. (UC1, E81)
+- **R98** (accepted) A prune pass proposes no deletion in a skill's customization at the `user` tier. (UC1, E81)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ## Open questions
