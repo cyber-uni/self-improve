@@ -72,6 +72,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, Q48 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a skill's lines are in scope where the skill's source is in this repository; for an installed skill the deletion is handed over as R56 routes skill lessons (finding F110). The wording is now the agent's and rests on a bare yes, so the state is accepted.
+
 ## R25
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2)
@@ -86,6 +88,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, Q48 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a skill's lines are in scope where the skill's source is in this repository; for an installed skill the deletion is handed over as R56 routes skill lessons (finding F110). The wording is now the agent's and rests on a bare yes, so the state is accepted.
+
 ## R26
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2.1)
@@ -99,6 +103,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R26 to
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R3 to R26.
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R51
 
@@ -129,6 +135,8 @@ Council 2026-12-24, round-3 card F69 O1 (the owner answered "ok" to P23 and the 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E62. No behavior changes.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-25, Q47 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): days on which the usage instruction is missing do not count toward an instruction section being unused (finding F109).
 
 ## R52
 
@@ -225,6 +233,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F77 (V8): inline rationale removed. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F108: its three record values were the agent's, confirmed only by the bare P17 yes, so it is accepted.
 
 ## R75
 

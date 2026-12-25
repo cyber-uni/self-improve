@@ -43,8 +43,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R41** (assumed) The learnings inbox is never loaded into a session as instructions. (UC1, E33)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R69** (accepted) A lesson left outside a git repository, with no evidence, or while the learnings inbox cannot be written, exists and cannot be read, or is in a format the skill does not recognize, is not added to the inbox, writes nothing in the agent setup, leaves the inbox untouched, and the reply says why. (UC1.1, UC1.2, UC1.3, E49)
+- **R69** (assumed) A lesson left outside a git repository, with no evidence, or while the learnings inbox cannot be written, is not added to the inbox, writes nothing in the agent setup, and the reply says why. (UC1.1, UC1.2, UC1.3, E49)
   <!-- ail sdd.serves: UC1.1, UC1.2, UC1.3 -->
+- **R89** (accepted) A lesson left while the learnings inbox exists and cannot be read, or is in a format the skill does not recognize, is not added to the inbox, writes nothing in the agent setup, leaves the inbox untouched, and the reply says why. (UC1.3, E49)
+  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.3 -->
 
 ## Open questions
 

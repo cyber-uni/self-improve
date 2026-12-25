@@ -40,6 +40,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## K8
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -53,6 +55,8 @@ Record before 2026-12-24: (assumed, from a482967)
 Record before 2026-12-24: (assumed, from 258835e)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## K11
 
@@ -148,6 +152,8 @@ Record before 2026-12-24: (assumed, from 258835e)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## K19
 
 Record before 2026-12-24: (assumed, from c3c3899)
@@ -165,6 +171,8 @@ Record before 2026-12-24: (assumed, from f853138)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## K22
 
@@ -185,6 +193,8 @@ Record before 2026-12-24: (assumed, from f853138)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## K24
 
@@ -208,6 +218,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## K26
 
 Record before 2026-12-24: (assumed, from 4da2a95)
@@ -217,6 +229,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
 Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): removed the inline reason "so a run in another repository can see the same friction"; it is kept here: a run in another repository can see the same friction. Updated through the command: text.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## N1
 
@@ -236,6 +250,8 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F18 (ver
 
 Record before 2026-12-24: (assumed, from a482967)
 
+Round-7 cold judge (claude-sonnet-5-6), finding F101 (V8): the reason clause is rationale; it is kept here: the record holds paraphrase of private sessions.
+
 ## N5
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -248,6 +264,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Record before 2026-12-24: (assumed, from a482967)
 
+Round-7 cold judge (claude-sonnet-5-6), finding F101 (V8): the reason clause is rationale; it is kept here: such schedulers see no local session record or expire with the session.
+
 ## N8
 
 Record before 2026-12-24: (assumed, from f853138)
@@ -258,11 +276,19 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, P29 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): finding F101 (V8): the reason clause is rationale and is kept here: a knowledge base grows by adding, where this skill's goal is a leaner setup. The rest is the Council's wording, so it stays approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## N9
 
 Record before 2026-12-24: (assumed, from 397ddd7)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, P29 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): finding F101 (V8): the reason clause is rationale and is kept here: harnesses' headless modes differ in how they read cost caps and approvals. The rest is the Council's wording, so it stays approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## A1
 

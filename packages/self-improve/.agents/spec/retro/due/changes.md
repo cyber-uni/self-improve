@@ -10,6 +10,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Record before 2026-12-24: (assumed, from a482967)
 
+Round-7 cold judge (claude-sonnet-5-6), finding F105 (C5): waiting proposals are named first (UC3.3).
+
 ## UC3.3
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -46,11 +48,15 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation", the recommendation being P15: usage tracking (R51, R52) and proposing deletion for disuse (R53) are optional, off unless the retro setting turns them on; R70 still applies when on. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Round-7 cold judge (claude-sonnet-5-6), finding F106 (C5): aligned with R38.
+
 ## R27
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3.5)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R28
 
@@ -65,6 +71,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC3.2)
 Revised by a subagent on 2026-12-24 to settle round-2 judge finding F28 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E58. No behavior changes.
+
+Round-7 cold judge (claude-sonnet-5-6), finding F105 (C5): R31 names waiting proposals whatever the time since the last retrospective.
 
 ## R30
 
@@ -100,11 +108,15 @@ Record before 2026-12-24: (assumed, from a482967, serves UC3)
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E37, E59, E38. No behavior changes.
 
+Round-7 cold judge (claude-sonnet-5-6), finding F105 (C5): waiting proposals are named instead (R31).
+
 ## R33
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3)
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E37, E59, E38. No behavior changes.
+
+Round-7 cold judge (claude-sonnet-5-6), finding F105 (C5): waiting proposals are named instead (R31).
 
 ## R34
 
@@ -175,6 +187,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC4.1)
 Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation", the recommendation being P15: usage tracking (R51, R52) and proposing deletion for disuse (R53) are optional, off unless the retro setting turns them on; R70 still applies when on. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F107: refusing a bad mode or frequency rests only on the bare P17 yes, so it is accepted.
 
 ## R39
 

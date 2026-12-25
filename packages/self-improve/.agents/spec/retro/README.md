@@ -114,8 +114,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: a482967 -->
 - **N3** (assumed) Telling an agent when to check whether a retrospective is due. That instruction is the Retrospectives addition of [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/feat/enhance-retrospectives/packages/buddy-agent-harness/.agents/spec/enhance/README.md) (its N14, R98); this skill answers the check.
   <!-- ail sdd.from: a482967 -->
-- **N4** (assumed) Committing the decision record. It stays local and untracked, because it holds paraphrase of private
-  sessions.
+- **N4** (assumed) Committing the decision record. It stays local and untracked.
   <!-- ail sdd.from: a482967 -->
 - **N5** (assumed) Fixing the work a session got wrong. A defect in the product is not a lesson about the agent setup; the run
   changes only what guides later sessions.
@@ -123,16 +122,11 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **N6** (assumed) A session reader for other tools. Reading each harness's record is this skill's own; a shared reader is out
   of scope.
   <!-- ail sdd.from: a482967 -->
-- **N7** (assumed) Scheduling through a harness's built-in scheduler, such as an in-session loop or a cloud task. Those see no
-  local session record or expire with the session.
+- **N7** (assumed) Scheduling through a harness's built-in scheduler, such as an in-session loop or a cloud task.
   <!-- ail sdd.from: a482967 -->
-- **N8** (approved) Keeping a knowledge base. Storing facts that accumulate and merge, and looking them up on demand, is its own
-  capability: it grows by adding, where this skill's goal is a leaner setup (A1.4). A retrospective only adds a
-  knowledge lesson to the owner's knowledge store (K21); it never builds, merges, or searches one.
+- **N8** (approved) Keeping a knowledge base. Storing facts that accumulate and merge, and looking them up on demand, is its own capability. A retrospective only adds a knowledge lesson to the owner's knowledge store (K21); it never builds, merges, or searches one.
   <!-- ail sdd.from: f853138 -->
-- **N9** (approved) Installing an operating-system scheduler entry, such as a cron, systemd, launchd, or Task Scheduler job. An
-  unattended run (UC6) is for a scheduler the owner sets up; harnesses' headless modes differ in how they read cost
-  caps and approvals.
+- **N9** (approved) Installing an operating-system scheduler entry, such as a cron, systemd, launchd, or Task Scheduler job. An unattended run (UC6) is for a scheduler the owner sets up.
   <!-- ail sdd.from: 397ddd7 -->
 
 ## Actors

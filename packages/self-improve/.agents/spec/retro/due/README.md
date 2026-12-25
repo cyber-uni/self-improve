@@ -29,7 +29,7 @@ The decision graph is in [graph.md](./graph.md).
 - Extensions (assumed):
   - **UC3.1** (assumed) Mode off, or the opt-out set: nothing said.
     <!-- ail sdd.from: a482967 -->
-  - **UC3.2** (assumed) Not due: nothing said.
+  - **UC3.2** (assumed) Not due, and no proposals wait: nothing said.
     <!-- ail sdd.from: a482967 -->
   - **UC3.3** (assumed) Waiting proposals exist, and nothing has been raised within the frequency: the agent names them instead of a new retrospective; in offer mode, a yes starts a retrospective that puts them first.
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
@@ -63,7 +63,7 @@ The decision graph is in [graph.md](./graph.md).
 - Success (assumed) the setting is stored and the next due check uses it.
   <!-- ail sdd.from: a482967 -->
 - Extensions (assumed):
-  - **UC4.1** (assumed) The value is not a mode, not a positive number of days, or not on or off for usage tracking: refused, the setting unchanged.
+  - **UC4.1** (assumed) The value is not a mode, not a positive whole number of days, or not on or off for usage tracking: refused, the setting unchanged.
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
   - **UC4.2** (assumed) The setting cannot be stored, or the repository default is asked for outside a git repository: the setting is unchanged, and the owner is told it was not stored and why.
     <!-- ail -->
@@ -84,15 +84,15 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC3.5 -->
 - **R28** (assumed) A due check where the mode is off, or the environment opt-out is set, says nothing. (UC3.1, E21, E20)
   <!-- ail sdd.from: a482967; sdd.serves: UC3.1 -->
-- **R29** (assumed) A due check where the frequency has not passed since the last retrospective says nothing about a retrospective. (UC3.2, E58, E24)
+- **R29** (assumed) A due check where the frequency has not passed since the last retrospective, and no proposals wait (R31), says nothing about a retrospective. (UC3.2, E58, E24)
   <!-- ail sdd.from: a482967; sdd.serves: UC3.2 -->
 - **R30** (accepted) A due check where no retrospective and no earlier due check has run in the repository, and the mode is not off, starts the clock whether or not the run has a user and whether or not the environment opt-out is set, and says nothing about a retrospective: a retrospective becomes due once the frequency has passed since that check. (UC3.7, E40, E25)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.7 -->
 - **R31** (accepted) A due check in a run with a user, where the mode is not off, the opt-out is not set, waiting proposals exist, and nothing has been raised within the frequency, names how many wait, instead of saying a new retrospective is due; in offer mode it also offers to put them, and a yes starts a retrospective (R16). Naming them counts as a raise. (UC3.3, E59, E23)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.3 -->
-- **R32** (assumed) A due check, with a retrospective due, in remind mode tells the user one is due and how to start it, and starts nothing. (UC3, E37, E59, E38, E27)
+- **R32** (assumed) A due check, with a retrospective due and no proposals waiting (R31), in remind mode tells the user one is due and how to start it, and starts nothing. (UC3, E37, E59, E38, E27)
   <!-- ail sdd.from: a482967; sdd.serves: UC3 -->
-- **R33** (assumed) A due check, with a retrospective due, in offer mode offers to start one, and starts it only on a yes. (UC3, E37, E59, E38, E28)
+- **R33** (assumed) A due check, with a retrospective due and no proposals waiting (R31), in offer mode offers to start one, and starts it only on a yes. (UC3, E37, E59, E38, E28)
   <!-- ail sdd.from: a482967; sdd.serves: UC3 -->
 - **R34** (accepted) Once a due check has raised, no due check raises again, neither a retrospective nor waiting proposals, in that session or another, until the frequency has passed since that raise, whatever the user answered. (UC3.4, E26, E56)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.4 -->
@@ -109,7 +109,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: 028a65d; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
 - **R49** (decided) A request to change the retro setting that names no layer changes the owner's user-local value for this repository, and leaves the repository default and the owner's value for all repositories unchanged. (UC4, E30)
   <!-- ail sdd.from: 397ddd7; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
-- **R38** (decided) A requested mode other than the three of the retro setting, a frequency that is not a positive whole number of days, or a usage tracking value other than on or off is refused and leaves the setting unchanged. (UC4.1, E31)
+- **R38** (accepted) A requested mode other than the three of the retro setting, a frequency that is not a positive whole number of days, or a usage tracking value other than on or off is refused and leaves the setting unchanged. (UC4.1, E31)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4.1 -->
 - **R39** (decided) Where no layer of the retro setting sets a value, the mode is remind, the frequency is 7 days, and usage tracking is off. (UC4, E32)
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->

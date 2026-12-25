@@ -115,12 +115,14 @@ The decision graph is in [graph.md](./graph.md).
   [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md)
   names, under R4 where it cannot read one. (UC1, E2)
   <!-- ail sdd.from: 397ddd7; sdd.serves: UC1 -->
-- **R4** (accepted) A run whose harness's session record cannot be read, or is in a format it does not recognize, or whose read of the merged pull requests (R48) fails, names that source as not read in its report and still reads every other source. A learnings inbox that exists and cannot be read, or is in a format the run does not recognize, is named as not read, with its source (R81), and left untouched, and the run reads every other source; one that does not exist yet is read as empty. (UC1.1, E2)
+- **R4** (assumed) A run whose harness's session record cannot be read, or is in a format it does not recognize, names that harness as not read in its report and still reads every other source. (UC1.1, E2)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
 - **R5** (assumed) A run that finds nothing in any source since the last retrospective, and no repeated failure of the retro skill pending as R84 says, draws no candidate, records the run, and reports that it found nothing to learn from; it still handles waiting proposals (R16, R43) and runs its prune pass, as their criteria and the prune spec say. (UC1.2, E3)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.2 -->
 - **R78** (decided) A run that finds a decision record that exists and cannot be read finds it corrupt: it stops before proposing anything, keeps the file untouched, records nothing, and its report says what could not be read and the source of the corruption (R81). A decision record that does not exist yet is read as empty. (UC1.15, E54)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.15 -->
+- **R90** (accepted) A run whose read of the merged pull requests (R48) fails names that source as not read in its report and still reads every other source. A learnings inbox that exists and cannot be read, or is in a format the run does not recognize, is named as not read, with its source (R81), and left untouched, and the run reads every other source; one that does not exist yet is read as empty. (UC1.1, E2)
+  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.1 -->
 
 ### Grading earlier changes (UC1)
 
@@ -199,7 +201,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: 4da2a95; sdd.serves: UC1.12 -->
 - **R83** (accepted) A run that finds an owner record (K26) that exists and cannot be read goes on: it proposes at a repository scope each lesson it would otherwise propose at user scope, even one the owner says applies in every repository (R58); hands over each knowledge lesson of the owner's, naming the knowledge store as where it would go; hands over every other lesson R60 to R62 hand over, as they say; keeps the file untouched and adds nothing to it; and its report says what could not be read and its source (R81). An owner record that does not exist yet is read as empty. (UC1.16, E60)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.16 -->
-- **R88** (accepted) A run whose write of the owner record fails, adding a friction (R58) or the knowledge store's location (R65), goes on: the lesson it was proposing is proposed or handed over as it would have been, the failure is recorded as R77 says and reported with its source (R81), and a location not kept is asked for again before the next proposal into the knowledge store. (UC1.17, E64)
+- **R88** (accepted) A run whose write of the owner record fails, adding a friction (R58) or the knowledge store's location (R65), goes on: the lesson it was proposing is proposed or handed over as it would have been, the failure is recorded as R77 says and reported with its source (R81), and a location not kept is asked for again before the next proposal into the knowledge store. (UC1.17, E64, E68)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.17 -->
 
 ### Proposing (UC1)
@@ -244,13 +246,13 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.9 -->
 - **R21** (assumed) The decision record lives outside the repository and every one of its worktrees, is never staged or committed by a run, and is the same record from every worktree of the repository. (UC1, E12)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R22** (assumed) Every run that reaches its report records when it ran, whether or not it proposed anything. (UC1, E3, E12, E13, E14, E65)
+- **R22** (assumed) Every run that reaches its report records when it ran, whether or not it proposed anything; where that write fails, R82 applies. (UC1, E3, E12, E13, E14, E65)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R23** (assumed) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and
   why, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was
   written. (UC1, E3, E12, E13, E14)
   <!-- ail sdd.from: a482967, 4da2a95; sdd.serves: UC1 -->
-- **R76** (decided) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report says what failed and its source (R81). (UC1.14, E55)
+- **R76** (accepted) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report says what failed and its source (R81). (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 - **R77** (accepted) Each write of an approved change or of the owner record that fails, and each skill eval that cannot be run, is recorded in the decision record with what failed, when, and its source (R81), and the report says whether the same failure was recorded before. Two failures are the same when the same operation, such as writing a change or running a skill's eval, failed for the same cause, whatever file it acted on; only failures whose source is the retro skill or unknown count as the same failure recorded before. (UC1.14, UC1.17, E55, E64)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->

@@ -83,3 +83,9 @@ Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the 
 Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F90 (C7): a retrospective leaves an inbox in an unrecognized format untouched (retrospective R4), so a lesson is not appended to it either. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F111: the corrupt or unrecognized inbox case, which the Council ok'd (F79, F90), moves to its own accepted statement, R89; what remains has no owner words behind it, so it is assumed.
+
+## R89
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Split from R69 (finding F111): the Council's ok to round-3 card F79 O1 and P25 (F90) covers this case only.

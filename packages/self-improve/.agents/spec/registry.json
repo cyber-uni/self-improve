@@ -507,6 +507,22 @@
 						}
 					]
 				},
+				"R89": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1.3",
+							"resolved": [
+								".agents/spec/retro/inbox/spec.md#UC1.3"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -523,7 +539,8 @@
 			"retired": [
 				"R1",
 				"R2",
-				"R3"
+				"R3",
+				"R70"
 			]
 		},
 		".agents/spec/retro/inbox/verdicts.md": {
@@ -2524,6 +2541,22 @@
 						}
 					]
 				},
+				"R90": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1.1",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#UC1.1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -2729,6 +2762,7 @@
 				"R74",
 				"R75",
 				"R86",
+				"R89",
 				"UC2",
 				"UC2.1",
 				"UC2.2",

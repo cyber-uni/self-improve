@@ -90,6 +90,8 @@ Record before 2026-12-24: (assumed, from 258835e, serves UC1)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## R45
 
 Record before 2026-12-24: (assumed, from 258835e, serves UC1)
@@ -97,6 +99,8 @@ Record before 2026-12-24: (assumed, from 258835e, serves UC1)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R3
 
@@ -107,6 +111,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC1)
 Record before 2026-12-24: (assumed, from 397ddd7, serves UC1)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R4
 
@@ -119,6 +125,8 @@ Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to 
 Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F99 (C6): a failed read of the merged pull requests is reported like an unreadable harness record. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F111: the failed pull-request read (P26, F99) and the corrupt inbox (F79, F84) move to their own accepted statement, R90; what remains has no owner words behind it, so it is assumed.
 
 ## R5
 
@@ -149,6 +157,8 @@ Record before 2026-12-24: (assumed, from a482967, from 258835e, from c3c3899, se
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R8
 
@@ -190,6 +200,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): amos
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## R47
 
 Record before 2026-12-24: (assumed, from 258835e, serves UC1)
@@ -198,6 +210,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): amos
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## R66
 
 Record before 2026-12-24: (assumed, from 4da2a95, serves UC1)
@@ -205,6 +219,8 @@ Record before 2026-12-24: (assumed, from 4da2a95, serves UC1)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R55
 
@@ -260,6 +276,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## R60
 
 Record before 2026-12-24: (assumed, from 4da2a95, serves UC1.11)
@@ -280,6 +298,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## R62
 
 Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1.11)
@@ -287,6 +307,8 @@ Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1.11)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R63
 
@@ -312,6 +334,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## R65
 
 Record before 2026-12-24: (assumed, from 4da2a95, serves UC1.12)
@@ -319,6 +343,8 @@ Record before 2026-12-24: (assumed, from 4da2a95, serves UC1.12)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R12
 
@@ -331,6 +357,8 @@ Record before 2026-12-24: (assumed, from a482967, from c3c3899, serves UC1)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R14
 
@@ -374,6 +402,8 @@ Source, moved from the retro spec's References on 2026-12-24 (finding F19): rese
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
 ## R17
 
 Record before 2026-12-24: (assumed, from 4da2a95, serves UC1)
@@ -389,6 +419,8 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 Record before 2026-12-24: (assumed, from a482967, from c3c3899, serves UC1)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
 ## R19
 
@@ -427,6 +459,8 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (ver
 Record before 2026-12-24: (assumed, from a482967, serves UC1)
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E65. No behavior changes.
+
+Round-7 cold judge (claude-sonnet-5-6), finding F103 (C7): R82 covers a run whose write of the decision record fails.
 
 ## R23
 
@@ -531,6 +565,8 @@ Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council s
 Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Council 2026-12-24 answered Q39 with O1: a proposal whose approved change could not be written is kept as a waiting proposal, like one an eval gate stopped. Updated through the command: text.
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F104: part of it rests only on non-objection and an option pick confirmed by a bare yes, so it is accepted.
 
 ## R77
 
@@ -639,3 +675,9 @@ Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when 
 IDs are shared across the retro family and never reused (self-improve#8 Q10); R86 and R87 are the prune spec's, so it takes the family's next. Renumbered through the command from R86 to R88.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-25, P29 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): finding F102 (C6): cites the new graph branch E68 for a friction that cannot be saved on the ordinary proposal route.
+
+## R90
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Split from R4 (finding F111): the Council's ok to round-3 card F79 O1, P24 (F84) and P26 (F99) covers these cases only.

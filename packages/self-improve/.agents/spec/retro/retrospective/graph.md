@@ -34,6 +34,7 @@ flowchart TD
   where -->|E64 named, but the location or a friction cannot be saved in the owner record: the failure recorded and reported| ask
   where -->|E48 not named| handed
   route -->|E46 yes| ask{The owner's answer to this proposal}
+  route -->|E68 yes, but the lesson's friction cannot be saved in the owner record: the failure recorded and reported| ask
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded, kept waiting]]
