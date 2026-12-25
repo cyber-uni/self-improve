@@ -13,12 +13,13 @@ flowchart TD
   track -->|E61 usage tracking on: the uses in the sessions read are counted, with the span each harness's record covers| scan
   track -->|E62 usage tracking off: nothing counted| scan{Read the instruction lines, standards, skills, and counted uses}
   scan -->|E69 a check enforces it, or the code contradicts it, in a skill installed from elsewhere, not already waiting and not handed over before without newer evidence| handedover[[Deletion handed over, naming the skill and where its source lives]]
-  scan -->|E70 in a skill installed from elsewhere, handed over before, and no newer evidence| notagain[[Not handed over again]]
+  scan -->|E70 in a skill installed from elsewhere, handed over before, no newer evidence, and not already waiting| notagain[[Not handed over again]]
   scan -->|E16 a check enforces it, or the code contradicts it, in an instruction file, a reviewer standard, or a skill whose source is in this repository, not already waiting, and not declined before without newer evidence| del[Proposed for deletion, then answered as in E12 to E14 and E55]
-  scan -->|E71 a deletion a check or the code showed, declined before, and no newer evidence| notproposed[[Not proposed again]]
-  scan -->|E72 a deletion for having no use, declined before, every harness covering the 90 days (R70), whose 90 days and 20 sessions with no use have not passed again since the decline| notproposed
+  scan -->|E71 a deletion a check or the code showed, declined before, no newer evidence, and not already waiting| notproposed[[Not proposed again]]
+  scan -->|E72 a deletion for having no use, not already waiting, declined before, every harness covering the 90 days (R70), whose 90 days and 20 sessions with no use have not passed again since the decline| notproposed
   scan -->|E73 the usage instruction, declined before| notproposed
-  scan -->|E41 usage tracking on, a skill or section unused as R53 says, every harness covering the 90 days (R70), and not already waiting| del
+  scan -->|E41 usage tracking on, a skill or section unused as R53 says, every harness covering the 90 days (R70), for a skill installed with others every skill of that install unused (R93), and not already waiting| del
+  scan -->|E74 usage tracking on, a skill unused as R53 says, installed with others of which one is still in use| sharednot[[Not proposed while its install brings a skill in use]]
   scan -->|E42 usage tracking on, the usage instruction missing, never declined, and not already waiting| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]
   scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| nouse[[Nothing of that kind proposed for having no use]]
   scan -->|E63 already a waiting proposal| waitingput[[Not proposed again; it stays the one waiting proposal]]

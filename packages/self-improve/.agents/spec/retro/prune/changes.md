@@ -311,3 +311,5 @@ Round-11 cold judge (claude-sonnet-5-6), finding F120 (C5): cites E72 for the no
 Council 2026-12-25, round-11 card F122 O1 ("ok" to the recommended option): an unused installed skill is proposed for removal as an ordinary deletion of its install; the wording is the agent's, so the state is accepted.
 
 Council 2026-12-25, round-12 card F127 O1 ("Agree." to the recommended option): a shared install is proposed for removal only when every skill it brings is unused. The wording is the agent's and rests on agreement with a proposal, so it stays accepted.
+
+Agent self-check before round 13: cites the graph branch E74 for a skill whose shared install still brings a skill in use, which F127 O1 settled; E41 now excludes that case.

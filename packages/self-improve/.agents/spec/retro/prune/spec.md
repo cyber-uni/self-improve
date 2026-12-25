@@ -72,7 +72,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R92** (assumed) A deletion the owner declined is proposed again only as retrospective R80 says, and a deletion for having no use only as R53 says. (UC1.2, E71, E72)
   <!-- ail sdd.serves: UC1.2 -->
-- **R93** (accepted) For a skill installed in this repository from elsewhere that is unused as R53 says, the deletion proposed is the removal of the repository's install of it, its entry or its copy; nothing inside the skill is edited (R56). Where the skill was installed as part of a plugin or package that brings other skills, its removal is proposed only when every skill that install brings is unused as R53 says, and then as the removal of the whole install. (UC1, E41)
+- **R93** (accepted) For a skill installed in this repository from elsewhere that is unused as R53 says, the deletion proposed is the removal of the repository's install of it, its entry or its copy; nothing inside the skill is edited (R56). Where the skill was installed as part of a plugin or package that brings other skills, its removal is proposed only when every skill that install brings is unused as R53 says, and then as the removal of the whole install. (UC1, E41)(UC1, E41, E74)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ## Open questions
