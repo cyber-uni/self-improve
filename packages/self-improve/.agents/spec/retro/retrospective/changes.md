@@ -1,0 +1,683 @@
+# Changes
+
+The record of the statements of `README.md` and `realization.md` (parent R292).
+
+## UC1.1
+
+Record before 2026-12-24: (assumed, from a482967)
+
+Council 2026-12-24, round-3 card F79 O1: covers a corrupt learnings inbox. Updated through the command: text. Updated through the command: text.
+
+Round-6 cold judge (claude-sonnet-5-6), finding F99 (C6): follows R4. Updated through the command: text. Updated through the command: text.
+
+## UC1.2
+
+Record before 2026-12-24: (assumed, from a482967)
+
+Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+Round-6 cold judge (claude-sonnet-5-6), finding F95 (C7): a pending R84 failure draws a candidate, as R5 and E34 say. Updated through the command: text. Updated through the command: text.
+
+## UC1.3
+
+Record before 2026-12-24: (assumed, from a482967)
+
+Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+## UC1.4
+
+Record before 2026-12-24: (assumed, from a482967)
+
+## UC1.5
+
+Record before 2026-12-24: (assumed, from a482967)
+
+## UC1.6
+
+Record before 2026-12-24: (assumed, from a482967)
+
+## UC1.7
+
+Record before 2026-12-24: (assumed, from a482967)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+## UC1.8
+
+Record before 2026-12-24: (assumed, from a482967)
+
+## UC1.9
+
+Record before 2026-12-24: (assumed, from a482967)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+## UC1.10
+
+Record before 2026-12-24: (assumed, from a482967)
+
+## UC1.11
+
+Record before 2026-12-24: (assumed, from f853138)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q32 (O1: write a skill lesson that is the owner's alone in this repository at `local`, and keep handing over one no skill owns): the Council said "ok with others", accepting the recommended option. cyber-agentkit#805, which added the `local` tier, closed on 2026-12-24. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24 answered Q37 with O1. The Council said: "do you mean installed skills and plugins? Same specific-to-general rule applies." For a skill whose source is not in this repository, a lesson about how the skill behaves in general is handed over, naming the skill and where its source lives; a lesson specific to this repository, team, or situation goes to a customization, as before. The wording is the agent's. Updated through the command: text.
+
+## UC1.12
+
+Record before 2026-12-24: (assumed, from f853138)
+
+## UC1.13
+
+Record before 2026-12-24: (assumed, from f853138)
+
+Council 2026-12-24, round-2 card F43 O1: a check that fails on the repository now drops to the next form. Updated through the command: text. Updated through the command: text.
+
+## UC6.1
+
+Record before 2026-12-24: (assumed, from a482967)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+## R1
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.10)
+
+## R2
+
+Record before 2026-12-24: (assumed, from 258835e, serves UC1)
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R45
+
+Record before 2026-12-24: (assumed, from 258835e, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R3
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1)
+
+## R48
+
+Record before 2026-12-24: (assumed, from 397ddd7, serves UC1)
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R4
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.1)
+
+Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a retrospective goes on without a corrupt inbox and reports it, not stopping as for a corrupt decision record. Updated through the command: text. Updated through the command: state assumed to directed; text.
+
+Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F84 (C6): an inbox in an unrecognized format is covered as UC1.1 says. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F99 (C6): a failed read of the merged pull requests is reported like an unreadable harness record. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F111: the failed pull-request read (P26, F99) and the corrupt inbox (F79, F84) move to their own accepted statement, R90; what remains has no owner words behind it, so it is assumed.
+
+## R5
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.2)
+
+Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the prune pass moved to the prune spec, so the text names that spec in place of the use case ID it had here. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Round-4 cold judge (claude-sonnet-5-6), finding F82 (C7): a pending R84 failure is a source of candidates, so a run with one is not a run that found nothing. Updated through the command: text. Updated through the command: text.
+
+## R6
+
+Record before 2026-12-24: (assumed, from 258835e, from c3c3899, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
+
+Revised by a subagent on 2026-12-24 to settle round-2 judge finding F24 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and was reworded since for a readiness finding, so its state is raised to directed, not approved. Updated through the command: state assumed to directed.
+
+## R7
+
+Record before 2026-12-24: (assumed, from a482967, from 258835e, from c3c3899, serves UC1.6)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R8
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.3)
+
+## R9
+
+Record before 2026-12-24: (assumed, from c3c3899, serves UC1.4)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q23 (O1: either a newer session or a newer learnings-inbox entry reopens): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, round-4 card F83 O1 (the owner answered "approve" to P24 and the recommended option): failures recorded after a decline or a hand-over are newer evidence, so a declined lesson about the retro skill comes back once they are recorded. Finding F83 (C6). Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F89 (C5): "a failure of it" could mean any failure of the retro skill. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R10
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.5)
+
+## R11
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.3)
+
+Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+## R46
+
+Record before 2026-12-24: (assumed, from 258835e, from c3c3899, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R47
+
+Record before 2026-12-24: (assumed, from 258835e, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R66
+
+Record before 2026-12-24: (assumed, from 4da2a95, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R55
+
+Record before 2026-12-24: (assumed, from f853138, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Revised by a subagent on 2026-12-24 from the Council's words: to Q25 the Council said "it depends on the lession" and accepted this split: a lesson about how the skill itself behaves, which would help anyone using the skill, goes into the skill (in its source repo); a lesson about how this repo or team uses the skill goes into a customization that is wired in for it. The Council added: "also if the lesson is specific while the skill is generic" (such a lesson goes into a customization, not the skill). The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24 answered Q37 with O1. The Council said: "do you mean installed skills and plugins? Same specific-to-general rule applies." For a skill whose source is not in this repository, a lesson about how the skill behaves in general is handed over, naming the skill and where its source lives; a lesson specific to this repository, team, or situation goes to a customization, as before. The wording is the agent's. Updated through the command: text.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+## R56
+
+Record before 2026-12-24: (assumed, from f853138, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Revised by a subagent on 2026-12-24 from the Council's words: to Q25 the Council said "it depends on the lession" and accepted this split: a lesson about how the skill itself behaves, which would help anyone using the skill, goes into the skill (in its source repo); a lesson about how this repo or team uses the skill goes into a customization that is wired in for it. The Council added: "also if the lesson is specific while the skill is generic" (such a lesson goes into a customization, not the skill). The wording is the agent's. The `local` tier is from the answer to Q32 (O1). Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24 answered Q37 with O1. The Council said: "do you mean installed skills and plugins? Same specific-to-general rule applies." For a skill whose source is not in this repository, a lesson about how the skill behaves in general is handed over, naming the skill and where its source lives; a lesson specific to this repository, team, or situation goes to a customization, as before. The wording is the agent's. Updated through the command: text.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+## R57
+
+Record before 2026-12-24: (assumed, from f853138, serves UC1.11)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Revised by a subagent on 2026-12-24 from the Council's words: to Q25 the Council said "it depends on the lession" and accepted this split: a lesson about how the skill itself behaves, which would help anyone using the skill, goes into the skill (in its source repo); a lesson about how this repo or team uses the skill goes into a customization that is wired in for it. The Council added: "also if the lesson is specific while the skill is generic" (such a lesson goes into a customization, not the skill). The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24 answered Q37 with O1. The Council said: "do you mean installed skills and plugins? Same specific-to-general rule applies." For a skill whose source is not in this repository, a lesson about how the skill behaves in general is handed over, naming the skill and where its source lives; a lesson specific to this repository, team, or situation goes to a customization, as before. The wording is the agent's. R57 text unchanged: it covers only customization lessons, which the answer keeps as before.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+## R58
+
+Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F61 (C7): R83 adds nothing to an unreadable owner record. The wording is now partly the agent's, so the state is directed. Updated through the command: text. Updated through the command: state approved to directed; text.
+
+## R59
+
+Record before 2026-12-24: (assumed, from 4da2a95, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R60
+
+Record before 2026-12-24: (assumed, from 4da2a95, serves UC1.11)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q32 (O1: write a skill lesson that is the owner's alone in this repository at `local`, and keep handing over one no skill owns): the Council said "ok with others", accepting the recommended option. cyber-agentkit#805, which added the `local` tier, closed on 2026-12-24. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R61
+
+Record before 2026-12-24: (assumed, from f853138, serves UC1.11)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R62
+
+Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1.11)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R63
+
+Record before 2026-12-24: (assumed, from 4da2a95, from f853138, serves UC1.11)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q23 (O1: either a newer session or a newer learnings-inbox entry reopens): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, round-4 card F83 O1 (the owner answered "approve" to P24 and the recommended option): failures recorded after a decline or a hand-over are newer evidence, so a declined lesson about the retro skill comes back once they are recorded. Finding F83 (C6): the same holds for a hand-over. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F89 (C5): as R9. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R64
+
+Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R65
+
+Record before 2026-12-24: (assumed, from 4da2a95, serves UC1.12)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R12
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1)
+
+## R13
+
+Record before 2026-12-24: (assumed, from a482967, from c3c3899, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, verdict items 3 and 5.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R14
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1)
+
+## R15
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1)
+
+Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F10 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+## R16
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.7)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R50
+
+Record before 2026-12-24: (assumed, from b1d3461, serves UC1)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, round-2 card F42 O1 (the owner answered "ok" to the recommended option on all eleven cards): a customization of a skill with an eval is gated by that eval, as an edit of the skill is. Finding F42 (C5). Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F96 (C7): the outcome of an eval that cannot run has one home, R76. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R67
+
+Record before 2026-12-24: (assumed, from f853138, serves UC1.13)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R17
+
+Record before 2026-12-24: (assumed, from 4da2a95, serves UC1)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q32 (O1: write a skill lesson that is the owner's alone in this repository at `local`, and keep handing over one no skill owns): the Council said "ok with others", accepting the recommended option. cyber-agentkit#805, which added the `local` tier, closed on 2026-12-24. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R18
+
+Record before 2026-12-24: (assumed, from a482967, from c3c3899, serves UC1)
+
+Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+
+## R19
+
+Record before 2026-12-24: (assumed, from c3c3899, serves UC1.8, UC2.2)
+
+UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.from UC2.2 became prune#UC1.2.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+## R54
+
+Record before 2026-12-24: (assumed, from f3713fc, serves UC1)
+
+Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/agent-self-improvement-papers-nov-2026/conclusion.md, its reference table's SoMem row (removing source links cost about 8.6 points; Claude Code transcripts expire after 30 days).
+
+Revised by a subagent on 2026-12-24 to settle round-2 judge finding F37 (V8): the reason clause became the requirement it implied. Reason: a session transcript can be gone by the time a later run grades or matches the decision. Updated through the command: text.
+
+## R20
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1.9)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R21
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1)
+
+Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+## R22
+
+Record before 2026-12-24: (assumed, from a482967, serves UC1)
+
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E65. No behavior changes.
+
+Round-7 cold judge (claude-sonnet-5-6), finding F103 (C7): R82 covers a run whose write of the decision record fails.
+
+## R23
+
+Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
+
+## R42
+
+Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC6)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave each as a waiting proposal): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F44 (C5): the deferred routing list omitted R56, R58, R63; it now names every routing and hand-over step. Updated through the command: text.
+
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F60 (C7): R83's hand-overs are deferred like the others. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R43
+
+Record before 2026-12-24: (assumed, from a482967, serves UC6.1)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q26 (O1: a skipped unattended run records only that it skipped, so a due check can still raise): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Narrowed to proposals not yet put to the owner by the answer to Q22 (O2). Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## UC1
+
+Record before 2026-12-24: Trigger (assumed, from a482967)
+
+Record before 2026-12-24: Entry node (assumed, from a482967)
+
+Record before 2026-12-24: Entry points (assumed, from a482967)
+
+Record before 2026-12-24: Inputs (assumed, from 258835e)
+
+Record before 2026-12-24: Success (assumed, from a482967, from f853138)
+
+Record before 2026-12-24: Extensions (assumed, from a482967)
+
+## UC6
+
+Record before 2026-12-24: Trigger (assumed, from a482967)
+
+Record before 2026-12-24: Entry node (assumed, from a482967)
+
+Record before 2026-12-24: Entry points (assumed, from a482967)
+
+Record before 2026-12-24: Inputs (assumed, from a482967)
+
+Record before 2026-12-24: Success (assumed, from a482967)
+
+Record before 2026-12-24: Extensions (assumed, from a482967)
+
+Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave each as a waiting proposal): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+## R68
+
+Added by a subagent on 2026-12-24 to settle round-1 readiness finding F8 (verdicts.md); assumed, with no owner words behind it.
+
+## R80
+
+Added by a subagent on 2026-12-24 from the Council's answer to Q21 (O2: propose again only on evidence newer than the decline, such as a new check, a code change, or a new contradicting occasion): the Council said "ok with others", accepting the recommended option. The wording is the agent's.
+
+Renumbered from R74: the due spec already holds R74, and IDs are shared across the retro family and never reused (the Council, Q10). Renumbered through the command from R74 to R80.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.serves UC2.2 became prune#UC1.2.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## UC1.14
+
+Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
+
+Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Council 2026-12-24 answered Q39 with O1: a proposal whose approved change could not be written is kept as a waiting proposal, like one an eval gate stopped. Updated through the command: text.
+
+Council 2026-12-24, round-2 card F41 O2: a repeated failure the retro skill caused becomes a lesson for retro's source. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-3 card F63 O1: the candidate is drawn by the next run. Updated through the command: text. Updated through the command: text.
+
+Round-5 cold judge (claude-sonnet-5-6), finding F91 (C7): follows R84's wording. Updated through the command: text. Updated through the command: text.
+
+## UC1.15
+
+Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
+
+Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text.
+
+Round-3 cold judge (claude-sonnet-5-6), finding F66 (C7): aligned with R78, R82, E54 and UC1.16, which scope it to a record that exists. Updated through the command: text. Updated through the command: text.
+
+## R76
+
+Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
+
+Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Council 2026-12-24 answered Q39 with O1: a proposal whose approved change could not be written is kept as a waiting proposal, like one an eval gate stopped. Updated through the command: text.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F104: part of it rests only on non-objection and an option pick confirmed by a bare yes, so it is accepted.
+
+## R77
+
+Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
+
+Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): removed the reason "so that a one-off failure is told apart from a recurring one" (it is the Council's Q27 purpose, kept here). Updated through the command: text.
+
+Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the same step failing for the same reason is the same failure, whichever file. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F85 (C4, V7): "the same step" named an internal step; the sameness is now stated by observable operation and cause. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R78
+
+Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
+
+Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F38 (C5): read strictly, a first run with no record yet would stop, contradicting R2; scoped to a record that exists, and a missing one is read as empty. Updated through the command: text.
+
+## R79
+
+Added by a subagent on 2026-12-24 from the Council's answer to Q34 (O1: the decision record keeps the friction, date, and source of a candidate dropped for recurrence, and later runs add to it): the Council said "ok with others", accepting the recommended option. The wording is the agent's.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R81
+
+Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, round-2 card F40 O1 (the owner answered "ok" to the recommended option on all eleven cards): a failure caused by what the skill gave a tool is the skill's, and the harness is blamed only for limits it imposes. Finding F40 (C5): an error the harness's tool returned made most failures the harness's. Also Council 2026-12-24, round-2 card F39 O1: a corrupt owner record is attributed the same way (R83). Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a corrupt learnings inbox is attributed the same way (R4). Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. The owner-record write failure is attributed the same way. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R82
+
+Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's.
+
+Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F38 (C5): aligned with R78's scope to a record that exists. Updated through the command: text.
+
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E66. No behavior changes.
+
+## UC1.16
+
+Council 2026-12-24, round-2 card F39 O1 (the owner answered "ok" to the recommended option on all eleven cards): with a corrupt owner record the run carries on at repository scopes and reports it. Finding F39 (C6).
+
+Council 2026-12-24, round-3 card F62 O1: other hand-overs are kept. Updated through the command: text. Updated through the command: text.
+
+## R83
+
+Council 2026-12-24, round-2 card F39 O1 (the owner answered "ok" to the recommended option on all eleven cards): "carry on, propose only repo-level changes, hand knowledge lessons to you, and report it", not stop. Finding F39 (C6): R58 and R65 gave no behavior for an owner record that cannot be read.
+
+Council 2026-12-24, round-3 card F62 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): only would-be user-scope lessons are pulled down to the repository; the other hand-overs work as usual. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R84
+
+Council 2026-12-24, round-2 card F41 O2 (the owner answered "ok" to the recommended option on all eleven cards) (the card recommended O2): a failure the retro skill keeps causing goes to retro's own source as a lesson, not only recorded and reported. Finding F41 (C5): R81 implied a skill-caused failure could become a proposal, and no criterion said how.
+
+Council 2026-12-24, round-3 card F63 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the next retrospective raises it, citing the dates of the recorded failures and their count as recurrence. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F82 (C7): a run that skips (R43) draws no candidate, so the failure waits for the next run that does. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F87 (C7): the recurrence rule has one home, K16. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to settled statements. Finding F98 (C7): failures are cited alongside sessions and entries, as K16 and R46 count and cite them. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E34. No behavior changes.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## R85
+
+Council 2026-12-24, round-2 card F43 O1 (the owner answered "ok" to the recommended option on all eleven cards): propose a check only if it passes on the repository now; otherwise drop to the next form and report the existing breaks. Finding F43 (C6): R67 gave no behavior for a check that fails on the repository as it stands.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+## UC1.17
+
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Finding F97 (C6).
+
+## R88
+
+Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Finding F97 (C6): R58 and R65 gave no behavior for a failed write of the owner record.
+
+IDs are shared across the retro family and never reused (self-improve#8 Q10); R86 and R87 are the prune spec's, so it takes the family's next. Renumbered through the command from R86 to R88.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-25, P29 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): finding F102 (C6): cites the new graph branch E68 for a friction that cannot be saved on the ordinary proposal route.
+
+## R90
+
+Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Split from R4 (finding F111): the Council's ok to round-3 card F79 O1, P24 (F84) and P26 (F99) covers these cases only.

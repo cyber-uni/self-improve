@@ -6,9 +6,10 @@
 It ships skills only. Its retrospective reads what happened in a repository's agent sessions and
 turns it into changes to the agent setup that the owner approves one at a time.
 
-The plugin ships no skills yet. The `retro` skill is specified in `packages/self-improve/.agents/spec/retro/`, and that
-spec still has open questions for the owner to answer. Do not build the skill until they are
-answered, and do not answer them yourself.
+The plugin ships no skills yet. The `retro` skill is specified in `packages/self-improve/.agents/spec/retro/`. That
+spec and its `retrospective`, `due`, `prune`, and `inbox` children are ready to build from. The
+`skill-usage` child is not: it holds open questions for the owner to answer in its own design session.
+Do not build it until they are answered, and do not answer them yourself.
 
 | Where | What |
 | --- | --- |
