@@ -64,17 +64,17 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: 258835e -->
 - **K11** (decided) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. The criteria that write it say what it holds.
   <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
-- **K12** (decided) waiting proposal: a proposal kept in the decision record until the owner answers it: one an unattended run left, one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
+- **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it: one an unattended run left, one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
 - **K13** (decided) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune spec what usage tracking turns on.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
-- **K14** (decided) due: the retro setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last retrospective or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
+- **K14** (accepted) due: the retro setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last retrospective or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
-- **K18** (decided) raised: a due check told the user a retrospective is due, offered to start one, or named the waiting proposals.
+- **K18** (accepted) raised: a due check told the user a retrospective is due, offered to start one, or named the waiting proposals.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K15** (assumed) unattended run: a run with no user to answer, such as a headless or scheduled invocation.
   <!-- ail sdd.from: a482967 -->
-- **K16** (decided) recurrence: the number of separate sessions, inbox entries, and recorded failures of the retro skill (R84) that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first.
+- **K16** (accepted) recurrence: the number of separate sessions, inbox entries, and recorded failures of the retro skill (R84) that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
 - **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.
@@ -89,19 +89,19 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   needs it, whatever keeps it. The skill depends only on adding a note to it at the location the owner named, never
   on how it is kept.
   <!-- ail sdd.from: f853138 -->
-- **K22** (decided) customization: a skill's reference, in the reference system of [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit), written at a tier: `repo`, which reaches everyone working in the repository; `local`, which reaches only the owner, in this repository; or `user`, which reaches only the owner, in every repository. It changes how the skill works without editing the skill.
+- **K22** (accepted) customization: a skill's reference, in the reference system of [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit), written at a tier: `repo`, which reaches everyone working in the repository; `local`, which reaches only the owner, in this repository; or `user`, which reaches only the owner, in every repository. It changes how the skill works without editing the skill.
   <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24 -->
 - **K23** (approved) knowledge lesson: a lesson that is a fact rather than a correction of behavior, such as which tool fits a
   job, how a system behaves, or a technique that worked.
   <!-- ail sdd.from: f853138 -->
-- **K24** (decided) scope: who a lesson reaches: repository personal (the owner, in this repository), repository team (everyone working in it), user (the owner, in every repository), the knowledge store, a team across repositories, or a company. The skill writes at repository team and the knowledge store, and at repository personal and user only into a skill's customization; it never writes at the two widest.
+- **K24** (accepted) scope: who a lesson reaches: repository personal (the owner, in this repository), repository team (everyone working in it), user (the owner, in every repository), the knowledge store, a team across repositories, or a company. The skill writes at repository team and the knowledge store, and at repository personal and user only into a skill's customization; it never writes at the two widest.
   <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-24 -->
 - **K25** (approved) hand-over: a lesson the skill does not write. It gives the owner the change and names where it would go and
   who curates that place.
   <!-- ail sdd.from: f853138 -->
 - **K26** (approved) owner record: the skill's local, untracked record for one user, outside every repository and shared by all of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope, its friction and the repository it came from.
   <!-- ail sdd.from: 4da2a95 -->
-- **K27** (decided) environment opt-out: the environment variable `RETRO_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
+- **K27** (accepted) environment opt-out: the environment variable `RETRO_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
   <!-- ail sdd.from: conclusion; sdd.decided-by: Council 2026-12-24 -->
 
 ## Non-goals

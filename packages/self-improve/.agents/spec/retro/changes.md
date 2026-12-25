@@ -82,6 +82,8 @@ Council 2026-12-24 answered Q39 with O1: a proposal whose approved change could 
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## K13
 
 Record before 2026-12-24: (assumed, from 258835e)
@@ -104,6 +106,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, round-2 card F36 O1: the opt-out now names its key term, K27. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## K18
 
 Record before 2026-12-24: (assumed, from b1d3461)
@@ -111,6 +115,8 @@ Record before 2026-12-24: (assumed, from b1d3461)
 Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1: the opt-out and no-user rules win, and naming waiting proposals counts as a raise paced by the frequency): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 ## K15
 
@@ -133,6 +139,8 @@ Council 2026-12-24, round-3 card F58 O1 (the owner answered "ok" to P23 and the 
 Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Findings F80 (C7): R84 counts recorded failures, which K16 now names; F81 (C5): the rule holds whatever the counting order. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-24, round-5 card F87 O1 ("yes" to the recommended option): a recorded failure of the retro skill counts toward recurrence alongside sessions and inbox entries, and a failure and the session it happened in count as one. Finding F87 (C5, C7): recurrence of any retro-skill candidate counted only failures, which broke R10, R79 and R46. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 ## K17
 
@@ -168,6 +176,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q32 (O1: write 
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## K23
 
 Record before 2026-12-24: (assumed, from f853138)
@@ -187,6 +197,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q32 (O1: write 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-24, round-2 card F35 O1 (the owner answered "ok" to the recommended option on all eleven cards): a lesson about the owner's work in every repository that no skill owns is handed over (R61), so the skill writes at user scope only into a skill's customization. Finding F35 (C7): K24 said user scope is written while R61 hands it over. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 ## K25
 
@@ -327,3 +339,5 @@ Record before 2026-12-24: (assumed, from a482967)
 ## K27
 
 Council 2026-12-24, round-2 card F36 O1 (the owner answered "ok" to the recommended option on all eleven cards): name the opt-out `RETRO_OFF`, set for any non-empty value other than `0` or `false`. Finding F36 (C3): K14 named an opt-out in the environment that nothing defined. The only source is the agent-self-improvement research, which says "environment variable; skipped in CI and headless runs".
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.

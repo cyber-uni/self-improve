@@ -81,3 +81,5 @@ Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cit
 Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a note left while the inbox is corrupt is refused with the reason, and the file is left alone. Updated through the command: text. Updated through the command: state assumed to directed; text.
 
 Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F90 (C7): a retrospective leaves an inbox in an unrecognized format untouched (retrospective R4), so a lesson is not appended to it either. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.

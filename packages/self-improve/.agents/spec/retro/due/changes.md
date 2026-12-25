@@ -76,6 +76,8 @@ Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the
 
 Council 2026-12-24, round-2 card F52 O1 (the owner answered "ok" to the recommended option on all eleven cards): the clock starts whenever the mode is not off, in a headless run or with the opt-out set too. Finding F52 (C7): R30 and graph E20, E21, E40 disagreed on whether a run with no user or with the opt-out starts the clock. Updated through the command: text. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## R31
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3.3)
@@ -89,6 +91,8 @@ Council 2026-12-24, round-2 card F55 O1 (the owner answered "ok" to the recommen
 Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F68 (C7): cites R16 instead of restating its ordering. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E59. No behavior changes.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 ## R32
 
@@ -110,6 +114,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1: the op
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## R35
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3.6)
@@ -124,6 +130,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E35. No behavior changes.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## R36
 
 Record before 2026-12-24: (assumed, from b1d3461, serves UC3)
@@ -131,6 +139,8 @@ Record before 2026-12-24: (assumed, from b1d3461, serves UC3)
 Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1: the opt-out and no-user rules win, and naming waiting proposals counts as a raise paced by the frequency): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 ## R37
 

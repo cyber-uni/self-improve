@@ -128,6 +128,8 @@ Council 2026-12-24, round-3 card F69 O1 (the owner answered "ok" to P23 and the 
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E62. No behavior changes.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## R52
 
 Record before 2026-12-24: (assumed, from c3c3899, serves UC2, UC2.4)
@@ -170,6 +172,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cit
 
 Council 2026-12-24, round-3 card F71 O1 and F72 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): unused only after 90 days of tracking from its first run, not from old transcripts; a declined deletion comes back only after another 90 days and 20 sessions with no use, counted after the decline. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
 ## R70
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F17 (verdicts.md); assumed, with no owner words behind it.
@@ -191,6 +195,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R70 to
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R7 to R70.
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 ## R73
 
@@ -241,6 +247,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-24, round-3 card F70 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a reported use that names no session is not counted. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
 ## R86
 
