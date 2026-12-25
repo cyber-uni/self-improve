@@ -158,6 +158,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, round-4 card F83 O1 (the owner answered "approve" to P24 and the recommended option): failures recorded after a decline or a hand-over are newer evidence, so a declined lesson about the retro skill comes back once they are recorded. Finding F83 (C6). Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F89 (C5): "a failure of it" could mean any failure of the retro skill. Updated through the command: text. Updated through the command: text.
+
 ## R10
 
 Record before 2026-12-24: (assumed, from a482967, serves UC1.5)
@@ -285,6 +287,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q23 (O1: either
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-24, round-4 card F83 O1 (the owner answered "approve" to P24 and the recommended option): failures recorded after a decline or a hand-over are newer evidence, so a declined lesson about the retro skill comes back once they are recorded. Finding F83 (C6): the same holds for a hand-over. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F89 (C5): as R9. Updated through the command: text. Updated through the command: text.
 
 ## R64
 
@@ -478,6 +482,8 @@ Council 2026-12-24, round-2 card F41 O2: a repeated failure the retro skill caus
 
 Council 2026-12-24, round-3 card F63 O1: the candidate is drawn by the next run. Updated through the command: text. Updated through the command: text.
 
+Round-5 cold judge (claude-sonnet-5-6), finding F91 (C7): follows R84's wording. Updated through the command: text. Updated through the command: text.
+
 ## UC1.15
 
 Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
@@ -561,6 +567,8 @@ Council 2026-12-24, round-2 card F41 O2 (the owner answered "ok" to the recommen
 Council 2026-12-24, round-3 card F63 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the next retrospective raises it, citing the dates of the recorded failures and their count as recurrence. Updated through the command: text. Updated through the command: text.
 
 Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F82 (C7): a run that skips (R43) draws no candidate, so the failure waits for the next run that does. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, P25 ("yes"): apply the round-5 judge's wording fixes to settled statements. Finding F87 (C7): the recurrence rule has one home, K16. Updated through the command: text. Updated through the command: text.
 
 ## R85
 

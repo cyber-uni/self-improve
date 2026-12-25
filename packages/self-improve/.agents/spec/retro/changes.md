@@ -132,6 +132,8 @@ Council 2026-12-24, round-3 card F58 O1 (the owner answered "ok" to P23 and the 
 
 Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Findings F80 (C7): R84 counts recorded failures, which K16 now names; F81 (C5): the rule holds whatever the counting order. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, round-5 card F87 O1 ("yes" to the recommended option): a recorded failure of the retro skill counts toward recurrence alongside sessions and inbox entries, and a failure and the session it happened in count as one. Finding F87 (C5, C7): recurrence of any retro-skill candidate counted only failures, which broke R10, R79 and R46. Updated through the command: text. Updated through the command: text.
+
 ## K17
 
 Record before 2026-12-24: (assumed, from 258835e)

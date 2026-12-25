@@ -248,6 +248,8 @@ IDs are shared across the retro family and never reused (self-improve#8 Q10); th
 
 Round-4 cold judge (claude-sonnet-5-6), finding F86 (C7): the graph now has the branch E63 for a proposal already waiting, and the criterion cites it. Updated through the command: text. Updated through the command: text.
 
+Round-5 cold judge (claude-sonnet-5-6), finding F93 (C5): "put once" could not hold in an unattended run and read as overriding R16. Updated through the command: text. Updated through the command: text.
+
 ## R87
 
 Round-3 cold judge (claude-sonnet-5-6), finding F76 (C6): only a due check (due R35) handled an invalid or unreadable usage-tracking layer; a run now follows the same fallback. Assumed by the agent, by analogy with R35.

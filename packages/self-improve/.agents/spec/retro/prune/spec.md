@@ -64,7 +64,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R75** (directed) With usage tracking on, a run counts each harness's skill loads from its session record, whether or not the harness also reports its skill usage. A use such a report shows is added where the report names a session of this repository whose record does not already show that use; a use it ties to no session, gives no date, or counts across repositories, is not counted. A report is never evidence that a skill was not used: what it leaves out, or lists as unused, removes no use and covers no span (R73). (UC1, E61)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
-- **R86** (assumed) A prune pass does not propose again a deletion, or the usage instruction, that is already a waiting proposal; that one is put once, as a waiting proposal. (UC1, E63)
+- **R86** (assumed) A prune pass does not propose again a deletion, or the usage instruction, that is already a waiting proposal; it stays the one waiting proposal, handled as R16 says. (UC1, E63)
   <!-- ail sdd.serves: UC1 -->
 - **R87** (assumed) A run that finds the retro setting's usage tracking invalid, or a layer of it it cannot read, takes it from the next layer and then the default, as a due check does, and its report says so. (UC1)
   <!-- ail sdd.serves: UC1 -->

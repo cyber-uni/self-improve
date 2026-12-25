@@ -17,7 +17,7 @@ flowchart TD
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
   found -->|E3 no, and no repeated failure of the retro skill pending (R84)| report
-  found -->|E34 yes| merge[Combine candidates that show the same friction]
+  found -->|E34 yes, or a repeated failure of the retro skill is pending (R84)| merge[Combine candidates that show the same friction]
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
   cand -->|E8 matches a rejection or an earlier hand-over, no newer evidence| dropped
@@ -35,7 +35,7 @@ flowchart TD
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded, kept waiting]]
-  ask -->|E55 approved, but the write fails, the eval cannot run, or the eval shows a criterion worse| failed[[Nothing written, no decision recorded, kept waiting; a failed write or an eval that cannot run is recorded as a failure, and one the retro skill caused that was recorded before becomes a candidate of the next run about the retro skill]]
+  ask -->|E55 approved, but the write fails, the eval cannot run, or the eval shows a criterion worse| failed[[Nothing written, no decision recorded, kept waiting; a failed write or an eval that cannot run is recorded as a failure, and one the retro skill caused that was recorded before becomes a candidate of the next run that draws candidates, about the retro skill]]
   accepted --> report
   rejected --> report
   undecided --> report
