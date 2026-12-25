@@ -764,6 +764,17 @@
 						}
 					]
 				},
+				"R92": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1.2",
+							"resolved": [
+								".agents/spec/retro/prune/spec.md#UC1.2"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},

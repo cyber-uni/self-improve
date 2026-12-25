@@ -14,7 +14,8 @@ flowchart TD
   track -->|E62 usage tracking off: nothing counted| scan{Read the instruction lines, standards, skills, and counted uses}
   scan -->|E69 a check enforces it, or the code contradicts it, in a skill installed from elsewhere, not already waiting and not handed over before without newer evidence| handedover[[Deletion handed over, naming the skill and where its source lives]]
   scan -->|E70 in a skill installed from elsewhere, handed over before, and no newer evidence| notagain[[Not handed over again]]
-  scan -->|E16 a check enforces it, or the code contradicts it, in an instruction file, a reviewer standard, or a skill whose source is in this repository, and it is not already waiting| del[Proposed for deletion, then answered as in E12 to E14 and E55]
+  scan -->|E16 a check enforces it, or the code contradicts it, in an instruction file, a reviewer standard, or a skill whose source is in this repository, not already waiting, and not declined before without newer evidence| del[Proposed for deletion, then answered as in E12 to E14 and E55]
+  scan -->|E71 declined before, and no newer evidence| notproposed[[Not proposed again]]
   scan -->|E41 usage tracking on, a skill or section unused as R53 says, and not already waiting| del
   scan -->|E42 usage tracking on, the usage instruction missing, never declined, and not already waiting| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]
   scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| nouse[[Nothing of that kind proposed for having no use]]

@@ -293,3 +293,7 @@ Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and 
 Council 2026-12-25, round-8 card F113 O1 ("ok" to the recommended option): a handed-over deletion comes back only on newer evidence, as R63 and R80 treat other hand-overs and declined deletions.
 
 Round-9 cold judge (claude-sonnet-5-6), finding F117 (C6): cites the graph branch E70 for a deletion handed over before with no newer evidence.
+
+## R92
+
+Round-10 cold judge (claude-sonnet-5-6), finding F118 (C7): UC1.2 had no criterion in this spec and the graph no edge for a declined deletion; this points to R80 and R53, which settle it, without restating them. Assumed: the wording is the agent's.
