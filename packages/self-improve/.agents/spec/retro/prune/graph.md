@@ -16,7 +16,7 @@ flowchart TD
   scan -->|E70 in a skill installed from elsewhere, handed over before, and no newer evidence| notagain[[Not handed over again]]
   scan -->|E16 a check enforces it, or the code contradicts it, in an instruction file, a reviewer standard, or a skill whose source is in this repository, not already waiting, and not declined before without newer evidence| del[Proposed for deletion, then answered as in E12 to E14 and E55]
   scan -->|E71 a deletion a check or the code showed, declined before, and no newer evidence| notproposed[[Not proposed again]]
-  scan -->|E72 a deletion for having no use, declined before, whose 90 days and 20 sessions with no use have not passed again since the decline| notproposed
+  scan -->|E72 a deletion for having no use, declined before, every harness covering the 90 days (R70), whose 90 days and 20 sessions with no use have not passed again since the decline| notproposed
   scan -->|E73 the usage instruction, declined before| notproposed
   scan -->|E41 usage tracking on, a skill or section unused as R53 says, every harness covering the 90 days (R70), and not already waiting| del
   scan -->|E42 usage tracking on, the usage instruction missing, never declined, and not already waiting| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]
