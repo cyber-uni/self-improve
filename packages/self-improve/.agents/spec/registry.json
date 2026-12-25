@@ -748,6 +748,22 @@
 						}
 					]
 				},
+				"R91": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/retro/prune/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -811,7 +827,8 @@
 				"R7",
 				"R8",
 				"R9",
-				"R76"
+				"R76",
+				"R88"
 			]
 		},
 		".agents/spec/retro/prune/verdicts.md": {

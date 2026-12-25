@@ -68,6 +68,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.serves: UC1 -->
 - **R87** (assumed) A run that finds the retro setting's usage tracking invalid, or a layer of it it cannot read, takes it from the next layer and then the default, as a due check does, and its report says so. (UC1, E67)
   <!-- ail sdd.serves: UC1 -->
+- **R91** (accepted) A deletion handed over for a skill installed from elsewhere (R24, R25) is not handed over again unless evidence dated after the hand-over, such as a new check or a code change, shows it. (UC1, E69)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ## Open questions
 

@@ -283,3 +283,7 @@ Round-5 cold judge (claude-sonnet-5-6), finding F93 (C5): "put once" could not h
 Round-3 cold judge (claude-sonnet-5-6), finding F76 (C6): only a due check (due R35) handled an invalid or unreadable usage-tracking layer; a run now follows the same fallback. Assumed by the agent, by analogy with R35.
 
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E67. No behavior changes.
+
+## R91
+
+Council 2026-12-25, round-8 card F113 O1 ("ok" to the recommended option): a handed-over deletion comes back only on newer evidence, as R63 and R80 treat other hand-overs and declined deletions.
