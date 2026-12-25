@@ -4,7 +4,7 @@ The decisions the [prune spec](./spec.md) makes, as an observer sees them. Doubl
 
 ## The prune pass
 
-Part of every run (UC2), before the report. An unattended run leaves its deletions and the usage instruction as waiting
+Part of every retrospective, before its report (UC1). An unattended run leaves its deletions and the usage instruction as waiting
 proposals.
 
 ```mermaid

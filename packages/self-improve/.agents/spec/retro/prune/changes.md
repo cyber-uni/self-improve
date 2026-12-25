@@ -26,6 +26,8 @@ Revised by a subagent on 2026-12-24 from the Council's words "keep it optional":
 
 Moved through the command from .agents/spec/retro/retrospective/README.md#UC2 to .agents/spec/retro/prune/spec.md#UC1.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the prune pass moved to the prune spec, so the text names that spec in place of the use case ID it had here. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## UC1.1
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -66,6 +68,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R24 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R1 to R24.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R25
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2)
@@ -78,6 +82,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R25 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R2 to R25.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R26
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2.1)
@@ -89,6 +95,8 @@ UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.s
 Moved through the command from .agents/spec/retro/retrospective/README.md#R26 to .agents/spec/retro/prune/spec.md#R3; sdd.serves prune#UC1.1 became UC1.1.
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R3 to R26.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
 ## R51
 
@@ -112,6 +120,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R51 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R4 to R51.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R52
 
 Record before 2026-12-24: (assumed, from c3c3899, serves UC2, UC2.4)
@@ -127,6 +137,8 @@ UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.f
 Moved through the command from .agents/spec/retro/retrospective/README.md#R52 to .agents/spec/retro/prune/spec.md#R5; sdd.from prune#UC1.4 became UC1.4; sdd.serves prune#UC1 became UC1.
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R5 to R52.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
 ## R53
 
@@ -148,6 +160,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R53 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R6 to R53.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R70
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F17 (verdicts.md); assumed, with no owner words behind it.
@@ -167,6 +181,8 @@ UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.s
 Moved through the command from .agents/spec/retro/retrospective/README.md#R70 to .agents/spec/retro/prune/spec.md#R7; sdd.serves prune#UC1.5 became UC1.5.
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R7 to R70.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
 ## R73
 
@@ -192,6 +208,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R73 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R8 to R73.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R75
 
 Added by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that" and "agree with your recommendation", the recommendation being P16: where a harness already reports skill usage itself, a run reads that report instead of counting loads. The wording is the agent's.
@@ -209,3 +227,5 @@ UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.s
 Moved through the command from .agents/spec/retro/retrospective/README.md#R75 to .agents/spec/retro/prune/spec.md#R9; sdd.serves prune#UC1 became UC1.
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R9 to R75.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.

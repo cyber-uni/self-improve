@@ -48,6 +48,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R40 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R1 to R40.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R41
 
 Record before 2026-12-24: (assumed, from a482967, serves UC5)
@@ -58,6 +60,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R41 to
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R2 to R41.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R69
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it.
@@ -67,3 +71,5 @@ UC5 was moved through the command to .agents/spec/retro/inbox/spec.md#UC1: sdd.s
 Moved through the command from .agents/spec/retro/retrospective/README.md#R69 to .agents/spec/retro/inbox/spec.md#R3; sdd.serves inbox#UC1.1 became UC1.1; sdd.serves inbox#UC1.2 became UC1.2; sdd.serves inbox#UC1.3 became UC1.3.
 
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R3 to R69.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.

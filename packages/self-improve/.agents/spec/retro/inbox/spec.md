@@ -39,11 +39,11 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-- **R40** (assumed) A lesson left for the next retrospective is added to the learnings inbox with its evidence and the session it was left in, or that session's date and harness where it cannot be identified, and nothing in the agent setup is written; it counts toward recurrence as K16 says. (UC5, E33)
+- **R40** (assumed) A lesson left for the next retrospective is added to the learnings inbox with its evidence and the session it was left in, or that session's date and harness where it cannot be identified, and nothing in the agent setup is written; it counts toward recurrence as K16 says. (UC1, E33)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R41** (assumed) The learnings inbox is never loaded into a session as instructions. (UC5, E33)
+- **R41** (assumed) The learnings inbox is never loaded into a session as instructions. (UC1, E33)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R69** (assumed) A lesson left outside a git repository, with no evidence, or while the learnings inbox cannot be written, is not added to the inbox, writes nothing in the agent setup, and the reply says why. (UC5.1, UC5.2, UC5.3, E49)
+- **R69** (assumed) A lesson left outside a git repository, with no evidence, or while the learnings inbox cannot be written, is not added to the inbox, writes nothing in the agent setup, and the reply says why. (UC1.1, UC1.2, UC1.3, E49)
   <!-- ail sdd.serves: UC1.1, UC1.2, UC1.3 -->
 
 ## Open questions

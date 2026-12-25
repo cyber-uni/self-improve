@@ -112,6 +112,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC1.2)
 
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the prune pass moved to the prune spec, so the text names that spec in place of the use case ID it had here. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R6
 
 Record before 2026-12-24: (assumed, from 258835e, from c3c3899, serves UC1)
@@ -354,6 +356,8 @@ Record before 2026-12-24: (assumed, from c3c3899, serves UC1.8, UC2.2)
 
 UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.from UC2.2 became prune#UC1.2.
 
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
 ## R54
 
 Record before 2026-12-24: (assumed, from f3713fc, serves UC1)
@@ -445,6 +449,8 @@ Renumbered from R74: the due spec already holds R74, and IDs are shared across t
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 UC2 was moved through the command to .agents/spec/retro/prune/spec.md#UC1: sdd.serves UC2.2 became prune#UC1.2.
+
+Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
 ## UC1.14
 

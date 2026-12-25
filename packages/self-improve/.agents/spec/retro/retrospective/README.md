@@ -117,7 +117,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R4** (assumed) A run whose harness's session record cannot be read, or is in a format it does not recognize, names that
   harness as not read in its report and still reads every other source. (UC1.1, E2)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
-- **R5** (assumed) A run that finds nothing in any source since the last retrospective draws no candidate, records the run, and reports that it found nothing to learn from; it still handles waiting proposals (R16, R43) and runs its prune pass (UC2) as their criteria say. (UC1.2, E3)
+- **R5** (assumed) A run that finds nothing in any source since the last retrospective draws no candidate, records the run, and reports that it found nothing to learn from; it still handles waiting proposals (R16, R43) and runs its prune pass, as their criteria and the prune spec say. (UC1.2, E3)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.2 -->
 - **R78** (directed) A run that finds a decision record that exists and cannot be read finds it corrupt: it stops before proposing anything, keeps the file untouched, records nothing, and its report says what could not be read and the source of the corruption (R81). A decision record that does not exist yet is read as empty. (UC1.15, E54)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.15 -->
@@ -203,7 +203,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R83** (directed) A run that finds an owner record (K26) that exists and cannot be read goes on: it proposes every lesson at a repository scope, even one the owner says applies in every repository (R58), hands over each knowledge lesson of the owner's, naming the knowledge store as where it would go, keeps the file untouched and adds nothing to it, and its report says what could not be read and its source (R81). An owner record that does not exist yet is read as empty. (UC1.16, E60)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.16 -->
 
-### Proposing (UC1, UC2)
+### Proposing (UC1)
 
 - **R12** (assumed) Each proposal is put on its own, and the owner's answer to one writes or withholds that one only. (UC1, E6)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
@@ -226,19 +226,18 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: f853138; sdd.serves: UC1.13 -->
 - **R17** (directed) No proposal changes a file outside the agent setup, except a note added to the knowledge store (R64), and none changes a file outside the repository except a customization at the `user` or `local` tier (R56) and that note. (UC1, E10)
   <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
-- **R80** (directed) A deletion, revert, or replacement the owner declined is proposed again only on evidence dated after the decline, such as a new check, a code change, or a new contradicting occasion. (UC1.8, UC2.2, E13)
+- **R80** (directed) A deletion, revert, or replacement the owner declined is proposed again only on evidence dated after the decline, such as a new check, a code change, or a new contradicting occasion. (UC1.8, E13)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.8, prune#UC1.2 -->
 - **R85** (directed) A proposal in the deterministic-check form is not made when the check, run on the repository as it stands, fails: the lesson goes to the next durable form that would stop its friction, and the report names each place in the repository that already breaks the check. (UC1.13, E45)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.13 -->
 
-### Writing and recording (UC1, UC2)
+### Writing and recording (UC1)
 
 - **R18** (approved) An approved proposal is written as proposed and recorded in the decision record as accepted, with its
   signal, the lines its change replaced and wrote, the friction it addresses, and the models and harnesses of the
   sessions its evidence came from. (UC1, E12)
   <!-- ail sdd.from: a482967, c3c3899; sdd.serves: UC1 -->
-- **R19** (assumed) A declined proposal writes nothing and is recorded as rejected, with the friction it addresses and the
-  reason the owner gave or, where they gave none, that they gave none. (UC1.8, UC2.2, E13)
+- **R19** (assumed) A declined proposal writes nothing and is recorded as rejected, with the friction it addresses and the reason the owner gave or, where they gave none, that they gave none. (UC1.8, E13)
   <!-- ail sdd.from: c3c3899, prune#UC1.2; sdd.serves: UC1.8 -->
 - **R54** (assumed) Every decision recorded keeps, for each session or inbox entry it cites, a short paraphrase of the evidence with its date and source, enough to grade the decision (R6) and to match it as a rejection (R9) without the session's transcript. The paraphrase is never loaded into a session as instructions. (UC1, E12, E13)
   <!-- ail sdd.from: f3713fc; sdd.serves: UC1 -->

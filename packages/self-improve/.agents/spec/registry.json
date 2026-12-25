@@ -444,6 +444,10 @@
 			"statements": {},
 			"retired": []
 		},
+		".agents/spec/retro/inbox/graph.md": {
+			"statements": {},
+			"retired": []
+		},
 		".agents/spec/retro/inbox/spec.md": {
 			"statements": {
 				"R40": {
@@ -521,6 +525,10 @@
 				"R2",
 				"R3"
 			]
+		},
+		".agents/spec/retro/prune/graph.md": {
+			"statements": {},
+			"retired": []
 		},
 		".agents/spec/retro/prune/spec.md": {
 			"statements": {
