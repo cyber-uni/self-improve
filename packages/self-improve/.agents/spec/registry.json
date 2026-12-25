@@ -526,6 +526,10 @@
 				"R3"
 			]
 		},
+		".agents/spec/retro/inbox/verdicts.md": {
+			"statements": {},
+			"retired": []
+		},
 		".agents/spec/retro/prune/graph.md": {
 			"statements": {},
 			"retired": []
@@ -705,6 +709,28 @@
 						}
 					]
 				},
+				"R86": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/retro/prune/spec.md#UC1"
+							]
+						}
+					]
+				},
+				"R87": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/retro/prune/spec.md#UC1"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -767,8 +793,13 @@
 				"R6",
 				"R7",
 				"R8",
-				"R9"
+				"R9",
+				"R76"
 			]
+		},
+		".agents/spec/retro/prune/verdicts.md": {
+			"statements": {},
+			"retired": []
 		},
 		".agents/spec/retro/README.md": {
 			"statements": {

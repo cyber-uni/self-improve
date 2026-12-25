@@ -4,7 +4,7 @@ The decisions the [prune spec](./spec.md) makes, as an observer sees them. Doubl
 
 ## The prune pass
 
-Part of every retrospective, before its report (UC1). An unattended run leaves its deletions and the usage instruction as waiting
+Part of every retrospective, before its report (UC1). E12 to E14 and E55 are edges of the [retrospective graph](../retrospective/graph.md). An unattended run leaves its deletions and the usage instruction as waiting
 proposals.
 
 ```mermaid
@@ -14,6 +14,6 @@ flowchart TD
   scan -->|E16 a check enforces it, or the code contradicts it| del[Proposed for deletion, then answered as in E12 to E14 and E55]
   scan -->|E41 usage tracking on, and a skill or section unused as R53 says| del
   scan -->|E42 usage tracking on, and the usage instruction is missing and was never declined| usage[Usage instruction proposed, then answered as in E12 to E14 and E55]
-  scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| none
+  scan -->|E52 uses cannot be traced for a harness, or the 90 days are not fully covered| nouse[[Nothing of that kind proposed for having no use]]
   scan -->|E17 nothing outgrown| none[[No deletion proposed]]
 ```

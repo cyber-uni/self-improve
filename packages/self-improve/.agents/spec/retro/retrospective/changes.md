@@ -6,6 +6,8 @@ The record of the statements of `README.md` and `realization.md` (parent R292).
 
 Record before 2026-12-24: (assumed, from a482967)
 
+Council 2026-12-24, round-3 card F79 O1: covers a corrupt learnings inbox. Updated through the command: text. Updated through the command: text.
+
 ## UC1.2
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -105,6 +107,8 @@ Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the
 ## R4
 
 Record before 2026-12-24: (assumed, from a482967, serves UC1.1)
+
+Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a retrospective goes on without a corrupt inbox and reports it, not stopping as for a corrupt decision record. Updated through the command: text. Updated through the command: state assumed to directed; text.
 
 ## R5
 
@@ -227,6 +231,8 @@ Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1)
 Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
+
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F61 (C7): R83 adds nothing to an unreadable owner record. The wording is now partly the agent's, so the state is directed. Updated through the command: text. Updated through the command: state approved to directed; text.
 
 ## R59
 
@@ -398,6 +404,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F44 (C5): the deferred routing list omitted R56, R58, R63; it now names every routing and hand-over step. Updated through the command: text.
 
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F60 (C7): R83's hand-overs are deferred like the others. Updated through the command: text. Updated through the command: text.
+
 ## R43
 
 Record before 2026-12-24: (assumed, from a482967, serves UC6.1)
@@ -460,11 +468,15 @@ Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of th
 
 Council 2026-12-24, round-2 card F41 O2: a repeated failure the retro skill caused becomes a lesson for retro's source. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, round-3 card F63 O1: the candidate is drawn by the next run. Updated through the command: text. Updated through the command: text.
+
 ## UC1.15
 
 Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
 
 Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text.
+
+Round-3 cold judge (claude-sonnet-5-6), finding F66 (C7): aligned with R78, R82, E54 and UC1.16, which scope it to a record that exists. Updated through the command: text. Updated through the command: text.
 
 ## R76
 
@@ -483,6 +495,8 @@ Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of th
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): removed the reason "so that a one-off failure is told apart from a recurring one" (it is the Council's Q27 purpose, kept here). Updated through the command: text.
+
+Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the same step failing for the same reason is the same failure, whichever file. Updated through the command: text. Updated through the command: text.
 
 ## R78
 
@@ -508,6 +522,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, round-2 card F40 O1 (the owner answered "ok" to the recommended option on all eleven cards): a failure caused by what the skill gave a tool is the skill's, and the harness is blamed only for limits it imposes. Finding F40 (C5): an error the harness's tool returned made most failures the harness's. Also Council 2026-12-24, round-2 card F39 O1: a corrupt owner record is attributed the same way (R83). Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a corrupt learnings inbox is attributed the same way (R4). Updated through the command: text. Updated through the command: text.
+
 ## R82
 
 Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's.
@@ -520,13 +536,19 @@ Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no b
 
 Council 2026-12-24, round-2 card F39 O1 (the owner answered "ok" to the recommended option on all eleven cards): with a corrupt owner record the run carries on at repository scopes and reports it. Finding F39 (C6).
 
+Council 2026-12-24, round-3 card F62 O1: other hand-overs are kept. Updated through the command: text. Updated through the command: text.
+
 ## R83
 
 Council 2026-12-24, round-2 card F39 O1 (the owner answered "ok" to the recommended option on all eleven cards): "carry on, propose only repo-level changes, hand knowledge lessons to you, and report it", not stop. Finding F39 (C6): R58 and R65 gave no behavior for an owner record that cannot be read.
 
+Council 2026-12-24, round-3 card F62 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): only would-be user-scope lessons are pulled down to the repository; the other hand-overs work as usual. Updated through the command: text. Updated through the command: text.
+
 ## R84
 
 Council 2026-12-24, round-2 card F41 O2 (the owner answered "ok" to the recommended option on all eleven cards) (the card recommended O2): a failure the retro skill keeps causing goes to retro's own source as a lesson, not only recorded and reported. Finding F41 (C5): R81 implied a skill-caused failure could become a proposal, and no criterion said how.
+
+Council 2026-12-24, round-3 card F63 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the next retrospective raises it, citing the dates of the recorded failures and their count as recurrence. Updated through the command: text. Updated through the command: text.
 
 ## R85
 

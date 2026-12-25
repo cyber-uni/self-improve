@@ -38,6 +38,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's answer to Q21 (O2: propose again only on evidence newer than the decline, such as a new check, a code change, or a new contradicting occasion): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Council 2026-12-24, round-3 card F72 O1: a declined no-use deletion waits another full span. Updated through the command: text. Updated through the command: text.
+
 ## UC1.3
 
 Record before 2026-12-24: (assumed, from c3c3899)
@@ -122,6 +124,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, round-3 card F69 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): "first seen" is when a tracking run first saw the skill or section, recorded then, not taken from git history. Updated through the command: text. Updated through the command: text.
+
 ## R52
 
 Record before 2026-12-24: (assumed, from c3c3899, serves UC2, UC2.4)
@@ -161,6 +165,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R53 to
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R6 to R53.
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-3 card F71 O1 and F72 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): unused only after 90 days of tracking from its first run, not from old transcripts; a declined deletion comes back only after another 90 days and 20 sessions with no use, counted after the decline. Updated through the command: text. Updated through the command: text.
 
 ## R70
 
@@ -210,6 +216,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F77 (V8): inline rationale removed. Updated through the command: text. Updated through the command: text.
+
 ## R75
 
 Added by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that" and "agree with your recommendation", the recommendation being P16: where a harness already reports skill usage itself, a run reads that report instead of counting loads. The wording is the agent's.
@@ -229,3 +237,15 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R75 to
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R9 to R75.
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-3 card F70 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a reported use that names no session is not counted. Updated through the command: text. Updated through the command: text.
+
+## R86
+
+Round-3 cold judge (claude-sonnet-5-6), finding F74 (C6): an unanswered deletion or usage instruction kept waiting could be put twice, once waiting and once found anew. Assumed by the agent; no Council words.
+
+IDs are shared across the retro family and never reused (self-improve#8 Q10); the file's next ID, R76, is the retrospective spec's, so it takes the family's next. Renumbered through the command from R76 to R86.
+
+## R87
+
+Round-3 cold judge (claude-sonnet-5-6), finding F76 (C6): only a due check (due R35) handled an invalid or unreadable usage-tracking layer; a run now follows the same fallback. Assumed by the agent, by analogy with R35.

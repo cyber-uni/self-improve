@@ -7,5 +7,5 @@ The decisions the [inbox spec](./spec.md) makes, as an observer sees them. Doubl
 ```mermaid
 flowchart TD
   inbox([An agent leaves a lesson]) -->|E33| noted[[In the learnings inbox; nothing in the setup written]]
-  inbox -->|E49 no git repository, no evidence, or an inbox that cannot be written| refused[[Not kept, the reason said]]
+  inbox -->|E49 no git repository, no evidence, or an inbox that cannot be written, or exists and cannot be read| refused[[Not kept, the reason said]]
 ```

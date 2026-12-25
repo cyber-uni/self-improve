@@ -38,10 +38,9 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
   <!-- ail sdd.from: a482967 -->
-- **K4** (approved) learnings inbox: where an agent leaves a lesson it notices during a session, with its evidence, for the next
-  retrospective. It is kept with the decision record, read as input, and never loaded as instructions.
+- **K4** (directed) learnings inbox: where an agent leaves a lesson it notices during a session, with its evidence, for the next retrospective. It is kept with the decision record and read as input.
   <!-- ail sdd.from: a482967, 397ddd7 -->
-- **K5** (assumed) candidate: a lesson drawn from the session record or the learnings inbox, with the evidence it rests on.
+- **K5** (assumed) candidate: a lesson drawn from the session record, the learnings inbox, or the failures the decision record holds (R84), with the evidence it rests on.
   <!-- ail sdd.from: a482967 -->
 - **K6** (assumed) challenge: checking a candidate against the repository as it stands and dropping it when the friction is
   already resolved, the agent setup already covers it, or nothing would change if it were left out.
@@ -63,11 +62,11 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
   <!-- ail sdd.from: 258835e -->
-- **K11** (directed) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. What it holds is set by the criteria that write it (R18, R19, R21, R36, R51, R54, R68, R73, R77, R79), and a hand-over (K25) is recorded in it with where it was sent.
+- **K11** (directed) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. The criteria that write it say what it holds.
   <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
 - **K12** (directed) waiting proposal: a proposal kept in the decision record until the owner answers it: one an unattended run left, one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
-- **K13** (directed) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. Valid values, defaults, precedence, and what usage tracking turns on are set by R38, R39, R44, and R51 to R53.
+- **K13** (directed) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune spec what usage tracking turns on.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
 - **K14** (directed) due: the retro setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last retrospective or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
@@ -75,7 +74,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K15** (assumed) unattended run: a run with no user to answer, such as a headless or scheduled invocation.
   <!-- ail sdd.from: a482967 -->
-- **K16** (directed) recurrence: the number of separate sessions or inbox entries that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one; a learnings-inbox entry and the session it was left in count as one, and where that session cannot be identified, an entry counts as one with any session of the same date and harness showing the same friction.
+- **K16** (directed) recurrence: the number of separate sessions or inbox entries that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one; a learnings-inbox entry and the session it was left in count as one, and where that session cannot be identified, an entry adds nothing when a session of the same date and harness showing the same friction is already counted.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
 - **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.

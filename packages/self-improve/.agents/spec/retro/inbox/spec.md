@@ -34,7 +34,7 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail -->
   - **UC1.2** (assumed) The lesson comes with no evidence: the lesson is not kept, and the agent is told that it needs evidence.
     <!-- ail -->
-  - **UC1.3** (assumed) The learnings inbox cannot be written: the lesson is not kept, and the agent is told why.
+  - **UC1.3** (assumed) The learnings inbox cannot be written, or exists and cannot be read: the lesson is not kept, the inbox is left untouched, and the agent is told why.
     <!-- ail -->
 
 ## Criteria
@@ -43,7 +43,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R41** (assumed) The learnings inbox is never loaded into a session as instructions. (UC1, E33)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R69** (assumed) A lesson left outside a git repository, with no evidence, or while the learnings inbox cannot be written, is not added to the inbox, writes nothing in the agent setup, and the reply says why. (UC1.1, UC1.2, UC1.3, E49)
+- **R69** (directed) A lesson left outside a git repository, with no evidence, or while the learnings inbox cannot be written, or exists and cannot be read, is not added to the inbox, writes nothing in the agent setup, leaves the inbox untouched, and the reply says why. (UC1.1, UC1.2, UC1.3, E49)
   <!-- ail sdd.serves: UC1.1, UC1.2, UC1.3 -->
 
 ## Open questions

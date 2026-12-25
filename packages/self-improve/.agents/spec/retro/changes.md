@@ -20,9 +20,13 @@ Record before 2026-12-24: (assumed, from a482967, from 397ddd7)
 
 Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
 
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F78 (C7): "never loaded as instructions" is stated by inbox R41, its one home. The wording is now the agent's, so the state is directed. Updated through the command: text. Updated through the command: state approved to directed; text.
+
 ## K5
 
 Record before 2026-12-24: (assumed, from a482967)
+
+Council 2026-12-24, round-3 card F63 O1: a repeated failure the retro skill caused is drawn as a candidate from the decision record. Updated through the command: text. Updated through the command: text.
 
 ## K6
 
@@ -66,6 +70,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F33 (C7): K11 restated the criteria's contents and had drifted from R73; it now defines the record and links the criteria that set its contents. Updated through the command: text.
 
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F57 (C7): the list of writing criteria drifted; K11 now defines only what the record is. Updated through the command: text. Updated through the command: text.
+
 ## K12
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -85,6 +91,8 @@ Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F34 (C7): K13 restated R38, R39, R44 and omitted R52; trimmed to the term and links. Updated through the command: text.
+
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F59 (C7): the criteria list left out R70, R73, R75; it now points to the specs. Updated through the command: text. Updated through the command: text.
 
 ## K14
 
@@ -119,6 +127,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q34 (O1: the de
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F46 (C7): the inbox-session rule was stated differently in K16 and R40; it is now stated once, here. Updated through the command: text.
+
+Council 2026-12-24, round-3 card F58 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): an inbox note that cannot be tied to its session adds nothing when a same-day, same-harness session already shows the friction; two such sessions still count as two. Updated through the command: text. Updated through the command: text.
 
 ## K17
 

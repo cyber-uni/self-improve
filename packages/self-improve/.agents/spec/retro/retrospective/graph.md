@@ -12,7 +12,7 @@ flowchart TD
   start -->|E19 no user, and an unattended run's proposals are not yet put to the owner| skipped[[Skipped, the skip recorded]]
   start -->|E54 the decision record exists and cannot be read| corrupt[[Stopped before proposing, the file kept]]
   start -->|E2 otherwise: read what no earlier run read| grade{Earlier accepted changes: signal seen?}
-  start -->|E60 the owner record exists and cannot be read: the run goes on at repository scopes only, knowledge lessons handed over, the file kept and reported| grade
+  start -->|E60 the owner record exists and cannot be read: the run reads as E2 does and goes on at repository scopes only, knowledge lessons handed over, the file kept and reported| grade
   grade -->|E4 seen, or cannot be told yet| graded[Graded in the report]
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
@@ -35,7 +35,7 @@ flowchart TD
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded, kept waiting]]
-  ask -->|E55 approved, but the write fails, the eval cannot run, or the eval shows a criterion worse| failed[[Nothing written, no decision recorded, kept waiting; a failed write or an eval that cannot run is recorded as a failure, and one the retro skill caused that was recorded before becomes a candidate about the retro skill]]
+  ask -->|E55 approved, but the write fails, the eval cannot run, or the eval shows a criterion worse| failed[[Nothing written, no decision recorded, kept waiting; a failed write or an eval that cannot run is recorded as a failure, and one the retro skill caused that was recorded before becomes a candidate of the next run about the retro skill]]
   accepted --> report
   rejected --> report
   undecided --> report

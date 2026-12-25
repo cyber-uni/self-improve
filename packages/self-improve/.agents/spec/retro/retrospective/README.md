@@ -35,8 +35,7 @@ The decision graph is in [graph.md](./graph.md).
   decision and hand-over is in the decision record with its signal, reason, or destination; the last run is recorded; the report says what was read, dropped, proposed, and written.
   <!-- ail sdd.from: a482967, f853138 -->
 - Extensions (assumed):
-  - **UC1.1** (assumed) A harness's session record cannot be read, or its format is not recognized: named as not read; the run goes
-    on with the other sources.
+  - **UC1.1** (assumed) A harness's session record, or the learnings inbox, cannot be read, or its format is not recognized: named as not read; the run goes on with the other sources.
     <!-- ail sdd.from: a482967 -->
   - **UC1.2** (assumed) No source holds anything since the last retrospective: no candidate is drawn; the run completes, with proposals only from waiting proposals or the prune pass.
     <!-- ail sdd.from: a482967 -->
@@ -63,11 +62,11 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: f853138 -->
   - **UC1.13** (assumed) A check cannot be shown failing on the mistake it is meant to catch, or fails on the repository as it stands: not proposed as a check; the next form is tried, and the places that already break it are reported.
     <!-- ail sdd.from: f853138 -->
-  - **UC1.14** (assumed) An approved change cannot be written, or its skill's eval cannot be run: nothing written for that change, no decision recorded, the proposal kept waiting, and the failure recorded and reported with its source; a failure the retro skill caused that was recorded before becomes a candidate about the retro skill.
+  - **UC1.14** (assumed) An approved change cannot be written, or its skill's eval cannot be run: nothing written for that change, no decision recorded, the proposal kept waiting, and the failure recorded and reported with its source; a failure the retro skill caused that was recorded before becomes a candidate of the next run about the retro skill.
     <!-- ail sdd.decided-by: Council 2026-12-24 -->
-  - **UC1.15** (assumed) The decision record cannot be read: the run stops before proposing, keeps the file untouched, records nothing, and reports what could not be read and its source.
+  - **UC1.15** (assumed) The decision record exists and cannot be read: the run stops before proposing, keeps the file untouched, records nothing, and reports what could not be read and its source.
     <!-- ail sdd.decided-by: Council 2026-12-24 -->
-  - **UC1.16** (assumed) The owner record exists and cannot be read: the run goes on, proposes every lesson at a repository scope, hands over each knowledge lesson of the owner's, keeps the file untouched, and reports it with its source.
+  - **UC1.16** (assumed) The owner record exists and cannot be read: the run goes on, proposes at a repository scope what it would have proposed at user scope, hands over each knowledge lesson of the owner's, keeps the other hand-overs, keeps the file untouched, and reports it with its source.
     <!-- ail sdd.decided-by: Council 2026-12-24 -->
   <!-- ail sdd.from: a482967 -->
 
@@ -114,8 +113,7 @@ The decision graph is in [graph.md](./graph.md).
   [`global-instructions`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/global-instructions/README.md)
   names, under R4 where it cannot read one. (UC1, E2)
   <!-- ail sdd.from: 397ddd7; sdd.serves: UC1 -->
-- **R4** (assumed) A run whose harness's session record cannot be read, or is in a format it does not recognize, names that
-  harness as not read in its report and still reads every other source. (UC1.1, E2)
+- **R4** (directed) A run whose harness's session record cannot be read, or is in a format it does not recognize, names that harness as not read in its report and still reads every other source. A learnings inbox that exists and cannot be read is named as not read, with its source (R81), and left untouched, and the run reads every other source; one that does not exist yet is read as empty. (UC1.1, E2)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
 - **R5** (assumed) A run that finds nothing in any source since the last retrospective draws no candidate, records the run, and reports that it found nothing to learn from; it still handles waiting proposals (R16, R43) and runs its prune pass, as their criteria and the prune spec say. (UC1.2, E3)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.2 -->
@@ -171,10 +169,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R57** (directed) A lesson that R56 writes to a customization, for a skill that loads none, is proposed, in the repository that holds the skill's source, as wiring one in; in any other repository it is handed over, naming the skill and where its source lives. (UC1.11, E43)
   <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.11 -->
-- **R58** (approved) Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed
-  at user scope only when the owner record (K26) shows the same friction from another repository, or the owner says
-  it applies in every repository; otherwise at a repository scope. Each lesson proposed at a repository scope is added
-  to the owner record. (UC1, E10)
+- **R58** (directed) Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed at user scope only when the owner record (K26) shows the same friction from another repository, or the owner says it applies in every repository; otherwise at a repository scope. Each lesson proposed at a repository scope is added to the owner record, except as R83 says. (UC1, E10)
   <!-- ail sdd.from: f853138, 4da2a95; sdd.serves: UC1 -->
 - **R59** (approved) A proposal at a scope wider than the repository carries no path, command, or name particular to the
   repository, unless the lesson cannot be stated without it. No change written to the agent setup or the knowledge
@@ -200,7 +195,7 @@ The decision graph is in [graph.md](./graph.md).
   records the answer in the owner record (K26). Until the owner answers, the lesson is handed over. (UC1.12, E44, E47,
   E48)
   <!-- ail sdd.from: 4da2a95; sdd.serves: UC1.12 -->
-- **R83** (directed) A run that finds an owner record (K26) that exists and cannot be read goes on: it proposes every lesson at a repository scope, even one the owner says applies in every repository (R58), hands over each knowledge lesson of the owner's, naming the knowledge store as where it would go, keeps the file untouched and adds nothing to it, and its report says what could not be read and its source (R81). An owner record that does not exist yet is read as empty. (UC1.16, E60)
+- **R83** (directed) A run that finds an owner record (K26) that exists and cannot be read goes on: it proposes at a repository scope each lesson it would otherwise propose at user scope, even one the owner says applies in every repository (R58); hands over each knowledge lesson of the owner's, naming the knowledge store as where it would go; hands over every other lesson R60 to R62 hand over, as they say; keeps the file untouched and adds nothing to it; and its report says what could not be read and its source (R81). An owner record that does not exist yet is read as empty. (UC1.16, E60)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.16 -->
 
 ### Proposing (UC1)
@@ -254,18 +249,18 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967, 4da2a95; sdd.serves: UC1 -->
 - **R76** (directed) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report says what failed and its source (R81). (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-- **R77** (directed) Each write of an approved change that fails, and each skill eval that cannot be run, is recorded in the decision record with what failed, when, and its source (R81), and the report says whether the same failure was recorded before; only failures whose source is the retro skill or unknown count as the same failure recorded before. (UC1.14, E55)
+- **R77** (directed) Each write of an approved change that fails, and each skill eval that cannot be run, is recorded in the decision record with what failed, when, and its source (R81), and the report says whether the same failure was recorded before. Two failures are the same when the same step of the retro skill failed for the same reason, whatever file it acted on; only failures whose source is the retro skill or unknown count as the same failure recorded before. (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-- **R81** (directed) A run attributes each failure (R77), each failed write of the decision record, and each corrupt decision record or owner record to one source: the harness, only where a limit the harness imposes shows it, such as a permission or sandbox denial, a tool the harness lacks, or a session cut off mid-write; the retro skill itself, where the failure follows from what the skill did or gave a tool, such as a wrong path, even when the error came through the harness's tool; or unknown, where nothing shows which. One whose source is the harness is reported as the harness's and never becomes a proposal. (UC1.14, UC1.15, UC1.16, E54, E55, E60)
+- **R81** (directed) A run attributes each failure (R77), each failed write of the decision record, and each corrupt decision record, owner record, or learnings inbox to one source: the harness, only where a limit the harness imposes shows it, such as a permission or sandbox denial, a tool the harness lacks, or a session cut off mid-write; the retro skill itself, where the failure follows from what the skill did or gave a tool, such as a wrong path, even when the error came through the harness's tool; or unknown, where nothing shows which. One whose source is the harness is reported as the harness's and never becomes a proposal. (UC1.1, UC1.14, UC1.15, UC1.16, E2, E54, E55, E60)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14, UC1.15 -->
 - **R82** (directed) A run whose own write of the decision record fails says so in its report, with its source (R81); a later run that finds the file exists and cannot read it treats it as corrupt (R78). (UC1)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
-- **R84** (directed) A failure whose source is the retro skill (R81), which the decision record shows recorded before (R77), becomes a candidate about how the retro skill itself behaves, with the recorded failures as its evidence: it is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E55)
+- **R84** (directed) A failure whose source is the retro skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run about how the retro skill itself behaves: it cites the recorded failures by their dates in place of sessions, and its recurrence is how many were recorded. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 
 ### Unattended (UC6)
 
-- **R42** (directed) An unattended run leaves each candidate that survives challenge, each deletion its prune pass would propose (R24, R25, R53), each revert or replacement (R7), and the usage instruction (R52) as a waiting proposal, writes nothing in the agent setup, and records no decision. Routing by scope and every hand-over (R56 to R58, R60 to R63, R65) happen when the waiting proposal is put to the owner. (UC6, E18)
+- **R42** (directed) An unattended run leaves each candidate that survives challenge, each deletion its prune pass would propose (R24, R25, R53), each revert or replacement (R7), and the usage instruction (R52) as a waiting proposal, writes nothing in the agent setup, and records no decision. Routing by scope and every hand-over (R56 to R58, R60 to R63, R65, R83) happen when the waiting proposal is put to the owner. (UC6, E18)
   <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-24; sdd.serves: UC6 -->
 - **R43** (directed) An unattended run that finds proposals an earlier unattended run left, not yet put to the owner, reads nothing, proposes nothing, and records only that it skipped: it does not count as a run that reached its report and does not record when the last retrospective ran. (UC6.1, E19)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC6.1 -->

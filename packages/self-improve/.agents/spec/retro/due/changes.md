@@ -84,6 +84,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-24, round-2 card F55 O1 (the owner answered "ok" to the recommended option on all eleven cards): accepting the offer starts a full retrospective with the waiting proposals first, not only a showing of them. Finding F55 (C5). Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F68 (C7): cites R16 instead of restating its ordering. Updated through the command: text. Updated through the command: text.
+
 ## R32
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3)

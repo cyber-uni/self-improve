@@ -34,6 +34,8 @@ Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdi
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it.
 
+Council 2026-12-24, round-3 card F79 O1: covers a corrupt inbox. Updated through the command: text. Updated through the command: text.
+
 ## R40
 
 Record before 2026-12-24: (assumed, from a482967, serves UC5)
@@ -73,3 +75,5 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#R69 to
 Council 2026-12-24, round-2 card F49 O1 (split): IDs are shared across the retro family and never reused (self-improve#8 Q10), so the moved statement takes back its ID from the retrospective spec. Renumbered through the command from R3 to R69.
 
 Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cites was renumbered by the move to its child spec; the citation in the text follows. No behavior changes. Updated through the command: text. Updated through the command: text.
+
+Council 2026-12-24, round-3 card F79 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): a note left while the inbox is corrupt is refused with the reason, and the file is left alone. Updated through the command: text. Updated through the command: state assumed to directed; text.
