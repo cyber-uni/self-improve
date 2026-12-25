@@ -66,8 +66,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
 - **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it: one an unattended run left, one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
-- **K13** (decided) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune spec what usage tracking turns on.
-  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
+- **K13** (approved) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune and skill-usage specs what usage tracking turns on.
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **K14** (accepted) due: the retro setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last retrospective or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K18** (accepted) raised: a due check told the user a retrospective is due, offered to start one, or named the waiting proposals.

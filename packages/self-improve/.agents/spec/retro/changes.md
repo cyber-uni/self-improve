@@ -100,6 +100,8 @@ Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no b
 
 Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F59 (C7): the criteria list left out R70, R73, R75; it now points to the specs. Updated through the command: text. Updated through the command: text.
 
+Council 2026-12-25, P33: shown the whole statement with the change, "approve the K13 wording". The Council approved this wording, so the state is approved. Finding F133 (C7): the skill-usage split left K13 naming only the prune spec.
+
 ## K14
 
 Record before 2026-12-24: (assumed, from b1d3461)
