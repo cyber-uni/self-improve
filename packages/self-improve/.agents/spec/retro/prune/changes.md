@@ -78,6 +78,8 @@ Council 2026-12-25, Q48 O1 (the owner answered "yes" to P29 and the recommended 
 
 Council 2026-12-25, Q48 O1, carried through: Round-8 cold judge (claude-sonnet-5-6), finding F113 (C6): cites the graph branch E69 for the hand-over of a deletion in an installed skill.
 
+Round-9 cold judge (claude-sonnet-5-6), finding F115 (C7): the earlier citation was left beside the new one; one is kept.
+
 ## R25
 
 Record before 2026-12-24: (assumed, from a482967, serves UC2)
@@ -95,6 +97,8 @@ Council 2026-12-24, round-2 card F49 O1 (split): the use case this criterion cit
 Council 2026-12-25, Q48 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a skill's lines are in scope where the skill's source is in this repository; for an installed skill the deletion is handed over as R56 routes skill lessons (finding F110). The wording is now the agent's and rests on a bare yes, so the state is accepted.
 
 Council 2026-12-25, Q48 O1, carried through: Round-8 cold judge (claude-sonnet-5-6), finding F113 (C6): cites the graph branch E69 for the hand-over of a deletion in an installed skill.
+
+Round-9 cold judge (claude-sonnet-5-6), finding F115 (C7): the earlier citation was left beside the new one; one is kept.
 
 ## R26
 
@@ -287,3 +291,5 @@ Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and 
 ## R91
 
 Council 2026-12-25, round-8 card F113 O1 ("ok" to the recommended option): a handed-over deletion comes back only on newer evidence, as R63 and R80 treat other hand-overs and declined deletions.
+
+Round-9 cold judge (claude-sonnet-5-6), finding F117 (C6): cites the graph branch E70 for a deletion handed over before with no newer evidence.

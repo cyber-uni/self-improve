@@ -46,9 +46,9 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-- **R24** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, or a skill whose source is in this repository, whose rule a check in the repository now enforces is proposed for deletion, with that check named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16)(UC1, E16, E69)
+- **R24** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, or a skill whose source is in this repository, whose rule a check in the repository now enforces is proposed for deletion, with that check named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R25** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, or a skill whose source is in this repository, that the repository's code contradicts, such as one naming a file or command that no longer exists, is proposed for deletion, with what contradicts it named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16)(UC1, E16, E69)
+- **R25** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, or a skill whose source is in this repository, that the repository's code contradicts, such as one naming a file or command that no longer exists, is proposed for deletion, with what contradicts it named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R26** (approved) A run that finds no outgrown guidance proposes no deletion. (UC1.1, E17)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.1 -->
@@ -68,7 +68,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.serves: UC1 -->
 - **R87** (assumed) A run that finds the retro setting's usage tracking invalid, or a layer of it it cannot read, takes it from the next layer and then the default, as a due check does, and its report says so. (UC1, E67)
   <!-- ail sdd.serves: UC1 -->
-- **R91** (accepted) A deletion handed over for a skill installed from elsewhere (R24, R25) is not handed over again unless evidence dated after the hand-over, such as a new check or a code change, shows it. (UC1, E69)
+- **R91** (accepted) A deletion handed over for a skill installed from elsewhere (R24, R25) is not handed over again unless evidence dated after the hand-over, such as a new check or a code change, shows it. (UC1, E69, E70)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ## Open questions
