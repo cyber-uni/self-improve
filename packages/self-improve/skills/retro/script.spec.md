@@ -20,7 +20,7 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78.
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. Not yet tested, since the script does not do them yet: E48 to E51, and the one-lesson exceptions in E31 and E41.
 
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->
@@ -73,8 +73,8 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R3 -->
 - **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read is refused with the reason, and the inbox is left as it is.
   <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
-- **E41** (derived) Nothing is saved until every open inbox entry is cited by a candidate or dropped.
-  <!-- ail sdd.from: retrospective#R3; sdd.serves: retrospective#R3 -->
+- **E41** (accepted) In a retrospective, nothing is saved until every open inbox entry is cited by a candidate or dropped.
+  <!-- ail sdd.from: retrospective#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R3 -->
 
 ### **UC4** (assumed) — Keep the records (A1)
 <!-- ail -->
@@ -91,7 +91,7 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R58; sdd.serves: retrospective#R58 -->
 - **E30** (accepted) An attended run's proposals are all saved as waiting before the first is put.
   <!-- ail sdd.from: retrospective#R20; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R20 -->
-- **E31** (accepted) A run records when it ran, and marks the sessions and merged pull requests it read as read, only once it reaches its report; one that ends before records neither.
+- **E31** (accepted) A retrospective records when it ran, and marks the sessions and merged pull requests it read as read, only once it reaches its report; one that ends before records neither.
   <!-- ail sdd.from: retrospective#R23; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R23 -->
 - **E32** (accepted) A candidate kept as seen once is stored in the decision record with its friction, date, and source, and its friction and repository are added to the owner record, except when that record cannot be read.
   <!-- ail sdd.from: retrospective#R79; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R79 -->
@@ -117,6 +117,14 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R68; sdd.serves: retrospective#R68 -->
 - **E47** (derived) A run over a decision record that cannot be read stops, names the file, and leaves it as it is.
   <!-- ail sdd.from: retrospective#R78; sdd.serves: retrospective#R78 -->
+- **E48** (accepted) Whether a one-lesson offer may be made is no where the mode is off or the opt-out is set, outside a git repository, or over a decision record that cannot be read, and answering writes nothing.
+  <!-- ail sdd.from: retrospective#R104; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R104 -->
+- **E49** (accepted) A declined one-lesson offer is kept in the decision record with its friction, date, and source.
+  <!-- ail sdd.from: retrospective#R105; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R105 -->
+- **E50** (accepted) A one-lesson run saves and puts only the proposal of that lesson, needs no other open inbox entry cited or dropped, records no time of a last run, and marks no session, pull request, or other inbox entry read.
+  <!-- ail sdd.from: retrospective#R107; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R107 -->
+- **E51** (accepted) The owner record names a repository by its origin URL with any login details removed, or by its path where it has no origin URL.
+  <!-- ail sdd.from: retrospective#R58; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R58 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
@@ -203,4 +211,8 @@ flowchart TD
   s5([UC6]) -->|E45| t45[Test 45]
   s5([UC6]) -->|E46| t46[Test 46]
   s3([UC4]) -->|E47| t47[Test 47]
+  s3([UC4]) -->|E48| t48[Test 48]
+  s3([UC4]) -->|E49| t49[Test 49]
+  s3([UC4]) -->|E50| t50[Test 50]
+  s3([UC4]) -->|E51| t51[Test 51]
 ```

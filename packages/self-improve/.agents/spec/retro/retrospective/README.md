@@ -97,9 +97,31 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
+### **UC7** (accepted) — Take one high-impact lesson through on its own (A1.1, A1.2)
+
+<!-- ail sdd.decided-by: Council 2026-12-25 -->
+
+- Trigger (accepted) the owner gives a high-impact direction, the agent offers when the current task ends to turn that lesson into a proposal, and the owner says yes; or the owner asks for one lesson to be taken through.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
+- Entry node (accepted) `one`.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
+- Entry points (accepted) Skill (primary): `/self-improve:retro`, asked to take one lesson through.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
+- Inputs (accepted) the one lesson and the message that gave it, the decision record, the owner record, and the repository as it stands.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
+- Success (accepted) the lesson passes the usual checks and the owner is shown the change to approve, or is told why it is not proposed.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
+- Extensions:
+  - **UC7.1** (accepted) Reminders are off: the agent offers nothing.
+    <!-- ail sdd.decided-by: Council 2026-12-25 -->
+  - **UC7.2** (accepted) The owner says no: recorded, and the lesson is not offered or proposed again without new evidence.
+    <!-- ail sdd.decided-by: Council 2026-12-25 -->
+  - **UC7.3** (accepted) A check drops the lesson: nothing is proposed, and the owner is told why.
+    <!-- ail sdd.decided-by: Council 2026-12-25 -->
+
 ## Criteria
 
-**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/retro/script.spec.md).
+**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43, R104, R107. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/retro/script.spec.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
@@ -111,7 +133,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
 - **R102** (accepted) A high-impact candidate (K28) is proposed ahead of every proposal that is not high impact, earlier waiting ones included, and among high-impact ones, waiting ones first. One whose recurrence for its scope (K16) is one is still proposed in that run, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is left as a waiting proposal, so the next unattended run skips (R43). (UC1.20, E85)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
-- **R103** (accepted) What counts as a direction of the owner's (R47) is a customization point: a run takes it from a reference whose bundled default is R47's rule, as customized (K22) at the `repo`, `local`, or `user` tier. No customization lifts the challenge (R8) or lets a change be written without the owner's approval of it (R12). (UC1, E9)
+- **R103** (accepted) What counts as a direction of the owner's (R47) is a customization point: a run takes it from a reference whose bundled default is R47's rule, as customized (K22) at the `repo`, `local`, or `user` tier. Any tier may make the rule stricter; only the owner's `local` and `user` tiers may loosen it. No customization lifts the challenge (R8) or lets a change be written without the owner's approval of it (R12). (UC1, E9)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ### Reading (UC1)
@@ -276,6 +298,17 @@ The decision graph is in [graph.md](./graph.md).
 - **R43** (accepted) An unattended run that finds proposals an earlier unattended run left, not yet put to the owner, reads nothing, proposes nothing, and records only that it skipped: it does not count as a run that reached its report and does not record when the last retrospective ran. (UC6.1, E19)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC6.1 -->
 
+### One lesson (UC7)
+
+- **R104** (accepted) Before an agent offers to turn a lesson into a proposal, the skill answers whether it may: it may not where the retro setting's mode is off or the environment opt-out (K27) is set, and then nothing is offered. Neither stops an owner who asks for one lesson to be taken through. (UC7.1, E86)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7.1 -->
+- **R105** (accepted) A lesson the owner declines to turn into a proposal is recorded as declined, and is neither offered nor proposed again, by a later offer or a retrospective, without evidence of its friction dated after the decline. (UC7.2, E87, E88)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7.2 -->
+- **R106** (accepted) A run for one lesson takes only that lesson: it reads no other source of lessons, puts no other proposal, grades no earlier change, and runs no prune pass. The lesson goes through the same challenge, durable form, scope, routing, approval, and recording as any candidate, and where its friction is that of a waiting proposal, that proposal, joined (R99), is the one put. (UC7, UC7.3, E89)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7 -->
+- **R107** (accepted) A run for one lesson is not a retrospective: it does not move when the next one is due, and the next retrospective still reads what it has not read. An offer is not limited by the retro setting's frequency and is not a raise (K18). (UC7, E90)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7 -->
+
 ## Open questions
 
-- Q63: May a customization of what counts as a direction (R103) widen it, for example to count text the owner pasted? A `repo` customization is committed by the team, so a widened one would have the owner asked to approve a lesson as their own direction when it was not. O1 (recommended): any tier may narrow it, and only the owner's own `local` and `user` tiers may widen it. O2: any tier may widen or narrow it. O3: no tier may widen it.
+None open.

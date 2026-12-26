@@ -968,7 +968,7 @@ Added by the code-controller Write of 2026-12-25 for the run commands the script
 
 ## R103
 
-Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." The Q61 behavior is the customization point. Reference name settled by the pod: retro.direction.
+Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." The Q61 behavior is the customization point. Reference name settled by the pod: retro.direction. Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". Q63.
 
 ## R103.1
 
@@ -1005,3 +1005,35 @@ Added by the code-controller Write of 2026-12-25 for what moved into the script.
 ## R68.2
 
 Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## UC7
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7.
+
+## UC7.1
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: quiet when reminders are off. Replaced the line of UC7: "- Extensions (accepted)".
+
+## UC7.2
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: on a no, recorded and not raised again.
+
+## UC7.3
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: the usual checks.
+
+## R104
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: quiet when reminders are off. Settled by the pod: the opt-out silences offers as it silences due checks, and an owner's own request is not a reminder.
+
+## R105
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: "not raised again without new evidence". Settled by the pod: a retrospective does not propose it either, as with any rejection (R9).
+
+## R106
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: just that lesson, with the usual checks.
+
+## R107
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: offers one lesson, "not to run a full retrospective". Settled by the pod: an offer comes at the end of the task whatever the frequency, and moves no due clock.

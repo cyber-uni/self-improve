@@ -4,7 +4,7 @@ The decisions the [retrospective spec](./README.md) makes, as an observer sees t
 
 ## A retrospective
 
-`start` is shared by an attended run (UC1) and an unattended one (UC6). The candidate steps repeat per candidate.
+`start` is shared by an attended run (UC1) and an unattended one (UC6). A run for one lesson (UC7) joins at the challenge. The candidate steps repeat per candidate.
 
 ```mermaid
 flowchart TD
@@ -51,6 +51,12 @@ flowchart TD
   joined --> report
   waiting --> report
   handed --> report
+  offered([The owner gives a high-impact direction]) -->|E86 reminders off| quiet[[No offer]]
+  offered -->|E87 declined before, and no newer evidence| quiet
+  offered -->|E88 offered, and the owner says no| refused[[Recorded as declined]]
+  offered -->|E89 the owner says yes, or asks for one lesson| one[Take only that lesson]
+  one --> cand
+  report -->|E90 a run for one lesson| single[[Report given, the retrospective not recorded, nothing else marked read]]
   report{Record the run} -->|E65 recorded| reported[[Run recorded, report given]]
   report -->|E66 the decision record cannot be written| unrecorded[[Report given, with the failed write and its source]]
 ```

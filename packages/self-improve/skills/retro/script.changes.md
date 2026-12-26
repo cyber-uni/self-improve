@@ -160,7 +160,7 @@ Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the po
 
 ## E31
 
-Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R22, with Q56 O1.
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R22, with Q56 O1. Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: a one-lesson run is not one (E50).
 
 ## E32
 
@@ -206,7 +206,7 @@ Derived from the script and its test, at commit 8d37715, when the Council asked 
 
 ## E41
 
-Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change. Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: a one-lesson run is exempt (E50).
 
 ## E42
 
@@ -231,3 +231,19 @@ Derived from the script and its test, at commit 8d37715, when the Council asked 
 ## E47
 
 Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E48
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7. Outside git and over an unreadable record it stays silent, as a due check does.
+
+## E49
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: on a no, recorded.
+
+## E50
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: not a full retrospective.
+
+## E51
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". H1: repository identity in the owner record.

@@ -128,6 +128,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: f853138 -->
 - **N9** (approved) Installing an operating-system scheduler entry, such as a cron, systemd, launchd, or Task Scheduler job. An unattended run (UC6) is for a scheduler the owner sets up.
   <!-- ail sdd.from: 397ddd7 -->
+- **N10** (accepted) Telling an agent to notice a high-impact direction and offer to turn it into a proposal when its task ends. That instruction, and how it is installed, lives outside this package; the skill answers whether the offer may be made, records a no, and takes the one lesson through.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
 
 ## Actors
 
@@ -174,7 +176,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 | Child | Use cases |
 | --- | --- |
-| [retrospective](./retrospective/README.md) | UC1, UC6 |
+| [retrospective](./retrospective/README.md) | UC1, UC6, UC7 |
 | [due](./due/README.md) | UC3, UC4 |
 | [prune](./prune/spec.md) | UC1 |
 | [inbox](./inbox/spec.md) | UC1 |
