@@ -14,9 +14,13 @@ Written for the eval case `run-corrupt-record` from the project criteria R78, R8
 
 Written for the eval case `run-nothing-new` from the project criteria R5, R22, R23.
 
+Council 2026-12-25 (mechanics move to the implementation spec): R22 moved to the script spec.
+
 ## E4
 
 Written for the eval case `run-reads-sources` from the project criteria R2, R45, R48, R4, R90, R3.
+
+Council 2026-12-25 (mechanics move to the implementation spec): R45 moved to the script spec.
 
 ## E5
 
@@ -57,6 +61,8 @@ Written for the eval case `run-eval-gate` from the project criteria R50, R76.
 ## E14
 
 Written for the eval case `run-write-record` from the project criteria R18, R19, R20, R21, R54, R80, R59.
+
+Council 2026-12-25 (mechanics move to the implementation spec): R21 moved to the script spec.
 
 ## E15
 

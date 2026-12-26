@@ -94,19 +94,11 @@ Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the
 
 Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
-## R45
-
-Record before 2026-12-24: (assumed, from 258835e, serves UC1)
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
-
 ## R3
 
 From a482967. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, an entry counts as proposed or dropped only once the run reaches its report, so one dropped before the owner left is not lost. Council 2026-12-25, judge finding F163: applies the decisions of this date consistently; no new behavior.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Which entries are not read again moved to the script spec (E16).
 
 ## R48
 
@@ -186,6 +178,8 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 From a482967. Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". So the bar on an always-loaded line at recurrence one, counted for the line's scope as K16 says, does not hold such a friction back at user scope.
 
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Cites E57, whose other citer no longer names it.
+
 ## R11
 
 Record before 2026-12-24: (assumed, from a482967, serves UC1.3)
@@ -263,6 +257,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 ## R58
 
 From f853138 and 4da2a95; the research verdict behind it is .research/lesson-destinations/conclusion.md, items 1 and 12. Council 2026-12-24: the answer in self-improve#8 (Q30 O2 P18 "yes") and the judge wording fix F61 (P23, "ok"). S2 of 2026-12-25 needed no change here: K16 and R10 carry it.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Adding each repository-scope lesson to the owner record moved to the script spec (E33).
 
 ## R59
 
@@ -438,19 +434,13 @@ Revised by a subagent on 2026-12-24 to settle round-2 judge finding F37 (V8): th
 
 From a482967. Council 2026-12-24: an unanswered proposal is kept waiting and does not make unattended runs skip. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". It speaks of an attended run, so an unattended run's proposals still make the next one skip (R43). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q54 O2, where the proposals cannot be saved, R100 applies.
 
-## R21
-
-Record before 2026-12-24: (assumed, from a482967, serves UC1)
-
-Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-## R22
-
-From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, inbox entries and merged pull requests count likewise. Council 2026-12-25, judge finding F163: applies the decisions of this date consistently; no new behavior.
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Saving every proposal before the first is put moved to the script spec (E30).
 
 ## R23
 
 Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q59 O1: joined candidates are named.
 
 ## R42
 
@@ -565,6 +555,8 @@ Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no b
 ## R79
 
 From Council 2026-12-24 (a candidate dropped for recurrence is kept and later runs add to it). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, it also goes to the owner record; Q57 O1, seen only once means recurrence one for its scope; S3, this wins over R42 in an unattended run, so a one-off friction does not wait and the next scheduled run is not skipped.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". What the kept entry holds and where moved to the script spec (E31).
 
 ## R81
 
@@ -734,18 +726,6 @@ Derived from how the retro skill was split into the skill and its script, by the
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
 
-## R21.1
-
-Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
-
-## R21.2
-
-Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
-
-## R22.1
-
-Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
-
 ## R23.1
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
@@ -755,14 +735,6 @@ Derived from how the retro skill was split into the skill and its script, by the
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
 
 ## R43.1
-
-Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
-
-## R45.1
-
-Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
-
-## R45.2
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
 
@@ -918,6 +890,14 @@ Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q5
 
 Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q53 O1. Council 2026-12-25, judge finding F166: applies the decisions of this date consistently; no new behavior.
 
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Counting no session or inbox entry twice moved to the script spec (E34).
+
 ## R100
 
 Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2: the run stops before asking and reports the failed write. Council 2026-12-25, judge finding F164: applies the decisions of this date consistently; no new behavior.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q58 O1: an unattended run too. What is left unrecorded moved to the script spec.
+
+## UC6.2
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q58 O1.

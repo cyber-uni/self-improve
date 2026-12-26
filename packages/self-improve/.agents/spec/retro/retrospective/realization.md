@@ -119,18 +119,6 @@ The realization of the retrospective project spec: for each criterion, the piece
 - **R20.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-unanswered`.
   <!-- ail sdd.from: retro-skill -->
 
-## R21
-
-- **R21.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-approve-record`.
-  <!-- ail sdd.from: retro-skill -->
-- **R21.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E20`.
-  <!-- ail sdd.from: retro-script -->
-
-## R22
-
-- **R22.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-nothing-new`, `run-all-dropped`.
-  <!-- ail sdd.from: retro-skill -->
-
 ## R23
 
 - **R23.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-nothing-new`.
@@ -145,13 +133,6 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 - **R43.1** (derived) scheduler -> retro: [retro UC2](../../../../skills/retro/retro.spec.md#uc2-assumed--run-a-retrospective-with-no-user-a1). Tests: retro cases `unattended-skips`.
   <!-- ail sdd.from: retro-skill -->
-
-## R45
-
-- **R45.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-read-positions`.
-  <!-- ail sdd.from: retro-skill -->
-- **R45.2** (derived) retro -> script `skills/retro/scripts`: [script UC5](../../../../skills/retro/script.spec.md#uc5-assumed--list-unread-sessions-a1). Tests: vitest tests `tests/retro-script.test.ts#E22`.
-  <!-- ail sdd.from: retro-script -->
 
 ## R46
 

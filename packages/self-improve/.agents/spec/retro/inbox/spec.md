@@ -39,6 +39,8 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
+**How these criteria are verified.** Every criterion here is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+
 - **R40** (assumed) A lesson left for the next retrospective is added to the learnings inbox with its evidence and the session it was left in, or that session's date and harness where it cannot be identified, and nothing in the agent setup is written; it counts toward recurrence as K16 says. (UC1, E33)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R41** (assumed) The learnings inbox is never loaded into a session as instructions. (UC1, E33)

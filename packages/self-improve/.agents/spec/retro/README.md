@@ -180,8 +180,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Criteria
 
-**How these criteria are verified.** Every criterion is checked by an eval run of the skill against a fixture
-repository with a prepared session record, learnings inbox, and decision record.
+**How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/retro/script.spec.md), each statement of which a test verifies.
 
 ## Open questions
 

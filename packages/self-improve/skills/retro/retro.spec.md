@@ -28,9 +28,9 @@ The part in `references/run.md, with references/records.md`.
 - **E2** (derived) Over a decision record that cannot be read, a run proposes nothing, leaves the file as it is, and reports it with its source.
   <!-- ail sdd.from: retrospective#{R78, R81}; sdd.serves: retrospective#{R78, R81} -->
 - **E3** (derived) With nothing new in any source, a run says there is nothing to learn from, records itself, and reports sources, grades, candidates, proposals, and files written.
-  <!-- ail sdd.from: retrospective#{R5, R22, R23}; sdd.serves: retrospective#{R5, R22, R23} -->
+  <!-- ail sdd.from: retrospective#{R5, R23}; sdd.serves: retrospective#{R5, R23} -->
 - **E4** (derived) A run reads the unread part of each session record, the memory, the merged pull requests where a forge CLI is set up, and the open inbox entries, and names each source it cannot read.
-  <!-- ail sdd.from: retrospective#{R2, R45, R48, R4, R90, R3}; sdd.serves: retrospective#{R2, R45, R48, R4, R90, R3} -->
+  <!-- ail sdd.from: retrospective#{R2, R48, R4, R90, R3}; sdd.serves: retrospective#{R2, R48, R4, R90, R3} -->
 - **E5** (derived) A run grades each accepted change over its recorded occasions from whether the friction recurred, records each occasion, and proposes reverting or narrowing a contradicted one.
   <!-- ail sdd.from: retrospective#{R6, R7, R68, R66}; sdd.serves: retrospective#{R6, R7, R68, R66} -->
 - **E6** (derived) A run combines candidates of one friction, keeps only what the repository confirms, drops what is resolved, covered, or rejected with no newer evidence, and keeps a friction seen once rather than proposing an always-loaded line.
@@ -50,7 +50,7 @@ The part in `references/run.md, with references/records.md`.
 - **E13** (derived) A skill change names the skill's eval as its gate and is written only when no criterion is worse.
   <!-- ail sdd.from: retrospective#{R50, R76}; sdd.serves: retrospective#{R50, R76} -->
 - **E14** (derived) An approved proposal is written as proposed and recorded with signal, lines, friction, and sources; a declined one is recorded with its reason; an unanswered one waits.
-  <!-- ail sdd.from: retrospective#{R18, R19, R20, R21, R54, R80, R59}; sdd.serves: retrospective#{R18, R19, R20, R21, R54, R80, R59} -->
+  <!-- ail sdd.from: retrospective#{R18, R19, R20, R54, R80, R59}; sdd.serves: retrospective#{R18, R19, R20, R54, R80, R59} -->
 - **E15** (derived) A change that cannot be written waits, records the failure with its source, says whether it happened before, and a repeated failure of the skill becomes a candidate.
   <!-- ail sdd.from: retrospective#{R76, R77, R81, R82, R84}; sdd.serves: retrospective#{R76, R77, R81, R82, R84} -->
 - **E16** (derived) Waiting proposals are challenged again, put first, and dropped with a reason when they no longer survive.

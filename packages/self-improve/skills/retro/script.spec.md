@@ -20,6 +20,8 @@ repository.
 
 ## Use cases
 
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID. Not yet tested, since the script does not do them yet: E30 to E37, the joined entry of E16, and the session read to its end of E22.
+
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->
 
@@ -67,8 +69,8 @@ The `retro.mjs` commands for this.
 
 - **E15** (derived) A lesson is kept with its evidence and its session, or its date and harness, and nothing else is written.
   <!-- ail sdd.from: inbox#R40; sdd.serves: inbox#R40 -->
-- **E16** (derived) An entry closed as proposed or dropped is not listed again.
-  <!-- ail sdd.from: retrospective#R3; sdd.serves: retrospective#R3 -->
+- **E16** (accepted) An entry the run proposed, dropped, or joined to a waiting proposal is closed once the run reaches its report, and is not listed again.
+  <!-- ail sdd.from: retrospective#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R3 -->
 - **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read is refused with the reason, and the inbox is left as it is.
   <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
 
@@ -81,18 +83,32 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R18; sdd.serves: retrospective#R18 -->
 - **E19** (derived) A record that exists and cannot be read is reported and never written over.
   <!-- ail sdd.from: retrospective#R78; sdd.serves: retrospective#R78 -->
-- **E20** (derived) Every worktree of a repository reads one record, outside the repository.
-  <!-- ail sdd.from: retrospective#R21; sdd.serves: retrospective#R21 -->
+- **E20** (accepted) Every worktree of a repository reads one record, outside the repository and all its worktrees, which no run stages or commits.
+  <!-- ail sdd.from: retrospective#R18; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R18 -->
 - **E21** (derived) The owner record is one for every repository.
   <!-- ail sdd.from: retrospective#R58; sdd.serves: retrospective#R58 -->
+- **E30** (accepted) An attended run's proposals are all saved as waiting before the first is put.
+  <!-- ail sdd.from: retrospective#R20; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R20 -->
+- **E31** (accepted) A run records when it ran, and marks the sessions and merged pull requests it read as read, only once it reaches its report; one that ends before records neither.
+  <!-- ail sdd.from: retrospective#R23; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R23 -->
+- **E32** (accepted) A candidate kept as seen once is stored in the decision record with its friction, date, and source, and its friction and repository are added to the owner record, except when that record cannot be read.
+  <!-- ail sdd.from: retrospective#R79; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R79 -->
+- **E33** (accepted) Each lesson proposed at a repository scope is added to the owner record, except when that record cannot be read.
+  <!-- ail sdd.from: retrospective#R58; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R58 -->
+- **E34** (accepted) A candidate joining a waiting proposal adds its evidence, counting no session or inbox entry twice.
+  <!-- ail sdd.from: retrospective#R99; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R99 -->
+- **E35** (accepted) A run that cannot save its proposals is not recorded and marks nothing read, so the next run reads it all again; any proposal already saved stays waiting.
+  <!-- ail sdd.from: retrospective#R100; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R100 -->
+- **E37** (accepted) Recurrence is counted from the sightings the agent says show one friction: an entry and its session count once, as do a failure and its session, and another repository's sighting counts for user scope only.
+  <!-- ail sdd.from: retrospective#R10; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R10 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
 
 The `retro.mjs` commands for this.
 
-- **E22** (derived) Only sessions of this repository are listed, each from where the last marked run stopped.
-  <!-- ail sdd.from: retrospective#{R2, R45}; sdd.serves: retrospective#{R2, R45} -->
+- **E22** (accepted) Only sessions of this repository are listed: a session read to its end is not listed again, and one that went on is listed from where the last marked run stopped.
+  <!-- ail sdd.from: retrospective#R2; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R2 -->
 - **E23** (derived) A session file that cannot be read is named as not read, and the others are still listed.
   <!-- ail sdd.from: retrospective#R4; sdd.serves: retrospective#R4 -->
 
@@ -113,6 +129,8 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: prune#R73; sdd.serves: prune#R73 -->
 - **E29** (derived) Uses are counted only on days the usage instruction was loaded, and not at all with usage tracking off.
   <!-- ail sdd.from: prune#R51; sdd.serves: prune#R51 -->
+- **E36** (accepted) Uses, counted sessions, and covered spans are stored only once the run reaches its report, and the run's own eligibility still counts them.
+  <!-- ail sdd.from: prune#R51; sdd.decided-by: Council 2026-12-25; sdd.serves: prune#R51 -->
 
 ## Decision graph
 
@@ -147,4 +165,12 @@ flowchart TD
   s5([UC6]) -->|E27| t27[Test 27]
   s5([UC6]) -->|E28| t28[Test 28]
   s5([UC6]) -->|E29| t29[Test 29]
+  s3([UC4]) -->|E30| t30[Test 30]
+  s3([UC4]) -->|E31| t31[Test 31]
+  s3([UC4]) -->|E32| t32[Test 32]
+  s3([UC4]) -->|E33| t33[Test 33]
+  s3([UC4]) -->|E34| t34[Test 34]
+  s3([UC4]) -->|E35| t35[Test 35]
+  s3([UC4]) -->|E36| t36[Test 36]
+  s3([UC4]) -->|E37| t37[Test 37]
 ```

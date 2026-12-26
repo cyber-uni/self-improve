@@ -66,6 +66,8 @@ Written for the tests titled `E15` from the project criteria R40.
 
 Written for the tests titled `E16` from the project criteria R3.
 
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R3, with Q56 O1.
+
 ## E17
 
 Written for the tests titled `E17` from the project criteria R69, R89.
@@ -82,6 +84,8 @@ Written for the tests titled `E19` from the project criteria R78.
 
 Written for the tests titled `E20` from the project criteria R21.
 
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R21.
+
 ## E21
 
 Written for the tests titled `E21` from the project criteria R58.
@@ -89,6 +93,8 @@ Written for the tests titled `E21` from the project criteria R58.
 ## E22
 
 Written for the tests titled `E22` from the project criteria R2, R45.
+
+Council 2026-12-25 (mechanics move to the implementation spec): moved from retrospective R45, which the Council had approved. It now rests with R2.
 
 ## E23
 
@@ -145,3 +151,35 @@ Assumed from the retro project spec by the code-controller Write of 2026-12-25.
 ## UC6
 
 Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## E30
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R20 (S1).
+
+## E31
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R22, with Q56 O1.
+
+## E32
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R79 (Q52 O1).
+
+## E33
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R58.
+
+## E34
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R99 (Q53 O1).
+
+## E35
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q54 O2 and Q58 O1.
+
+## E36
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q60 O1.
+
+## E37
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Counting moved out of prose; K16 keeps the term.

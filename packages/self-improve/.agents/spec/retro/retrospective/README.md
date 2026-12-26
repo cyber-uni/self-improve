@@ -91,15 +91,19 @@ The decision graph is in [graph.md](./graph.md).
 - Extensions (assumed):
   - **UC6.1** (assumed) Proposals an earlier unattended run left have not been put to the owner: the run is skipped.
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+  - **UC6.2** (accepted) The run cannot save its proposals: it stops and reports the failed write.
+    <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
 ## Criteria
 
+**How these criteria are verified.** Every criterion here is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
-- **R99** (accepted) A candidate whose friction is the friction of a waiting proposal is not proposed beside it: it joins that proposal, which gains any new evidence, counting no session or inbox entry twice (K16). (UC1.7, E83)
+- **R99** (accepted) A candidate whose friction is the friction of a waiting proposal is not proposed beside it: it joins that proposal, which gains any new evidence. (UC1.7, E83)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.7 -->
-- **R100** (accepted) An attended run that cannot save its proposals before it would put the first stops there: it puts no proposal, writes nothing in the agent setup, records no decision, and says the write failed and its source (R81); as the run is not recorded, what it read is read again (R22), and any proposal already saved stays waiting. (UC1.19, E84)
+- **R100** (accepted) A run that cannot save its proposals stops there: it puts no proposal, writes nothing in the agent setup, records no decision, and says the write failed and its source (R81). (UC1.19, UC6.2, E84)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.19 -->
 
 ### Reading (UC1)
@@ -109,10 +113,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R2** (approved) A run reads the session record of each harness it can read, limited to sessions in this repository and to
   what of them no earlier run that reached its report read, or to every recorded session where no run has. (UC1, E2)
   <!-- ail sdd.from: 258835e; sdd.serves: UC1 -->
-- **R45** (approved) A session an earlier run read to its end is not read again, and a session that went on after an earlier run
-  read it is read from where that run stopped. (UC1, E2)
-  <!-- ail sdd.from: 258835e; sdd.serves: UC1 -->
-- **R3** (accepted) A run reads every entry of the learnings inbox as a candidate, and an entry that a run which reached its report proposed, dropped, or joined to a waiting proposal is not read as a candidate by a later run. (UC1, E2)
+- **R3** (accepted) A run reads every entry of the learnings inbox as a candidate. (UC1, E2)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R48** (approved) A run reads, where each is present: the Claude Code, Codex, and Gemini CLI transcripts of sessions in this
   repository; Claude Code's auto-memory for this repository; and, where a forge CLI is set up, the repository's merged
@@ -148,7 +149,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
 - **R9** (accepted) A candidate whose friction is the friction of a rejection in the decision record is not proposed unless the session record or the learnings inbox holds evidence of that friction dated after the rejection, or, for a candidate about the retro skill (R84), the decision record holds a failure with that same friction recorded after the rejection. (UC1.4, E8)
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.4 -->
-- **R10** (accepted) A candidate whose recurrence for its scope (K16) is one is never proposed as an always-loaded instruction line. (UC1.5, E10)
+- **R10** (accepted) A candidate whose recurrence for its scope (K16) is one is never proposed as an always-loaded instruction line. (UC1.5, E10, E57)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.5 -->
 - **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
@@ -167,7 +168,7 @@ The decision graph is in [graph.md](./graph.md).
   session in which the guidance was loaded and its friction recurred anyway counts as contradicting it. Counting uses
   (R51) is not evidence of either kind. (UC1, E4, E5, E39)
   <!-- ail sdd.from: 4da2a95; sdd.serves: UC1 -->
-- **R79** (accepted) A candidate not proposed because its recurrence for its scope (K16) is one and only an always-loaded line would stop it is kept in the decision record with its friction, date, and source, in an unattended run as in an attended one, and its friction and repository are added to the owner record (K26), except as R83 says; a later run that shows the same friction adds to it. (UC1.5, E57)
+- **R79** (accepted) A candidate not proposed because its recurrence for its scope (K16) is one and only an always-loaded line would stop it is kept as seen once, in an unattended run as in an attended one, and not as a waiting proposal; a later run that shows the same friction adds to it. (UC1.5, E57)
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.5 -->
 
 ### Routing and scope (UC1)
@@ -178,8 +179,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R57** (decided) A lesson that R56 writes to a customization, for a skill that loads none, is proposed, in the repository that holds the skill's source, as wiring one in; in any other repository it is handed over, naming the skill and where its source lives. (UC1.11, E43)
   <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.11 -->
-- **R58** (decided) Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed at user scope only when the owner record (K26) shows the same friction from another repository, or the owner says it applies in every repository; otherwise at a repository scope. Each lesson proposed at a repository scope is added to the owner record, except as R83 says. (UC1, E10)
-  <!-- ail sdd.from: f853138, 4da2a95; sdd.serves: UC1 -->
+- **R58** (accepted) Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed at user scope only when the owner record (K26) shows the same friction from another repository, or the owner says it applies in every repository; otherwise at a repository scope. (UC1, E10)
+  <!-- ail sdd.from: f853138, 4da2a95; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R59** (approved) A proposal at a scope wider than the repository carries no path, command, or name particular to the
   repository, unless the lesson cannot be stated without it. No change written to the agent setup or the knowledge
   store carries a paraphrase of a session; it cites a session by its date and harness. (UC1, E10, E12)
@@ -247,16 +248,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: c3c3899, prune#UC1.2; sdd.serves: UC1.8 -->
 - **R54** (assumed) Every decision recorded keeps, for each session or inbox entry it cites, a short paraphrase of the evidence with its date and source, enough to grade the decision (R6) and to match it as a rejection (R9) without the session's transcript. The paraphrase is never loaded into a session as instructions. (UC1, E12, E13)
   <!-- ail sdd.from: f3713fc; sdd.serves: UC1 -->
-- **R20** (accepted) An attended run with proposals keeps every one of them as a waiting proposal before it puts the first (where it cannot, R100 applies), so an owner who leaves mid-run loses none; it puts them as its own proposals, not as the waiting proposals of an earlier run (R16). An unanswered proposal, and one such a run kept and had not yet put, writes nothing and is recorded as no decision; it stays a waiting proposal (K12) and does not make an unattended run skip. (UC1.9, UC1.18, E6, E14, E82)
+- **R20** (accepted) An unanswered proposal, one an attended run had not yet put included, writes nothing and is recorded as no decision; it stays a waiting proposal (K12), so an owner who leaves mid-run loses none, is not put to the owner again in the run that drew it, and does not make an unattended run skip. (UC1.9, UC1.18, E6, E14, E82)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.9 -->
-- **R21** (assumed) The decision record lives outside the repository and every one of its worktrees, is never staged or committed by a run, and is the same record from every worktree of the repository. (UC1, E12)
-  <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R22** (accepted) Every run that reaches its report records at the report when it ran, whether or not it proposed anything, and only then do the sessions and merged pull requests it read count as read by an earlier run (R2, R45), and the inbox entries it proposed, dropped, or joined to a waiting proposal as such (R3); a run that ends before its report records none of these. Where that write fails, R82 applies. (UC1, UC1.18, E3, E12, E13, E14, E65, E82)
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
-- **R23** (assumed) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and
-  why, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was
-  written. (UC1, E3, E12, E13, E14)
-  <!-- ail sdd.from: a482967, 4da2a95; sdd.serves: UC1 -->
+- **R23** (accepted) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and why, each candidate joined to a waiting proposal and that proposal, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was written. (UC1, E3, E12, E13, E14, E65, E82, E83)
+  <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R76** (accepted) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report says what failed and its source (R81). (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 - **R77** (accepted) Each write of an approved change or of the owner record that fails, and each skill eval that cannot be run, is recorded in the decision record with what failed, when, and its source (R81), and the report says whether the same failure was recorded before. Two failures are the same when the same operation, such as writing a change or running a skill's eval, failed for the same cause, whatever file it acted on; only failures whose source is the retro skill or unknown count as the same failure recorded before. (UC1.14, UC1.17, E55, E57, E64)
@@ -277,5 +272,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q58: A scheduled run cannot save its three proposals, but its later write that records the run succeeds; the sessions then count as read and the proposals are lost (R42, R82, R100). O1 (recommended): it stops as R100 says, reports the failed write, and does not record the run, so the next run reads everything again. O2: it goes on and only reports the failure, accepting the loss.
-- Q59: An unattended run's only candidate joins a waiting proposal, and its report does not mention it (R23, R99). O1 (recommended): the report names each joined candidate and the waiting proposal it joined. O2: joined candidates are not reported.
+None open.

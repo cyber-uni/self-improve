@@ -71,6 +71,8 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
+**How these criteria are verified.** By the [script spec](../../../../skills/retro/script.spec.md)'s deterministic tests alone: R27, R28, R29, R30, R34, R36, R38, R39, R44, R49, R71, R72. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+
 - **R71** (assumed) A due check outside a git repository says nothing and writes nothing. (UC3.8, E50)
   <!-- ail sdd.serves: UC3.8 -->
 - **R72** (assumed) A due check whose decision record exists and cannot be read, or cannot be written where R30 or R34 would write it, raises nothing, says nothing about a retrospective, and writes nothing. A record that does not exist yet is read as empty, and is created when the clock starts (R30). (UC3.9, E51)

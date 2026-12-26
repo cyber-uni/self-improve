@@ -256,6 +256,10 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 Council 2026-12-25, P31 ("yes to both"): the skill half moves to skill-usage R96; this keeps the instruction-section half, the words divided and not changed in meaning, its state kept.
 
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". R73 moved to the script spec (E28).
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". R73 stays in the feature spec: the skill-usage spec, which is out of bounds, cites it.
+
 ## R73
 
 Added by a subagent on 2026-12-24 to settle round-2 judge finding F23; assumed, with no owner words behind it.
