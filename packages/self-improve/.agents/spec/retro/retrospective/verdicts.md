@@ -13,4 +13,4 @@
 
 | Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 2 | F181 (C6) R108 and E91 give a candidate with only a retelling no end; F182 (C5) R108 can read as excluding a new direction given inside an answer | claude-opus-5-6 |  |  |  | cb36aabcdfb0 | 2026-12-25 | 9cbbff0 |
+| README.md | 2, 0 |  | claude-opus-5-6 |  |  |  | 734970df8393 | 2026-12-25 | 5391954 |
