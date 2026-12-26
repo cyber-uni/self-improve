@@ -12,7 +12,7 @@ The terms of the parent project spec, [retro](../README.md), hold here.
 
 Removing a skill, or an install of skills, for having no use belongs to the [skill-usage spec](../skill-usage/spec.md).
 
-How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [retrospective spec](../retrospective/README.md): R12, R16, R18 to R20, R42, R76, and R80.
+How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [retrospective spec](../retrospective/README.md): R12, R16, R18 to R20, R42, R76, R80, and R100. What a run stores, and when, is the [script spec](../../../../skills/retro/script.spec.md)'s.
 
 ## Use cases
 
@@ -47,6 +47,8 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
+**How these criteria are verified.** By a deterministic test alone: R53, R70. By a deterministic test and an eval case for the report relaying the notice: R87. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/retro/script.spec.md).
+
 - **R24** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) at the `repo` or `local` tier, whose rule a check in the repository now enforces is proposed for deletion, with that check named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R25** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) at the `repo` or `local` tier, that the repository's code contradicts, such as one naming a file or command that no longer exists, is proposed for deletion, with what contradicts it named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
@@ -60,7 +62,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R53** (accepted) With usage tracking on, an instruction section of the repository is proposed for deletion on its own for having no use only when it was first seen at least 90 days ago, the first run that counted uses ran at least 90 days ago, uses have been counted for all of the last 90 days with at least one session in them read, no use of it was counted in those days, it has been available to load in at least 20 counted sessions, and no use of it was counted in the last 20 of them. Once the owner declined its deletion, it is proposed again only when all of this holds over days and sessions counted after the decline. R70 can still withhold it. The proposal gives its count and the span it covers, and describes it as not cited rather than as not followed. (UC1, UC1.2, UC1.3, E41, E72, E80)
   <!-- ail sdd.from: c3c3899, UC1.3; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R70** (accepted) A run proposes no deletion of an instruction section for having no use unless, for every harness whose session record for this repository a run has found, readable or not, the whole 90 days is covered (R73) by a record that would show a use (R51) had there been one, which is a record that shows what the agent named under the usage instruction (K20). The report names the harness or the uncovered span as the reason. (UC1.5, E52)
-  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.5 -->
+  <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.5 -->
 - **R73** (accepted) A run with usage tracking on records in the decision record, for each harness, the span of time whose sessions it read, and whether that harness's record would show what the agent named under the usage instruction (K20). The span starts where the last covered one ended only when the record still reaches back that far, and otherwise at the oldest session still there, leaving a gap that is not covered. Time whose sessions were read with usage tracking off is not covered. (UC1, E61)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R86** (assumed) A prune pass does not propose again a deletion, or the usage instruction, that is already a waiting proposal; it stays the one waiting proposal, handled as R16 says. (UC1, E63)
@@ -76,4 +78,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None yet.
+None open.

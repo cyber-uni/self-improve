@@ -4,7 +4,7 @@ The decisions the [retrospective spec](./README.md) makes, as an observer sees t
 
 ## A retrospective
 
-`start` is shared by an attended run (UC1) and an unattended one (UC6). The candidate steps repeat per candidate.
+`start` is shared by an attended run (UC1) and an unattended one (UC6). A run for one lesson (UC7) stops where `start` would (E1, E54) and reads the owner record as E60 says, then joins at the challenge. The candidate steps repeat per candidate.
 
 ```mermaid
 flowchart TD
@@ -16,18 +16,22 @@ flowchart TD
   grade -->|E4 seen, or cannot be told yet| graded[Graded in the report]
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
-  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| leftover[Waiting proposals put, as in E6; the prune pass runs]
+  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| leftover[The prune pass runs and its proposals are kept; waiting proposals put, as in E6 or E84]
   leftover --> report
   found -->|E34 yes, or a repeated failure of the retro skill is pending (R84)| merge[Combine candidates that show the same friction]
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
   cand -->|E8 matches a rejection or an earlier hand-over, no newer evidence| dropped
-  cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one rules out an always-loaded line]
+  cand -->|E83 matches a waiting proposal| joined[[Joined to that waiting proposal, not proposed beside it]]
+  cand -->|E91 no evidence but a retrospective retelling the friction: not counted, not kept| dropped
+  cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line unless high impact]
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
-  form -->|E57 seen once, and only an always-loaded line would stop it| dropped
+  form -->|E57 not high impact, recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
+  form -->|E85 high impact: proposed ahead of the others, whatever its recurrence| who
   form -->|E10 proposal built| who{Is there a user?}
+  who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
   who -->|E18 no| waiting[[Left as a waiting proposal]]
-  who -->|E6 yes, waiting proposals first| route{Does the skill write at this lesson's scope and owner?}
+  who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first, high-impact ones ahead of all| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
   route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
   where -->|E47 named, the location recorded| ask
@@ -35,6 +39,7 @@ flowchart TD
   where -->|E48 not named| handed
   route -->|E46 yes| ask{The owner's answer to this proposal}
   route -->|E68 yes, but the lesson's friction cannot be saved in the owner record: the failure recorded and reported| ask
+  ask -->|E82 the owner leaves before the report| left[[Run not recorded, nothing it read counted as read, proposed, or dropped, every unanswered proposal kept waiting]]
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded, kept waiting]]
@@ -44,8 +49,18 @@ flowchart TD
   undecided --> report
   failed --> report
   dropped --> report
+  joined --> report
   waiting --> report
   handed --> report
+  offered([The owner gives a high-impact direction]) -->|E86 reminders off| quiet[[No offer]]
+  offered -->|E87 declined before, and no newer evidence| quiet
+  offered -->|E88 offered, and the owner says no| refused[[Recorded as declined]]
+  offered -->|E89 the owner says yes, or asks for one lesson| one[Take only that lesson]
+  one -->|E1 not inside a git repository| stopped
+  one -->|E54 the decision record exists and cannot be read| corrupt
+  one -->|E60 the owner record cannot be read: repository scopes only| cand
+  one -->|E89 otherwise| cand
+  report -->|E90 a run for one lesson| single[[Report given, the retrospective not recorded, nothing else marked read]]
   report{Record the run} -->|E65 recorded| reported[[Run recorded, report given]]
   report -->|E66 the decision record cannot be written| unrecorded[[Report given, with the failed write and its source]]
 ```

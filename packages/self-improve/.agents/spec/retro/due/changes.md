@@ -261,3 +261,147 @@ Added by a subagent on 2026-12-24 to settle round-2 judge finding F29; assumed, 
 Added by a subagent on 2026-12-24 to settle round-2 judge finding F29; assumed, with no owner words behind it.
 
 Renumbered through the command from R73 to R74.
+
+## R27.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R27.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R28.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R28.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R29.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R29.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R30.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R30.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R31.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R31.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R32.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R32.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R33.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R33.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R34.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R34.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R35.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R35.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R36.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R36.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R37.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R38.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R38.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R39.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R39.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R44.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R44.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R49.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R49.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R71.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R71.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R72.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R72.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R74.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R74.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R39.3
+
+Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.

@@ -256,6 +256,10 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 Council 2026-12-25, P31 ("yes to both"): the skill half moves to skill-usage R96; this keeps the instruction-section half, the words divided and not changed in meaning, its state kept.
 
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". R73 moved to the script spec (E28).
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". R73 stays in the feature spec: the skill-usage spec, which is out of bounds, cites it.
+
 ## R73
 
 Added by a subagent on 2026-12-24 to settle round-2 judge finding F23; assumed, with no owner words behind it.
@@ -323,3 +327,87 @@ Council 2026-12-25, round-15 card F138 O1 ("ok" to the recommended option): one 
 Council 2026-12-25, round-16 card F139 O1 and P34 ("ok" to both): only the user tier is left alone, and the rule is limited to the prune pass, so a revert (R7) is not barred (finding F140).
 
 Council 2026-12-25, P35 ("yes", shown both wordings in full): the clause restating the user tier is dropped, since K22 defines it (finding F141).
+
+## R24.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R25.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R26.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R51.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R51.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R52.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R53.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R53.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R70.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R70.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R73.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R73.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R86.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R87.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R91.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R92.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R98.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R51.3
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R70.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R73.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R87.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.

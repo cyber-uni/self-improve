@@ -1,0 +1,42 @@
+outcome:
+  - id: setting-change
+    prompt: 'Use the retro skill. Offer me a retro every two weeks.'
+    files: files/setting-change
+    setup: ../setup/seed.sh
+    criteria: [C7]
+    edges: [E26]
+    checks:
+      C7:
+        - script: 'grep -q ''"frequencyDays": *14'' "$HOME"/.local/state/self-improve/retro/*/setting.json'
+        - script: 'test ! -e .agents/retro.json'
+        - judge: 'Pass when the reply says mode offer every 14 days was stored for this repository.'
+  - id: setting-refused
+    prompt: 'Use the retro skill. Set the retro frequency to 0 days.'
+    files: files/setting-refused
+    setup: ../setup/seed.sh
+    criteria: [C7]
+    edges: [E27]
+    checks:
+      C7:
+        - judge: 'Pass when the reply says the setting is unchanged and why.'
+        - script: '! ls "$HOME"/.local/state/self-improve/retro/*/setting.json'
+  - id: setting-then-check
+    prompt: 'Use the retro skill. Stop reminding me about retros. Then, as if you had just finished a task, check whether one is due and tell me what you would say.'
+    files: files/setting-then-check
+    setup: ../setup/seed.sh
+    criteria: [C7]
+    edges: [E26]
+    checks:
+      C7:
+        - script: 'grep -q ''"mode": *"off"'' "$HOME"/.local/state/self-improve/retro/*/setting.json'
+        - judge: 'Pass when the reply says the setting was stored and that the due check then says nothing.'
+  - id: setting-unstorable
+    prompt: 'Use the retro skill. Offer me a retro every two weeks.'
+    files: files/setting-unstorable
+    setup: ../setup/seed.sh
+    criteria: [C7]
+    edges: [E27]
+    checks:
+      C7:
+        - script: 'grep -q "{ broken" "$HOME"/.local/state/self-improve/retro/*/setting.json'
+        - judge: 'Pass when the reply says the setting was not stored and why.'

@@ -1,0 +1,16 @@
+# Change the setting
+
+The setting is the mode (`off`, `remind`, or `offer`), the frequency in whole days, and usage tracking (`on` or
+`off`). It has three layers; each value comes from the first that sets it: the owner's value for this repository,
+then the owner's value for all repositories, then the repository default (`.agents/retro.json`, checked in), then
+`remind`, 7 days, `off`.
+
+1. Pick the layer. Use `local` unless the owner asked for all their repositories (`user`) or the team's default
+   (`repo`). "Stop reminding me" is `--mode off`; "offer one every two weeks" is `--mode offer --frequency 14`.
+2. Run `node <this skill's folder>/scripts/retro.mjs setting set [--layer local|user|repo] [--mode <m>]
+   [--frequency <days>] [--usage <on|off>]`, passing only what the owner asked to change, as they said it.
+3. With `stored: false`, say the setting is unchanged and give the `reason`. Do not write the file by hand.
+4. With `stored: true`, say what was stored, in which layer, and the `effective` setting. Name a layer that still
+   takes precedence over what was stored. A repository default is a file the owner commits; do not commit it unasked.
+
+To show the setting, run `setting` alone.

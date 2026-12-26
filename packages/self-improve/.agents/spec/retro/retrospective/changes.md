@@ -32,15 +32,17 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Record before 2026-12-24: (assumed, from a482967)
 
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q57 O1.
+
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5.
+
 ## UC1.6
 
 Record before 2026-12-24: (assumed, from a482967)
 
 ## UC1.7
 
-Record before 2026-12-24: (assumed, from a482967)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+Record before 2026-12-24: (assumed, from a482967) Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
 ## UC1.8
 
@@ -92,19 +94,13 @@ Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the
 
 Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
-## R45
-
-Record before 2026-12-24: (assumed, from 258835e, serves UC1)
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
-
 ## R3
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1)
+From a482967. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, an entry counts as proposed or dropped only once the run reaches its report, so one dropped before the owner left is not lost. Council 2026-12-25, judge finding F163: applies the decisions of this date consistently; no new behavior.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Which entries are not read again moved to the script spec (E16).
+
+Council 2026-12-25: judge finding F170, agrees with script E16. Wording only.
 
 ## R48
 
@@ -182,7 +178,11 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 ## R10
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1.5)
+From a482967. Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". So the bar on an always-loaded line at recurrence one, counted for the line's scope as K16 says, does not hold such a friction back at user scope.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Cites E57, whose other citer no longer names it.
+
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: a high-impact one seen once may take such a line.
 
 ## R11
 
@@ -204,13 +204,7 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## R47
 
-Record before 2026-12-24: (assumed, from 258835e, serves UC1)
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+Record before 2026-12-24: (assumed, from 258835e, serves UC1) Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path). Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved. Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100). Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q61 O1, with the addition that text pasted or relayed into the owner's messages does not count.
 
 ## R66
 
@@ -260,13 +254,9 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 ## R58
 
-Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1)
+From f853138 and 4da2a95; the research verdict behind it is .research/lesson-destinations/conclusion.md, items 1 and 12. Council 2026-12-24: the answer in self-improve#8 (Q30 O2 P18 "yes") and the judge wording fix F61 (P23, "ok"). S2 of 2026-12-25 needed no change here: K16 and R10 carry it.
 
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F61 (C7): R83 adds nothing to an unreadable owner record. The wording is now partly the agent's, so the state is directed. Updated through the command: text. Updated through the command: state approved to directed; text.
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Adding each repository-scope lesson to the owner record moved to the script spec (E33).
 
 ## R59
 
@@ -372,13 +362,7 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F10 (ver
 
 ## R16
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1.7)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+Record before 2026-12-24: (assumed, from a482967, serves UC1.7) Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24. Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed. Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted. Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: those go ahead of the others. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
 ## R50
 
@@ -440,45 +424,23 @@ Revised by a subagent on 2026-12-24 to settle round-2 judge finding F37 (V8): th
 
 ## R20
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1.9)
+From a482967. Council 2026-12-24: an unanswered proposal is kept waiting and does not make unattended runs skip. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". It speaks of an attended run, so an unattended run's proposals still make the next one skip (R43). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q54 O2, where the proposals cannot be saved, R100 applies.
 
-Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
-
-## R21
-
-Record before 2026-12-24: (assumed, from a482967, serves UC1)
-
-Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-## R22
-
-Record before 2026-12-24: (assumed, from a482967, serves UC1)
-
-Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E65. No behavior changes.
-
-Round-7 cold judge (claude-sonnet-5-6), finding F103 (C7): R82 covers a run whose write of the decision record fails.
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Saving every proposal before the first is put moved to the script spec (E30).
 
 ## R23
 
 Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
 
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q59 O1: joined candidates are named.
+
+Council 2026-12-25: judge finding F171, a run the owner leaves gives no report. Wording only.
+
 ## R42
 
-Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC6)
+From a482967 and 4da2a95; Council 2026-12-24 set what an unattended run leaves waiting. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": S3, a friction R79 keeps does not wait; Q55 O1, the run reads the owner record for the count, so a friction also seen in another repository is left waiting. Council 2026-12-25, judge finding F162: applies the decisions of this date consistently; no new behavior.
 
-Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave each as a waiting proposal): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F44 (C5): the deferred routing list omitted R56, R58, R63; it now names every routing and hand-over step. Updated through the command: text.
-
-Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F60 (C7): R83's hand-overs are deferred like the others. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
 
 ## R43
 
@@ -504,6 +466,8 @@ Record before 2026-12-24: Success (assumed, from a482967, from f853138)
 
 Record before 2026-12-24: Extensions (assumed, from a482967)
 
+Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations"; judge finding F165: a friction R79 keeps is not proposed.
+
 ## UC6
 
 Record before 2026-12-24: Trigger (assumed, from a482967)
@@ -519,6 +483,8 @@ Record before 2026-12-24: Success (assumed, from a482967)
 Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave each as a waiting proposal): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". S3: a one-off friction does not wait.
 
 ## R68
 
@@ -570,21 +536,7 @@ Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## R77
 
-Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
-
-Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): removed the reason "so that a one-off failure is told apart from a recurring one" (it is the Council's Q27 purpose, kept here). Updated through the command: text.
-
-Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the same step failing for the same reason is the same failure, whichever file. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F85 (C4, V7): "the same step" named an internal step; the sameness is now stated by observable operation and cause. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's. Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text. Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed. Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): removed the reason "so that a one-off failure is told apart from a recurring one" (it is the Council's Q27 purpose, kept here). Updated through the command: text. Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the same step failing for the same reason is the same failure, whichever file. Updated through the command: text. Updated through the command: text. Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F85 (C4, V7): "the same step" named an internal step; the sameness is now stated by observable operation and cause. Updated through the command: text. Updated through the command: text. Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Updated through the command: text. Updated through the command: text. Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted. Council 2026-12-25, judge finding F167: applies the decisions of this date consistently; no new behavior.
 
 ## R78
 
@@ -598,11 +550,11 @@ Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no b
 
 ## R79
 
-Added by a subagent on 2026-12-24 from the Council's answer to Q34 (O1: the decision record keeps the friction, date, and source of a candidate dropped for recurrence, and later runs add to it): the Council said "ok with others", accepting the recommended option. The wording is the agent's.
+From Council 2026-12-24 (a candidate dropped for recurrence is kept and later runs add to it). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, it also goes to the owner record; Q57 O1, seen only once means recurrence one for its scope; S3, this wins over R42 in an unattended run, so a one-off friction does not wait and the next scheduled run is not skipped.
 
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". What the kept entry holds and where moved to the script spec (E31).
 
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: everything that is not high impact keeps this rule.
 
 ## R81
 
@@ -670,14 +622,510 @@ Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when 
 
 ## R88
 
-Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Finding F97 (C6): R58 and R65 gave no behavior for a failed write of the owner record.
-
-IDs are shared across the retro family and never reused (self-improve#8 Q10); R86 and R87 are the prune spec's, so it takes the family's next. Renumbered through the command from R86 to R88.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
-
-Council 2026-12-25, P29 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): finding F102 (C6): cites the new graph branch E68 for a friction that cannot be saved on the ordinary proposal route.
+From Council 2026-12-24 (a failed write of the owner record lets the run go on, reports it, and records it). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, so that write also happens for a friction R79 keeps. Council 2026-12-25, judge finding F167: applies the decisions of this date consistently; no new behavior.
 
 ## R90
 
 Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Split from R4 (finding F111): the Council's ok to round-3 card F79 O1, P24 (F84) and P26 (F99) covers these cases only.
+
+## R1.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R2.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R2.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R3.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R3.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R4.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R4.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R5.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R6.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R7.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R8.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R9.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R10.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R11.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R12.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R13.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R14.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R15.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R16.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R17.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R18.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R18.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R19.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R20.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R23.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R42.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R43.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R46.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R47.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R48.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R50.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R54.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R55.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R56.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R57.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R58.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R58.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R59.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R60.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R61.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R62.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R63.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R64.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R65.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R66.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R67.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R68.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R76.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R77.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R78.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R78.2
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R79.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R80.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R81.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R82.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R83.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R84.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R85.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R88.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R90.1
+
+Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R80.2
+
+Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
+
+## UC1.18
+
+Council 2026-12-25, S1, answered "yes to s1 s2": "records the run as done and marks sessions read only at the report". Judge finding F151 (C6).
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q56 O1.
+
+Council 2026-12-25, judge finding F163: applies the decisions of this date consistently; no new behavior.
+
+## UC1.19
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2.
+
+## R99
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q53 O1. Council 2026-12-25, judge finding F166: applies the decisions of this date consistently; no new behavior.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Counting no session or inbox entry twice moved to the script spec (E34).
+
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+
+## R100
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2: the run stops before asking and reports the failed write. Council 2026-12-25, judge finding F164: applies the decisions of this date consistently; no new behavior.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q58 O1: an unattended run too. What is left unrecorded moved to the script spec.
+
+## UC6.2
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q58 O1.
+
+## UC1.20
+
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
+
+## R101
+
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S4: the agent cites the evidence and shows the owner the rating with the proposal.
+
+## R102
+
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. "Ahead of the others" is read as every other proposal, earlier waiting ones included. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
+
+## R10.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R20.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R23.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R58.3
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R79.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R99.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R99.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R100.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R100.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R101.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R101.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R102.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R102.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R103
+
+Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." The Q61 behavior is the customization point. Reference name settled by the pod: retro.direction. Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". Q63.
+
+## R103.1
+
+Added by the code-controller Write of 2026-12-25: the skill ships the `retro.direction` default.
+
+## R101.3
+
+Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
+
+## R102.3
+
+Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
+
+## R1.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R3.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R14.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R43.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R78.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R68.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## UC7
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7.
+
+## UC7.1
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: quiet when reminders are off. Replaced the line of UC7: "- Extensions (accepted)".
+
+## UC7.2
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: on a no, recorded and not raised again.
+
+## UC7.3
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: the usual checks.
+
+## R104
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: quiet when reminders are off. Settled by the pod: the opt-out silences offers as it silences due checks, and an owner's own request is not a reminder. Council 2026-12-25, D3, "yes, accept all and file the two issues": the allowed review round found this; settled by the pod within the D2 limits, since it follows from S7: an offer asks the owner, and a run with no user has nobody to ask.
+
+## R105
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: "not raised again without new evidence". Settled by the pod: a retrospective does not propose it either, as with any rejection (R9). Council 2026-12-25, D3, "yes, accept all and file the two issues": the allowed review round found this; settled by the pod within the D2 limits, since it follows from S7: "not raised again" limits the agent raising it, not the owner asking.
+
+## R106
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: just that lesson, with the usual checks.
+
+## R107
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: offers one lesson, "not to run a full retrospective". Settled by the pod: an offer comes at the end of the task whatever the frequency, and moves no due clock.
+
+## R104.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R104.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R105.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R105.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R106.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R106.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R107.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R107.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R58.4
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R2.3
+
+Edge for the script statement E53, added after commit 49c0996.
+
+## R18.3
+
+Edge for the script statement E52, added after commit 49c0996.
+
+## R54.2
+
+Edge for the script statement E52, added after commit 49c0996.
+
+## R20.3
+
+Edge for the script statement E55, added after commit 49c0996.
+
+## R43.3
+
+Edge for the script statement E54, added after commit 49c0996.
+
+## R50.2
+
+Edge for the script statement E54, added after commit 49c0996.
+
+## R76.2
+
+Edge for the script statement E54, added after commit 49c0996.
+
+## R108
+
+Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D8, with its exception for a new direction. Settled by the pod: the answer to a proposal is not a new direction; a friction that happens afresh counts. Council 2026-12-25, D8: judge finding, settled by the pod within the D2 limits since it follows from that answer. F181 and F182.
+
+## R108.3
+
+Edge for the statements E57 to E61, added after commit 6061096.
+
+## R108.4
+
+Edge for the statements E57 to E61, added after commit 6061096.
+
+## R108.1
+
+Edge for R108, added with commit 6061096; this entry records it.
+
+## R108.2
+
+Edge for R108, added with commit 6061096; this entry records it.
+
+## R20.4
+
+edge for script E62
+
+## R20.5
+
+edge for the script test named R20, added with the fix in d56f85f

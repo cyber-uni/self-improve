@@ -64,8 +64,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: 258835e -->
 - **K11** (decided) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. The criteria that write it say what it holds.
   <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
-- **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it: one an unattended run left, one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+- **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it, it is handed over, or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **K13** (approved) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune and skill-usage specs what usage tracking turns on.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **K14** (accepted) due: the retro setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last retrospective or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
@@ -74,8 +74,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K15** (assumed) unattended run: a run with no user to answer, such as a headless or scheduled invocation.
   <!-- ail sdd.from: a482967 -->
-- **K16** (accepted) recurrence: the number of separate sessions, inbox entries, and recorded failures of the retro skill (R84) that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first.
-  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
+- **K16** (accepted) recurrence: the number of separate sessions, inbox entries, and recorded failures of the retro skill (R84) that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first. When user scope is being chosen for a friction (R58), a sighting of it in another repository that the owner record (K26) holds counts too; it adds nothing at a repository scope.
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.
   <!-- ail sdd.from: 258835e -->
@@ -97,10 +97,12 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K25** (approved) hand-over: a lesson the skill does not write. It gives the owner the change and names where it would go and
   who curates that place.
   <!-- ail sdd.from: f853138 -->
-- **K26** (approved) owner record: the skill's local, untracked record for one user, outside every repository and shared by all of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope, its friction and the repository it came from.
-  <!-- ail sdd.from: 4da2a95 -->
+- **K26** (accepted) owner record: the skill's local, untracked record for one user, outside every repository and shared by all of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope, and each friction R79 keeps, the friction and the repository it came from.
+  <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-25 -->
 - **K27** (accepted) environment opt-out: the environment variable `RETRO_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
   <!-- ail sdd.from: conclusion; sdd.decided-by: Council 2026-12-24 -->
+- **K28** (accepted) high impact: a lesson for which any of these is true: the owner gave a direction on how agents should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad publish; or one occurrence wasted a lot of time or money. Any other lesson is not high impact.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
 
 ## Non-goals
 
@@ -126,6 +128,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: f853138 -->
 - **N9** (approved) Installing an operating-system scheduler entry, such as a cron, systemd, launchd, or Task Scheduler job. An unattended run (UC6) is for a scheduler the owner sets up.
   <!-- ail sdd.from: 397ddd7 -->
+- **N10** (accepted) Telling an agent to notice a high-impact direction and offer to turn it into a proposal when its task ends. That instruction, and how it is installed, lives outside this package; the skill answers whether the offer may be made, records a no, and takes the one lesson through.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
 
 ## Actors
 
@@ -172,7 +176,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 | Child | Use cases |
 | --- | --- |
-| [retrospective](./retrospective/README.md) | UC1, UC6 |
+| [retrospective](./retrospective/README.md) | UC1, UC6, UC7 |
 | [due](./due/README.md) | UC3, UC4 |
 | [prune](./prune/spec.md) | UC1 |
 | [inbox](./inbox/spec.md) | UC1 |
@@ -180,8 +184,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Criteria
 
-**How these criteria are verified.** Every criterion is checked by an eval run of the skill against a fixture
-repository with a prepared session record, learnings inbox, and decision record.
+**How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/retro/script.spec.md), each statement of which a test verifies.
 
 ## Open questions
 

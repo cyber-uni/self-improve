@@ -11,6 +11,9 @@
 	"license": "MIT",
 	"keywords": ["retrospective", "self-improvement", "agent", "lessons", "productivity"],
 	"extensions": {
+		"io.github.cyber-uni.plugin-manager": {
+			"dependencies": ["cyber-agentkit"]
+		},
 		"org.cyberuni.universal-plugin": {
 			"vendors": ["claude-code", "cursor", "codex", "copilot-cli"],
 			"harnesses": {
