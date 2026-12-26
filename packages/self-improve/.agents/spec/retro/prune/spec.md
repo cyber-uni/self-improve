@@ -12,7 +12,7 @@ The terms of the parent project spec, [retro](../README.md), hold here.
 
 Removing a skill, or an install of skills, for having no use belongs to the [skill-usage spec](../skill-usage/spec.md).
 
-How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [retrospective spec](../retrospective/README.md): R12, R16, R18 to R20, R42, R76, R80, and R100.
+How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [retrospective spec](../retrospective/README.md): R12, R16, R18 to R20, R22, R42, R76, R80, and R100.
 
 ## Use cases
 
@@ -76,4 +76,5 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None yet.
+- Q60: Usage tracking is on, a run counts 10 sessions, and the owner leaves before the report; the next run reads them again (R22) and counts them again, so a section reaches R53's 20 sessions with 10 real ones (R51, R73, E82, R100). O1 (recommended): uses, counted sessions, and the span covered are recorded only when the run reaches its report, while the run's own proposals still use its counts. O2: they are recorded as the run goes, and no session is counted twice.
+
