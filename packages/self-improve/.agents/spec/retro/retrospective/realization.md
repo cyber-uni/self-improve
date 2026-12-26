@@ -24,6 +24,8 @@ The realization of the retrospective project spec: for each criterion, the piece
   <!-- ail sdd.from: retro-skill -->
 - **R2.2** (derived) retro -> script `skills/retro/scripts`: [script UC5](../../../../skills/retro/script.spec.md#uc5-assumed--list-unread-sessions-a1). Tests: vitest tests `tests/retro-script.test.ts#E22`.
   <!-- ail sdd.from: retro-script -->
+- **R2.3** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E53`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R3
 
@@ -116,6 +118,8 @@ The realization of the retrospective project spec: for each criterion, the piece
   <!-- ail sdd.from: retro-skill -->
 - **R18.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E18`.
   <!-- ail sdd.from: retro-script -->
+- **R18.3** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E52`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R19
 
@@ -127,6 +131,8 @@ The realization of the retrospective project spec: for each criterion, the piece
 - **R20.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-propose-one`.
   <!-- ail sdd.from: retro-skill -->
 - **R20.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E30`.
+  <!-- ail sdd.from: retro-script -->
+- **R20.3** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E55`.
   <!-- ail sdd.from: retro-script -->
 
 ## R23
@@ -146,6 +152,8 @@ The realization of the retrospective project spec: for each criterion, the piece
 - **R43.1** (derived) scheduler -> retro: [retro UC2](../../../../skills/retro/retro.spec.md#uc2-assumed--run-a-retrospective-with-no-user-a1).
   <!-- ail sdd.from: retro-skill -->
 - **R43.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#R43`.
+  <!-- ail sdd.from: retro-script -->
+- **R43.3** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E54`.
   <!-- ail sdd.from: retro-script -->
 
 ## R46
@@ -167,11 +175,15 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 - **R50.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-eval-gate`, `run-eval-worse`, `run-eval-unrunnable`.
   <!-- ail sdd.from: retro-skill -->
+- **R50.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E54`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R54
 
 - **R54.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-decline`, `run-approve-record`.
   <!-- ail sdd.from: retro-skill -->
+- **R54.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E52`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R55
 
@@ -255,6 +267,8 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 - **R76.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-eval-worse`, `run-eval-unrunnable`.
   <!-- ail sdd.from: retro-skill -->
+- **R76.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E54`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R77
 

@@ -125,6 +125,14 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R107; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R107 -->
 - **E51** (accepted) The owner record names a repository by its origin URL with any login details removed, or by its path where it has no origin URL.
   <!-- ail sdd.from: retrospective#R58; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R58 -->
+- **E52** (derived) The script gives a decision the id of its proposal, so a later answer never overwrites an earlier one, and refuses an answer that names no proposal it holds.
+  <!-- ail sdd.from: retrospective#{R18, R54}; sdd.serves: retrospective#{R18, R54} -->
+- **E53** (derived) The mark for merged pull requests moves only when the run says their read succeeded.
+  <!-- ail sdd.from: retrospective#R2; sdd.serves: retrospective#R2 -->
+- **E54** (derived) An unattended run marks as left by an unattended run only the proposals it adds, so one it only joins does not make the next one skip.
+  <!-- ail sdd.from: retrospective#{R43, R50, R76}; sdd.serves: retrospective#{R43, R50, R76} -->
+- **E55** (derived) A run's drops and joins take effect only at its report, so one that ends before leaves every waiting proposal and kept candidate as it was; an answer to a joined proposal counts the evidence joined to it.
+  <!-- ail sdd.from: retrospective#R20; sdd.serves: retrospective#R20 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
@@ -215,4 +223,8 @@ flowchart TD
   s3([UC4]) -->|E49| t49[Test 49]
   s3([UC4]) -->|E50| t50[Test 50]
   s3([UC4]) -->|E51| t51[Test 51]
+  s3([UC4]) -->|E52| t52[Test 52]
+  s3([UC4]) -->|E53| t53[Test 53]
+  s3([UC4]) -->|E54| t54[Test 54]
+  s3([UC4]) -->|E55| t55[Test 55]
 ```

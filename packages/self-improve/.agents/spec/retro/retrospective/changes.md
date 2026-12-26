@@ -1073,3 +1073,31 @@ Added by the code-controller Write of 2026-12-25 for one-lesson runs and the rep
 ## R58.4
 
 Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R2.3
+
+Edge for the script statement E53, added after commit 49c0996.
+
+## R18.3
+
+Edge for the script statement E52, added after commit 49c0996.
+
+## R54.2
+
+Edge for the script statement E52, added after commit 49c0996.
+
+## R20.3
+
+Edge for the script statement E55, added after commit 49c0996.
+
+## R43.3
+
+Edge for the script statement E54, added after commit 49c0996.
+
+## R50.2
+
+Edge for the script statement E54, added after commit 49c0996.
+
+## R76.2
+
+Edge for the script statement E54, added after commit 49c0996.

@@ -629,7 +629,7 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		return ids as [string, string]
 	}
 
-	it('R18: gives each decision its own id, so a later answer never overwrites an earlier one', () => {
+	it('E52: gives each decision its own id, so a later answer never overwrites an earlier one', () => {
 		const [a, b] = both()
 		// The id an agent supplies, empty or reused from another run, is not the decision's.
 		answer({ decisions: [{ id: '', waiting: a, outcome: 'accepted' }], answered: [a] })
@@ -645,7 +645,7 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(record().decisions.map((d: { outcome: string }) => d.outcome)).toEqual(['accepted', 'rejected'])
 	})
 
-	it('R2: moves the merged pull request mark only on a read that succeeded', () => {
+	it('E53: moves the merged pull request mark only on a read that succeeded', () => {
 		expect(start().pullsSince).toBeNull()
 		save()
 		report()
@@ -663,7 +663,7 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(start().pullsSince).toBe(daysAgo(9))
 	})
 
-	it('R43: marks only what an unattended run itself leaves', () => {
+	it('E54: marks only what an unattended run itself leaves', () => {
 		const [a] = both()
 		start('--unattended')
 		save({ candidates: [{ joins: a, sightings: [session('5')] }] })
@@ -676,7 +676,7 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(start('--unattended')).toMatchObject({ skip: true })
 	})
 
-	it('R20: drops and joins nothing until the report', () => {
+	it('E55: drops and joins nothing until the report', () => {
 		write({ singles: [{ id: 's', friction: 'a', date: daysAgo(9), source: [session('0')] }] })
 		const [a, b] = both()
 		const before = waiting()
@@ -698,7 +698,7 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(record().pending).toBeUndefined()
 	})
 
-	it('R20: answers a joined proposal with the evidence joined to it, and keeps a one-lesson join for its report', () => {
+	it('E55: answers a joined proposal with the evidence joined to it, and keeps a one-lesson join for its report', () => {
 		const [a] = both()
 		start('--one')
 		save({ candidates: [{ joins: a, sightings: [session('5')] }] })

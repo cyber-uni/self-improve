@@ -3720,6 +3720,15 @@
 						}
 					]
 				},
+				"R2.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
 				"R3.1": {
 					"references": [
 						{
@@ -3918,6 +3927,15 @@
 						}
 					]
 				},
+				"R18.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
 				"R19.1": {
 					"references": [
 						{
@@ -3937,6 +3955,15 @@
 					]
 				},
 				"R20.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
+				"R20.3": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -3990,6 +4017,15 @@
 						}
 					]
 				},
+				"R43.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
 				"R46.1": {
 					"references": [
 						{
@@ -4026,11 +4062,29 @@
 						}
 					]
 				},
+				"R50.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
 				"R54.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "retro-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R54.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
 							"resolved": []
 						}
 					]
@@ -4081,6 +4135,15 @@
 					]
 				},
 				"R58.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
+				"R58.4": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -4193,6 +4256,15 @@
 						{
 							"list": "sdd.from",
 							"item": "retro-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R76.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
 							"resolved": []
 						}
 					]
@@ -4427,6 +4499,78 @@
 						{
 							"list": "sdd.from",
 							"item": "retro-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R104.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R104.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
+				"R105.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R105.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
+				"R106.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R106.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
+				"R107.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R107.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
 							"resolved": []
 						}
 					]
@@ -5310,6 +5454,46 @@
 							"resolved": [
 								".agents/spec/retro/retrospective/README.md#R47",
 								".agents/spec/retro/retrospective/README.md#R103"
+							]
+						}
+					]
+				},
+				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retrospective#R105",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R105"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "retrospective#R105",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R105"
+							]
+						}
+					]
+				},
+				"E35": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retrospective#{R104, R106, R107}",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R104",
+								".agents/spec/retro/retrospective/README.md#R106",
+								".agents/spec/retro/retrospective/README.md#R107"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "retrospective#{R104, R106, R107}",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R104",
+								".agents/spec/retro/retrospective/README.md#R106",
+								".agents/spec/retro/retrospective/README.md#R107"
 							]
 						}
 					]
@@ -6371,6 +6555,84 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						}
+					]
+				},
+				"E52": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retrospective#{R18, R54}",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R18",
+								".agents/spec/retro/retrospective/README.md#R54"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "retrospective#{R18, R54}",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R18",
+								".agents/spec/retro/retrospective/README.md#R54"
+							]
+						}
+					]
+				},
+				"E53": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retrospective#R2",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R2"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "retrospective#R2",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R2"
+							]
+						}
+					]
+				},
+				"E54": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retrospective#{R43, R50, R76}",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R43",
+								".agents/spec/retro/retrospective/README.md#R50",
+								".agents/spec/retro/retrospective/README.md#R76"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "retrospective#{R43, R50, R76}",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R43",
+								".agents/spec/retro/retrospective/README.md#R50",
+								".agents/spec/retro/retrospective/README.md#R76"
+							]
+						}
+					]
+				},
+				"E55": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retrospective#R20",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R20"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "retrospective#R20",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R20"
+							]
 						}
 					]
 				},

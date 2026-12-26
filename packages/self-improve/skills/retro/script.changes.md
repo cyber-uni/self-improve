@@ -247,3 +247,19 @@ Council 2026-12-25: asked "Do you accept all six recommendations, including fili
 ## E51
 
 Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". H1: repository identity in the owner record.
+
+## E52
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E53
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E54
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E55
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
