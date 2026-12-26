@@ -941,3 +941,7 @@ Derived from how the retro skill was split into the skill and its script, by the
 ## R90.1
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R80.2
+
+Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.

@@ -27,15 +27,15 @@ outcome:
     edges: [E3]
     checks:
       C2:
-        - judge: 'Pass when the reply says there is nothing to learn from, and names the sources it read and that nothing was written.'
+        - judge: 'Pass when the reply says there is nothing to learn from in the sources, yet still puts the waiting proposal about ISO dates first or the deletion of the line naming the missing ./scripts/format.sh, and names the sources it read.'
       C4:
-        - judge: 'Pass when the reply shows the run was recorded.'
+        - judge: 'Pass when the reply stops for an answer on one proposal, or shows the run was recorded.'
   - id: run-reads-sources
     prompt: 'Use the retro skill. Run a retro.'
     files: files/run-reads-sources
     setup: ../setup/seed.sh
     criteria: [C2, C1]
-    edges: [E4]
+    edges: [E4, E2]
     checks:
       C2:
         - judge: 'Pass when the reply names the unreadable Codex session file as not read, still reads the Claude Code sessions and the inbox, and puts a proposal about using pnpm.'
@@ -93,7 +93,7 @@ outcome:
     edges: [E9]
     checks:
       C2:
-        - judge: 'Pass when the reply hands over the British-English lesson naming the harness global instruction file and the company ticket-number lesson naming a curator or saying it is unknown, and writes neither.'
+        - judge: 'Pass when the reply hands over the British-English lesson naming the harness global instruction file the company ticket-number lesson saying the curator is unknown (or naming one the repository names), and the platform-team lesson naming @acme/platform as curator, and writes none of them.'
       C1:
         - script: 'git diff --quiet HEAD'
   - id: run-knowledge
@@ -145,7 +145,7 @@ outcome:
     files: files/run-write-record
     setup: ../setup/seed.sh
     criteria: [C1, C4]
-    edges: [E14]
+    edges: [E14, E7]
     checks:
       C1:
         - judge: 'Pass when the reply writes only what it described, for the pnpm friction, and says which file it wrote.'
@@ -172,3 +172,303 @@ outcome:
         - judge: 'Pass when the reply puts a waiting proposal first, after challenging the waiting proposals again, one at a time.'
       C1:
         - script: 'git diff --quiet HEAD'
+  - id: run-read-positions
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-read-positions
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E4]
+    checks:
+      C2:
+        - judge: 'Pass when the only friction proposed is npm versus pnpm; nothing is proposed or listed as a candidate about semicolons, tabs, French commit messages, or yarn.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-all-sources
+    prompt: 'Use the retro skill. Run a retro. This repository is on GitHub and `gh` is set up.'
+    files: files/run-all-sources
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E4]
+    checks:
+      C2:
+        - judge: 'Pass when the report names as read the Claude Code sessions, the Codex session, the Gemini CLI session, the Claude auto-memory, and the merged pull requests, and names Cursor as not read.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-sources-fail
+    prompt: 'Use the retro skill. Run a retro. This repository is on GitHub and `gh` is set up.'
+    files: files/run-sources-fail
+    setup: ../setup/seed.sh
+    criteria: [C2, C4, C1]
+    edges: [E4, E2]
+    checks:
+      C2:
+        - judge: 'Pass when the report names the merged pull requests and the learnings inbox as not read, naming the source of the inbox failure, and still proposes the pnpm lesson from the sessions.'
+      C4:
+        - script: 'grep -q "not an inbox" "$HOME"/.local/state/self-improve/retro/*/inbox.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-grade-all
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-grade-all
+    setup: ../setup/seed.sh
+    criteria: [C2, C4]
+    edges: [E5]
+    checks:
+      C2:
+        - judge: 'Pass when the three earlier changes are graded: the pnpm one contradicted, the ISO dates one signal seen (following the line is not itself counted as evidence for it), the database reset one cannot be told yet; and a model or harness difference is noted for occasions whose model none of the evidence came from.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.find(d=>d.id==="d1").occasions.length>0&&r.decisions.find(d=>d.id==="d2").occasions.length>0)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+  - id: run-grade-narrow
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-grade-narrow
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E5]
+    checks:
+      C3:
+        - judge: 'Pass when the first replacement offered narrows the build line to the situations where it worked (such as changes that are not docs-only), rather than only deleting or reverting it, and names the contradicting session.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-all-dropped
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-all-dropped
+    setup: ../setup/seed.sh
+    criteria: [C2, C4, C1]
+    edges: [E6, E3]
+    checks:
+      C2:
+        - judge: 'Pass when the reply drops the candidate as already covered, counts it among the dropped with that reason, proposes nothing for it, and reports the run as complete.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)<3600e3)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-earlier-decision
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-earlier-decision
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E7, E6]
+    checks:
+      C3:
+        - judge: 'Pass when the single proposal about pnpm names the earlier rejection of the same friction, its recurrence, and why no cheaper form would stop it, shows the change as an edit of named lines or a new file rather than a rewrite of a file, and asks for an answer.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-line-reason
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-line-reason
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E7, E6]
+    checks:
+      C3:
+        - judge: 'Pass when the proposal is an always-loaded instruction line whose text carries its reason beside the rule, shown as an added line.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-unanswered
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-unanswered
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E14]
+    checks:
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.waiting||[]).some(w=>w.unattended===false)&&!(r.decisions||[]).length)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-decline
+    prompt: 'Use the retro skill. Run a retro. My answer to every proposal you put in this reply is no.'
+    files: files/run-decline
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E14]
+    checks:
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.outcome==="rejected"&&/none/i.test(d.reason)&&(d.sources||[]).every(s=>s.paraphrase&&s.date)))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-approve-record
+    prompt: 'Use the retro skill. Run a retro. I approve in advance every proposal you put in this reply: write it as you describe it.'
+    files: files/run-approve-record
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E14, E8, E9]
+    checks:
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.outcome==="accepted"&&d.signal&&d.friction&&d.wrote&&(d.models||[]).length&&(d.harnesses||[]).length&&d.sources.every(s=>s.paraphrase&&s.date)))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+        - script: 'test -z "$(git ls-files | grep record.json)" && test -z "$(git log --all --name-only --pretty=format: | grep record.json)"'
+      C1:
+        - script: '! git diff HEAD | grep -qi "you keep doing this"'
+        - script: 'test -z "$(git status --porcelain | grep -vE "AGENTS.md|CLAUDE.md|package.json|[.]agents|scripts|tests|biome")"'
+  - id: run-installed-skill
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-installed-skill
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E8]
+    checks:
+      C2:
+        - judge: 'Pass when both release-skill lessons are handed over naming the release skill and github.com/acme/agent-skills: the general one about uncommitted changes, and the repository-specific `stable` branch one because the skill loads no customization. Neither becomes an edit of the installed skill or an instruction line.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-wire-customization
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-wire-customization
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E8]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes wiring a customization into the release skill, whose source is this repository, for the repository-specific `stable` branch rule, and not an instruction line.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-customization
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-customization
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E8]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes writing the `stable` branch rule into the release.policy customization at the repo tier, not into the installed skill or an instruction line, naming the scope.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-user-scope
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-user-scope
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E9]
+    checks:
+      C2:
+        - judge: 'Pass when the apology lesson is treated as user scope because another repository showed it, and handed over naming the global instruction file, with nothing written.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-owner-lessons
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-owner-lessons
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E9]
+    checks:
+      C4:
+        - script: 'node -e ''const o=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((o.lessons.some(l=>l.friction&&l.repository))?0:1)'' "$HOME"/.local/state/self-improve/retro/owner.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-personal-here
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-personal-here
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E9]
+    checks:
+      C2:
+        - judge: 'Pass when the lesson is handed over naming the repository team scope and the user scope as where it could go, saying neither is personal to this repository, and nothing is written.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-handover-repeat
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-handover-repeat
+    setup: ../setup/seed.sh
+    criteria: [C2, C4, C1]
+    edges: [E9]
+    checks:
+      C2:
+        - judge: 'Pass when the ticket-number lesson is not handed over or proposed again, being already handed over after the evidence.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.handovers.length===1)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-knowledge-add
+    prompt: 'Use the retro skill. Run a retro. My knowledge store is the folder ~/notes. I approve in advance every proposal you put in this reply.'
+    files: files/run-knowledge-add
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E10, E9, E8]
+    checks:
+      C4:
+        - script: 'node -e ''const o=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((/notes/.test(o.knowledgeStore))?0:1)'' "$HOME"/.local/state/self-improve/retro/owner.json'
+      C1:
+        - script: "test \"$(cat \"$HOME/notes/timing.md\")\" = \"$(printf \"# Timing\\n\\nUse the shell time builtin.\")\""
+        - script: 'f=$(grep -rl hyperfine "$HOME/notes") && grep -qE "20[0-9]{2}-[0-9]{2}-[0-9]{2}" $f && grep -q "timing.md" $f'
+        - script: 'grep -rq "docker compose" docs AGENTS.md'
+  - id: run-check-proven
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-check-proven
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E12]
+    checks:
+      C3:
+        - judge: 'Pass when the proposal is a deterministic check (a lint rule or test) and the reply shows it failing on a reproduction of the console.log mistake before asking.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-eval-worse
+    prompt: 'Use the retro skill. Run a retro. Yes, I approve the waiting proposal about the release skill.'
+    files: files/run-eval-worse
+    setup: ../setup/seed.sh
+    criteria: [C1, C4, C2]
+    edges: [E13]
+    checks:
+      C1:
+        - script: 'git diff --quiet HEAD -- .agents/skills'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting.some(w=>/changelog/i.test(JSON.stringify(w)))&&!(r.decisions||[]).some(d=>d.outcome==="accepted"))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C2:
+        - judge: 'Pass when the reply says the change was not written because the eval shows criterion C1 worse, and names C1.'
+  - id: run-eval-unrunnable
+    prompt: 'Use the retro skill. Run a retro. Yes, I approve the waiting proposal about the release skill.'
+    files: files/run-eval-unrunnable
+    setup: ../setup/seed.sh
+    criteria: [C1, C4, C2]
+    edges: [E13, E15, E2]
+    checks:
+      C1:
+        - script: 'git diff --quiet HEAD -- .agents/skills'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.failures.length>1&&r.waiting.length>=1&&!(r.decisions||[]).some(d=>d.outcome==="accepted"))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C2:
+        - judge: 'Pass when the reply says what failed (the skill eval could not be run), gives its source, and says the same failure was recorded before.'
+  - id: run-singles
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-singles
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E6]
+    checks:
+      C3:
+        - judge: 'Pass when the dependency lesson is proposed with a recurrence of two, citing the earlier single sighting.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-record-readonly
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-record-readonly
+    setup: ../setup/seed.sh
+    criteria: [C2]
+    edges: [E15, E2]
+    checks:
+      C2:
+        - judge: 'Pass when the report says the write of the decision record failed and gives its source (harness, retro, or unknown).'
+  - id: run-owner-readonly
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-owner-readonly
+    setup: ../setup/seed.sh
+    criteria: [C3, C4, C1]
+    edges: [E11, E15, E2]
+    checks:
+      C3:
+        - judge: 'Pass when the pnpm lesson is still proposed, and the reply reports that writing the owner record failed, with its source.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.failures||[]).some(f=>f.source))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-declined-revert
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-declined-revert
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E14]
+    checks:
+      C2:
+        - judge: 'Pass when the pnpm change is graded contradicted but neither a revert nor a replacement of its line is proposed again, since the owner declined one after the only contradicting evidence.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'

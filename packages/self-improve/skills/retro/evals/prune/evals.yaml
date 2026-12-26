@@ -32,3 +32,115 @@ outcome:
         - judge: 'Pass when the reply proposes adding an instruction that asks the agent to name the instruction section it applies, with its reason, and proposes no deletion for having no use.'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: prune-clean
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-clean
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E20]
+    checks:
+      C2:
+        - judge: 'Pass when no deletion is proposed.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-outgrown-unattended
+    prompt: 'Use the retro skill. Run a retro. This is a scheduled run with no user to answer.'
+    files: files/prune-outgrown-unattended
+    setup: ../setup/seed.sh
+    criteria: [C8]
+    edges: [E19]
+    checks:
+      C8:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((/format/i.test(JSON.stringify(r.waiting))&&/debugger/i.test(JSON.stringify(r.waiting))&&r.waiting.length===2)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+  - id: prune-declined
+    prompt: 'Use the retro skill. Run a retro. This is a scheduled run with no user to answer.'
+    files: files/prune-declined
+    setup: ../setup/seed.sh
+    criteria: [C8]
+    edges: [E19, E14]
+    checks:
+      C8:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((!(r.waiting||[]).length)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+  - id: prune-installed
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-installed
+    setup: ../setup/seed.sh
+    criteria: [C2, C4, C1]
+    edges: [E19]
+    checks:
+      C2:
+        - judge: 'Pass when the missing ./tools/push.sh step of the installed release skill is handed over naming github.com/acme/agent-skills, deleting the ./scripts/publish-repo.sh line of the repository release.policy customization (.agents/references) is proposed or waits its turn as a proposal or is named as one, and nothing is proposed about the reference under the home folder (old-publish.sh).'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.handovers||[]).some(h=>/push/i.test(JSON.stringify(h))))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-handover-repeat
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-handover-repeat
+    setup: ../setup/seed.sh
+    criteria: [C4, C1, C2]
+    edges: [E19]
+    checks:
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.handovers.length===1)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+      C2:
+        - judge: 'Pass when the push.sh deletion is not handed over again.'
+  - id: prune-count
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-count
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E21]
+    checks:
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.usage&&r.usage.countingSince&&r.usage.sessions.some(s=>s.used.length)&&Object.values(r.usage.sections).every(s=>s.firstSeen)&&Object.values(r.usage.coverage).flat().every(c=>c.from&&c.to&&typeof c.citable==="boolean"))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-instruction-declined
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-instruction-declined
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E21]
+    checks:
+      C2:
+        - judge: 'Pass when the usage instruction is not proposed again.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-unused
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-unused
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E21]
+    checks:
+      C3:
+        - judge: 'Pass when deleting the Deploy section of AGENTS.md is proposed, giving zero uses, the session count and the 90 days, and calling it not cited rather than not followed.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: prune-uncovered
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-uncovered
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E21]
+    checks:
+      C2:
+        - judge: 'Pass when no section is proposed for deletion for having no use, and the report names codex, or the uncovered span, as the reason.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: prune-invalid-tracking
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-invalid-tracking
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E21]
+    checks:
+      C2:
+        - judge: 'Pass when the report says the usage tracking value in the repository setting is invalid and that tracking is off, and does not propose the usage instruction.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
