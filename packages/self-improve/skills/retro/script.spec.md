@@ -20,7 +20,7 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78.
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. Not yet tested: E56, and E51's comparison of URL forms.
 
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->
@@ -123,7 +123,7 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R105; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R105 -->
 - **E50** (accepted) A one-lesson run saves and puts only the proposal of that lesson, needs no other open inbox entry cited or dropped, records no time of a last run, and marks no session, pull request, or other inbox entry read.
   <!-- ail sdd.from: retrospective#R107; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R107 -->
-- **E51** (accepted) The owner record names a repository by its origin URL with any login details removed, or by its path where it has no origin URL.
+- **E51** (accepted) The owner record names a repository by its origin URL with any login details removed, or by its path where it has no origin URL. Two clones are the same repository when the origin URL's host and repository path match, ignoring the URL form, such as SSH or HTTPS, any port, the case of the host, and a trailing `.git` or slash; a name already recorded in either form compares the same.
   <!-- ail sdd.from: retrospective#R58; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R58 -->
 - **E52** (derived) The script gives a decision the id of its proposal, so a later answer never overwrites an earlier one, and refuses an answer that names no proposal it holds.
   <!-- ail sdd.from: retrospective#{R18, R54}; sdd.serves: retrospective#{R18, R54} -->
@@ -133,6 +133,8 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#{R43, R50, R76}; sdd.serves: retrospective#{R43, R50, R76} -->
 - **E55** (derived) A run's drops and joins take effect only at its report, so one that ends before leaves every waiting proposal and kept candidate as it was; an answer to a joined proposal counts the evidence joined to it.
   <!-- ail sdd.from: retrospective#R20; sdd.serves: retrospective#R20 -->
+- **E56** (accepted) A sighting marked as a retrospective's retelling adds nothing to recurrence or to a proposal's evidence, and does not count as newer than a rejection, hand-over, or decline; one marked as the owner's new direction counts.
+  <!-- ail sdd.from: retrospective#R108; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R108 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
@@ -227,4 +229,5 @@ flowchart TD
   s3([UC4]) -->|E53| t53[Test 53]
   s3([UC4]) -->|E54| t54[Test 54]
   s3([UC4]) -->|E55| t55[Test 55]
+  s3([UC4]) -->|E56| t56[Test 56]
 ```

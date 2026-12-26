@@ -135,6 +135,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
 - **R103** (accepted) What counts as a direction of the owner's (R47) is a customization point: a run takes it from a reference whose bundled default is R47's rule, as customized (K22) at the `repo`, `local`, or `user` tier. Any tier may make the rule stricter; only the owner's `local` and `user` tiers may loosen it. No customization lifts the challenge (R8) or lets a change be written without the owner's approval of it (R12). (UC1, E9)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
+- **R108** (accepted) A retrospective retelling a friction, in its own session or in anything a later run reads of it, is never a new sighting of that friction or new evidence of it. A direction on how agents should work that the owner newly gives during a retrospective does count (R47); their answer to a proposal put to them is not such a direction. A friction that happens afresh in the same session counts as any other. (UC1, E91)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ### Reading (UC1)
 

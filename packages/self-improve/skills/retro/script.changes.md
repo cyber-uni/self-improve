@@ -246,7 +246,7 @@ Council 2026-12-25: asked "Do you accept all six recommendations, including fili
 
 ## E51
 
-Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". H1: repository identity in the owner record.
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". H1: repository identity in the owner record. Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D9. Settled by the pod: the port, the case of the host, and a trailing slash are ignored; the path is compared as written; a name already recorded is compared the same way.
 
 ## E52
 
@@ -263,3 +263,7 @@ Derived from the script and its tests at commit 49c0996, fixes from a cold revie
 ## E55
 
 Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E56
+
+Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D8: what follows from the agent's mark is mechanics.
