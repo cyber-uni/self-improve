@@ -1125,3 +1125,7 @@ Edge for R108, added with commit 6061096; this entry records it.
 ## R20.4
 
 edge for script E62
+
+## R20.5
+
+edge for the script test named R20, added with the fix in d56f85f
