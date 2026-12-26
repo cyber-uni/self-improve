@@ -1340,6 +1340,14 @@ describe('what 0.1.0 wrote as retro', () => {
 		expect(text(path.join(config(), 'retro.json'))).toContain('offer')
 	})
 
+	it('E63: a due check and an offer check use the old ones and move nothing', () => {
+		leftBehind()
+		expect(reflect(['offer', 'check']).may).toBe(true)
+		expect(reflect(['due']).action).toBe('none')
+		expect(existsSync(path.join(states(), 'reflect'))).toBe(false)
+		expect(existsSync(path.join(config(), 'reflect.json'))).toBe(false)
+	})
+
 	it.skipIf(asRoot)('E64: goes on using the old ones where they cannot be moved', () => {
 		leftBehind()
 		chmodSync(states(), 0o555)

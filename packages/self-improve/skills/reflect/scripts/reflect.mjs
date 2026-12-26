@@ -34,23 +34,6 @@ const VALID = {
 }
 const HOME = process.env.HOME || homedir()
 
-// 0.1.0 shipped this skill as `retro`. What it wrote outside a repository is moved to the new name once, on the first
-// command that finds it and nothing under the new name. A move that fails leaves the old one in use.
-function moved(from, to) {
-	if (existsSync(to) || !existsSync(from)) return to
-	try {
-		renameSync(from, to)
-		return to
-	} catch {
-		return existsSync(to) ? to : from
-	}
-}
-
-const STATES = path.join(process.env.XDG_STATE_HOME || path.join(HOME, '.local', 'state'), 'self-improve')
-const STATE = moved(path.join(STATES, 'retro'), path.join(STATES, 'reflect'))
-const CONFIG = path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.config'), 'self-improve')
-const USER_SETTING = moved(path.join(CONFIG, 'retro.json'), path.join(CONFIG, 'reflect.json'))
-
 const VALUED = [
 	'now',
 	'layer',
@@ -90,6 +73,26 @@ const { values: opt, positionals } = parseArgs({
 		...VALUED.map((name) => [name, { type: 'string' }]),
 	]),
 })
+
+// 0.1.0 shipped this skill as `retro`. What it wrote outside a repository is moved to the new name once, by the first
+// command that finds it and nothing under the new name. A due check and an offer check move nothing: they use the old
+// name where it is. So does a command whose move fails.
+const keeps = positionals[0] === 'due' || (positionals[0] === 'offer' && positionals[1] === 'check')
+function moved(from, to) {
+	if (existsSync(to) || !existsSync(from)) return to
+	if (keeps) return from
+	try {
+		renameSync(from, to)
+		return to
+	} catch {
+		return existsSync(to) ? to : from
+	}
+}
+
+const STATES = path.join(process.env.XDG_STATE_HOME || path.join(HOME, '.local', 'state'), 'self-improve')
+const STATE = moved(path.join(STATES, 'retro'), path.join(STATES, 'reflect'))
+const CONFIG = path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.config'), 'self-improve')
+const USER_SETTING = moved(path.join(CONFIG, 'retro.json'), path.join(CONFIG, 'reflect.json'))
 
 const now = opt.now ? new Date(opt.now) : new Date()
 

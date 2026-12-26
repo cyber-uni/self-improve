@@ -60,6 +60,11 @@ describe('the shipped plugin', () => {
 		}
 	})
 
+	it('keeps customizations of the reference 0.1.0 named retro.direction', () => {
+		const reference = path.join(skillsDir, 'reflect/references/reflect.direction.default.md')
+		expect(frontmatter(reference).aliases).toContain('retro.direction')
+	})
+
 	it('publishes no eval of its skills', () => {
 		const { files } = readJson('package.json') as { files: string[] }
 		expect(files).toContain('!skills/*/evals')
