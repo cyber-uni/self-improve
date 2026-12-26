@@ -7,8 +7,8 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 1. Run `retro.mjs run start` (`--unattended` with no user). With `stop: true`, report `say` (with `corrupt`, also its source, as [records.md](records.md)
    says) and do nothing else: read
    nothing further, propose nothing, and write nothing. Otherwise it returns the run's id, `run`, to pass as
-   `--run <id>` to every later `sessions`, `usage`, `run save`, and `run report` command, and `lastRun`, the merged
-   pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far.
+   `--run <id>` to every later `sessions`, `usage`, `run save`, and `run report` command, and `lastRun`,
+   `pullsSince`, the merged pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far.
 2. Run `record read` for the earlier decisions, hand-overs, and failures, and `retro.mjs paths` for the owner record's
    place. An absent record is empty.
 3. Run `owner read`. When the owner record is corrupt, go on, and in step 5 treat user scope and the knowledge store
@@ -19,8 +19,9 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 1. Run `retro.mjs sessions --run <id>`. Read each listed session of this repository from line (or message) `from` to `to`; skip
    what is before `from`. Read the `memory` files it lists (Claude Code's auto-memory for this repository). Name each
    `notRead` harness in the report, with its source, and go on.
-2. Where a forge CLI such as `gh` is set up, read the merged pull requests with their review threads since `lastRun`
-   (all of them on a first run), leaving out the `readPulls`. When that read fails, name it as not read and go on.
+2. Where a forge CLI such as `gh` is set up, read the merged pull requests with their review threads merged since
+   `pullsSince` (all of them when it is null), leaving out the `readPulls`. When that read fails, or no forge CLI is set
+   up, name it as not read and go on.
 3. Look in the home folder for the other harnesses that the `global-instructions` spec of buddy-agent-harness names,
    such as `~/.cursor`, `~/.copilot`, and `~/.config/opencode`. Try the session record of each one present, limited to
    this repository; name in the report each you cannot read as not read.
@@ -188,11 +189,12 @@ After each answer, before the next question, write what it decided with one `run
 keeps every answer given:
 
 ```json
-{"decisions": [{"id": "", "waiting": "the proposal's id", "outcome": "accepted", "signal": "", "replaced": [], "wrote": []}],
+{"decisions": [{"waiting": "the proposal's id", "outcome": "accepted", "signal": "", "replaced": [], "wrote": []}],
  "answered": ["the proposal's id"], "handovers": [], "failures": [], "declined": ["usage section"]}
 ```
 
-The script copies the friction, form, sources, models, and harnesses from the proposal named in `waiting`.
+The script gives the decision its id, and copies the friction, form, sources, models, and harnesses from the proposal
+named in `waiting`. To change an earlier decision, name its `id` and no `waiting`.
 
 - **Approved:** write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
   it worked) and the lines replaced and written. An approved revert, replacement, or deletion of an earlier accepted
@@ -206,10 +208,11 @@ The script copies the friction, form, sources, models, and harnesses from the pr
 When every proposal has had its turn, finish with `run report --run <id>` on stdin, and only then:
 
 ```json
-{"sessions": [{"key": "", "to": 0}], "pulls": [0]}
+{"sessions": [{"key": "", "to": 0}], "pulls": [0], "pullsRead": true}
 ```
 
 `sessions` holds the `key` and `to` of every session and memory file read, and `pulls` the merged pull requests read.
-It records the run, marks those as read, closes the inbox entries used, and stores the usage counts. With
+`pullsRead` is `true` only when the read of merged pull requests succeeded, also when it found none; leave it out
+otherwise. The report records the run, applies the drops and joins, marks those as read, closes the inbox entries used, and stores the usage counts. With
 `recorded: false` or an inbox problem in the reply, say so with its source. An owner who leaves before this leaves the
 run unrecorded: do not run it for them.

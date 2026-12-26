@@ -809,6 +809,7 @@ function runStart(repo, record) {
 		id: randomUUID().slice(0, 8),
 		unattended: opt.unattended === true,
 		saved: false,
+		started: now.toISOString(),
 		...(one ? { one } : {}),
 	}
 	try {
@@ -816,11 +817,12 @@ function runStart(repo, record) {
 	} catch (error) {
 		return { started: false, reason: error.message }
 	}
-	const { lastRun, pulls = [], waiting = [], singles = [] } = record
+	const { lastRun, pullsReadAt, pulls = [], waiting = [], singles = [] } = record
 	return {
 		started: true,
 		run: stage.id,
 		lastRun: lastRun ?? null,
+		pullsSince: pullsReadAt ?? null,
 		readPulls: pulls,
 		waiting,
 		singles,
@@ -859,6 +861,9 @@ function runSave(repo, record, stage) {
 	let waiting = (record.waiting ?? []).filter((w) => !dropped.has(w.id))
 	let singles = [...(record.singles ?? [])]
 	const fresh = new Set()
+	// What waits for the report: an owner who leaves before it has had nothing dropped or joined.
+	const join = new Map()
+	const folded = new Set()
 	const kept = []
 	const lessons = []
 	const used = new Set()
@@ -891,7 +896,9 @@ function runSave(repo, record, stage) {
 		const refers = (item) => earlier.has(item.id) || earlier.has(item.friction)
 		const before = [...singles.filter(refers), ...(record.decisions ?? []).filter(refers)]
 		const evidence = distinct([...(joined ? held(joined) : []), ...before.flatMap(held), ...sightings])
+		const consumed = singles.filter(refers)
 		singles = singles.filter((s) => !refers(s))
+		if (joined) for (const s of consumed) folded.add(s)
 
 		const scope = candidate.scope ?? joined?.scope
 		// Another repository's sighting counts only when user scope is being chosen.
@@ -920,6 +927,7 @@ function runSave(repo, record, stage) {
 		own = item.id
 		if (joined) {
 			waiting = waiting.map((w) => (w.id === joined.id ? item : w))
+			if (!fresh.has(joined.id)) join.set(joined.id, item)
 		} else if (decide(item).keep) {
 			const latest =
 				evidence
@@ -946,14 +954,32 @@ function runSave(repo, record, stage) {
 
 	// A run for one lesson puts that lesson's proposal alone, and leaves every other waiting one as it was.
 	const mine = (w) => !stage.one || w.id === own
-	waiting = waiting.map((w) => (mine(w) ? { ...w, unattended: stage.unattended } : w))
+	// An unattended run marks only what it leaves itself, so a proposal left some other way never makes a later run skip.
+	const flag = (w) => (mine(w) && (!stage.unattended || fresh.has(w.id)) ? { ...w, unattended: stage.unattended } : w)
+	waiting = waiting.map(flag)
 	// An attended run puts every waiting proposal, one an unattended run left included; an unattended run puts none.
 	for (const w of stage.unattended ? [] : waiting.filter(mine)) {
 		if (w.scope === 'repository') lessons.push({ friction: w.friction, repository: here })
 	}
 	try {
 		const decisions = record.decisions?.map((d) => (d.offer && lifted.has(d.id) ? { ...d, outcome: 'lifted' } : d))
-		save(repo.record, { ...record, version: 1, waiting, singles, ...(decisions ? { decisions } : {}) })
+		const before = record.waiting ?? []
+		const saved = [...before.map((w) => (dropped.has(w.id) ? w : flag(w))), ...waiting.filter((w) => fresh.has(w.id))]
+		const pending = {
+			run: stage.id,
+			drop: [...dropped],
+			join: Object.fromEntries([...join.keys()].map((id) => [id, waiting.find((w) => w.id === id)])),
+			singles: [...folded].map((s) => s.id),
+		}
+		const { pending: _left, ...rest } = record
+		save(repo.record, {
+			...rest,
+			version: 1,
+			waiting: saved,
+			singles: [...singles, ...folded],
+			...(dropped.size || join.size ? { pending } : {}),
+			...(decisions ? { decisions } : {}),
+		})
 		save(stageFile(repo, stage.id), { ...stage, saved: true, entries: [...used], droppedEntries: [...set.keys()] })
 	} catch (error) {
 		return failed(error.message)
@@ -982,10 +1008,19 @@ function runRecord(repo, record) {
 	if (error) return { written: false, reason: error }
 	const all = record.waiting ?? []
 	const decisions = [...(record.decisions ?? [])]
-	for (const { waiting: from, occasions, ...decision } of value.decisions ?? []) {
-		const at = decisions.findIndex((d) => d.id === decision.id)
+	for (const { waiting: from, occasions, id: given, ...decision } of value.decisions ?? []) {
+		// The script gives a decision its id, that of the proposal it answers, which no other proposal ever has.
+		const id = from || given
+		const at = decisions.findIndex((d) => d.id === id)
 		const old = decisions[at]
-		const proposal = all.find((w) => w.id === from)
+		const current = all.find((w) => w.id === from)
+		const proposal = current && (record.pending?.join[from] ?? current)
+		if (!id || (!old && !proposal)) {
+			const reason = from
+				? `no waiting proposal ${from}`
+				: `no decision ${JSON.stringify(id ?? '')}: a new one names the proposal it answers in \`waiting\``
+			return { written: false, reason }
+		}
 		const sources = proposal ? held(proposal) : []
 		const list = (key) => [...new Set(sources.map((s) => s[key]).filter(Boolean))]
 		const merged = {
@@ -1001,6 +1036,7 @@ function runRecord(repo, record) {
 				: {}),
 			...old,
 			...decision,
+			id,
 		}
 		if (occasions || old?.occasions) {
 			const seen = new Map()
@@ -1027,7 +1063,8 @@ function runRecord(repo, record) {
 	} catch (failed) {
 		return { written: false, reason: failed.message }
 	}
-	return { written: true, grades: grades(decisions) }
+	const ids = (value.decisions ?? []).map((d) => d.waiting || d.id)
+	return { written: true, ids, grades: grades(decisions) }
 }
 
 /** The only place a run is recorded and anything it read is marked, closed, or counted. */
@@ -1040,6 +1077,16 @@ function runReport(repo, record, stage) {
 		...(stage.entries ?? []).map((id) => [id, 'proposed']),
 		...(stage.droppedEntries ?? []).map((id) => [id, 'dropped']),
 	])
+	// The drops and joins this run saved take effect now that it has reached its report.
+	const { pending, ...rest } = record
+	const mine = pending?.run === stage.id ? pending : undefined
+	const applied = mine
+		? {
+				...rest,
+				waiting: (record.waiting ?? []).filter((w) => !mine.drop.includes(w.id)).map((w) => mine.join[w.id] ?? w),
+				singles: (record.singles ?? []).filter((s) => !mine.singles.includes(s.id)),
+			}
+		: record
 	const finish = () => {
 		const closed = closeEntries(repo, closing)
 		try {
@@ -1048,14 +1095,23 @@ function runReport(repo, record, stage) {
 		return closed
 	}
 	// A run for one lesson is not a retrospective: it records no run and marks nothing else read.
-	if (stage.one) return { recorded: true, retrospective: false, ...finish() }
+	if (stage.one) {
+		try {
+			if (mine) save(repo.record, { ...applied, version: 1 })
+		} catch (failed) {
+			return refuse(failed.message)
+		}
+		return { recorded: true, retrospective: false, ...finish() }
+	}
 	const marks = Object.fromEntries((value.sessions ?? []).map((s) => [s.key, s.to]))
 	const usage = stage.usage && mergeUsage(record.usage, stage.usage)
 	try {
 		save(repo.record, {
-			...record,
+			...applied,
 			version: 1,
 			lastRun: now.toISOString(),
+			// Only a read of the merged pull requests that succeeded moves their mark, to when this run began.
+			...(value.pullsRead === true ? { pullsReadAt: stage.started } : {}),
 			sessions: { ...record.sessions, ...marks },
 			roots: [...new Set([...(record.roots ?? []), ...repo.worktrees])],
 			pulls: [...new Set([...(record.pulls ?? []), ...(value.pulls ?? [])])],

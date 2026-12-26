@@ -405,6 +405,7 @@ describe('a run', () => {
 		const result = save({ candidates: [{ joins: id, sightings: [session('2'), session('3')] }] })
 		expect(result.put).toHaveLength(1)
 		expect(result.put[0]).toMatchObject({ id, recurrence: 3, waiting: true })
+		report()
 		expect(record().waiting[0].evidence.map((s: { session: string }) => s.session)).toEqual(['1', '2', '3'])
 	})
 
@@ -562,8 +563,8 @@ describe('a run', () => {
 		report()
 		start()
 		save({ candidates: [{ joins: id, highImpact: true, impact: 'leaked a token', sightings: [session('5')] }] })
-		expect(record().waiting[0]).toMatchObject({ highImpact: true, impact: 'leaked a token' })
 		report()
+		expect(record().waiting[0]).toMatchObject({ highImpact: true, impact: 'leaked a token' })
 		start()
 		const later = save({ candidates: [{ joins: id, sightings: [session('6')] }] })
 		expect(later.put[0]).toMatchObject({ id, highImpact: true, impact: 'leaked a token', recurrence: 4 })
@@ -605,15 +606,109 @@ describe('a run', () => {
 	it('writes an answer as it is given, with the evidence of the proposal it answers', () => {
 		start()
 		const id = save({ candidates: [line('a', ['1', '2'])] }).put[0].id
-		answer({ decisions: [{ id: 'd1', waiting: id, outcome: 'accepted', wrote: ['x'] }], answered: [id] })
+		answer({ decisions: [{ waiting: id, outcome: 'accepted', wrote: ['x'] }], answered: [id] })
 		expect(record()).toMatchObject({
 			waiting: [],
-			decisions: [{ id: 'd1', friction: 'a', harnesses: ['codex'], sources: [{ session: '1' }, { session: '2' }] }],
+			decisions: [{ id, friction: 'a', harnesses: ['codex'], sources: [{ session: '1' }, { session: '2' }] }],
 		})
-		answer({ decisions: [{ id: 'd1', occasions: [{ session: '3', recurred: true }] }] })
-		answer({ decisions: [{ id: 'd1', occasions: [{ session: '4', recurred: false }] }] })
+		answer({ decisions: [{ id, occasions: [{ session: '3', recurred: true }] }] })
+		answer({ decisions: [{ id, occasions: [{ session: '4', recurred: false }] }] })
 		expect(record().decisions[0].occasions).toHaveLength(2)
 		expect(record().lastRun).toBeUndefined()
+	})
+})
+
+describe('answers, marks, and what an owner who leaves keeps', () => {
+	const waiting = () => record().waiting as { id: string; unattended: boolean; evidence: unknown[] }[]
+	const both = () => {
+		start()
+		const ids = save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'])] }).put.map(
+			(p: { id: string }) => p.id,
+		)
+		report()
+		return ids as [string, string]
+	}
+
+	it('R18: gives each decision its own id, so a later answer never overwrites an earlier one', () => {
+		const [a, b] = both()
+		// The id an agent supplies, empty or reused from another run, is not the decision's.
+		answer({ decisions: [{ id: '', waiting: a, outcome: 'accepted' }], answered: [a] })
+		start()
+		answer({ decisions: [{ id: '', waiting: b, outcome: 'rejected' }], answered: [b] })
+		expect(record().decisions).toMatchObject([
+			{ id: a, friction: 'a', outcome: 'accepted' },
+			{ id: b, friction: 'b', outcome: 'rejected' },
+		])
+		expect(answer({ decisions: [{ id: '', outcome: 'rejected' }] }).written).toBe(false)
+		expect(answer({ decisions: [{ id: 'd9', outcome: 'rejected' }] }).written).toBe(false)
+		expect(answer({ decisions: [{ waiting: 'gone', outcome: 'rejected' }] }).written).toBe(false)
+		expect(record().decisions.map((d: { outcome: string }) => d.outcome)).toEqual(['accepted', 'rejected'])
+	})
+
+	it('R2: moves the merged pull request mark only on a read that succeeded', () => {
+		expect(start().pullsSince).toBeNull()
+		save()
+		report()
+		expect(record().lastRun).toBe(NOW)
+		expect(start().pullsSince).toBeNull()
+		save()
+		report({ pulls: [] })
+		expect(start().pullsSince).toBeNull()
+		save()
+		report({ pulls: [], pullsRead: true })
+		expect(start().pullsSince).toBe(NOW)
+		put(file('record'), { ...record(), version: 1, pullsReadAt: daysAgo(9) })
+		save()
+		report()
+		expect(start().pullsSince).toBe(daysAgo(9))
+	})
+
+	it('R43: marks only what an unattended run itself leaves', () => {
+		const [a] = both()
+		start('--unattended')
+		save({ candidates: [{ joins: a, sightings: [session('5')] }] })
+		report()
+		expect(waiting().map((w) => w.unattended)).toEqual([false, false])
+		expect(start('--unattended').stop).toBeUndefined()
+		save({ candidates: [line('c', ['6', '7'])] })
+		report()
+		expect(waiting().map((w) => w.unattended)).toEqual([false, false, true])
+		expect(start('--unattended')).toMatchObject({ skip: true })
+	})
+
+	it('R20: drops and joins nothing until the report', () => {
+		write({ singles: [{ id: 's', friction: 'a', date: daysAgo(9), source: [session('0')] }] })
+		const [a, b] = both()
+		const before = waiting()
+		const change = { drop: [b], candidates: [{ joins: a, earlier: ['s'], sightings: [session('5')] }] }
+		start()
+		expect(save(change).put).toMatchObject([{ id: a, recurrence: 4 }])
+		// The owner leaves here.
+		expect(waiting()).toEqual(before)
+		expect(record().singles).toHaveLength(1)
+		start()
+		save()
+		report()
+		expect(waiting()).toEqual(before)
+		start()
+		save(change)
+		report()
+		expect(waiting().map((w) => [w.id, w.evidence.length])).toEqual([[a, 4]])
+		expect(record().singles).toEqual([])
+		expect(record().pending).toBeUndefined()
+	})
+
+	it('R20: answers a joined proposal with the evidence joined to it, and keeps a one-lesson join for its report', () => {
+		const [a] = both()
+		start('--one')
+		save({ candidates: [{ joins: a, sightings: [session('5')] }] })
+		expect(waiting()[0]?.evidence).toHaveLength(2)
+		report()
+		expect(waiting()[0]?.evidence).toHaveLength(3)
+		start()
+		save({ candidates: [{ joins: a, sightings: [session('6')] }] })
+		answer({ decisions: [{ waiting: a, outcome: 'accepted' }], answered: [a] })
+		expect(record().decisions[0].sources).toHaveLength(4)
 	})
 })
 

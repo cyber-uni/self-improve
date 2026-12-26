@@ -33,6 +33,16 @@ copilot plugin marketplace add cyber-uni/marketplace
 copilot plugin install self-improve@cyber-uni
 ```
 
+**Customizing what counts as a direction.** The skill reads the `retro.direction` reference through the
+[`cyber-agentkit`](https://github.com/cyber-uni/cyber-agentkit) plugin, which this plugin declares as a dependency.
+Only Claude Code installs a declared dependency. On Cursor, Codex, and Copilot CLI, install `cyber-agentkit` yourself to
+customize `retro.direction`; without it the skill uses its bundled default.
+
+## Limits
+
+A retrospective finds a repository's sessions by the folders of its worktrees. It remembers the worktrees an earlier run
+saw, so sessions of a worktree deleted before any run are missed.
+
 ## Development
 
 The plugin is in `packages/self-improve`. Edit its `plugin.json` and `skills/`, then derive the

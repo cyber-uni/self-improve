@@ -59,4 +59,9 @@ describe('the shipped plugin', () => {
 			expect(files).toContain(entry)
 		}
 	})
+
+	it('publishes no eval of its skills', () => {
+		const { files } = readJson('package.json') as { files: string[] }
+		expect(files).toContain('!skills/*/evals')
+	})
 })

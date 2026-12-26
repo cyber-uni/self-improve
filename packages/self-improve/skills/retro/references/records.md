@@ -11,6 +11,8 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | --- | --- |
 | `lastRun` | when the last run that reached its report ran |
 | `pulls` | the merged pull requests a run that reached its report read |
+| `pullsReadAt` | how far merged pull requests were read: when the last run that read them began |
+| `pending` | the drops and joins the last `run save` holds back until its `run report` |
 | `lastSkip` | when an unattended run last skipped |
 | `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, replaced, wrote, sources, models, harnesses, occasions}` |
 | `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, unattended, section}` |
@@ -23,7 +25,7 @@ A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry,
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
 `{date, session, model, harness, recurred}`. `reason` of a rejection is the owner's, or `none given`. A deletion for
 having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,
-and `usage`; do not write them by hand.
+`pullsReadAt`, `pending`, and `usage`; do not write them by hand.
 
 A declined offer to take one lesson through is a `rejected` decision with `offer: true`, written by `offer decline`. It
 becomes `lifted`, and no longer a rejection, only when the owner asks for that lesson themselves.
