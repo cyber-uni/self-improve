@@ -13,6 +13,7 @@ import {
 	readFileSync,
 	realpathSync,
 	renameSync,
+	rmSync,
 	statSync,
 	writeFileSync,
 } from 'node:fs'
@@ -49,6 +50,7 @@ const VALUED = [
 	'as',
 	'oldest',
 	'citable',
+	'run',
 ]
 
 // A value that opens with a dash, such as `-3` or `--frozen-lockfile missing`, is still that option's value.
@@ -99,7 +101,7 @@ function repository() {
 		dir,
 		record: path.join(dir, 'record.json'),
 		inbox: path.join(dir, 'inbox.json'),
-		run: path.join(dir, 'run.json'),
+		runs: path.join(dir, 'runs'),
 		settings: {
 			repo: path.join(root, '.agents', 'retro.json'),
 			user: path.join(CONFIG, 'retro.json'),
@@ -490,13 +492,13 @@ function usage(command) {
 	const record = loadRecord(repo)
 	if (record.error) return { corrupt: true, reason: record.error }
 	const tracking = setting(repo).value.usageTracking === 'on'
-	const stage = openRun(repo)
+	const stage = openRun(repo, opt.run)
+	if (!stage) return noRun()
 	// Counted uses and covered spans are stored by `run report` only; until then this run reads them from its stage.
 	const data = { coverage: {}, sessions: [], sections: {}, ...(stage?.usage ?? record.data.usage) }
 	const persist = (result) => {
-		if (!stage) return { error: 'no run is open: `run start` first' }
 		try {
-			save(repo.run, { ...stage, usage: data })
+			save(stageFile(repo, stage.id), { ...stage, usage: data })
 		} catch (error) {
 			return { written: false, reason: error.message }
 		}
@@ -587,20 +589,52 @@ function usage(command) {
 	return { eligible, withheld: null }
 }
 
-/** The run that has started and not yet reached its report. */
-function openRun(repo) {
-	const stage = load(repo.run, {})
-	return stage.data?.id && !stage.data.done ? stage.data : undefined
+// Each run has its own stage, so two runs at once on one repository never take each other's.
+const stageFile = (repo, id) => path.join(repo.runs, `${id}.json`)
+
+/** The run of this id, started and not yet at its report. */
+function openRun(repo, id) {
+	if (!/^[0-9a-f]{8}$/.test(id ?? '')) return undefined
+	const stage = load(stageFile(repo, id), {})
+	return stage.data?.id === id ? stage.data : undefined
+}
+
+const noRun = () => ({ error: opt.run ? `no open run ${opt.run}` : 'give --run, the id `run start` returned' })
+
+const union = (a = [], b = []) => [...new Set([...a, ...b])]
+
+/** A run's counted uses over what the record holds by now, which another run may have added to. */
+function mergeUsage(recorded, staged) {
+	const kept = recorded ?? {}
+	const sessions = new Map((kept.sessions ?? []).map((s) => [s.id, s]))
+	for (const s of staged.sessions ?? []) {
+		const old = sessions.get(s.id)
+		sessions.set(s.id, {
+			...s,
+			date: old && new Date(old.date) > new Date(s.date) ? old.date : s.date,
+			available: union(old?.available, s.available),
+			used: union(old?.used, s.used),
+		})
+	}
+	const coverage = { ...kept.coverage }
+	for (const [harness, spans] of Object.entries(staged.coverage ?? {})) {
+		const all = new Map([...(coverage[harness] ?? []), ...spans].map((span) => [JSON.stringify(span), span]))
+		coverage[harness] = [...all.values()]
+	}
+	const sections = { ...staged.sections }
+	// The record's own entry wins: it holds the earlier first sighting, and a decline written during this run.
+	for (const [name, info] of Object.entries(kept.sections ?? {})) sections[name] = { ...sections[name], ...info }
+	return { ...kept, ...staged, sessions: [...sessions.values()], coverage, sections }
 }
 
 /**
  * What a candidate's recurrence and rating allow. Below the threshold, one that is not high impact may not take an
- * always-loaded line, so it is kept as seen once; a high-impact one is put ahead of everything else.
+ * always-loaded line, so it is kept as seen once. A high-impact one, however often seen, is put ahead of the rest.
  */
 function decide({ form, recurrence, highImpact }) {
 	const below = recurrence < RECURRENCE_THRESHOLD
 	const mayAlwaysLoaded = !below || highImpact
-	return { mayAlwaysLoaded, keep: form === 'line' && !mayAlwaysLoaded, first: below && highImpact }
+	return { mayAlwaysLoaded, keep: form === 'line' && !mayAlwaysLoaded, first: Boolean(highImpact) }
 }
 
 const day = (date) => String(date ?? '').slice(0, 10)
@@ -662,12 +696,12 @@ function addLessons(lessons) {
 function runStart(repo, record) {
 	const stage = { version: 1, id: randomUUID().slice(0, 8), unattended: opt.unattended === true, saved: false }
 	try {
-		save(repo.run, stage)
+		save(stageFile(repo, stage.id), stage)
 	} catch (error) {
 		return { started: false, reason: error.message }
 	}
 	const { lastRun, pulls = [], waiting = [], singles = [] } = record
-	return { started: true, lastRun: lastRun ?? null, readPulls: pulls, waiting, singles }
+	return { started: true, run: stage.id, lastRun: lastRun ?? null, readPulls: pulls, waiting, singles }
 }
 
 /** Counts, decides, joins, orders, and saves every proposal as waiting, before the first is put. */
@@ -764,7 +798,7 @@ function runSave(repo, record, stage) {
 	}
 	try {
 		save(repo.record, { ...record, version: 1, waiting, singles })
-		save(repo.run, { ...stage, saved: true, entries: [...used] })
+		save(stageFile(repo, stage.id), { ...stage, saved: true, entries: [...used] })
 	} catch (failed) {
 		return refuse(failed.message)
 	}
@@ -780,7 +814,7 @@ function runSave(repo, record, stage) {
 			mayAlwaysLoaded: rules.mayAlwaysLoaded,
 		}
 	})
-	// High impact below the threshold first, waiting ones first among them; then waiting ones; then this run's.
+	// High impact first, waiting ones first among them; then the other waiting ones; then this run's.
 	const rank = (p) => (p.first ? 0 : 2) + (p.waiting ? 0 : 1)
 	put.sort((a, b) => rank(a) - rank(b))
 	return { saved: true, put, kept, dropped: [...dropped], owner: addLessons(lessons) }
@@ -847,16 +881,7 @@ function runReport(repo, record, stage) {
 	const { value, error } = input()
 	if (error) return refuse(error)
 	const marks = Object.fromEntries((value.sessions ?? []).map((s) => [s.key, s.to]))
-	// A section declined in this run keeps its date over the staged counts.
-	const usage = stage.usage && {
-		...stage.usage,
-		sections: Object.fromEntries(
-			Object.entries(stage.usage.sections ?? {}).map(([name, info]) => [
-				name,
-				{ ...info, ...record.usage?.sections?.[name] },
-			]),
-		),
-	}
+	const usage = stage.usage && mergeUsage(record.usage, stage.usage)
 	try {
 		save(repo.record, {
 			...record,
@@ -876,7 +901,7 @@ function runReport(repo, record, stage) {
 	])
 	const closed = closeEntries(repo, closing)
 	try {
-		save(repo.run, { version: 1, id: stage.id, done: true })
+		rmSync(stageFile(repo, stage.id))
 	} catch {}
 	return { recorded: true, marked: Object.keys(marks).length, ...closed }
 }
@@ -890,8 +915,8 @@ function runCommand(command) {
 	if (record.error) return { corrupt: true, reason: record.error }
 	if (command === 'start') return runStart(repo, record.data)
 	if (command === 'record') return runRecord(repo, record.data)
-	const stage = openRun(repo)
-	if (!stage) return { error: 'no run is open: `run start` first' }
+	const stage = openRun(repo, opt.run)
+	if (!stage) return noRun()
 	return command === 'save' ? runSave(repo, record.data, stage) : runReport(repo, record.data, stage)
 }
 

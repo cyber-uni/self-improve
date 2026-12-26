@@ -51,10 +51,15 @@ function put(target: string, content: unknown) {
 	mkdirSync(path.dirname(target), { recursive: true })
 	writeFileSync(target, typeof content === 'string' ? content : JSON.stringify(content))
 }
-const start = (...args: string[]) => retro(['run', 'start', ...args])
-const save = (input: unknown = {}) => retro(['run', 'save'], { input })
+let runId: string
+function start(...args: string[]) {
+	const started = retro(['run', 'start', ...args])
+	runId = started.run
+	return started
+}
+const save = (input: unknown = {}, id = runId) => retro(['run', 'save', '--run', id], { input })
 const answer = (input: unknown) => retro(['run', 'record'], { input })
-const report = (input: unknown = {}) => retro(['run', 'report'], { input })
+const report = (input: unknown = {}, id = runId) => retro(['run', 'report', '--run', id], { input })
 const owner = () => retro(['owner', 'read']).data
 type Mark = { key: string; to: number }
 /** A whole run that proposes nothing and marks what it was given. */
@@ -447,9 +452,11 @@ describe('a run', () => {
 			},
 		})
 		start()
-		retro(['usage', 'cover', '--harness', 'codex', '--oldest', daysAgo(100), '--citable', 'true'])
-		retro(['usage', 'count'], { input: { sessions: [{ id: 'now', date: daysAgo(1), available: ['A#x'] }] } })
-		expect(retro(['usage', 'eligible']).eligible).toMatchObject([{ section: 'A#x', sessions: 20 }])
+		retro(['usage', 'cover', '--harness', 'codex', '--oldest', daysAgo(100), '--citable', 'true', '--run', runId])
+		retro(['usage', 'count', '--run', runId], {
+			input: { sessions: [{ id: 'now', date: daysAgo(1), available: ['A#x'] }] },
+		})
+		expect(retro(['usage', 'eligible', '--run', runId]).eligible).toMatchObject([{ section: 'A#x', sessions: 20 }])
 		expect(record().usage.sessions).toHaveLength(19)
 		expect(record().usage.coverage.codex).toHaveLength(1)
 		save()
@@ -534,15 +541,15 @@ describe('a run', () => {
 		expect(result.put.map((p: { friction: string }) => p.friction)).toEqual([
 			'old high',
 			'new high',
+			'twice high',
 			'old',
 			'new',
 			'once checked',
-			'twice high',
 		])
 		const by = Object.fromEntries(result.put.map((p: { friction: string }) => [p.friction, p]))
 		expect(by['new high']).toMatchObject({ first: true, mayAlwaysLoaded: true })
 		expect(by['once checked']).toMatchObject({ first: false, mayAlwaysLoaded: false })
-		expect(by['twice high']).toMatchObject({ first: false, mayAlwaysLoaded: true })
+		expect(by['twice high']).toMatchObject({ first: true, mayAlwaysLoaded: true })
 		const source = readFileSync(script, 'utf8')
 		expect(source.match(/RECURRENCE_THRESHOLD/g)).toHaveLength(2)
 	})
@@ -558,6 +565,39 @@ describe('a run', () => {
 		start()
 		const later = save({ candidates: [{ joins: id, sightings: [session('6')] }] })
 		expect(later.put[0]).toMatchObject({ id, highImpact: true, impact: 'leaked a token', recurrence: 4 })
+	})
+
+	it('E31: keeps two runs at once on one repository apart', () => {
+		const first = start().run
+		save({ candidates: [line('a', ['1', '2'])] })
+		const second = start().run
+		expect(second).not.toBe(first)
+		expect(report({ pulls: [1] }, first).recorded).toBe(true)
+		expect(report({}, second)).toMatchObject({ recorded: false })
+		save({}, second)
+		expect(report({ pulls: [2] }, second).recorded).toBe(true)
+		expect(record().pulls).toEqual([1, 2])
+		expect(report({}, first).error).toContain('no open run')
+		expect(retro(['run', 'save'], { input: {} }).error).toContain('--run')
+		expect(save({}, '../record').error).toContain('no open run')
+	})
+
+	it('E36: keeps the uses each of two runs at once counted', () => {
+		retro(['setting', 'set', '--usage', 'on'])
+		write({ usage: { instructionSpans: [{ from: daysAgo(100), to: null }] } })
+		const count = (run: string, id: string) =>
+			retro(['usage', 'count', '--run', run], {
+				input: { sections: ['A#x'], sessions: [{ id, date: daysAgo(1), available: ['A#x'] }] },
+			})
+		const first = start().run
+		const second = start().run
+		count(first, 'one')
+		count(second, 'two')
+		save({}, first)
+		report({}, first)
+		save({}, second)
+		report({}, second)
+		expect(record().usage.sessions.map((s: { id: string }) => s.id)).toEqual(['one', 'two'])
 	})
 
 	it('writes an answer as it is given, with the evidence of the proposal it answers', () => {
@@ -668,7 +708,9 @@ describe('usage', () => {
 
 	it('E24: finds a section unused over 90 days and 20 sessions', () => {
 		seed()
-		expect(retro(['usage', 'eligible']).eligible).toMatchObject([{ section: 'A#x', uses: 0, sessions: 20 }])
+		expect(retro(['usage', 'eligible', '--run', runId]).eligible).toMatchObject([
+			{ section: 'A#x', uses: 0, sessions: 20 },
+		])
 	})
 
 	it.each([
@@ -677,12 +719,12 @@ describe('usage', () => {
 		['used in the window', { sessions: sessions(20, ['A#x']) }],
 	])('E25: proposes nothing for a section %s', (_, options) => {
 		seed(options)
-		expect(retro(['usage', 'eligible']).eligible).toEqual([])
+		expect(retro(['usage', 'eligible', '--run', runId]).eligible).toEqual([])
 	})
 
 	it('E26: withholds every section while a harness leaves the 90 days uncovered', () => {
 		seed({ coveredFrom: daysAgo(60) })
-		expect(retro(['usage', 'eligible'])).toMatchObject({
+		expect(retro(['usage', 'eligible', '--run', runId])).toMatchObject({
 			eligible: [],
 			withheld: expect.stringContaining('claude-code'),
 		})
@@ -709,7 +751,7 @@ describe('usage', () => {
 		const data = record().usage
 		data.sections['A#x'].declined = daysAgo(declinedDays)
 		write({ usage: data })
-		expect(retro(['usage', 'eligible']).eligible).toHaveLength(count)
+		expect(retro(['usage', 'eligible', '--run', runId]).eligible).toHaveLength(count)
 	})
 
 	it.each([
@@ -734,43 +776,69 @@ describe('usage', () => {
 	])('E26: withholds when %s', (_, change, reason) => {
 		seed()
 		write({ usage: { ...record().usage, ...change } })
-		expect(retro(['usage', 'eligible'])).toMatchObject({ eligible: [], withheld: expect.stringContaining(reason) })
+		expect(retro(['usage', 'eligible', '--run', runId])).toMatchObject({
+			eligible: [],
+			withheld: expect.stringContaining(reason),
+		})
 	})
 
 	it('E24: leaves out a section the files no longer hold', () => {
 		seed()
-		retro(['usage', 'count'], { input: { sections: ['B#y'], sessions: [] } })
-		expect(retro(['usage', 'eligible']).eligible).toEqual([])
+		retro(['usage', 'count', '--run', runId], { input: { sections: ['B#y'], sessions: [] } })
+		expect(retro(['usage', 'eligible', '--run', runId]).eligible).toEqual([])
 	})
 
 	it('E25: counts a later use of a session first counted before the window', () => {
 		seed()
 		const old = { id: 'long', date: daysAgo(95), available: ['A#x'], used: [] }
-		retro(['usage', 'count'], { input: { sessions: [old] } })
-		retro(['usage', 'count'], { input: { sessions: [{ ...old, date: daysAgo(1), used: ['A#x'] }] } })
-		expect(retro(['usage', 'eligible']).eligible).toEqual([])
+		retro(['usage', 'count', '--run', runId], { input: { sessions: [old] } })
+		retro(['usage', 'count', '--run', runId], { input: { sessions: [{ ...old, date: daysAgo(1), used: ['A#x'] }] } })
+		expect(retro(['usage', 'eligible', '--run', runId]).eligible).toEqual([])
 	})
 
 	it('E28: leaves a gap when the record no longer reaches the last covered span', () => {
 		track()
 		write({ usage: { coverage: { codex: [{ from: daysAgo(50), to: daysAgo(40), covered: true, citable: true }] } } })
-		const span = retro(['usage', 'cover', '--harness', 'codex', '--oldest', daysAgo(20), '--citable', 'true']).span
+		const span = retro([
+			'usage',
+			'cover',
+			'--harness',
+			'codex',
+			'--oldest',
+			daysAgo(20),
+			'--citable',
+			'true',
+			'--run',
+			runId,
+		]).span
 		expect(span).toMatchObject({ from: daysAgo(20), to: NOW, covered: true })
 	})
 
 	it('E28: starts where the last span ended when the record still reaches back', () => {
 		track()
 		write({ usage: { coverage: { codex: [{ from: daysAgo(50), to: daysAgo(40), covered: true, citable: true }] } } })
-		const span = retro(['usage', 'cover', '--harness', 'codex', '--oldest', daysAgo(45), '--citable', 'true']).span
+		const span = retro([
+			'usage',
+			'cover',
+			'--harness',
+			'codex',
+			'--oldest',
+			daysAgo(45),
+			'--citable',
+			'true',
+			'--run',
+			runId,
+		]).span
 		expect(span).toMatchObject({ from: daysAgo(40), to: NOW })
 	})
 
 	it('E29: counts only the days the usage instruction was loaded, and nothing with tracking off', () => {
+		start()
 		const input = { instructionSpans: [{ from: daysAgo(5), to: null }], sections: ['A#x'], sessions: sessions(80) }
-		expect(retro(['usage', 'count'], { input }).counted).toBe(0)
+		expect(retro(['usage', 'count', '--run', runId], { input }).counted).toBe(0)
 		expect(record().usage).toBeUndefined()
 		track()
-		expect(retro(['usage', 'count'], { input }).counted).toBe(5)
-		expect(retro(['usage', 'cover', '--harness', 'codex']).span.covered).toBe(true)
+		expect(retro(['usage', 'count', '--run', runId], { input }).counted).toBe(5)
+		expect(retro(['usage', 'cover', '--harness', 'codex', '--run', runId]).span.covered).toBe(true)
 	})
 })

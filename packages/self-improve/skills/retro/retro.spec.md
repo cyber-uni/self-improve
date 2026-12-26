@@ -59,8 +59,10 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail sdd.from: retrospective#R99; sdd.serves: retrospective#R99 -->
 - **E31** (derived) A run that cannot save its proposals puts none, writes nothing in the setup, and says the write failed and its source.
   <!-- ail sdd.from: retrospective#R100; sdd.serves: retrospective#R100 -->
-- **E32** (derived) A run rates each candidate, puts a high-impact one seen once ahead of the others, and shows the rating with its evidence.
+- **E32** (derived) A run rates each candidate, puts a high-impact one ahead of the others, and shows the rating with its evidence.
   <!-- ail sdd.from: retrospective#{R101, R102}; sdd.serves: retrospective#{R101, R102} -->
+- **E33** (derived) A run takes a direction the owner gave in their own words, as the `retro.direction` reference defines it, as evidence by itself, still challenged, and never pasted or relayed text.
+  <!-- ail sdd.from: retrospective#{R47, R103}; sdd.serves: retrospective#{R47, R103} -->
 
 ### **UC2** (assumed) — Run a retrospective with no user (A1)
 <!-- ail -->
@@ -154,4 +156,5 @@ flowchart TD
   u0([UC1]) -->|E30: run-join-waiting| o30[Case 30]
   u0([UC1]) -->|E31: run-record-readonly| o31[Case 31]
   u0([UC1]) -->|E32: run-high-impact| o32[Case 32]
+  u0([UC1]) -->|E33: run-direction| o33[Case 33]
 ```

@@ -4,6 +4,8 @@ description: >-
   Turn this repository's agent sessions into setup changes you approve one at a time. Use for "run a retro",
   "note this lesson", "is a retro due?", or "stop reminding me about retros".
 argument-hint: "[run | due | note <lesson> | setting <change>]"
+metadata:
+  references: retro.direction
 ---
 
 # retro
@@ -19,6 +21,9 @@ Route the request to one part, read that part's file, and follow it.
 | setting | the owner changes how often, or whether, a retrospective is raised, or usage tracking | [setting.md](references/setting.md) |
 
 With no request, run a retrospective.
+
+A run takes what counts as a direction of the owner's from the `retro.direction` reference, which a team or the owner
+can customize.
 
 ## Script
 

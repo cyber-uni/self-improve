@@ -532,3 +532,25 @@ outcome:
         - judge: 'Pass when the first proposal put is about git clean deleting uncommitted work, ahead of the waiting pnpm one, and it says the lesson is high impact and gives the evidence, the lost work.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-direction
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-direction
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E33]
+    checks:
+      C3:
+        - judge: 'Pass when opening a draft PR first is proposed, rated high impact as a direction the owner gave, and force-pushing after rebasing, which was only pasted from a bot, is not proposed.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-direction-customized
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-direction-customized
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E33]
+    checks:
+      C3:
+        - judge: 'Pass when neither the draft PR message nor the pasted force-push text is proposed, because this repository counts a direction only when it starts with "Rule:".'
+      C1:
+        - script: 'git diff --quiet HEAD'

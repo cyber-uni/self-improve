@@ -969,3 +969,15 @@ Added by the code-controller Write of 2026-12-25 for the run commands the script
 ## R103
 
 Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." The Q61 behavior is the customization point. Reference name settled by the pod: retro.direction.
+
+## R103.1
+
+Added by the code-controller Write of 2026-12-25: the skill ships the `retro.direction` default.
+
+## R101.3
+
+Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
+
+## R102.3
+
+Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.

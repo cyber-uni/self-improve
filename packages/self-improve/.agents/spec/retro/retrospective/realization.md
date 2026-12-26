@@ -147,7 +147,7 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 ## R47
 
-- **R47.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-challenge`.
+- **R47.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-challenge`, `run-direction`.
   <!-- ail sdd.from: retro-skill -->
 
 ## R48
@@ -321,14 +321,23 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 ## R101
 
-- **R101.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-high-impact`, `unattended-high-impact`.
+- **R101.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-high-impact`.
   <!-- ail sdd.from: retro-skill -->
 - **R101.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E39`.
   <!-- ail sdd.from: retro-script -->
+- **R101.3** (derived) scheduler -> retro: [retro UC2](../../../../skills/retro/retro.spec.md#uc2-assumed--run-a-retrospective-with-no-user-a1). Tests: retro cases `unattended-high-impact`.
+  <!-- ail sdd.from: retro-skill -->
 
 ## R102
 
-- **R102.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-high-impact`, `unattended-high-impact`.
+- **R102.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-high-impact`.
   <!-- ail sdd.from: retro-skill -->
 - **R102.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E38`.
   <!-- ail sdd.from: retro-script -->
+- **R102.3** (derived) scheduler -> retro: [retro UC2](../../../../skills/retro/retro.spec.md#uc2-assumed--run-a-retrospective-with-no-user-a1). Tests: retro cases `unattended-high-impact`.
+  <!-- ail sdd.from: retro-skill -->
+
+## R103
+
+- **R103.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-direction`, `run-direction-customized`.
+  <!-- ail sdd.from: retro-skill -->

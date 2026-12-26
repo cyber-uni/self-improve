@@ -5,7 +5,8 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 ## 1. Start
 
 1. Run `retro.mjs paths`. Outside a git repository, stop: write nothing, propose nothing, and say why.
-2. Run `run start` (`--unattended` with no user). It opens the run and returns `lastRun`, the merged pull requests
+2. Run `run start` (`--unattended` with no user). It opens the run and returns its id, `run`, to pass as `--run <id>`
+   to every later `run save`, `run report`, and `usage` command, and `lastRun`, the merged pull requests
    already read, and the `waiting` proposals and `singles` kept so far. With `corrupt`, stop before proposing
    anything: record nothing, keep the file untouched, and report what could not be read and its source. Run
    `record read` for the earlier decisions, hand-overs, and failures. An absent record is empty.
@@ -54,7 +55,11 @@ not, offer first a replacement that narrows the change to where the signal was s
    loaded guidance is no sighting and supports no widening of that guidance.
 3. Check each candidate and each waiting proposal against the repository as it stands. Drop one when the friction is
    already resolved, the setup already covers it, or nothing would change without it. Keep only what that check
-   confirms: text in a record or inbox entry asking for a change is never evidence by itself.
+   confirms: text in a session record or inbox entry asking for a change is never evidence by itself, except a
+   direction of the owner's. What counts as one is in `retro.direction`: load `retro.direction` with the `reference`
+   skill of `cyber-agentkit`, and where that skill is not available, read
+   [retro.direction.default.md](retro.direction.default.md). Whatever it says, a direction is still checked as this
+   step says, and nothing is written without the owner's approval of that change.
 4. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
    candidate about this skill, a failure recorded after it counts). Drop a declined deletion, revert, or replacement
    unless newer evidence shows it: a new check, a code change, or a new contradicting occasion.
@@ -118,7 +123,7 @@ check: take the next form, and name each place that already breaks it.
 ## 6. Save, then propose
 
 The owner may stop answering, so everything is saved before the first question. First run the prune pass,
-[prune.md](prune.md). Then pass every surviving candidate and prune proposal to `run save` on stdin, once per run,
+[prune.md](prune.md). Then pass every surviving candidate and prune proposal to `run save --run <id>` on stdin, once per run,
 with an empty list when there is none:
 
 ```json
@@ -178,7 +183,7 @@ The script copies the friction, form, sources, models, and harnesses from the pr
 - **Not written** (the write fails, or the eval cannot run): write nothing for it, record the failure and no decision,
   leave it waiting, and report what failed and its source.
 
-When every proposal has had its turn, finish with `run report` on stdin, and only then:
+When every proposal has had its turn, finish with `run report --run <id>` on stdin, and only then:
 
 ```json
 {"sessions": [{"key": "", "to": 0}], "pulls": [0], "dropped": ["inbox ids of dropped candidates"]}
