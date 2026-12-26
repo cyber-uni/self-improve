@@ -12,7 +12,7 @@ The terms of the parent project spec, [retro](../README.md), hold here.
 
 Removing a skill, or an install of skills, for having no use belongs to the [skill-usage spec](../skill-usage/spec.md).
 
-How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [retrospective spec](../retrospective/README.md): R12, R16, R18 to R20, R42, R76, and R80.
+How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [retrospective spec](../retrospective/README.md): R12, R16, R18 to R20, R42, R76, R80, and R100.
 
 ## Use cases
 

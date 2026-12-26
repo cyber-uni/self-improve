@@ -106,7 +106,7 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## R3
 
-From a482967. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, an entry counts as proposed or dropped only once the run reaches its report, so one dropped before the owner left is not lost.
+From a482967. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, an entry counts as proposed or dropped only once the run reaches its report, so one dropped before the owner left is not lost. Council 2026-12-25, judge finding F163: applies the decisions of this date consistently; no new behavior.
 
 ## R48
 
@@ -446,7 +446,7 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (ver
 
 ## R22
 
-From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, inbox entries and merged pull requests count likewise.
+From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, inbox entries and merged pull requests count likewise. Council 2026-12-25, judge finding F163: applies the decisions of this date consistently; no new behavior.
 
 ## R23
 
@@ -454,7 +454,7 @@ Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
 
 ## R42
 
-From a482967 and 4da2a95; Council 2026-12-24 set what an unattended run leaves waiting. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": S3, a friction R79 keeps does not wait; Q55 O1, the run reads the owner record for the count, so a friction also seen in another repository is left waiting.
+From a482967 and 4da2a95; Council 2026-12-24 set what an unattended run leaves waiting. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": S3, a friction R79 keeps does not wait; Q55 O1, the run reads the owner record for the count, so a friction also seen in another repository is left waiting. Council 2026-12-25, judge finding F162: applies the decisions of this date consistently; no new behavior.
 
 ## R43
 
@@ -479,6 +479,8 @@ Record before 2026-12-24: Inputs (assumed, from 258835e)
 Record before 2026-12-24: Success (assumed, from a482967, from f853138)
 
 Record before 2026-12-24: Extensions (assumed, from a482967)
+
+Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations"; judge finding F165: a friction R79 keeps is not proposed.
 
 ## UC6
 
@@ -548,21 +550,7 @@ Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## R77
 
-Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's.
-
-Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): removed the reason "so that a one-off failure is told apart from a recurring one" (it is the Council's Q27 purpose, kept here). Updated through the command: text.
-
-Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the same step failing for the same reason is the same failure, whichever file. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F85 (C4, V7): "the same step" named an internal step; the sameness is now stated by observable operation and cause. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+Added by a subagent on 2026-12-24 from the Council's words: to Q27 the Council said "record them. worth checking if they are incidental or systematic." The rest of O1 (write nothing for that change, record no decision, report it; stop before proposing on a corrupt record and keep the file) stands, the Council not objecting. The wording is the agent's. Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Updated through the command: text. Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed. Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F37 (V8): removed the reason "so that a one-off failure is told apart from a recurring one" (it is the Council's Q27 purpose, kept here). Updated through the command: text. Council 2026-12-24, round-3 card F64 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): the same step failing for the same reason is the same failure, whichever file. Updated through the command: text. Updated through the command: text. Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Finding F85 (C4, V7): "the same step" named an internal step; the sameness is now stated by observable operation and cause. Updated through the command: text. Updated through the command: text. Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Updated through the command: text. Updated through the command: text. Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted. Council 2026-12-25, judge finding F167: applies the decisions of this date consistently; no new behavior.
 
 ## R78
 
@@ -644,7 +632,7 @@ Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when 
 
 ## R88
 
-From Council 2026-12-24 (a failed write of the owner record lets the run go on, reports it, and records it). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, so that write also happens for a friction R79 keeps.
+From Council 2026-12-24 (a failed write of the owner record lets the run go on, reports it, and records it). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, so that write also happens for a friction R79 keeps. Council 2026-12-25, judge finding F167: applies the decisions of this date consistently; no new behavior.
 
 ## R90
 
@@ -920,14 +908,16 @@ Council 2026-12-25, S1, answered "yes to s1 s2": "records the run as done and ma
 
 Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q56 O1.
 
+Council 2026-12-25, judge finding F163: applies the decisions of this date consistently; no new behavior.
+
 ## UC1.19
 
 Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2.
 
 ## R99
 
-Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q53 O1.
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q53 O1. Council 2026-12-25, judge finding F166: applies the decisions of this date consistently; no new behavior.
 
 ## R100
 
-Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2: the run stops before asking and reports the failed write.
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2: the run stops before asking and reports the failed write. Council 2026-12-25, judge finding F164: applies the decisions of this date consistently; no new behavior.

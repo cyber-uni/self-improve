@@ -16,7 +16,7 @@ flowchart TD
   grade -->|E4 seen, or cannot be told yet| graded[Graded in the report]
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
-  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| leftover[The prune pass runs and its proposals are kept; waiting proposals put, as in E6]
+  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| leftover[The prune pass runs and its proposals are kept; waiting proposals put, as in E6 or E84]
   leftover --> report
   found -->|E34 yes, or a repeated failure of the retro skill is pending (R84)| merge[Combine candidates that show the same friction]
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
@@ -25,7 +25,7 @@ flowchart TD
   cand -->|E83 matches a waiting proposal| joined[[Joined to that waiting proposal, not proposed beside it]]
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line]
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
-  form -->|E57 recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record| dropped
+  form -->|E57 recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E84 yes, but the proposals cannot be saved before the first is put| unsaved[[Stopped before asking, the failed write and its source reported]]
   who -->|E18 no| waiting[[Left as a waiting proposal]]
