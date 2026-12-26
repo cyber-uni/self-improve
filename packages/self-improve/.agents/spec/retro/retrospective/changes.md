@@ -1104,4 +1104,4 @@ Edge for the script statement E54, added after commit 49c0996.
 
 ## R108
 
-Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D8, with its exception for a new direction. Settled by the pod: the answer to a proposal is not a new direction; a friction that happens afresh counts.
+Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D8, with its exception for a new direction. Settled by the pod: the answer to a proposal is not a new direction; a friction that happens afresh counts. Council 2026-12-25, D8: judge finding, settled by the pod within the D2 limits since it follows from that answer. F181 and F182.

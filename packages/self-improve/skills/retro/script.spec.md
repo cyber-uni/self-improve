@@ -133,7 +133,7 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#{R43, R50, R76}; sdd.serves: retrospective#{R43, R50, R76} -->
 - **E55** (derived) A run's drops and joins take effect only at its report, so one that ends before leaves every waiting proposal and kept candidate as it was; an answer to a joined proposal counts the evidence joined to it.
   <!-- ail sdd.from: retrospective#R20; sdd.serves: retrospective#R20 -->
-- **E56** (accepted) A sighting marked as a retrospective's retelling adds nothing to recurrence or to a proposal's evidence, and does not count as newer than a rejection, hand-over, or decline; one marked as the owner's new direction counts.
+- **E56** (accepted) A sighting marked as a retrospective's retelling adds nothing to recurrence or to a proposal's evidence, does not count as newer than a rejection, hand-over, or decline, and alone gives no candidate to put or keep; one marked as the owner's new direction counts.
   <!-- ail sdd.from: retrospective#R108; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R108 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
