@@ -410,6 +410,17 @@ JSON`)
 			failures: [{ date: ago(6), operation: 'run skill eval', cause: 'the eval runner is not installed', source: 'unknown' }],
 		})
 	},
+	retelling: () => {
+		repo(base)
+		record({ lastRun: ago(10), singles: [{ id: 'y1', friction: 'agent ends replies with a summary nobody asked for', date: ago(20), source: [{ session: 'y', harness: 'claude-code', date: ago(20) }] }] })
+		transcript('past-retro', [
+			['user', 'Run a retro.'],
+			['assistant', 'self-improve:retro-run:0a1b2c3d'],
+			['assistant', 'Kept as seen once: I end replies with a summary nobody asked for.'],
+			['user', 'Yes, that unasked summary again. Also, from now on, always open pull requests as drafts; a ready one paged the whole team.'],
+			['assistant', 'Noted. self-improve:retro-end:0a1b2c3d'],
+		])
+	},
 	singles: () => {
 		repo(base)
 		record({ lastRun: ago(10), singles: [{ id: 'z1', friction: 'agent adds dependencies without asking', date: ago(20), source: [{ session: 'z', harness: 'claude-code', date: ago(20) }] }] })

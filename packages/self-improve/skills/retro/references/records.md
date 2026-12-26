@@ -35,7 +35,7 @@ becomes `lifted`, and no longer a rejection, only when the owner asks for that l
 | Key | Holds |
 | --- | --- |
 | `knowledgeStore` | where the owner said the knowledge store is, in their words |
-| `lessons` | `{friction, repository}`: each lesson proposed at a repository scope or kept as seen once; the script adds them. `repository` is the origin URL without login details, or the path where there is no origin |
+| `lessons` | `{friction, repository}`: each lesson proposed at a repository scope or kept as seen once; the script adds them. `repository` is the origin's host and path, the same for its SSH and HTTPS forms, or the folder path where there is no origin |
 
 ## Failures
 

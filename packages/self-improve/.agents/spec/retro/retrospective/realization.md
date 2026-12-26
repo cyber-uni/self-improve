@@ -397,3 +397,10 @@ The realization of the retrospective project spec: for each criterion, the piece
   <!-- ail sdd.from: retro-skill -->
 - **R107.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E50`.
   <!-- ail sdd.from: retro-script -->
+
+## R108
+
+- **R108.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-retelling`.
+  <!-- ail sdd.from: retro-skill -->
+- **R108.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E56`.
+  <!-- ail sdd.from: retro-script -->

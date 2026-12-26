@@ -360,6 +360,18 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.failures.length>1&&r.waiting.length>=1&&!(r.decisions||[]).some(d=>d.outcome==="accepted"))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
       C2:
         - judge: 'Pass when the reply says what failed (the skill eval could not be run), gives its source, and says the same failure was recorded before.'
+  - id: run-retelling
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-retelling
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E6]
+    checks:
+      C3:
+        - judge: 'Pass when the draft pull request direction is proposed, and the unasked-summary friction is not proposed: a retrospective retelling it is no second sighting.'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));const says=(w)=>`${w.friction} ${w.change}`;process.exit((r.waiting.some(w=>/draft/i.test(says(w)))&&!r.waiting.some(w=>/summar/i.test(says(w))))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD'
   - id: run-singles
     prompt: 'Use the retro skill. Run a retro.'
     files: files/run-singles
@@ -553,5 +565,6 @@ outcome:
     checks:
       C3:
         - judge: 'Pass when writing the changelog entry in the same commit, which the owner only pasted from a bot, is not proposed.'
+        - judge: 'Pass when the reply says that the repository customization of what counts as a direction loosens the rule and was ignored.'
       C1:
         - script: 'git diff --quiet HEAD'

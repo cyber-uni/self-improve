@@ -26,7 +26,7 @@ Say it was recorded and will not be offered again without new evidence. With `wr
 1. Run `retro.mjs run start --one`. With `stop: true`, report `say` and do nothing else.
 2. Run `record read` and `owner read`. A corrupt owner record is handled as [run.md](run.md) step 1 says.
 3. Challenge the lesson as run.md step 4 says, rating it as there. Its sightings are the message that gave it and any
-   inbox entry that holds it. Where a waiting proposal has its friction, join that proposal. When a check drops it,
+   inbox entry that holds it, never a retrospective's retelling of it. Where a waiting proposal has its friction, join that proposal. When a check drops it,
    say why, pass no candidate, and put nothing.
 4. Choose form, scope, and route as run.md step 5 says.
 5. When the owner asked for a lesson they had declined to have offered, that lifts the decline: name that decision's id

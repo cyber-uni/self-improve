@@ -3,7 +3,8 @@
 Keep a lesson about the agent setup for the next retrospective instead of writing it into the setup.
 
 1. Take the lesson and its evidence: what happened, such as the command that failed and the correction. Keep both
-   short. Do not invent evidence; without any, the script refuses the lesson.
+   short. Do not invent evidence; without any, the script refuses the lesson. A friction a retrospective only restated
+   is not noted again; a direction the owner newly gives during one is.
 2. Run `node <this skill's folder>/scripts/retro.mjs inbox add --lesson <text> --evidence <text>` with
    `--session <id>` when this session can be identified, and otherwise `--harness <name>` (and `--date <yyyy-mm-dd>`
    when the session was not today).

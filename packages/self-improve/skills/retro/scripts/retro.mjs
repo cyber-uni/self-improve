@@ -374,6 +374,28 @@ function jsonLines(file) {
 	return parsed
 }
 
+// `run start` and `run report` print these, so a session record shows where a retrospective ran in it.
+const startMarker = (id) => `self-improve:retro-run:${id}`
+const endMarker = (id) => `self-improve:retro-end:${id}`
+
+/** The spans of lines (messages), counted from 1, in which a retrospective ran: open to the end without a report. */
+function retroSpans(entries) {
+	const spans = []
+	let open
+	entries.forEach((entry, i) => {
+		const text = JSON.stringify(entry) ?? ''
+		// A marker quoted inside a retrospective, such as from an older record it reads, opens nothing.
+		const id = open ? undefined : text.match(/self-improve:retro-run:([0-9a-f]{8})/)?.[1]
+		if (id) open = { id, from: i + 1 }
+		if (open && text.includes(endMarker(open.id))) {
+			spans.push({ from: open.from, to: i + 1 })
+			open = undefined
+		}
+	})
+	if (open) spans.push({ from: open.from, to: entries.length })
+	return spans
+}
+
 /** The session files of this repository, each with the count of lines (messages) an earlier run read. */
 function sessions() {
 	const repo = repository()
@@ -387,14 +409,28 @@ function sessions() {
 	const list = []
 	const notRead = []
 	const oldest = {}
-	const add = (harness, file, count, time) => {
+	const retro = {}
+	const add = (harness, file, entries, time) => {
+		const count = entries.length
 		if (!oldest[harness] || time < oldest[harness]) oldest[harness] = time
 		const key = `${harness}:${file}`
 		// A subagent's transcript belongs to the session that started it.
 		const parts = file.split(path.sep)
 		const at = parts.lastIndexOf('subagents')
 		const session = at > 0 ? parts[at - 1] : path.basename(file).replace(/\.jsonl?$/, '')
-		if (count > (read[key] ?? 0)) list.push({ harness, key, session, path: file, from: read[key] ?? 0, to: count })
+		if (count <= (read[key] ?? 0)) return
+		const spans = retroSpans(entries)
+		// A subagent's lines are numbered apart from its session's, so only the session's own file places a sighting.
+		if (spans.length && at <= 0) retro[session] = spans
+		list.push({
+			harness,
+			key,
+			session,
+			path: file,
+			from: read[key] ?? 0,
+			to: count,
+			...(spans.length ? { retro: spans } : {}),
+		})
 	}
 	const fail = (harness, source, error) => notRead.push({ harness, source, reason: error.code ?? error.message })
 	const started = (entries, file) => entries.find((e) => e?.timestamp)?.timestamp ?? statSync(file).mtime.toISOString()
@@ -417,7 +453,7 @@ function sessions() {
 				const cwd = entries.find((e) => e?.cwd)?.cwd
 				if (cwd && !inRepo(cwd)) continue
 				if (!cwd && !roots.some((r) => project === slug(r))) continue
-				add('claude-code', file, entries.length, started(entries, file))
+				add('claude-code', file, entries, started(entries, file))
 			} catch (error) {
 				fail('claude-code', file, error)
 			}
@@ -440,7 +476,7 @@ function sessions() {
 			const entries = jsonLines(file)
 			const cwd = entries.find((e) => e?.payload?.cwd)?.payload.cwd
 			if (cwd === undefined) throw new Error('unrecognized format')
-			if (inRepo(cwd)) add('codex', file, entries.length, started(entries, file))
+			if (inRepo(cwd)) add('codex', file, entries, started(entries, file))
 		} catch (error) {
 			fail('codex', file, error)
 		}
@@ -463,7 +499,7 @@ function sessions() {
 		try {
 			const entries = file.endsWith('.jsonl') ? jsonLines(file) : JSON.parse(readFileSync(file, 'utf8')).messages
 			if (!Array.isArray(entries)) throw new Error('unrecognized format')
-			add('gemini-cli', file, entries.length, started(entries, file))
+			add('gemini-cli', file, entries, started(entries, file))
 		} catch (error) {
 			fail('gemini-cli', file, error)
 		}
@@ -473,7 +509,7 @@ function sessions() {
 	if (stage) {
 		const harnesses = union(stage.harnesses, [...Object.keys(oldest), ...notRead.map((n) => n.harness)])
 		try {
-			save(stageFile(repo, stage.id), { ...stage, harnesses })
+			save(stageFile(repo, stage.id), { ...stage, harnesses, retro: { ...stage.retro, ...retro } })
 		} catch {}
 	}
 	return { sessions: list, memory, oldest, notRead }
@@ -693,7 +729,8 @@ function addLessons(lessons) {
 	const all = [...(owner.data.lessons ?? [])]
 	let added = 0
 	for (const lesson of lessons) {
-		if (all.some((l) => l.friction === lesson.friction && l.repository === lesson.repository)) continue
+		// A lesson an earlier version stored under a URL is the same repository's.
+		if (all.some((l) => l.friction === lesson.friction && hostAndPath(l.repository) === lesson.repository)) continue
 		all.push(lesson)
 		added += 1
 	}
@@ -720,10 +757,24 @@ function withoutLogin(url) {
 	return url.replace(/^[^/]*@(?=[^/@]+:)/, '')
 }
 
+/**
+ * `host/path` of a remote, the same for its SSH and HTTPS forms and with or without `.git`. What names no host, such as
+ * a local path, is left as it is.
+ */
+function hostAndPath(name) {
+	const clean = withoutLogin(name)
+	const url = /^[a-z][a-z0-9+.-]*:\/\//i.test(clean) ? URL.parse(clean) : undefined
+	const scp = url === undefined ? clean.match(/^([^/:]{2,}):(.+)$/) : undefined
+	const host = url?.hostname || scp?.[1]
+	if (!host) return clean
+	const where = (url ? url.pathname : scp[2]).replace(/^\/+|\/+$/g, '').replace(/\.git$/, '')
+	return `${host.toLowerCase()}/${where}`
+}
+
 /** How the owner record names this repository, so that a second clone of it is not another repository. */
 function repositoryName(repo) {
 	const url = git('config', '--get', 'remote.origin.url')
-	return url ? withoutLogin(url) : repo.worktrees[0]
+	return url ? hostAndPath(url) : repo.worktrees[0]
 }
 
 /**
@@ -789,6 +840,23 @@ function grade(decision) {
 
 const grades = (decisions = []) => decisions.filter((d) => d.outcome === 'accepted').map(grade)
 
+/**
+ * Whether what is cited is a retrospective retelling a friction, which is no sighting of it. The owner's new direction
+ * counts, and so does what is marked `retelling: false`, a friction that happened afresh. With no mark, the line says:
+ * `unplaced` where the session had a retrospective and no line is given.
+ */
+function retold(stage, { session, line, direction, retelling }) {
+	if (direction === true || retelling === false) return false
+	if (retelling === true) return true
+	const spans = stage?.retro?.[session]
+	if (!spans) return false
+	if (!Number.isInteger(line)) return 'unplaced'
+	return spans.some((span) => line >= span.from && line <= span.to)
+}
+
+const unplaced = (session) =>
+	`session ${session} had a retrospective in it: give \`line\`, the line cited, or mark it \`retelling\` or \`direction\``
+
 function runStart(repo, record) {
 	const one = opt.one === true
 	if (one && opt.unattended) return { started: false, reason: 'one lesson is taken through only with a user' }
@@ -821,6 +889,7 @@ function runStart(repo, record) {
 	return {
 		started: true,
 		run: stage.id,
+		marker: startMarker(stage.id),
 		lastRun: lastRun ?? null,
 		pullsSince: pullsReadAt ?? null,
 		readPulls: pulls,
@@ -865,6 +934,8 @@ function runSave(repo, record, stage) {
 	const join = new Map()
 	const folded = new Set()
 	const kept = []
+	const retellings = []
+	const retoldEntries = []
 	const lessons = []
 	const used = new Set()
 
@@ -880,17 +951,31 @@ function runSave(repo, record, stage) {
 			return refuse(`${name}: a line carries its reason: give lineReason, and put it in the change beside the line`)
 
 		const sightings = []
+		let told = 0
 		for (const s of candidate.sightings ?? []) {
 			if (!s.entry) {
 				if (!s.session && !s.failure) return refuse(`${name}: a sighting names a session, entry, or failure`)
-				sightings.push(s)
+				const again = retold(stage, s)
+				if (again === 'unplaced') return refuse(`${name}: ${unplaced(s.session)}`)
+				if (again) told += 1
+				else sightings.push(s)
 				continue
 			}
 			const entry = entries.get(s.entry)
 			if (!entry) return refuse(`${name}: no inbox entry ${s.entry}`)
-			used.add(entry.id)
 			const { session, harness, date: left, evidence } = entry
+			if (retold(stage, { ...s, session }) === true) {
+				told += 1
+				retoldEntries.push(entry.id)
+				continue
+			}
+			used.add(entry.id)
 			sightings.push({ paraphrase: evidence, ...s, session, harness, date: left })
+		}
+		// Nothing but retelling is nothing new: it is not proposed, kept, or joined, and what was kept stays as it was.
+		if (told && !sightings.length) {
+			retellings.push(candidate.friction ?? joined.friction)
+			continue
 		}
 		const earlier = new Set(candidate.earlier ?? [])
 		const refers = (item) => earlier.has(item.id) || earlier.has(item.friction)
@@ -903,8 +988,9 @@ function runSave(repo, record, stage) {
 		const scope = candidate.scope ?? joined?.scope
 		// Another repository's sighting counts only when user scope is being chosen.
 		const others = (owner.data?.lessons ?? [])
-			.filter((l) => l.repository !== here && (candidate.elsewhere ?? []).includes(l.friction))
-			.map((l) => l.repository)
+			.filter((l) => (candidate.elsewhere ?? []).includes(l.friction))
+			.map((l) => hostAndPath(l.repository))
+			.filter((name) => name !== here)
 		const elsewhere = [...new Set([...(joined?.elsewhere ?? []), ...others])]
 		const recurrence = evidence.length + (scope === 'user' ? elsewhere.length : 0)
 		const highImpact = Boolean(joined?.highImpact || candidate.highImpact)
@@ -944,6 +1030,8 @@ function runSave(repo, record, stage) {
 	}
 
 	const set = new Map((value.droppedEntries ?? []).map((id) => [id, 'dropped']))
+	// An entry that only retold, and supports nothing else, is dropped.
+	for (const id of retoldEntries) if (!used.has(id)) set.set(id, 'dropped')
 	const open = (inboxStore.data?.entries ?? []).filter((e) => e.status === 'open')
 	const unread = open.filter((e) => !used.has(e.id) && !set.has(e.id)).map((e) => e.id)
 	if (unread.length && !stage.one) {
@@ -999,13 +1087,15 @@ function runSave(repo, record, stage) {
 	// High impact first, waiting ones first among them; then the other waiting ones; then this run's.
 	const rank = (p) => (p.first ? 0 : 2) + (p.waiting ? 0 : 1)
 	put.sort((a, b) => rank(a) - rank(b))
-	return { saved: true, put, kept, dropped: [...dropped], owner: addLessons(lessons) }
+	return { saved: true, put, kept, retold: retellings, dropped: [...dropped], owner: addLessons(lessons) }
 }
 
 /** Writes answers, hand-overs, occasions, and failures as they happen, so a run cut short keeps them. */
 function runRecord(repo, record) {
 	const { value, error } = input()
 	if (error) return { written: false, reason: error }
+	const stage = openRun(repo, opt.run)
+	if (opt.run && !stage) return { written: false, reason: noRun().error }
 	const all = record.waiting ?? []
 	const decisions = [...(record.decisions ?? [])]
 	for (const { waiting: from, occasions, id: given, ...decision } of value.decisions ?? []) {
@@ -1039,8 +1129,14 @@ function runRecord(repo, record) {
 			id,
 		}
 		if (occasions || old?.occasions) {
+			const fresh = []
+			for (const o of occasions ?? []) {
+				const again = retold(stage, o)
+				if (again === 'unplaced') return { written: false, reason: unplaced(o.session) }
+				if (!again) fresh.push(o)
+			}
 			const seen = new Map()
-			for (const o of [...(old?.occasions ?? []), ...(occasions ?? [])]) seen.set(o.session ?? o.date, o)
+			for (const o of [...(old?.occasions ?? []), ...fresh]) seen.set(o.session ?? o.date, o)
 			merged.occasions = [...seen.values()]
 		}
 		if (at < 0) decisions.push(merged)
@@ -1095,13 +1191,14 @@ function runReport(repo, record, stage) {
 		return closed
 	}
 	// A run for one lesson is not a retrospective: it records no run and marks nothing else read.
+	const marker = endMarker(stage.id)
 	if (stage.one) {
 		try {
 			if (mine) save(repo.record, { ...applied, version: 1 })
 		} catch (failed) {
 			return refuse(failed.message)
 		}
-		return { recorded: true, retrospective: false, ...finish() }
+		return { recorded: true, retrospective: false, marker, ...finish() }
 	}
 	const marks = Object.fromEntries((value.sessions ?? []).map((s) => [s.key, s.to]))
 	const usage = stage.usage && mergeUsage(record.usage, stage.usage)
@@ -1120,7 +1217,7 @@ function runReport(repo, record, stage) {
 	} catch (failed) {
 		return refuse(failed.message)
 	}
-	return { recorded: true, marked: Object.keys(marks).length, ...finish() }
+	return { recorded: true, marked: Object.keys(marks).length, marker, ...finish() }
 }
 
 function runCommand(command) {

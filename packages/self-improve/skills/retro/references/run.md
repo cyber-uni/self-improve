@@ -18,7 +18,11 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 
 1. Run `retro.mjs sessions --run <id>`. Read each listed session of this repository from line (or message) `from` to `to`; skip
    what is before `from`. Read the `memory` files it lists (Claude Code's auto-memory for this repository). Name each
-   `notRead` harness in the report, with its source, and go on.
+   `notRead` harness in the report, with its source, and go on. A session listed with `retro` had a retrospective on
+   those lines. What a retrospective says of a friction is a retelling, in its report, its proposals, or anything a
+   later run reads of it: never a sighting, an occasion, or newer evidence, whether or not the lines are marked. The
+   owner's approval or decline of a proposal, and the reason for it, is no direction; a new direction the owner gives
+   during a retrospective is one, also in the same answer. A friction that happens afresh counts as any other.
 2. Where a forge CLI such as `gh` is set up, read the merged pull requests with their review threads merged since
    `pullsSince` (all of them when it is null), leaving out the `readPulls`. When that read fails, or no forge CLI is set
    up, name it as not read and go on.
@@ -41,7 +45,8 @@ from. Still put waiting proposals and run the prune pass, and still do steps 6 a
 
 Files `sessions` lists with the same `session` are one session. For each accepted decision not since reverted, replaced, or deleted, find its occasions in what you read: a later
 session in which the situation the change addresses arose. Write each with `run record`:
-`{"decisions": [{"id", "occasions": [{"session", "date", "model", "harness", "recurred"}]}]}`. A session in which the situation did not arise is no occasion. Grade over
+`{"decisions": [{"id", "occasions": [{"session", "date", "model", "harness", "recurred"}]}]}`, with `--run <id>` and,
+for a session listed with `retro`, the occasion's `line`. A session in which the situation did not arise is no occasion. Grade over
 every occasion recorded; `run record` returns each grade: **signal seen**, **contradicted**, or **cannot be told yet**. Read the signal from whether the friction recurred, never from an
 agent following or citing the change; a session that loaded the guidance and hit the friction anyway contradicts it.
 Give each grade's reason that way ("the situation arose and the friction did not recur"), not "the agent followed it".
@@ -155,7 +160,12 @@ with an empty list when there is none:
 ```
 
 `scope` is `repository` for the `repo` and `local` tiers, and `other` for a hand-over; leave it out for a deletion,
-revert, or usage instruction. A joining candidate needs only `joins`, its new `sightings`, and a rating if it raises
+revert, or usage instruction. For a sighting or occasion in a session listed with `retro`, give `line`, the line cited, counted from 1; the script
+leaves out a line inside those spans. Add `"direction": true` for a direction the owner newly gave, `"retelling": false`
+for a friction that happened afresh inside a span, and `"retelling": true` for any retelling, listed with `retro` or
+not. The script names in `retold` each candidate left with nothing new: report it as dropped, for that reason.
+
+A joining candidate needs only `joins`, its new `sightings`, and a rating if it raises
 one.
 
 - With `stop: true`, the save failed: report `say` and the failure's source, put no proposal, write nothing in the agent

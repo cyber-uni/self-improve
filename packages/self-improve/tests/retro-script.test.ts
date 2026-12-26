@@ -712,6 +712,83 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 	})
 })
 
+describe('a retrospective retelling a friction', () => {
+	// Line 1 is work, lines 2 to 4 a retrospective, line 5 work again.
+	const past = (ended = true) => {
+		const dir = path.join(env.HOME as string, '.claude', 'projects', repo.replace(/[^a-zA-Z0-9]/g, '-'))
+		const marker = start().marker as string
+		save()
+		const end = report().marker as string
+		const lines = ['work', marker, 'quoted self-improve:retro-run:deadbeef', ended ? end : 'gone', 'work']
+		put(path.join(dir, 'past.jsonl'), lines.map((text) => JSON.stringify({ cwd: repo, text })).join('\n'))
+	}
+	const cited = (over: object) => session('past', { harness: 'claude-code', ...over })
+	const listed = () => {
+		start()
+		return retro(['sessions', '--run', runId]).sessions[0].retro
+	}
+	const candidate = (over: object) => line('a', [], { sightings: [cited(over)] })
+
+	it('E56: lists where a retrospective ran, from its start to its report', () => {
+		past()
+		expect(listed()).toEqual([{ from: 2, to: 4 }])
+		past(false)
+		expect(listed()).toEqual([{ from: 2, to: 5 }])
+	})
+
+	it('E56: counts nothing for a retelling, and keeps what was kept as it was', () => {
+		write({ singles: [{ id: 's', friction: 'a', date: daysAgo(9), source: [session('0')] }] })
+		past()
+		for (const over of [{ line: 3 }, { retelling: true }, { line: 1, retelling: true }]) {
+			listed()
+			const result = save({ candidates: [{ ...candidate(over), earlier: ['s'], form: 'check' }] })
+			expect(result).toMatchObject({ put: [], kept: [], retold: ['a'] })
+		}
+		expect(record().singles).toMatchObject([{ id: 's' }])
+	})
+
+	it('E56: counts a new direction, a fresh occurrence, and a line outside the retrospective', () => {
+		past()
+		for (const over of [{ line: 3, direction: true }, { line: 3, retelling: false }, { line: 1 }, { line: 5 }]) {
+			listed()
+			expect(save({ candidates: [{ ...candidate(over), form: 'check' }] }).put.at(-1)).toMatchObject({ recurrence: 1 })
+		}
+		listed()
+		expect(save({ candidates: [candidate({})] })).toMatchObject({ saved: false })
+	})
+
+	it('E56: joins no retelling, and drops an inbox entry that only retold', () => {
+		start()
+		const id = save({ candidates: [line('a', ['1', '2'])] }).put[0].id
+		report()
+		const entry = retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--session', '9']).entry.id
+		start()
+		const result = save({
+			candidates: [
+				{ joins: id, sightings: [cited({ retelling: true })] },
+				{ friction: 'x', form: 'check', sightings: [{ entry, retelling: true }] },
+			],
+		})
+		expect(result.retold).toEqual(['a', 'x'])
+		expect(report().closed).toEqual([entry])
+		expect(record().waiting).toMatchObject([{ id, evidence: [{}, {}] }])
+	})
+
+	it('E56: counts no retelling as an occasion', () => {
+		write({ decisions: [{ id: 'd', friction: 'a', outcome: 'accepted' }] })
+		past()
+		listed()
+		const occasions = [{ session: 'past', line: 3, recurred: true }]
+		const answered = retro(['run', 'record', '--run', runId], { input: { decisions: [{ id: 'd', occasions }] } })
+		expect(answered.grades).toMatchObject([{ occasions: 0 }])
+		const unplaced = [{ session: 'past', recurred: true }]
+		const refused = retro(['run', 'record', '--run', runId], {
+			input: { decisions: [{ id: 'd', occasions: unplaced }] },
+		})
+		expect(refused.written).toBe(false)
+	})
+})
+
 describe('what needs no judgment', () => {
 	it('R1: stops a run outside a git repository with the text to report, writing nothing', () => {
 		const outside = path.join(base, 'outside')
@@ -896,11 +973,12 @@ describe('one lesson', () => {
 	})
 
 	it.each([
-		['https://user:ghp_token@github.com/o/r.git?x=1', 'https://github.com/o/r.git'],
-		['ssh://git@github.com/o/r.git', 'ssh://github.com/o/r.git'],
-		['git@github.com:o/r.git', 'github.com:o/r.git'],
+		['https://user:ghp_token@github.com/o/r.git?x=1', 'github.com/o/r'],
+		['ssh://git@GitHub.com:22/o/r.git/', 'github.com/o/r'],
+		['git@github.com:o/r.git', 'github.com/o/r'],
+		['https://github.com/o/R', 'github.com/o/R'],
 		['../up/stream', '../up/stream'],
-	])('E51: names the repository by the origin URL %s without its login', (url, name) => {
+	])('E51: names the repository by the origin URL %s as host and path', (url, name) => {
 		execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', url])
 		start()
 		save({ candidates: [line('a', ['1', '2'])] })
@@ -913,6 +991,28 @@ describe('one lesson', () => {
 		start()
 		const result = save({ candidates: [line('a', ['1'], { scope: 'user', elsewhere: ['a'] })] })
 		expect(result.kept).toMatchObject([{ recurrence: 1 }])
+	})
+
+	it('E51: compares a name recorded in either URL form, and keeps a different path apart', () => {
+		execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', 'git@github.com:o/r'])
+		const elsewhere = [
+			{ friction: 'a', repository: 'https://github.com/o/r.git' },
+			{ friction: 'b', repository: 'ssh://github.com/o/other.git' },
+		]
+		retro(['owner', 'write'], { input: { lessons: elsewhere } })
+		start()
+		const over = { scope: 'user', elsewhere: ['a', 'b'] }
+		expect(save({ candidates: [line('a', ['1'], over)] }).put).toMatchObject([{ recurrence: 2 }])
+		expect(record().waiting[0].elsewhere).toEqual(['github.com/o/other'])
+	})
+
+	it('E51: adds no second lesson for a name recorded under a URL', () => {
+		execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', 'git@github.com:o/r.git'])
+		const lessons = [{ friction: 'a', repository: 'https://github.com/o/r.git' }]
+		retro(['owner', 'write'], { input: { lessons } })
+		start()
+		save({ candidates: [line('a', ['1', '2'])] })
+		expect(owner().lessons).toEqual(lessons)
 	})
 })
 
