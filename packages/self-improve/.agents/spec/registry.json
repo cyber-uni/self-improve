@@ -2794,11 +2794,6 @@
 							"resolved": [
 								".agents/spec/retro/retrospective/README.md#UC1"
 							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "Council 2026-12-25",
-							"resolved": []
 						}
 					]
 				},
@@ -3355,6 +3350,15 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
+				"UC1.18": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
 							"resolved": []
 						}
 					]

@@ -182,7 +182,7 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 ## R10
 
-From a482967. Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". So the bar on an always-loaded line at recurrence one does not hold such a friction back at user scope, and still does at repository scope.
+From a482967. Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". So the bar on an always-loaded line at recurrence one, counted for the line's scope as K16 says, does not hold such a friction back at user scope.
 
 ## R11
 
@@ -260,7 +260,7 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 ## R58
 
-From f853138 and 4da2a95; the research verdict behind it is .research/lesson-destinations/conclusion.md, items 1 and 12. Council 2026-12-24: the answer in self-improve#8 (Q30 O2 P18 "yes") and the judge wording fix F61 (P23, "ok"). Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". Accepted, since the wording now rests on a bare ok.
+From f853138 and 4da2a95; the research verdict behind it is .research/lesson-destinations/conclusion.md, items 1 and 12. Council 2026-12-24: the answer in self-improve#8 (Q30 O2 P18 "yes") and the judge wording fix F61 (P23, "ok"). S2 of 2026-12-25 needed no change here: K16 and R10 carry it.
 
 ## R59
 
@@ -434,7 +434,7 @@ Revised by a subagent on 2026-12-24 to settle round-2 judge finding F37 (V8): th
 
 ## R20
 
-From a482967. Council 2026-12-24, Q22 O2 ("ok with others"): an unanswered proposal is kept as a waiting proposal and does not make unattended runs skip. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". Accepted, since the behavior rests on bare oks (Q44 O1 "yes").
+From a482967. Council 2026-12-24, Q22 O2 ("ok with others"): an unanswered proposal is kept waiting and does not make unattended runs skip. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". It speaks of an attended run, so an unattended run's proposals still make the next one skip (R43). Accepted, since the behavior rests on bare oks.
 
 ## R21
 
@@ -444,7 +444,7 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (ver
 
 ## R22
 
-From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". So a run left mid-way records neither that it ran nor what it read.
+From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". So a run left mid-way records neither that it ran nor what it read, which also keeps R2 and R45 to runs that reached their report.
 
 ## R23
 
@@ -929,3 +929,7 @@ Derived from how the retro skill was split into the skill and its script, by the
 ## R80.2
 
 Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
+
+## UC1.18
+
+Council 2026-12-25, S1, answered "yes to s1 s2": "records the run as done and marks sessions read only at the report". Judge finding F151 (C6).

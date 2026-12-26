@@ -78,7 +78,7 @@ Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended opti
 
 ## K12
 
-From a482967. The Council accepted the recommended options with "ok with others" (Council 2026-12-24, Q22 O2: an unanswered proposal and one an eval gate stopped are kept as waiting proposals) and answered Q39 with O1 (one whose approved change could not be written is kept too). Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2"; so one saved and not yet put is a waiting proposal. Accepted, since the behavior rests on bare oks (Council 2026-12-25, Q44 O1 "yes").
+From a482967. The Council accepted the recommended options with "ok with others" (Council 2026-12-24, Q22 O2: an unanswered proposal and one an eval gate stopped are kept as waiting proposals) and answered Q39 with O1 (one whose approved change could not be written is kept too). Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2"; so one saved and not yet put is waiting. It stops waiting when answered, handed over, or no longer surviving, as E43 and R16 say.
 
 ## K13
 

@@ -64,7 +64,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: 258835e -->
 - **K11** (decided) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. The criteria that write it say what it holds.
   <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
-- **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
+- **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it, it is handed over, or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **K13** (approved) retro setting: the choice of mode (off, remind, or offer to start a retrospective), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune and skill-usage specs what usage tracking turns on.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->

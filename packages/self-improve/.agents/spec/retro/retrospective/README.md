@@ -70,6 +70,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-24 -->
   - **UC1.17** (assumed) The owner record cannot be written: the run goes on, and the failure is recorded and reported with its source.
     <!-- ail sdd.decided-by: Council 2026-12-24 -->
+  - **UC1.18** (accepted) The owner leaves before the run's report: every unanswered proposal stays waiting, the run is not recorded, and the sessions it read do not count as read.
+    <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
 ### **UC6** (assumed) — Run a retrospective with no user (A6.1, A1.2)
@@ -143,7 +145,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
 - **R9** (accepted) A candidate whose friction is the friction of a rejection in the decision record is not proposed unless the session record or the learnings inbox holds evidence of that friction dated after the rejection, or, for a candidate about the retro skill (R84), the decision record holds a failure with that same friction recorded after the rejection. (UC1.4, E8)
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.4 -->
-- **R10** (accepted) A candidate whose recurrence is one is never proposed as an always-loaded instruction line. A friction seen once in this repository and once in another has, for user scope only, a recurrence of two (K16). (UC1.5, E10)
+- **R10** (accepted) A candidate whose recurrence for its scope (K16) is one is never proposed as an always-loaded instruction line. (UC1.5, E10)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.5 -->
 - **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
@@ -173,8 +175,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R57** (decided) A lesson that R56 writes to a customization, for a skill that loads none, is proposed, in the repository that holds the skill's source, as wiring one in; in any other repository it is handed over, naming the skill and where its source lives. (UC1.11, E43)
   <!-- ail sdd.from: f853138; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.11 -->
-- **R58** (accepted) Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed at user scope only when the owner record (K26) shows the same friction from another repository, or the owner says it applies in every repository; otherwise at a repository scope. So a friction seen once in this repository and once in another may go to user scope, the other repository's sighting counting toward its recurrence there (K16). Each lesson proposed at a repository scope is added to the owner record, except as R83 says. (UC1, E10)
-  <!-- ail sdd.from: f853138, 4da2a95; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
+- **R58** (decided) Each proposal names its scope (K24) and why no narrower scope would stop the friction. A lesson is proposed at user scope only when the owner record (K26) shows the same friction from another repository, or the owner says it applies in every repository; otherwise at a repository scope. Each lesson proposed at a repository scope is added to the owner record, except as R83 says. (UC1, E10)
+  <!-- ail sdd.from: f853138, 4da2a95; sdd.serves: UC1 -->
 - **R59** (approved) A proposal at a scope wider than the repository carries no path, command, or name particular to the
   repository, unless the lesson cannot be stated without it. No change written to the agent setup or the knowledge
   store carries a paraphrase of a session; it cites a session by its date and harness. (UC1, E10, E12)
@@ -242,11 +244,11 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: c3c3899, prune#UC1.2; sdd.serves: UC1.8 -->
 - **R54** (assumed) Every decision recorded keeps, for each session or inbox entry it cites, a short paraphrase of the evidence with its date and source, enough to grade the decision (R6) and to match it as a rejection (R9) without the session's transcript. The paraphrase is never loaded into a session as instructions. (UC1, E12, E13)
   <!-- ail sdd.from: f3713fc; sdd.serves: UC1 -->
-- **R20** (accepted) A run with proposals keeps all of them as waiting proposals before it puts the first, so an owner who leaves mid-run loses none. An unanswered proposal, one the run had not yet put included, writes nothing and is recorded as no decision; it stays a waiting proposal until the owner answers, and does not make an unattended run skip. (UC1.9, E14)
+- **R20** (accepted) An attended run with proposals keeps every one of them as a waiting proposal before it puts the first, so an owner who leaves mid-run loses none; it puts them as its own proposals, not as the waiting proposals of an earlier run (R16). An unanswered proposal, and one such a run kept and had not yet put, writes nothing and is recorded as no decision; it stays a waiting proposal (K12) and does not make an unattended run skip. (UC1.9, UC1.18, E6, E14, E82)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.9 -->
 - **R21** (assumed) The decision record lives outside the repository and every one of its worktrees, is never staged or committed by a run, and is the same record from every worktree of the repository. (UC1, E12)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R22** (accepted) Every run that reaches its report records at the report when it ran, whether or not it proposed anything, and marks the sessions it read as read; it does neither before the report. Where that write fails, R82 applies. (UC1, E3, E12, E13, E14, E65)
+- **R22** (accepted) Every run that reaches its report records at the report when it ran, whether or not it proposed anything, and only then do the sessions it read count as read by an earlier run (R2, R45); a run that ends before its report records neither. Where that write fails, R82 applies. (UC1, UC1.18, E3, E12, E13, E14, E65, E82)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R23** (assumed) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and
   why, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was
@@ -272,4 +274,8 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None open.
+- Q52: A friction is seen once in repository A, where only an always-loaded line would stop it, so it is dropped and kept in A's decision record only (R79). It is then seen once in repository B. B's owner record shows nothing, so B drops it too (R10, R58, K26). O1 (recommended): the owner record also gets a friction dropped this way, so B counts A's sighting and may hand it over at user scope. O2: only a sighting already proposed elsewhere counts, as now.
+- Q53: The owner leaves mid-run, and the next run reads the same sessions again and draws the same candidates, each already waiting (R20, R22). O1 (recommended): such a candidate joins its waiting proposal, adding new evidence and counting no session twice. O2: it may be proposed again beside the waiting one.
+- Q54: An attended run cannot save its proposals before the first question (R20, R82). O1 (recommended): it goes on asking, and says at once that an owner who leaves loses what is not answered. O2: it stops before asking and reports the failed write.
+- Q55: An unattended run finds a friction once here and once in the owner record, where only an always-loaded line would stop it; scope is otherwise chosen only when the proposal is put (R42, E57). O1 (recommended): it reads the owner record for this count and leaves the proposal waiting. O2: it drops the candidate and keeps it as R79 says.
+- Q56: The owner leaves mid-run after the run dropped a learnings-inbox entry; R3 does not read a dropped or proposed entry again, and R22 speaks only of sessions, so the entry goes unreported. O1 (recommended): as with sessions, an entry counts as dropped or proposed only once the run reaches its report, and merged pull requests read likewise. O2: entries are marked as the run goes.

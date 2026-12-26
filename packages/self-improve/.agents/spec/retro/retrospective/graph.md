@@ -16,7 +16,7 @@ flowchart TD
   grade -->|E4 seen, or cannot be told yet| graded[Graded in the report]
   grade -->|E5 contradicted| cand
   graded --> found{Did any source hold anything?}
-  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| leftover[Waiting proposals put, as in E6; the prune pass runs]
+  found -->|E3 no, and no repeated failure of the retro skill pending (R84)| leftover[The prune pass runs and its proposals are kept; waiting proposals put, as in E6]
   leftover --> report
   found -->|E34 yes, or a repeated failure of the retro skill is pending (R84)| merge[Combine candidates that show the same friction]
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
@@ -24,7 +24,7 @@ flowchart TD
   cand -->|E8 matches a rejection or an earlier hand-over, no newer evidence| dropped
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one rules out an always-loaded line]
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
-  form -->|E57 recurrence one for its scope (K16), and only an always-loaded line would stop it| dropped
+  form -->|E57 seen once, and only an always-loaded line would stop it| dropped
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E18 no| waiting[[Left as a waiting proposal]]
   who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first| route{Does the skill write at this lesson's scope and owner?}
@@ -35,6 +35,7 @@ flowchart TD
   where -->|E48 not named| handed
   route -->|E46 yes| ask{The owner's answer to this proposal}
   route -->|E68 yes, but the lesson's friction cannot be saved in the owner record: the failure recorded and reported| ask
+  ask -->|E82 the owner leaves before the report| left[[Run not recorded, sessions not counted as read, every unanswered proposal kept waiting]]
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded, kept waiting]]
