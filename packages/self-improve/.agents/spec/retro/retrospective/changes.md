@@ -100,6 +100,8 @@ From a482967. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, 
 
 Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Which entries are not read again moved to the script spec (E16).
 
+Council 2026-12-25: judge finding F170, agrees with script E16. Wording only.
+
 ## R48
 
 Record before 2026-12-24: (assumed, from 397ddd7, serves UC1)
@@ -441,6 +443,8 @@ Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the po
 Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
 
 Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q59 O1: joined candidates are named.
+
+Council 2026-12-25: judge finding F171, a run the owner leaves gives no report. Wording only.
 
 ## R42
 

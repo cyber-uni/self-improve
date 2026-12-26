@@ -97,9 +97,9 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R58; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R58 -->
 - **E34** (accepted) A candidate joining a waiting proposal adds its evidence, counting no session or inbox entry twice.
   <!-- ail sdd.from: retrospective#R99; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R99 -->
-- **E35** (accepted) A run that cannot save its proposals is not recorded and marks nothing read, so the next run reads it all again; any proposal already saved stays waiting.
+- **E35** (accepted) A run that cannot save its proposals is not recorded and marks nothing read, so the next run that is not skipped reads it all again; any proposal already saved stays waiting.
   <!-- ail sdd.from: retrospective#R100; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R100 -->
-- **E37** (accepted) Recurrence is counted from the sightings the agent says show one friction: an entry and its session count once, as do a failure and its session, and another repository's sighting counts for user scope only.
+- **E37** (accepted) Recurrence is counted as K16 says, from the sightings the agent says show one friction: those kept from earlier runs count; one session counts once, also when read again; an entry and its session count once, as do a failure and its session; an entry with no identifiable session adds nothing beside a counted session of its date and harness with the same friction; another repository's sighting counts for user scope only.
   <!-- ail sdd.from: retrospective#R10; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R10 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)

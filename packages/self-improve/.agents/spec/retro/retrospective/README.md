@@ -97,7 +97,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** Every criterion here is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+**How these criteria are verified.** Every criterion here is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/retro/script.spec.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
@@ -113,7 +113,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R2** (approved) A run reads the session record of each harness it can read, limited to sessions in this repository and to
   what of them no earlier run that reached its report read, or to every recorded session where no run has. (UC1, E2)
   <!-- ail sdd.from: 258835e; sdd.serves: UC1 -->
-- **R3** (accepted) A run reads every entry of the learnings inbox as a candidate. (UC1, E2)
+- **R3** (accepted) A run reads every entry of the learnings inbox still open as a candidate. (UC1, E2)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R48** (approved) A run reads, where each is present: the Claude Code, Codex, and Gemini CLI transcripts of sessions in this
   repository; Claude Code's auto-memory for this repository; and, where a forge CLI is set up, the repository's merged
@@ -250,7 +250,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: f3713fc; sdd.serves: UC1 -->
 - **R20** (accepted) An unanswered proposal, one an attended run had not yet put included, writes nothing and is recorded as no decision; it stays a waiting proposal (K12), so an owner who leaves mid-run loses none, is not put to the owner again in the run that drew it, and does not make an unattended run skip. (UC1.9, UC1.18, E6, E14, E82)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.9 -->
-- **R23** (accepted) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and why, each candidate joined to a waiting proposal and that proposal, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was written. (UC1, E3, E12, E13, E14, E65, E82, E83)
+- **R23** (accepted) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and why, each candidate joined to a waiting proposal and that proposal, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was written. (UC1, E3, E12, E13, E14, E65, E83)
   <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R76** (accepted) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report says what failed and its source (R81). (UC1.14, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->

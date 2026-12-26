@@ -27,7 +27,7 @@ flowchart TD
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
   form -->|E57 recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
   form -->|E10 proposal built| who{Is there a user?}
-  who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put or left, the failed write and its source reported]]
+  who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
   who -->|E18 no| waiting[[Left as a waiting proposal]]
   who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
