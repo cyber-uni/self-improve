@@ -28,9 +28,6 @@ package's `files`, or it will not reach consumers.
 | `skills/<name>/SKILL.md` and files beside it | yes |
 | `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/` | derived by `pnpm plugin:build`, never hand-edited |
 
-After editing `plugin.json` or `skills/`, run `pnpm plugin:build` and commit the derived files with
-the change. `pnpm plugin:check` (part of `pnpm verify`) fails when a derived file drifted.
-
 Versions flow from `packages/self-improve/package.json` on `pnpm version`: `changeset version`,
 then `universal-plugin plugin version --from-package` carries the number into `plugin.json`, then
 `pnpm plugin:build`. Never hand-edit a `version` field.
@@ -46,7 +43,6 @@ pnpm plugin:build  # derive the vendor manifests
 
 - **Unit of work:** one coherent, independently revertable change. Commit it when it is complete
   and `pnpm verify` passes.
-- Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`); `commitlint` checks them.
 - Stage files by name; never `git add .` or `git add -A`.
 - A change to `packages/self-improve` that users see gets a changeset (`pnpm cs`).
 
