@@ -20,7 +20,7 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID. Not yet tested, since the script does not do them yet: E30 to E39, the joined entry of E16, and the session read to its end of E22.
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID.
 
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->

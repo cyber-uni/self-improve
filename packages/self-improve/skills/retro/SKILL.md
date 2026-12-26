@@ -44,12 +44,12 @@ Check each that the part reaches against the result, and report any that fails.
 - **C1.** Nothing in the agent setup changed without the owner's approval of that change, and each proposal was put
   and answered on its own.
 - **C2.** The report names the sources read and not read, the earlier changes graded, the candidates dropped and why,
-  each proposal and its decision, each hand-over and where it went, and each file written, or says nothing was written.
+  each candidate joined to a waiting proposal, each proposal and its decision, each hand-over and where it went, and each file written, or says nothing was written.
 - **C3.** Each proposal rests on evidence confirmed against the repository as it stands, and names its durable form,
   change, evidence, recurrence, why no cheaper form would do, its scope and why no narrower one, and earlier decisions
   on the same friction.
-- **C4.** Each decision, hand-over, waiting proposal, failure, read position, and the time of the run are in the
-  records, and a record that could not be read was left untouched.
+- **C4.** Each decision, hand-over, waiting proposal, and failure is in the records; the run's time and read
+  positions are recorded only where it reached its report; and a record that could not be read was left untouched.
 - **C5.** A due check said only what the script's `action` and `notices` allow, and wrote nothing itself.
 - **C6.** A lesson noted is in the learnings inbox with its evidence, or the reply says why it was not kept; nothing
   in the agent setup changed.

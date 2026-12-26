@@ -51,6 +51,33 @@ function put(target: string, content: unknown) {
 	mkdirSync(path.dirname(target), { recursive: true })
 	writeFileSync(target, typeof content === 'string' ? content : JSON.stringify(content))
 }
+const start = (...args: string[]) => retro(['run', 'start', ...args])
+const save = (input: unknown = {}) => retro(['run', 'save'], { input })
+const answer = (input: unknown) => retro(['run', 'record'], { input })
+const report = (input: unknown = {}) => retro(['run', 'report'], { input })
+const owner = () => retro(['owner', 'read']).data
+type Mark = { key: string; to: number }
+/** A whole run that proposes nothing and marks what it was given. */
+function finish(input: unknown = {}) {
+	start()
+	save()
+	return report(input)
+}
+const session = (id: string, over: object = {}) => ({
+	session: id,
+	harness: 'codex',
+	date: daysAgo(3),
+	paraphrase: `seen in ${id}`,
+	...over,
+})
+const line = (friction: string, ids: string[], over: object = {}) => ({
+	friction,
+	form: 'line',
+	scope: 'repository',
+	change: `say ${friction}`,
+	sightings: ids.map((id) => session(id)),
+	...over,
+})
 const repoSetting = (value: unknown) => put(path.join(repo, '.agents', 'retro.json'), value)
 
 // Root ignores file modes, so a test that makes something unwritable or unreadable cannot run as root.
@@ -216,10 +243,25 @@ describe('inbox', () => {
 		expect(readdirSync(repo)).toEqual(['.git'])
 	})
 
-	it('E16: leaves an entry out of later lists once proposed or dropped', () => {
-		const { entry } = add('--session', 's1')
-		retro(['inbox', 'close', entry.id, '--as', 'dropped'])
-		expect(retro(['inbox', 'list']).entries).toEqual([])
+	it('E16: closes what the run proposed, dropped, or joined, and only at its report', () => {
+		const proposed = add('--session', 's1').entry.id
+		const joining = add('--session', 's2').entry.id
+		const dropping = add('--session', 's3').entry.id
+		const untouched = add('--session', 's4').entry.id
+		start()
+		const first = save({ candidates: [line('old', ['a', 'b'])] }).put[0].id
+		report()
+		start()
+		save({
+			candidates: [
+				{ friction: 'new', form: 'check', sightings: [{ entry: proposed }] },
+				{ joins: first, sightings: [{ entry: joining }] },
+			],
+		})
+		const open = () => retro(['inbox', 'list']).entries.map((e: { id: string }) => e.id)
+		expect(open()).toHaveLength(4)
+		expect(report({ dropped: [dropping] }).closed).toEqual([proposed, joining, dropping])
+		expect(open()).toEqual([untouched])
 	})
 
 	it('E17: refuses outside git, without evidence, and over an unrecognized inbox', () => {
@@ -279,6 +321,260 @@ describe('records', () => {
 	})
 })
 
+describe('a run', () => {
+	const sessionFile = () =>
+		put(
+			path.join(env.HOME as string, '.codex', 'sessions', 'one.jsonl'),
+			`${JSON.stringify({ timestamp: daysAgo(3), payload: { cwd: repo } })}\n`,
+		)
+
+	it('E30: saves every proposal as waiting before the first is put', () => {
+		start()
+		const result = save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'])] })
+		expect(result.saved).toBe(true)
+		expect(result.put).toHaveLength(2)
+		expect(record().waiting.map((w: { id: string }) => w.id)).toEqual(result.put.map((p: { id: string }) => p.id))
+		expect(record().waiting.every((w: { unattended: boolean }) => w.unattended === false)).toBe(true)
+	})
+
+	it('E31: records the run and marks what it read only at the report', () => {
+		sessionFile()
+		start()
+		const listed: Mark[] = retro(['sessions']).sessions
+		save({ candidates: [line('a', ['1', '2'])] })
+		expect(record().lastRun).toBeUndefined()
+		expect(record().sessions).toBeUndefined()
+		expect(record().pulls).toBeUndefined()
+		expect(retro(['sessions']).sessions).toHaveLength(1)
+		expect(report({ sessions: listed, pulls: [7] }).recorded).toBe(true)
+		expect(record()).toMatchObject({ lastRun: NOW, pulls: [7] })
+		expect(retro(['sessions']).sessions).toEqual([])
+		expect(start().readPulls).toEqual([7])
+	})
+
+	it('E32: keeps a candidate seen once with its friction, date, and source, and tells the owner record', () => {
+		start()
+		const result = save({ candidates: [line('a', ['1'])] })
+		expect(result).toMatchObject({ put: [], kept: [{ friction: 'a', recurrence: 1 }] })
+		expect(record().singles).toMatchObject([{ friction: 'a', date: daysAgo(3), source: [{ session: '1' }] }])
+		expect(owner().lessons).toEqual([{ friction: 'a', repository: repo }])
+	})
+
+	it('E32: keeps one all the same over an owner record that cannot be read, and leaves that record', () => {
+		put(path.join(env.XDG_STATE_HOME as string, 'self-improve', 'retro', 'owner.json'), 'broken')
+		start()
+		const result = save({ candidates: [line('a', ['1']), line('b', ['2', '3'])] })
+		expect(result.owner.corrupt).toBe(true)
+		expect(record().singles).toHaveLength(1)
+		expect(readFileSync(path.join(env.XDG_STATE_HOME as string, 'self-improve', 'retro', 'owner.json'), 'utf8')).toBe(
+			'broken',
+		)
+	})
+
+	it('E33: adds each lesson proposed at a repository scope to the owner record, once', () => {
+		start()
+		save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'], { scope: 'user' })] })
+		report()
+		start()
+		save({ candidates: [line('a', ['5', '6'])] })
+		expect(owner().lessons).toEqual([{ friction: 'a', repository: repo }])
+	})
+
+	it('E33: adds the lesson of an unattended proposal only when an attended run puts it', () => {
+		start('--unattended')
+		save({ candidates: [line('a', ['1', '2'])] })
+		report()
+		expect(owner().lessons).toBeUndefined()
+		start()
+		save()
+		expect(owner().lessons).toEqual([{ friction: 'a', repository: repo }])
+	})
+
+	it('E34: joins a candidate to a waiting proposal, counting nothing twice', () => {
+		start()
+		const id = save({ candidates: [line('a', ['1', '2'])] }).put[0].id
+		report()
+		start()
+		const result = save({ candidates: [{ joins: id, sightings: [session('2'), session('3')] }] })
+		expect(result.put).toHaveLength(1)
+		expect(result.put[0]).toMatchObject({ id, recurrence: 3, waiting: true })
+		expect(record().waiting[0].evidence.map((s: { session: string }) => s.session)).toEqual(['1', '2', '3'])
+	})
+
+	it('E35: records and marks nothing for a run that has not saved its proposals', () => {
+		sessionFile()
+		start()
+		const listed = retro(['sessions']).sessions
+		const entry = retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--session', '1']).entry.id
+		expect(report({ sessions: listed })).toMatchObject({ recorded: false })
+		expect(save({ candidates: [{ form: 'line' }] }).saved).toBe(false)
+		expect(report({ sessions: listed, dropped: [entry] }).recorded).toBe(false)
+		expect(record().lastRun).toBeUndefined()
+		expect(retro(['sessions']).sessions).toHaveLength(1)
+		expect(retro(['inbox', 'list']).entries).toHaveLength(1)
+	})
+
+	it.skipIf(asRoot)('E35: a failed save leaves what was saved before waiting and records no run', () => {
+		start()
+		save({ candidates: [line('a', ['1', '2'])] })
+		start()
+		chmodSync(file('record'), 0o444)
+		expect(save({ candidates: [line('b', ['3', '4'])] })).toMatchObject({
+			saved: false,
+			reason: expect.stringContaining('not writable'),
+		})
+		expect(report().recorded).toBe(false)
+		chmodSync(file('record'), 0o644)
+		expect(record().waiting).toMatchObject([{ friction: 'a' }])
+		expect(record().lastRun).toBeUndefined()
+	})
+
+	it('E36: stores counted uses and covered spans only at the report, and counts them before it', () => {
+		retro(['setting', 'set', '--usage', 'on'])
+		const covered = [{ from: daysAgo(100), to: daysAgo(1), covered: true, citable: true }]
+		write({
+			usage: {
+				countingSince: daysAgo(100),
+				instructionSpans: [{ from: daysAgo(100), to: null }],
+				coverage: { codex: covered },
+				sections: { 'A#x': { firstSeen: daysAgo(100) } },
+				sessions: Array.from({ length: 19 }, (_, i) => ({
+					id: `s${i}`,
+					date: daysAgo(80 - i),
+					available: ['A#x'],
+					used: [],
+				})),
+			},
+		})
+		start()
+		retro(['usage', 'cover', '--harness', 'codex', '--oldest', daysAgo(100), '--citable', 'true'])
+		retro(['usage', 'count'], { input: { sessions: [{ id: 'now', date: daysAgo(1), available: ['A#x'] }] } })
+		expect(retro(['usage', 'eligible']).eligible).toMatchObject([{ section: 'A#x', sessions: 20 }])
+		expect(record().usage.sessions).toHaveLength(19)
+		expect(record().usage.coverage.codex).toHaveLength(1)
+		save()
+		report()
+		expect(record().usage.sessions).toHaveLength(20)
+		expect(record().usage.coverage.codex).toHaveLength(2)
+	})
+
+	it('E37: counts each session once, with those kept from earlier runs', () => {
+		start()
+		const kept = save({ candidates: [line('a', ['1'])] }).kept[0].id
+		report()
+		start()
+		const again = save({ candidates: [line('a again', ['1'], { earlier: [kept] })] })
+		expect(again.kept).toMatchObject([{ recurrence: 1 }])
+		report()
+		start()
+		const next = save({ candidates: [line('a', ['2', '2'], { earlier: [again.kept[0].id] })] })
+		expect(next.put).toMatchObject([{ recurrence: 2 }])
+		expect(record().singles).toEqual([])
+	})
+
+	it('E37: counts an entry with its session, and a failure with its session, once', () => {
+		const withSession = retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--session', '1']).entry.id
+		const noSession = (date: string) =>
+			retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--harness', 'codex', '--date', date]).entry.id
+		const sameDay = noSession(daysAgo(3).slice(0, 10))
+		const otherDay = noSession(daysAgo(9).slice(0, 10))
+		start()
+		const result = save({
+			candidates: [
+				{
+					friction: 'a',
+					form: 'check',
+					// The sessionless entry comes first: the order it was counted in does not matter.
+					sightings: [
+						{ entry: sameDay },
+						{ entry: withSession },
+						session('1'),
+						{ failure: daysAgo(3), session: '1' },
+						{ entry: otherDay },
+					],
+				},
+			],
+		})
+		expect(result.put[0].recurrence).toBe(2)
+	})
+
+	it("E37: counts another repository's sighting for user scope only", () => {
+		retro(['owner', 'write'], {
+			input: {
+				lessons: [
+					{ friction: 'a', repository: '/elsewhere' },
+					{ friction: 'b', repository: '/elsewhere' },
+				],
+			},
+		})
+		start()
+		const result = save({
+			candidates: [line('a', ['1'], { scope: 'user', elsewhere: ['a'] }), line('b', ['2'], { elsewhere: ['b'] })],
+		})
+		expect(result.put).toMatchObject([{ friction: 'a', recurrence: 2 }])
+		expect(result.kept).toMatchObject([{ friction: 'b', recurrence: 1 }])
+	})
+
+	it('E38: keeps, proposes, and orders by recurrence and rating', () => {
+		const high = { highImpact: true, impact: 'lost work' }
+		start()
+		save({ candidates: [line('old', ['1', '2']), line('old high', ['3'], high)] })
+		report()
+		start()
+		const result = save({
+			candidates: [
+				line('new', ['4', '5']),
+				line('once', ['6']),
+				line('once checked', ['7'], { form: 'check' }),
+				line('new high', ['8'], high),
+				line('twice high', ['9', '10'], high),
+			],
+		})
+		expect(result.kept).toMatchObject([{ friction: 'once' }])
+		expect(result.put.map((p: { friction: string }) => p.friction)).toEqual([
+			'old high',
+			'new high',
+			'old',
+			'new',
+			'once checked',
+			'twice high',
+		])
+		const by = Object.fromEntries(result.put.map((p: { friction: string }) => [p.friction, p]))
+		expect(by['new high']).toMatchObject({ first: true, mayAlwaysLoaded: true })
+		expect(by['once checked']).toMatchObject({ first: false, mayAlwaysLoaded: false })
+		expect(by['twice high']).toMatchObject({ first: false, mayAlwaysLoaded: true })
+		const source = readFileSync(script, 'utf8')
+		expect(source.match(/RECURRENCE_THRESHOLD/g)).toHaveLength(2)
+	})
+
+	it('E39: keeps the rating and its evidence, and raises it when joined evidence makes it high impact', () => {
+		start()
+		const id = save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'])] }).put[0].id
+		report()
+		start()
+		save({ candidates: [{ joins: id, highImpact: true, impact: 'leaked a token', sightings: [session('5')] }] })
+		expect(record().waiting[0]).toMatchObject({ highImpact: true, impact: 'leaked a token' })
+		report()
+		start()
+		const later = save({ candidates: [{ joins: id, sightings: [session('6')] }] })
+		expect(later.put[0]).toMatchObject({ id, highImpact: true, impact: 'leaked a token', recurrence: 4 })
+	})
+
+	it('writes an answer as it is given, with the evidence of the proposal it answers', () => {
+		start()
+		const id = save({ candidates: [line('a', ['1', '2'])] }).put[0].id
+		answer({ decisions: [{ id: 'd1', waiting: id, outcome: 'accepted', wrote: ['x'] }], answered: [id] })
+		expect(record()).toMatchObject({
+			waiting: [],
+			decisions: [{ id: 'd1', friction: 'a', harnesses: ['codex'], sources: [{ session: '1' }, { session: '2' }] }],
+		})
+		answer({ decisions: [{ id: 'd1', occasions: [{ session: '3', recurred: true }] }] })
+		answer({ decisions: [{ id: 'd1', occasions: [{ session: '4', recurred: false }] }] })
+		expect(record().decisions[0].occasions).toHaveLength(2)
+		expect(record().lastRun).toBeUndefined()
+	})
+})
+
 describe('sessions', () => {
 	const claude = (name: string, lines: unknown[]) => {
 		const dir = path.join(env.HOME as string, '.claude', 'projects', repo.replace(/[^a-zA-Z0-9]/g, '-'))
@@ -293,7 +589,7 @@ describe('sessions', () => {
 		codex('other.jsonl', '/elsewhere')
 		const first = retro(['sessions'])
 		expect(first.sessions.map((s: { harness: string }) => s.harness)).toEqual(['claude-code', 'codex'])
-		retro(['sessions', 'mark', ...first.sessions.map((s: { key: string; to: number }) => `${s.key}=${s.to}`)])
+		finish({ sessions: first.sessions })
 		expect(retro(['sessions']).sessions).toEqual([])
 		claude('a.jsonl', [{ cwd: repo, timestamp: daysAgo(3) }, { type: 'user' }, { type: 'user' }])
 		expect(retro(['sessions']).sessions).toMatchObject([{ from: 2, to: 3 }])
@@ -314,7 +610,7 @@ describe('sessions', () => {
 		])
 		const tree = path.join(base, 'tree')
 		execFileSync('git', ['-C', repo, 'worktree', 'add', '-q', tree])
-		retro(['sessions', 'mark'])
+		finish()
 		execFileSync('git', ['-C', repo, 'worktree', 'remove', tree])
 		codex('gone.jsonl', tree)
 		claude('p/subagents/agent-1.jsonl', [{ cwd: repo, timestamp: daysAgo(1) }])
@@ -331,6 +627,14 @@ describe('sessions', () => {
 		expect(result.notRead).toMatchObject([{ harness: 'codex' }])
 	})
 
+	it('E22: does not list a session read to its end again', () => {
+		codex('mine.jsonl', repo)
+		finish({ sessions: retro(['sessions']).sessions })
+		expect(retro(['sessions']).sessions).toEqual([])
+		finish()
+		expect(retro(['sessions']).sessions).toEqual([])
+	})
+
 	it('E23: names a session file it cannot read and reads the rest', () => {
 		claude('bad.jsonl', ['garbage'])
 		codex('mine.jsonl', repo)
@@ -341,7 +645,10 @@ describe('sessions', () => {
 })
 
 describe('usage', () => {
-	const track = () => retro(['setting', 'set', '--usage', 'on'])
+	const track = () => {
+		retro(['setting', 'set', '--usage', 'on'])
+		start()
+	}
 	const sessions = (count: number, used: string[] = []) =>
 		Array.from({ length: count }, (_, i) => ({ id: `s${i}`, date: daysAgo(80 - i), available: ['A#x'], used }))
 	function seed(options: { sessions?: object[]; firstSeen?: string; coveredFrom?: string } = {}) {

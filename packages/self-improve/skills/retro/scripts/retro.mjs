@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The fixed rules of the retro skill: the setting, the due check, the learnings inbox, the local records,
-// the session listing, and usage counting. Prints one JSON object. Node >= 22, no dependencies.
+// the session listing, usage counting, and what a run saves, counts, orders, and marks read, and when.
+// Prints one JSON object. Node >= 22, no dependencies.
 import { execFileSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import {
@@ -22,6 +23,8 @@ import { parseArgs } from 'node:util'
 const DAY = 86_400_000
 const HOUR = 3_600_000
 const MODES = ['off', 'remind', 'offer']
+// The one place the recurrence threshold is held: see `decide`.
+const RECURRENCE_THRESHOLD = 2
 const DEFAULTS = { mode: 'remind', frequencyDays: 7, usageTracking: 'off' }
 const VALID = {
 	mode: (v) => MODES.includes(v),
@@ -63,7 +66,11 @@ const { values: opt, positionals } = parseArgs({
 	args: joined(process.argv.slice(2)),
 	allowPositionals: true,
 	strict: false,
-	options: Object.fromEntries([['no-user', { type: 'boolean' }], ...VALUED.map((name) => [name, { type: 'string' }])]),
+	options: Object.fromEntries([
+		['no-user', { type: 'boolean' }],
+		['unattended', { type: 'boolean' }],
+		...VALUED.map((name) => [name, { type: 'string' }]),
+	]),
 })
 
 const now = opt.now ? new Date(opt.now) : new Date()
@@ -92,6 +99,7 @@ function repository() {
 		dir,
 		record: path.join(dir, 'record.json'),
 		inbox: path.join(dir, 'inbox.json'),
+		run: path.join(dir, 'run.json'),
 		settings: {
 			repo: path.join(root, '.agents', 'retro.json'),
 			user: path.join(CONFIG, 'retro.json'),
@@ -279,20 +287,43 @@ function inboxAdd() {
 	return { kept: true, entry }
 }
 
-function inbox(command, ids) {
+function inboxList() {
 	const repo = repository()
 	if (!repo) return { error: 'not inside a git repository' }
 	const current = loadInbox(repo)
 	if (current.error) return { notRead: current.error }
-	if (command === 'list') return { entries: current.data.entries.filter((e) => e.status === 'open') }
-	if (!['proposed', 'dropped'].includes(opt.as)) return { error: '--as is proposed or dropped' }
-	const entries = current.data.entries.map((e) => (ids.includes(e.id) ? { ...e, status: opt.as } : e))
+	return { entries: current.data.entries.filter((e) => e.status === 'open') }
+}
+
+/** Closes entries, once a run has reached its report. */
+function closeEntries(repo, closing) {
+	if (!closing.size) return { closed: [] }
+	const current = loadInbox(repo)
+	if (current.error) return { closed: [], inboxNotRead: current.error }
+	const closed = []
+	const entries = current.data.entries.map((e) => {
+		if (e.status !== 'open' || !closing.has(e.id)) return e
+		closed.push(e.id)
+		return { ...e, status: closing.get(e.id) }
+	})
 	try {
 		save(repo.inbox, { version: 1, entries })
 	} catch (error) {
-		return { written: false, reason: error.message }
+		return { closed: [], inboxNotWritten: error.message }
 	}
-	return { closed: ids }
+	return { closed }
+}
+
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+
+function input() {
+	let value
+	try {
+		value = JSON.parse(readFileSync(0, 'utf8'))
+	} catch (error) {
+		return { error: `the input is not JSON (${error.message})` }
+	}
+	return isObject(value) ? { value } : { error: 'the input is not a JSON object' }
 }
 
 /** Reads or shallow-merges one local store. A store that cannot be read is never written over. */
@@ -301,15 +332,8 @@ function store(file, command) {
 	const current = load(file, emptyRecord)
 	if (current.error) return { corrupt: true, reason: current.error }
 	if (command === 'read') return { data: current.data, absent: current.absent ?? false, file }
-	let change
-	try {
-		change = JSON.parse(readFileSync(0, 'utf8'))
-	} catch (error) {
-		return { written: false, reason: `the input is not JSON (${error.message})` }
-	}
-	if (change === null || typeof change !== 'object' || Array.isArray(change)) {
-		return { written: false, reason: 'the input is not a JSON object' }
-	}
+	const { value: change, error } = input()
+	if (error) return { written: false, reason: error }
 	try {
 		save(file, { ...current.data, ...change, version: 1 })
 	} catch (error) {
@@ -444,28 +468,6 @@ function sessions() {
 	return { sessions: list, memory, oldest, notRead }
 }
 
-/** `key=count` pairs, saved once the run has reached its report. */
-function markSessions(pairs) {
-	const repo = repository()
-	if (!repo) return { error: 'not inside a git repository' }
-	const record = loadRecord(repo)
-	if (record.error) return { corrupt: true, reason: record.error }
-	const marked = Object.fromEntries(
-		pairs.map((pair) => [pair.slice(0, pair.lastIndexOf('=')), Number(pair.slice(pair.lastIndexOf('=') + 1))]),
-	)
-	try {
-		save(repo.record, {
-			...record.data,
-			version: 1,
-			sessions: { ...record.data.sessions, ...marked },
-			roots: [...new Set([...(record.data.roots ?? []), ...repo.worktrees])],
-		})
-	} catch (error) {
-		return { written: false, reason: error.message }
-	}
-	return { written: true, marked: Object.keys(marked).length }
-}
-
 const WINDOW = 90 * DAY
 const MIN_SESSIONS = 20
 
@@ -488,10 +490,13 @@ function usage(command) {
 	const record = loadRecord(repo)
 	if (record.error) return { corrupt: true, reason: record.error }
 	const tracking = setting(repo).value.usageTracking === 'on'
-	const data = { coverage: {}, sessions: [], sections: {}, ...record.data.usage }
+	const stage = openRun(repo)
+	// Counted uses and covered spans are stored by `run report` only; until then this run reads them from its stage.
+	const data = { coverage: {}, sessions: [], sections: {}, ...(stage?.usage ?? record.data.usage) }
 	const persist = (result) => {
+		if (!stage) return { error: 'no run is open: `run start` first' }
 		try {
-			save(repo.record, { ...record.data, version: 1, usage: data })
+			save(repo.run, { ...stage, usage: data })
 		} catch (error) {
 			return { written: false, reason: error.message }
 		}
@@ -582,8 +587,316 @@ function usage(command) {
 	return { eligible, withheld: null }
 }
 
+/** The run that has started and not yet reached its report. */
+function openRun(repo) {
+	const stage = load(repo.run, {})
+	return stage.data?.id && !stage.data.done ? stage.data : undefined
+}
+
+/**
+ * What a candidate's recurrence and rating allow. Below the threshold, one that is not high impact may not take an
+ * always-loaded line, so it is kept as seen once; a high-impact one is put ahead of everything else.
+ */
+function decide({ form, recurrence, highImpact }) {
+	const below = recurrence < RECURRENCE_THRESHOLD
+	const mayAlwaysLoaded = !below || highImpact
+	return { mayAlwaysLoaded, keep: form === 'line' && !mayAlwaysLoaded, first: below && highImpact }
+}
+
+const day = (date) => String(date ?? '').slice(0, 10)
+const sightingKey = (s) =>
+	s.session
+		? `session ${s.session}`
+		: s.entry
+			? `entry ${s.entry}`
+			: s.failure
+				? `failure ${s.failure}`
+				: `${s.harness} ${day(s.date)}`
+
+/** One session, inbox entry, or failure once, however often it was read or from how many places it came. */
+function distinct(sightings) {
+	const seen = new Map()
+	for (const sighting of sightings) {
+		const key = sightingKey(sighting)
+		const known = Object.fromEntries(Object.entries(sighting).filter(([, v]) => v !== undefined))
+		// The first copy wins, and a later one only fills what it lacks, such as the entry left in that session.
+		seen.set(key, { ...known, ...seen.get(key), ...(known.entry ? { entry: known.entry } : {}) })
+	}
+	// An entry whose session is unknown adds nothing beside any counted session of its date and harness.
+	const sessions = sightings.filter((s) => s.session)
+	return [...seen.values()].filter(
+		(s) =>
+			s.session ||
+			!s.entry ||
+			!sessions.some((other) => other.harness === s.harness && day(other.date) === day(s.date)),
+	)
+}
+
+/** The sightings a record item holds: a waiting proposal, a single, or a decision. */
+function held(item) {
+	const list = item.evidence ?? item.source ?? item.sources
+	if (!Array.isArray(list)) return []
+	return list.map((s) => (s.session || s.entry || s.failure || !s.id ? s : { ...s, session: s.id }))
+}
+
+/** Lessons added to the owner record; a record that cannot be read is left as it is. */
+function addLessons(lessons) {
+	if (!lessons.length) return { written: true, added: 0 }
+	const owner = load(ownerFile, emptyRecord)
+	if (owner.error) return { corrupt: true, reason: owner.error }
+	const all = [...(owner.data.lessons ?? [])]
+	let added = 0
+	for (const lesson of lessons) {
+		if (all.some((l) => l.friction === lesson.friction && l.repository === lesson.repository)) continue
+		all.push(lesson)
+		added += 1
+	}
+	try {
+		save(ownerFile, { ...owner.data, version: 1, lessons: all })
+	} catch (error) {
+		return { written: false, reason: error.message }
+	}
+	return { written: true, added }
+}
+
+function runStart(repo, record) {
+	const stage = { version: 1, id: randomUUID().slice(0, 8), unattended: opt.unattended === true, saved: false }
+	try {
+		save(repo.run, stage)
+	} catch (error) {
+		return { started: false, reason: error.message }
+	}
+	const { lastRun, pulls = [], waiting = [], singles = [] } = record
+	return { started: true, lastRun: lastRun ?? null, readPulls: pulls, waiting, singles }
+}
+
+/** Counts, decides, joins, orders, and saves every proposal as waiting, before the first is put. */
+function runSave(repo, record, stage) {
+	const refuse = (reason) => ({ saved: false, reason })
+	if (stage.saved) return refuse('this run already saved its proposals: record changes with `run record`')
+	const { value, error } = input()
+	if (error) return refuse(error)
+	const inboxStore = loadInbox(repo)
+	const entries = new Map((inboxStore.data?.entries ?? []).map((e) => [e.id, e]))
+	const owner = load(ownerFile, emptyRecord)
+	const here = repo.worktrees[0]
+	const date = now.toISOString()
+	const dropped = new Set(value.drop ?? [])
+	let waiting = (record.waiting ?? []).filter((w) => !dropped.has(w.id))
+	let singles = [...(record.singles ?? [])]
+	const fresh = new Set()
+	const kept = []
+	const lessons = []
+	const used = new Set()
+
+	for (const candidate of value.candidates ?? []) {
+		const name = JSON.stringify(candidate.friction ?? candidate.joins)
+		const joined = candidate.joins ? waiting.find((w) => w.id === candidate.joins) : undefined
+		if (candidate.joins && !joined) return refuse(`${name}: no waiting proposal ${candidate.joins}`)
+		if (!joined && (!candidate.friction || !candidate.form))
+			return refuse(`${name}: a candidate needs a friction and a form`)
+		if (candidate.highImpact && !candidate.impact) return refuse(`${name}: a high-impact rating needs its evidence`)
+
+		const sightings = []
+		for (const s of candidate.sightings ?? []) {
+			if (!s.entry) {
+				if (!s.session && !s.failure) return refuse(`${name}: a sighting names a session, entry, or failure`)
+				sightings.push(s)
+				continue
+			}
+			const entry = entries.get(s.entry)
+			if (!entry) return refuse(`${name}: no inbox entry ${s.entry}`)
+			used.add(entry.id)
+			const { session, harness, date: left, evidence } = entry
+			sightings.push({ paraphrase: evidence, ...s, session, harness, date: left })
+		}
+		const earlier = new Set(candidate.earlier ?? [])
+		const refers = (item) => earlier.has(item.id) || earlier.has(item.friction)
+		const before = [...singles.filter(refers), ...(record.decisions ?? []).filter(refers)]
+		const evidence = distinct([...(joined ? held(joined) : []), ...before.flatMap(held), ...sightings])
+		singles = singles.filter((s) => !refers(s))
+
+		const scope = candidate.scope ?? joined?.scope
+		// Another repository's sighting counts only when user scope is being chosen.
+		const others = (owner.data?.lessons ?? [])
+			.filter((l) => l.repository !== here && (candidate.elsewhere ?? []).includes(l.friction))
+			.map((l) => l.repository)
+		const elsewhere = [...new Set([...(joined?.elsewhere ?? []), ...others])]
+		const recurrence = evidence.length + (scope === 'user' ? elsewhere.length : 0)
+		const highImpact = Boolean(joined?.highImpact || candidate.highImpact)
+		const impact = [...new Set([joined?.impact, candidate.highImpact ? candidate.impact : undefined])]
+			.filter(Boolean)
+			.join('; ')
+		const { sightings: _s, earlier: _e, joins: _j, elsewhere: _w, ...given } = candidate
+		const item = {
+			...given,
+			...joined,
+			id: joined?.id ?? randomUUID().slice(0, 8),
+			date: joined?.date ?? date,
+			...(scope ? { scope } : {}),
+			...(elsewhere.length ? { elsewhere } : {}),
+			highImpact,
+			...(highImpact ? { impact } : {}),
+			recurrence,
+			evidence,
+		}
+		if (joined) {
+			waiting = waiting.map((w) => (w.id === joined.id ? item : w))
+		} else if (decide(item).keep) {
+			const latest =
+				evidence
+					.map((s) => s.date)
+					.sort()
+					.at(-1) ?? date
+			singles.push({ id: item.id, friction: item.friction, date: latest, source: evidence })
+			kept.push({ id: item.id, friction: item.friction, recurrence })
+			lessons.push({ friction: item.friction, repository: here })
+		} else {
+			waiting.push(item)
+			fresh.add(item.id)
+		}
+	}
+
+	waiting = waiting.map((w) => ({ ...w, unattended: stage.unattended }))
+	// An attended run puts every waiting proposal, one an unattended run left included; an unattended run puts none.
+	for (const w of stage.unattended ? [] : waiting) {
+		if (w.scope === 'repository') lessons.push({ friction: w.friction, repository: here })
+	}
+	try {
+		save(repo.record, { ...record, version: 1, waiting, singles })
+		save(repo.run, { ...stage, saved: true, entries: [...used] })
+	} catch (failed) {
+		return refuse(failed.message)
+	}
+
+	const put = waiting.map((w) => {
+		const recurrence = w.recurrence ?? held(w).length
+		const rules = decide({ ...w, recurrence })
+		return {
+			...w,
+			recurrence,
+			waiting: !fresh.has(w.id),
+			first: rules.first,
+			mayAlwaysLoaded: rules.mayAlwaysLoaded,
+		}
+	})
+	// High impact below the threshold first, waiting ones first among them; then waiting ones; then this run's.
+	const rank = (p) => (p.first ? 0 : 2) + (p.waiting ? 0 : 1)
+	put.sort((a, b) => rank(a) - rank(b))
+	return { saved: true, put, kept, dropped: [...dropped], owner: addLessons(lessons) }
+}
+
+/** Writes answers, hand-overs, occasions, and failures as they happen, so a run cut short keeps them. */
+function runRecord(repo, record) {
+	const { value, error } = input()
+	if (error) return { written: false, reason: error }
+	const all = record.waiting ?? []
+	const decisions = [...(record.decisions ?? [])]
+	for (const { waiting: from, occasions, ...decision } of value.decisions ?? []) {
+		const at = decisions.findIndex((d) => d.id === decision.id)
+		const old = decisions[at]
+		const proposal = all.find((w) => w.id === from)
+		const sources = proposal ? held(proposal) : []
+		const list = (key) => [...new Set(sources.map((s) => s[key]).filter(Boolean))]
+		const merged = {
+			...(proposal
+				? {
+						date: now.toISOString(),
+						friction: proposal.friction,
+						form: proposal.form,
+						sources,
+						models: list('model'),
+						harnesses: list('harness'),
+					}
+				: {}),
+			...old,
+			...decision,
+		}
+		if (occasions || old?.occasions) {
+			const seen = new Map()
+			for (const o of [...(old?.occasions ?? []), ...(occasions ?? [])]) seen.set(o.session ?? o.date, o)
+			merged.occasions = [...seen.values()]
+		}
+		if (at < 0) decisions.push(merged)
+		else decisions[at] = merged
+	}
+	const answered = new Set(value.answered ?? [])
+	const usage = record.usage ?? {}
+	const sections = { ...usage.sections }
+	for (const section of value.declined ?? []) sections[section] = { ...sections[section], declined: now.toISOString() }
+	try {
+		save(repo.record, {
+			...record,
+			version: 1,
+			decisions,
+			waiting: all.filter((w) => !answered.has(w.id)),
+			handovers: [...(record.handovers ?? []), ...(value.handovers ?? [])],
+			failures: [...(record.failures ?? []), ...(value.failures ?? [])],
+			...(value.declined?.length ? { usage: { ...usage, sections } } : {}),
+		})
+	} catch (failed) {
+		return { written: false, reason: failed.message }
+	}
+	return { written: true }
+}
+
+/** The only place a run is recorded and anything it read is marked, closed, or counted. */
+function runReport(repo, record, stage) {
+	const refuse = (reason) => ({ recorded: false, reason })
+	if (!stage.saved) return refuse('this run did not save its proposals, so nothing is recorded or marked read')
+	const { value, error } = input()
+	if (error) return refuse(error)
+	const marks = Object.fromEntries((value.sessions ?? []).map((s) => [s.key, s.to]))
+	// A section declined in this run keeps its date over the staged counts.
+	const usage = stage.usage && {
+		...stage.usage,
+		sections: Object.fromEntries(
+			Object.entries(stage.usage.sections ?? {}).map(([name, info]) => [
+				name,
+				{ ...info, ...record.usage?.sections?.[name] },
+			]),
+		),
+	}
+	try {
+		save(repo.record, {
+			...record,
+			version: 1,
+			lastRun: now.toISOString(),
+			sessions: { ...record.sessions, ...marks },
+			roots: [...new Set([...(record.roots ?? []), ...repo.worktrees])],
+			pulls: [...new Set([...(record.pulls ?? []), ...(value.pulls ?? [])])],
+			...(usage ? { usage } : {}),
+		})
+	} catch (failed) {
+		return refuse(failed.message)
+	}
+	const closing = new Map([
+		...(stage.entries ?? []).map((id) => [id, 'proposed']),
+		...(value.dropped ?? []).map((id) => [id, 'dropped']),
+	])
+	const closed = closeEntries(repo, closing)
+	try {
+		save(repo.run, { version: 1, id: stage.id, done: true })
+	} catch {}
+	return { recorded: true, marked: Object.keys(marks).length, ...closed }
+}
+
+function runCommand(command) {
+	const repo = repository()
+	if (!repo) return { error: 'not inside a git repository' }
+	if (!['start', 'save', 'record', 'report'].includes(command))
+		return { error: 'run takes start, save, record, or report' }
+	const record = loadRecord(repo)
+	if (record.error) return { corrupt: true, reason: record.error }
+	if (command === 'start') return runStart(repo, record.data)
+	if (command === 'record') return runRecord(repo, record.data)
+	const stage = openRun(repo)
+	if (!stage) return { error: 'no run is open: `run start` first' }
+	return command === 'save' ? runSave(repo, record.data, stage) : runReport(repo, record.data, stage)
+}
+
 function run() {
-	const [command, sub, ...rest] = positionals
+	const [command, sub] = positionals
 	const repo = () => repository()
 	switch (command) {
 		case 'paths': {
@@ -597,7 +910,8 @@ function run() {
 			return setting(repo())
 		}
 		case 'inbox':
-			return sub === 'add' ? inboxAdd() : inbox(sub, rest)
+			if (sub === 'add') return inboxAdd()
+			return sub === 'list' ? inboxList() : { error: 'inbox takes add or list' }
 		case 'record': {
 			const found = repo()
 			return found ? store(found.record, sub) : { error: 'not inside a git repository' }
@@ -605,11 +919,13 @@ function run() {
 		case 'owner':
 			return store(ownerFile, sub)
 		case 'sessions':
-			return sub === 'mark' ? markSessions(rest) : sessions()
+			return sessions()
 		case 'usage':
 			return usage(sub)
+		case 'run':
+			return runCommand(sub)
 		default:
-			return { error: 'commands: paths, due, setting, inbox, record, owner, sessions, usage' }
+			return { error: 'commands: paths, due, setting, inbox, record, owner, sessions, usage, run' }
 	}
 }
 

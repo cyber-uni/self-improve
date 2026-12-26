@@ -22,7 +22,7 @@ line, naming what shows it, when:
 - the code contradicts it, such as a file or command it names that no longer exists (name the contradiction).
 
 In a skill installed from elsewhere, hand the deletion over instead, naming the skill and where its source lives, and
-record it in `handovers`; do not hand it over again without evidence dated after that hand-over.
+record it with `run record`; do not hand it over again without evidence dated after that hand-over.
 
 Do not propose a deletion already waiting; it stays the one waiting proposal. A declined deletion comes back only on
 evidence newer than the decline.
@@ -52,3 +52,6 @@ With it `on`:
    reason, naming the harness or span, in the report.
 
 A skill or an install of skills with no use is out of scope here.
+
+Pass each deletion and the usage instruction to `run save` with the other candidates (run.md step 6), with form
+`delete` or `usage-instruction`, and `section` for a no-use deletion. The counts and spans are stored at `run report`.

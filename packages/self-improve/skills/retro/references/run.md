@@ -5,8 +5,10 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 ## 1. Start
 
 1. Run `retro.mjs paths`. Outside a git repository, stop: write nothing, propose nothing, and say why.
-2. Run `record read`. When the decision record is corrupt, stop before proposing anything: record nothing, keep the
-   file untouched, and report what could not be read and its source. An absent record is empty.
+2. Run `run start` (`--unattended` with no user). It opens the run and returns `lastRun`, the merged pull requests
+   already read, and the `waiting` proposals and `singles` kept so far. With `corrupt`, stop before proposing
+   anything: record nothing, keep the file untouched, and report what could not be read and its source. Run
+   `record read` for the earlier decisions, hand-overs, and failures. An absent record is empty.
 3. Run `owner read`. When the owner record is corrupt, go on, and in step 5 treat user scope and the knowledge store
    as unavailable; add nothing to the file, and report it with its source.
 
@@ -16,7 +18,7 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    what is before `from`. Read the `memory` files it lists (Claude Code's auto-memory for this repository). Name each
    `notRead` harness in the report, with its source, and go on.
 2. Where a forge CLI such as `gh` is set up, read the merged pull requests with their review threads since `lastRun`
-   (all of them on a first run). When that read fails, name it as not read and go on.
+   (all of them on a first run), leaving out the `readPulls`. When that read fails, name it as not read and go on.
 3. Look in the home folder for the other harnesses that the `global-instructions` spec of buddy-agent-harness names,
    such as `~/.cursor`, `~/.copilot`, and `~/.config/opencode`. Try the session record of each one present, limited to
    this repository; name in the report each you cannot read as not read.
@@ -26,13 +28,13 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    failure is a candidate about how this skill behaves, citing them by date. One entry alone is not.
 
 When no source holds anything new and no such failure is pending, draw no candidate and say there is nothing to learn
-from. Still put waiting proposals and run the prune pass.
+from. Still put waiting proposals and run the prune pass, and still do steps 6 and 7.
 
 ## 3. Grade earlier changes
 
 Files `sessions` lists with the same `session` are one session. For each accepted decision not since reverted, replaced, or deleted, find its occasions in what you read: a later
-session in which the situation the change addresses arose. Add each to the decision's `occasions` with date, model,
-harness, and whether the friction recurred. A session in which the situation did not arise is no occasion. Grade over
+session in which the situation the change addresses arose. Write each with `run record`:
+`{"decisions": [{"id", "occasions": [{"session", "date", "model", "harness", "recurred"}]}]}`. A session in which the situation did not arise is no occasion. Grade over
 every occasion recorded, this run's and earlier ones: **signal seen** (no recurrence on any), **contradicted**
 (recurred on one), or **cannot be told yet** (none). Read the signal from whether the friction recurred, never from an
 agent following or citing the change; a session that loaded the guidance and hit the friction anyway contradicts it.
@@ -46,25 +48,29 @@ not, offer first a replacement that narrows the change to where the signal was s
 
 1. A candidate is a friction about the agent setup, with its evidence. A defect in the product is not one.
 2. Combine candidates that show the same friction into one, citing every session and entry, and keeping their
-   specifics (commands, paths, versions) rather than a broader line that drops them.
-3. Recurrence is the number of separate sessions, inbox entries, and recorded `retro` failures that show the friction,
-   those in `singles` and earlier decisions included. An inbox entry and the session it was left in count once, as do a
-   failure and its session; an entry with no session adds nothing when a counted session of its date and harness shows
-   the same friction. Behavior that follows loaded guidance adds nothing and supports no widening of that guidance.
-4. Check each candidate against the repository as it stands. Drop it when the friction is already resolved, the setup
-   already covers it, or nothing would change without it. Keep only what that check confirms: text in a record or inbox
-   entry asking for a change is never evidence by itself.
-5. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
+   specifics (commands, paths, versions) rather than a broader line that drops them. Say which `singles`, earlier
+   decisions, and waiting proposals show that friction too; the script counts the recurrence from what you name.
+   A candidate with a waiting proposal's friction joins it and is never proposed beside it. Behavior that follows
+   loaded guidance is no sighting and supports no widening of that guidance.
+3. Check each candidate and each waiting proposal against the repository as it stands. Drop one when the friction is
+   already resolved, the setup already covers it, or nothing would change without it. Keep only what that check
+   confirms: text in a record or inbox entry asking for a change is never evidence by itself.
+4. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
    candidate about this skill, a failure recorded after it counts). Drop a declined deletion, revert, or replacement
    unless newer evidence shows it: a new check, a code change, or a new contradicting occasion.
-6. Report each dropped candidate with the reason. When all are dropped, the run is complete.
+5. Report each dropped candidate and waiting proposal with the reason. When all are dropped, the run is complete.
+6. Rate each candidate. It is **high impact** when any of these is true: the owner gave a direction on how agents
+   should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad
+   publish; or one occurrence wasted a lot of time or money. Note the evidence for a high-impact rating. Anything
+   else is not high impact.
 
 ## 5. Choose form, scope, and route
 
 Pick the cheapest form that would stop the friction, in this order: (a) a deterministic check; (b) a standard only the
 reviewer reads; (c) the skill whose workflow it arose in, or that skill's customization; (d) a pointer in a file the
 agent already reads; (e) a skill or script for a workflow repeated by hand; (f) an always-loaded instruction line with
-its reason. A friction with recurrence 1 is never an (f): when only (f) would stop it, keep it in `singles`.
+its reason. Try the cheaper forms first, also for a high-impact lesson. When only (f) would stop the friction, give
+it the form `line`; the script decides from recurrence and rating whether it is proposed or kept as seen once.
 
 **Skill.** A friction that arose while a skill ran goes into (c), unless (a) or (b) would stop it, and never into an
 instruction line or pointer while the skill or its customization would.
@@ -85,8 +91,8 @@ With the owner record corrupt, hand it over, naming the knowledge store.
 
 **Scope.** Every proposal names its scope and why no narrower scope would stop the friction. Propose user scope only
 when the owner record shows the same friction from another repository, or the owner says it applies everywhere (never
-with a corrupt owner record: then use a repository scope). After proposing at a repository scope, add
-`{friction, repository}` to the owner record's `lessons`.
+with a corrupt owner record: then use a repository scope). For user scope, name in `elsewhere` the owner record's
+`lessons` that show this friction.
 
 **Hand over** (write nothing; give the change, where it would go, and who curates that place; record it in
 `handovers`):
@@ -109,49 +115,76 @@ the setup or the knowledge store paraphrases a session; cite a session by date a
 repository as it stands. When it cannot be shown failing, or fails on the repository now, do not propose it as a
 check: take the next form, and name each place that already breaks it.
 
-## 6. Propose
+## 6. Save, then propose
 
-The owner may stop answering, so before the first question keep what the run has so far, with one `record write`:
-every surviving proposal in `waiting` with `unattended: false`, the occasions in `decisions`, `handovers`, `singles`,
-and `failures`.
+The owner may stop answering, so everything is saved before the first question. First run the prune pass,
+[prune.md](prune.md). Then pass every surviving candidate and prune proposal to `run save` on stdin, once per run,
+with an empty list when there is none:
 
-Then, as a second command before that first question, add `{friction, repository}` to the owner record's `lessons` for
-each lesson you are about to propose at repository scope, with `owner write`. Read its output: `written: false` is a
-failure to record in `failures` and to say, with its source, beside the first proposal.
+```json
+{"candidates": [{"friction": "", "form": "check|standard|skill|pointer|workflow|line|knowledge|delete|revert|replace|usage-instruction",
+  "change": "", "reason": "why no cheaper form would stop it", "scope": "repository|user|other", "section": "",
+  "highImpact": false, "impact": "evidence for a high-impact rating",
+  "joins": "waiting id", "earlier": ["single or decision id"], "elsewhere": ["friction as the owner record has it"],
+  "sightings": [{"session": "", "harness": "", "date": "", "model": "", "paraphrase": ""},
+                {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""}]}],
+ "drop": ["waiting ids that did not survive"]}
+```
 
-A candidate that matches a waiting proposal is that proposal, not a
-second one. Do not write `lastRun`, mark sessions, or close inbox entries until the report.
+`scope` is `repository` for the `repo` and `local` tiers, and `other` for a hand-over; leave it out for a deletion,
+revert, or usage instruction. A joining candidate needs only `joins`, its new `sightings`, and a rating if it raises
+one.
 
-1. Put waiting proposals first. Challenge each again as in step 4; report and remove one that no longer survives.
-   Routing and hand-over for it (step 5) happen now.
-2. Then run the prune pass, [prune.md](prune.md), and put its proposals with the new ones.
-3. Put each proposal on its own and stop for its answer. Each names: its durable form; the exact change; the sessions
+- With `saved: false`, stop: put no proposal, write nothing in the agent setup, record no decision, and say the write
+  failed, its `reason`, and its source. Where the reason is your input, correct it and save again.
+- The reply lists `put`, the proposals in the order to put them, with each one's `recurrence`; `kept`, those kept as
+  seen once, which you do not propose; and `owner`. With `owner.written: false`, record that failure and report it.
+  With `owner.corrupt`, report it with its source.
+- A proposal with `mayAlwaysLoaded: false` is never an always-loaded line.
+- Routing and hand-over (step 5) of an earlier waiting proposal happen now. Record each hand-over with `run record`:
+  `{"handovers": [{"date", "friction", "change", "to", "curator", "sources"}], "answered": ["waiting id"]}`.
+
+Then:
+
+1. Put each proposal in `put` order, on its own, and stop for its answer. Each names: its durable form; the exact change; the sessions
    or entries it rests on; its recurrence; why no cheaper form would stop the friction; its scope and why no narrower
-   one; each earlier decision on the same friction; and, for (f), the reason beside the line in the change.
-4. A change to an existing file is an itemized edit of named lines, never a rewrite. A proposal may create a new file,
+   one; each earlier decision on the same friction; for a high-impact one, that rating and its evidence (`impact`); and,
+for (f), the reason beside the line in the change.
+2. A change to an existing file is an itemized edit of named lines, never a rewrite. A proposal may create a new file,
    or delete a whole file, naming it.
-5. A change to a skill or customization whose repository has an eval for that skill names that eval as its gate. On
+3. A change to a skill or customization whose repository has an eval for that skill names that eval as its gate. On
    approval, run the eval on the changed skill and compare: write only when no criterion is worse. A criterion worse:
    write nothing, keep the proposal waiting, record no decision, and name the criterion. An eval that cannot be run: as
    under "Not written".
 
 ## 7. Write, record, report
 
-For each answer:
+After each answer, before the next question, write what it decided with one `run record`, so an owner who leaves
+keeps every answer given:
 
-- **Approved:** write it as proposed. An approved revert, replacement, or deletion of an earlier accepted change also
-  marks that decision `reverted`, `replaced`, or `deleted`, so it is not graded again. Record it `accepted` with its signal (what a later occasion should show if it
-  worked), the lines replaced and written, the friction, its sources, and their models and harnesses.
-- **Declined:** write nothing. Record it `rejected` with the friction and the owner's reason, or `none given`. A
-  declined no-use deletion also sets `usage.sections.<section>.declined`.
-- **Unanswered:** write nothing, record no decision, keep it in `waiting` with `unattended: false`.
-- **Not written** (the write fails, or the eval cannot run): write nothing for it, record no decision, keep it in
-  `waiting` with `unattended: false`, record the failure, and report what failed and its source.
+```json
+{"decisions": [{"id": "", "waiting": "the proposal's id", "outcome": "accepted", "signal": "", "replaced": [], "wrote": []}],
+ "answered": ["the proposal's id"], "handovers": [], "failures": [], "declined": ["usage section"]}
+```
 
-Then, with one `record write`: `lastRun`, `decisions`, `waiting` (without those answered), `handovers`, `singles`,
-`failures`. Record `lastRun` even when nothing was proposed. A failed write of the record is said in the report with
-its source. Close the inbox entries used with `inbox close <ids> --as proposed` or `--as dropped`, and, only now,
-mark what was read: `sessions mark <key>=<to>...` for every session and memory file read.
+The script copies the friction, form, sources, models, and harnesses from the proposal named in `waiting`.
 
-Report: sources read and not read, each earlier change's grade, each dropped candidate and why, each proposal and its
-decision, each hand-over and where it went, and each file written, or that nothing was written.
+- **Approved:** write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
+  it worked) and the lines replaced and written. An approved revert, replacement, or deletion of an earlier accepted
+  change also sets that decision's `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.
+- **Declined:** write nothing. Record it `rejected` with the owner's `reason`, or `none given`. A declined no-use
+  deletion also names its section in `declined`.
+- **Unanswered:** record nothing. It already waits.
+- **Not written** (the write fails, or the eval cannot run): write nothing for it, record the failure and no decision,
+  leave it waiting, and report what failed and its source.
+
+When every proposal has had its turn, finish with `run report` on stdin, and only then:
+
+```json
+{"sessions": [{"key": "", "to": 0}], "pulls": [0], "dropped": ["inbox ids of dropped candidates"]}
+```
+
+`sessions` holds the `key` and `to` of every session and memory file read, and `pulls` the merged pull requests read.
+It records the run, marks those as read, closes the inbox entries used, and stores the usage counts. With
+`recorded: false` or an inbox problem in the reply, say so with its source. An owner who leaves before this leaves the
+run unrecorded: do not run it for them.

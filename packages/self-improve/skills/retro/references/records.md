@@ -1,35 +1,36 @@
 # Records
 
-Three stores, all outside the repository. Read with `record read`, `owner read`, and `inbox list`. Write with
-`record write` and `owner write`, passing JSON on stdin: each top-level key you pass replaces that key, and the others
-stay. So pass a list whole, with its earlier entries. A `corrupt` or `notRead` answer means the store exists and cannot
-be read: leave the file untouched, never repair or delete it.
+Three stores, all outside the repository. Read with `record read`, `owner read`, and `inbox list`. A run writes the
+decision record through `run save`, `run record`, and `run report` ([run.md](run.md)); `record write` and
+`owner write` take JSON on stdin and replace each top-level key passed. A `corrupt` or `notRead` answer means the
+store exists and cannot be read: leave the file untouched, never repair or delete it.
 
 ## Decision record
 
 | Key | Holds |
 | --- | --- |
 | `lastRun` | when the last run that reached its report ran |
+| `pulls` | the merged pull requests a run that reached its report read |
 | `lastSkip` | when an unattended run last skipped |
 | `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted, friction, reason, signal, form, replaced, wrote, sources, models, harnesses, occasions}` |
-| `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, unattended, section}` |
+| `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, unattended, section}` |
 | `handovers` | `{date, friction, change, to, curator, sources}` |
-| `singles` | candidates seen once that only an always-loaded line would stop: `{friction, date, source}` |
+| `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}` |
 | `failures` | `{date, operation, cause, source: harness or retro or unknown, detail}` |
 
-`sources` is one entry per session or inbox entry: `{id, date, harness, paraphrase}`. A paraphrase is short, is
-enough to grade the decision and match a later candidate without the transcript, and is never loaded as instructions.
-`occasions` is `{date, session, model, harness, recurred}`. `reason` of a rejection is the owner's, or `none given`.
-A deletion for having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `sessions`, and
-`usage`; do not write them by hand, except `usage.sections.<section>.declined`, the date the owner declined deleting a
-section for having no use.
+A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, or failure:
+`{session or entry or failure, date, harness, model, paraphrase}`. A paraphrase is short, is enough to grade the
+decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
+`{date, session, model, harness, recurred}`. `reason` of a rejection is the owner's, or `none given`. A deletion for
+having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,
+and `usage`; do not write them by hand.
 
 ## Owner record
 
 | Key | Holds |
 | --- | --- |
 | `knowledgeStore` | where the owner said the knowledge store is, in their words |
-| `lessons` | `{friction, repository}`: each lesson proposed at a repository scope |
+| `lessons` | `{friction, repository}`: each lesson proposed at a repository scope or kept as seen once; the script adds them |
 
 ## Failures
 

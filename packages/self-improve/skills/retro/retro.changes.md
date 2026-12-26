@@ -151,3 +151,15 @@ Assumed from the retro project spec by the code-controller Write of 2026-12-25.
 ## UC6
 
 Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## E30
+
+Added by the code-controller Write of 2026-12-25 for R99 of the retrospective spec.
+
+## E31
+
+Added by the code-controller Write of 2026-12-25 for R100 of the retrospective spec.
+
+## E32
+
+Added by the code-controller Write of 2026-12-25 for R101, R102 of the retrospective spec.

@@ -55,6 +55,12 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail sdd.from: retrospective#{R76, R77, R81, R82, R84}; sdd.serves: retrospective#{R76, R77, R81, R82, R84} -->
 - **E16** (derived) Waiting proposals are challenged again, put first, and dropped with a reason when they no longer survive.
   <!-- ail sdd.from: retrospective#{R16, R20}; sdd.serves: retrospective#{R16, R20} -->
+- **E30** (derived) A candidate whose friction a waiting proposal has joins that proposal and is not proposed beside it.
+  <!-- ail sdd.from: retrospective#R99; sdd.serves: retrospective#R99 -->
+- **E31** (derived) A run that cannot save its proposals puts none, writes nothing in the setup, and says the write failed and its source.
+  <!-- ail sdd.from: retrospective#R100; sdd.serves: retrospective#R100 -->
+- **E32** (derived) A run rates each candidate, puts a high-impact one seen once ahead of the others, and shows the rating with its evidence.
+  <!-- ail sdd.from: retrospective#{R101, R102}; sdd.serves: retrospective#{R101, R102} -->
 
 ### **UC2** (assumed) — Run a retrospective with no user (A1)
 <!-- ail -->
@@ -145,4 +151,7 @@ flowchart TD
   u4([UC5]) -->|E27: setting-refused| o27[Case 27]
   u5([UC6]) -->|E28: note-kept| o28[Case 28]
   u5([UC6]) -->|E29: note-refused| o29[Case 29]
+  u0([UC1]) -->|E30: run-join-waiting| o30[Case 30]
+  u0([UC1]) -->|E31: run-record-readonly| o31[Case 31]
+  u0([UC1]) -->|E32: run-high-impact| o32[Case 32]
 ```
