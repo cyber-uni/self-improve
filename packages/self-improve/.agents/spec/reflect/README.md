@@ -188,7 +188,9 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Open questions
 
-None open. Each child holds its own questions.
+- Q15: K27 (accepted) defines the environment opt-out as `REFLECT_OFF` alone, while due R113 counts `RETRO_OFF`, 0.1.0's name, too. Options: (a) name `RETRO_OFF` in K27, recommended, so every use of the term covers it; (b) drop R113 and the script's reading of `RETRO_OFF`.
+
+Each child holds its own questions.
 
 ## References
 

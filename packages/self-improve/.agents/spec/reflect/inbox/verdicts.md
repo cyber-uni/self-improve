@@ -12,3 +12,9 @@
 | Spec | Sections | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- |
 | spec.md | all | claude-opus-5-6 | 2026-12-25 | c7d74f2 | statements:spec.md@acc3ab811799 |
+
+## Review rounds
+
+| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| spec.md | 2 | C6 UC1, R40: concurrent writes to the inbox unstated (predates the rename); Oracle 3 R69: an inbox that cannot be written has no script statement, skill statement, or test (predates the rename) | claude-opus-5-6 |  |  |  | 002f1eb1d362 | 2026-12-25 | 9eec77c |

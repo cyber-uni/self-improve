@@ -162,7 +162,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.15 -->
 - **R90** (accepted) A run whose read of the merged pull requests (R48) fails names that source as not read in its report and still reads every other source. A learnings inbox that exists and cannot be read, or is in a format the run does not recognize, is named as not read, with its source (R81), and left untouched, and the run reads every other source; one that does not exist yet is read as empty. (UC1.1, E2)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.1 -->
-- **R112** (derived) A customization of `retro.direction`, 0.1.0's name for the reference, applies to `reflect.direction`. (UC1)
+- **R112** (derived) A customization written for `retro.direction`, 0.1.0's name for the reference R103 describes, what counts as a direction of the owner's, applies to `reflect.direction`, as the reference system applies one written under a reference's earlier name. (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 
 ### Grading earlier changes (UC1)
@@ -297,7 +297,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R84** (accepted) A failure whose source is the reflect skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the reflect skill itself behaves: it cites the recorded failures by their dates, alongside any sessions and inbox entries that show the same friction, and its recurrence is counted as K16 says. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E34, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: they are moved to the new name once, never over records already under the new name, and while they cannot be moved they go on being read and written where they are. (UC1)
+- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: all of them together are moved to the new name once, and while they cannot be moved they go on being read and written where they are. Where records are already kept under the new name, those are the ones used, and the old ones are left as they are and no longer read. (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 - **R110** (derived) A failure the decision record holds with the source `retro`, 0.1.0's name for the skill (R81), counts as one whose source is the reflect skill. (UC1.14)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1.14 -->

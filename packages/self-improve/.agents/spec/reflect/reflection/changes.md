@@ -1136,6 +1136,8 @@ edge for the script test named R20, added with the fix in d56f85f
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
 
+Revised 2026-12-25 on the cold spec judge's finding that records existing under both names was unstated; taken from the script at ebf1dcd, which moves the state folder as a whole.
+
 ## R110
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
@@ -1147,3 +1149,5 @@ Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. sel
 ## R112
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
+
+Revised 2026-12-25 on the cold spec judge's finding that the reference was not tied to R103 and precedence was unstated; precedence is the reference system's, which the skill reaches through the reference's aliases (ebf1dcd).

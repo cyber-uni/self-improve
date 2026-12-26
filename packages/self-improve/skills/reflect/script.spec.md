@@ -48,7 +48,7 @@ The `reflect.mjs` commands for this.
 - **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
   <!-- ail sdd.from: due#R35, prune#R87; sdd.serves: due#R35, prune#R87 -->
 - **E66** (derived) The opt-out `RETRO_OFF`, which 0.1.0 read, still silences a due check, as `REFLECT_OFF` does (extends E5).
-  <!-- ail sdd.from: due#R75; sdd.serves: due#R75 -->
+  <!-- ail sdd.from: due#R113; sdd.serves: due#R113 -->
 
 ### **UC2** (assumed) — Read and store the setting (A1)
 <!-- ail -->
@@ -64,11 +64,11 @@ The `reflect.mjs` commands for this.
 - **E14** (derived) A change that cannot be stored says why and leaves the file as it is.
   <!-- ail sdd.from: due#R74; sdd.serves: due#R74 -->
 - **E63** (derived) What 0.1.0 wrote outside a repository as `retro`, the state folder and the user setting, is moved to the new name once, on the first command that finds it and nothing under the new name, and never over what is there.
-  <!-- ail sdd.from: due#R76, reflection#R109; sdd.serves: due#R76, reflection#R109 -->
+  <!-- ail sdd.from: due#R114, reflection#R109; sdd.serves: due#R114, reflection#R109 -->
 - **E64** (derived) Where 0.1.0's state folder or user setting cannot be moved, the old one stays in use.
-  <!-- ail sdd.from: due#R76, reflection#R109; sdd.serves: due#R76, reflection#R109 -->
+  <!-- ail sdd.from: due#R114, reflection#R109; sdd.serves: due#R114, reflection#R109 -->
 - **E65** (derived) The checked-in `.agents/retro.json` is read as the repository layer while there is no `.agents/reflect.json`, is never moved or changed, and a first write to the repository layer carries its values over.
-  <!-- ail sdd.from: due#R77; sdd.serves: due#R77 -->
+  <!-- ail sdd.from: due#R115; sdd.serves: due#R115 -->
 
 ### **UC3** (assumed) — Keep the inbox (A1)
 <!-- ail -->

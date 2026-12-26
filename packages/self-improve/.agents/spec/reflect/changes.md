@@ -336,7 +336,7 @@ Record before 2026-12-24: (assumed, from a482967)
 
 ## K27
 
-Council 2026-12-24, round-2 card F36 O1 (the owner answered "ok" to the recommended option on all eleven cards): name the opt-out, set for any non-empty value other than `0` or `false`. Finding F36 (C3): K14 named an opt-out in the environment that nothing defined; the only source is the agent-self-improvement research, which says "environment variable; skipped in CI and headless runs". Council 2026-12-25, Q44 O1 ("yes"): the behavior rests on a bare ok to a recommendation, so the state is accepted. The variable was `RETRO_OFF`; renamed to `REFLECT_OFF` at ebf1dcd with the skill (self-improve#12, whose list of names does not include it: an agent's reading). `RETRO_OFF` keeps its effect by due#R75.
+Council 2026-12-24, round-2 card F36 O1 (the owner answered "ok" to the recommended option on all eleven cards): name the opt-out, set for any non-empty value other than `0` or `false`. Finding F36 (C3): K14 named an opt-out in the environment that nothing defined; the only source is the agent-self-improvement research, which says "environment variable; skipped in CI and headless runs". Council 2026-12-25, Q44 O1 ("yes"): the behavior rests on a bare ok to a recommendation, so the state is accepted. The variable was `RETRO_OFF`; renamed to `REFLECT_OFF` at ebf1dcd with the skill (self-improve#12, whose list of names does not include it: an agent's reading). `RETRO_OFF` keeps its effect by due#R113.
 
 ## K28
 

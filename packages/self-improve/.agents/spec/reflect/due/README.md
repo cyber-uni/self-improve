@@ -49,6 +49,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail -->
   - **UC3.9** (assumed) The decision record exists and cannot be read, or cannot be written where the check would write it: nothing said. A record that does not exist yet is read as empty.
     <!-- ail -->
+  - **UC3.10** (derived) 0.1.0 stored a value of the reflection setting under its old names: it still applies while none is stored under the new name.
+    <!-- ail sdd.from: ebf1dcd -->
   <!-- ail sdd.from: a482967 -->
 
 ### **UC4** (assumed) — Change the reflection setting (A1.3)
@@ -71,6 +73,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
   - **UC4.2** (assumed) The setting cannot be stored, or the repository default is asked for outside a git repository: the setting is unchanged, and the owner is told it was not stored and why.
     <!-- ail -->
+  - **UC4.3** (derived) The repository default is changed while only 0.1.0's exists: the new one carries its values over.
+    <!-- ail sdd.from: ebf1dcd -->
   <!-- ail sdd.from: a482967 -->
 
 ## Criteria
@@ -106,7 +110,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.6 -->
 - **R36** (accepted) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E23, E27, E28)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
-- **R75** (derived) `RETRO_OFF`, the name 0.1.0 read for the opt-out, set as K27 says, counts as the environment opt-out set. (UC3.1)
+- **R113** (derived) `RETRO_OFF`, the name 0.1.0 read for the opt-out, set as K27 says, counts as the environment opt-out set. (UC3.1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC3.1 -->
 
 ### Reflection setting (UC4)
@@ -121,10 +125,11 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4.1 -->
 - **R39** (decided) Where no layer of the reflection setting sets a value, the mode is remind, the frequency is 7 days, and usage tracking is off. (UC4, E32)
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
-- **R76** (derived) The owner's value for all repositories that 0.1.0 stored still applies: it is moved to the new name once, never over one already stored under the new name, and while it cannot be moved it goes on being read and written where it is. (UC4)
-  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4 -->
-- **R77** (derived) The repository default 0.1.0 wrote in `.agents/retro.json` is the repository default while no `.agents/reflect.json` exists. The skill never moves or changes it, and the first change to the repository default carries its values over to the new one. (UC4)
-  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4 -->
+- **R114** (derived) Either of the owner's two user-local values that 0.1.0 stored still applies while none has been stored under the new name: it is moved to the new name once, never over one already there, which then applies instead, and while it cannot be moved it goes on being read and written where it is. (UC3, UC4, E92)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4, UC3 -->
+- **R115** (derived) The repository default 0.1.0 wrote in `.agents/retro.json` is the repository default while no `.agents/reflect.json` exists. The skill never moves or changes it, and the first change to the repository default carries its values over to the new one. (UC3, UC4, E92, E93)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4, UC3 -->
 
 ## Open questions
-None open.
+
+- Q1: R114 moves 0.1.0's value on the first command that finds it, which may be a due check (script spec E63). R36 (accepted) says a due check writes nothing but the clock start and the raise, and R71 and R72 say it writes nothing outside git or over an unreadable record. Options: (a) except the one-time move from those three, recommended since it changes no value or record; (b) move only on a command other than a due check, and have a due check read the old place.

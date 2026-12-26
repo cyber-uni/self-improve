@@ -13,6 +13,7 @@ flowchart TD
   due -->|E35 otherwise| setting{Can the reflection setting be read?}
   setting -->|E22 unreadable or invalid: that value falls back to the next layer, then the default, and with a user the agent says so unless the mode that then applies is off or the opt-out is set| mode
   setting -->|E32 no layer set: remind, 7 days, usage tracking off| mode
+  setting -->|E92 a value 0.1.0 stored under its old names, and none under the new: it still applies| mode
   setting -->|E36 readable: the owner's value for this repository, then for all repositories, then the repository default| mode{Mode}
   mode -->|E21 off| quiet
   mode -->|E37 remind or offer| clock{Last reflection, or the first due check, recorded?}
@@ -35,6 +36,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   set([The owner asks to change the setting]) -->|E30 a mode, a positive whole number of days, or usage tracking on or off, as the repository default or either of the owner's values, this repository's where none is named| stored[[Stored; the next due check uses it]]
+  set -->|E93 the repository default while only 0.1.0's exists: the new one carries its values over| stored
   set -->|E31 anything else| refused[[Refused, the setting unchanged]]
   set -->|E53 cannot be stored, or the repository default outside git| unstored[[Unchanged, the reason said]]
 ```

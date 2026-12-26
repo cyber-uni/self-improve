@@ -21,3 +21,9 @@
 | Spec | Sections | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- |
 | spec.md | all | claude-opus-5-6 | 2026-12-25 | 0916aa6 | statements:spec.md@1ff9a48f5c29 |
+
+## Review rounds
+
+| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| spec.md | 4 | C7 spec.md: R53 listed as test alone but also judged by the eval prune-unused (predates the rename); V12 R70: the report sentence has no test or eval (predates the rename); C5 R70, E52: usage tracking on is not stated (predates the rename); C7/C5 spec.md line 15: omits R50 and R56 (predates the rename) | claude-opus-5-6 |  |  |  | 9b22b90864ea | 2026-12-25 | 9eec77c |
