@@ -47,7 +47,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** Every criterion here is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+**How these criteria are verified.** By a deterministic test alone: R53, R70, R87; R87 also keeps an eval case for the report relaying the notice. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/retro/script.spec.md).
 
 - **R24** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) at the `repo` or `local` tier, whose rule a check in the repository now enforces is proposed for deletion, with that check named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->

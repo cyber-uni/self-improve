@@ -197,3 +197,35 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S4 and S5.
 
 Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+
+## E40
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E41
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E42
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E43
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E44
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E45
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E46
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E47
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.

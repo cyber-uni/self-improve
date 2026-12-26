@@ -99,7 +99,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** Every criterion here is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/retro/script.spec.md).
+**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/retro/script.spec.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->

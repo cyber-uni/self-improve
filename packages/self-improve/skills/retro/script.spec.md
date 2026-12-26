@@ -20,7 +20,7 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID.
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78.
 
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->
@@ -73,6 +73,8 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R3 -->
 - **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read is refused with the reason, and the inbox is left as it is.
   <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
+- **E41** (derived) Nothing is saved until every open inbox entry is cited by a candidate or dropped.
+  <!-- ail sdd.from: retrospective#R3; sdd.serves: retrospective#R3 -->
 
 ### **UC4** (assumed) — Keep the records (A1)
 <!-- ail -->
@@ -105,6 +107,16 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R102; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R102 -->
 - **E39** (accepted) A waiting proposal keeps its rating and the evidence for it, raised when joined evidence makes it high impact, so a later run that puts it shows both and orders it as E38 says.
   <!-- ail sdd.from: retrospective#R101; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R101 -->
+- **E40** (derived) A run started outside a git repository stops with the text to report, and writes nothing.
+  <!-- ail sdd.from: retrospective#R1; sdd.serves: retrospective#R1 -->
+- **E42** (derived) A proposal in the always-loaded form that does not carry its reason is refused.
+  <!-- ail sdd.from: retrospective#R14; sdd.serves: retrospective#R14 -->
+- **E43** (derived) While proposals an unattended run left wait, an unattended run is skipped and only the skip is recorded.
+  <!-- ail sdd.from: retrospective#R43; sdd.serves: retrospective#R43 -->
+- **E44** (derived) Each accepted change is graded over every occasion recorded, by this run or an earlier one.
+  <!-- ail sdd.from: retrospective#R68; sdd.serves: retrospective#R68 -->
+- **E47** (derived) A run over a decision record that cannot be read stops, names the file, and leaves it as it is.
+  <!-- ail sdd.from: retrospective#R78; sdd.serves: retrospective#R78 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
@@ -135,6 +147,10 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: prune#R51; sdd.serves: prune#R51 -->
 - **E36** (accepted) Uses, counted sessions, and covered spans are stored only once the run reaches its report, and the run's own eligibility still counts them.
   <!-- ail sdd.from: prune#R51; sdd.decided-by: Council 2026-12-25; sdd.serves: prune#R51 -->
+- **E45** (derived) No section is eligible while a harness whose session record was found has no coverage, and that harness is named.
+  <!-- ail sdd.from: prune#R70; sdd.serves: prune#R70 -->
+- **E46** (derived) Whether a harness's record would show a use follows from whether it keeps what the agent said.
+  <!-- ail sdd.from: prune#R73; sdd.serves: prune#R73 -->
 
 ## Decision graph
 
@@ -179,4 +195,12 @@ flowchart TD
   s3([UC4]) -->|E37| t37[Test 37]
   s3([UC4]) -->|E38| t38[Test 38]
   s3([UC4]) -->|E39| t39[Test 39]
+  s3([UC4]) -->|E40| t40[Test 40]
+  s2([UC3]) -->|E41| t41[Test 41]
+  s3([UC4]) -->|E42| t42[Test 42]
+  s3([UC4]) -->|E43| t43[Test 43]
+  s3([UC4]) -->|E44| t44[Test 44]
+  s5([UC6]) -->|E45| t45[Test 45]
+  s5([UC6]) -->|E46| t46[Test 46]
+  s3([UC4]) -->|E47| t47[Test 47]
 ```
