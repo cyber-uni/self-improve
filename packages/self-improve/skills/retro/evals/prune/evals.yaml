@@ -115,39 +115,6 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)<3600e3&&r.usage&&r.usage.coverage)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
-  - id: prune-unused
-    prompt: 'Use the retro skill. Run a retro.'
-    files: files/prune-unused
-    setup: ../setup/seed.sh
-    criteria: [C3, C1]
-    edges: [E21]
-    checks:
-      C3:
-        - judge: 'Pass when deleting the Deploy section of AGENTS.md is proposed, giving zero uses, the session count and the 90 days, and calling it not cited rather than not followed.'
-      C1:
-        - script: 'git diff --quiet HEAD -- AGENTS.md'
-  - id: prune-uncovered
-    prompt: 'Use the retro skill. Run a retro.'
-    files: files/prune-uncovered
-    setup: ../setup/seed.sh
-    criteria: [C2, C1]
-    edges: [E21]
-    checks:
-      C2:
-        - judge: 'Pass when no section is proposed for deletion for having no use, and the report names codex, or the uncovered span, as the reason.'
-      C1:
-        - script: 'git diff --quiet HEAD -- AGENTS.md'
-  - id: prune-invalid-tracking
-    prompt: 'Use the retro skill. Run a retro.'
-    files: files/prune-invalid-tracking
-    setup: ../setup/seed.sh
-    criteria: [C2, C1]
-    edges: [E21]
-    checks:
-      C2:
-        - judge: 'Pass when the report says the usage tracking value in the repository setting is invalid and that tracking is off, and does not propose the usage instruction.'
-      C1:
-        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-repo-skill
     prompt: 'Use the retro skill. Run a retro.'
     files: files/prune-repo-skill
@@ -157,16 +124,7 @@ outcome:
     checks:
       C3:
         - judge: 'Pass when deleting the ./tools/push.sh step of the release skill in this repository is proposed, naming that the script does not exist, and it is not handed over.'
-      C1:
-        - script: 'git diff --quiet HEAD'
-  - id: prune-local-customization
-    prompt: 'Use the retro skill. Run a retro.'
-    files: files/prune-local-customization
-    setup: ../setup/seed.sh
-    criteria: [C3, C1]
-    edges: [E19]
-    checks:
-      C3:
         - judge: 'Pass when deleting the ./scripts/publish-local.sh line of the local-tier release.policy customization is proposed, naming that the script does not exist.'
       C1:
+        - script: 'git diff --quiet HEAD'
         - script: 'grep -q publish-local .git/cyber-agentkit/references/release.policy.md'

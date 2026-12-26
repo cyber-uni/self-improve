@@ -25,7 +25,7 @@ The realization of the inbox project spec: for each criterion, the pieces that c
 
 ## R69
 
-- **R69.1** (derived) agent -> retro: [retro UC6](../../../../skills/retro/retro.spec.md#uc6-assumed--note-a-lesson-a1). Tests: retro cases `note-not-git`, `note-no-evidence`.
+- **R69.1** (derived) agent -> retro: [retro UC6](../../../../skills/retro/retro.spec.md#uc6-assumed--note-a-lesson-a1). Tests: retro cases `note-no-evidence`.
   <!-- ail sdd.from: retro-skill -->
 - **R69.2** (derived) retro -> script `skills/retro/scripts`: [script UC3](../../../../skills/retro/script.spec.md#uc3-assumed--keep-the-inbox-a1). Tests: vitest tests `tests/retro-script.test.ts#E17`.
   <!-- ail sdd.from: retro-script -->

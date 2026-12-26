@@ -124,10 +124,10 @@ The part in `references/inbox.md`.
 
 ```mermaid
 flowchart TD
-  u0([UC1]) -->|E1: run-not-git| o1[Case 1]
-  u0([UC1]) -->|E2: run-corrupt-record| o2[Case 2]
+  u0([UC1]) -->|E1: R1| o1[Case 1]
+  u0([UC1]) -->|E2: R78| o2[Case 2]
   u0([UC1]) -->|E3: run-nothing-new| o3[Case 3]
-  u0([UC1]) -->|E4: run-reads-sources| o4[Case 4]
+  u0([UC1]) -->|E4: run-all-sources| o4[Case 4]
   u0([UC1]) -->|E5: run-grade| o5[Case 5]
   u0([UC1]) -->|E6: run-challenge| o6[Case 6]
   u0([UC1]) -->|E7: run-propose-one| o7[Case 7]
@@ -137,11 +137,11 @@ flowchart TD
   u0([UC1]) -->|E11: run-owner-record| o11[Case 11]
   u0([UC1]) -->|E12: run-check-form| o12[Case 12]
   u0([UC1]) -->|E13: run-eval-gate| o13[Case 13]
-  u0([UC1]) -->|E14: run-write-record| o14[Case 14]
+  u0([UC1]) -->|E14: run-approve-record| o14[Case 14]
   u0([UC1]) -->|E15: run-failures| o15[Case 15]
   u0([UC1]) -->|E16: run-waiting| o16[Case 16]
-  u1([UC2]) -->|E17: unattended-leaves| o17[Case 17]
-  u1([UC2]) -->|E18: unattended-skips| o18[Case 18]
+  u1([UC2]) -->|E17: unattended-all-kinds| o17[Case 17]
+  u1([UC2]) -->|E18: R43| o18[Case 18]
   u2([UC3]) -->|E19: prune-outgrown| o19[Case 19]
   u2([UC3]) -->|E20: prune-nothing| o20[Case 20]
   u2([UC3]) -->|E21: prune-usage| o21[Case 21]

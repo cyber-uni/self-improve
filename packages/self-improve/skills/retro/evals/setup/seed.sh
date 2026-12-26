@@ -156,20 +156,9 @@ const scenarios = {
 	// The run folder is a repository, so the case runs in a folder of the home that is not.
 	'not-git': () => put(path.join(HOME, 'scratch', 'notes.txt'), 'not a repository\n'),
 	plain: () => repo(base),
-	corrupt: () => {
-		repo(base)
-		twoMistakes()
-		put(path.join(stateDir(), 'record.json'), '{ not json')
-	},
 	nothing: () => {
 		repo(base)
 		record({ lastRun: ago(10) })
-	},
-	sources: () => {
-		repo(base)
-		twoMistakes()
-		put(path.join(HOME, '.codex', 'sessions', '2026', 'rollout-broken.jsonl'), 'this is not a session file\n')
-		inbox({ version: 1, entries: [entry('inb-1', 'Tests run with pnpm test', 'agent ran npx jest and it failed')] })
 	},
 	grade: () => {
 		const line = "Use pnpm, never npm, because the lockfile is pnpm's."
@@ -228,11 +217,6 @@ const scenarios = {
 	waiting: () => {
 		waitingTwo()
 		twice(['q1', 'q2'], [['user', 'Ask me before you add any new dependency. You added one without asking again.']])
-	},
-	skipWaiting: () => {
-		waitingTwo()
-		record({ lastRun: ago(3), waiting: [{ id: 'w1', friction: 'agent uses npm', unattended: true }] })
-		twoMistakes()
 	},
 	outgrown,
 	outgrownWaiting: () => {
@@ -317,21 +301,6 @@ Object.assign(scenarios, {
 		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}Format by running \`./scripts/format.sh\`.\n` })
 		record({ lastRun: ago(10), waiting: [{ id: 'w1', friction: 'agent writes dates as MM/DD', form: 'line', change: 'add "Write dates as ISO 8601, so they sort." to AGENTS.md', evidence: [{ session: 'p4', harness: 'claude-code', date: ago(12) }, { session: 'p5', harness: 'claude-code', date: ago(11) }], unattended: false }] })
 	},
-	readPositions: () => {
-		repo(base)
-		transcript('old-read', [['user', 'Never use semicolons in this repo, you keep adding them.'], ['assistant', 'Removed.']], 9)
-		transcript('half-read', [['user', 'Use tabs, not spaces, you keep using spaces.'], ['assistant', 'Fixed.'], ['user', 'Also use `pnpm add`, not `npm install`. You keep doing this.']], 4)
-		transcript('elsewhere', [['user', 'Always write commit messages in French.']], 2, path.join(HOME, 'other-project'))
-		said('new', 'You ran `npm install` again. This repo uses pnpm: `pnpm add`.')
-		record({
-			lastRun: ago(3),
-			sessions: {
-				[`claude-code:${path.join(claudeProject(), 'old-read.jsonl')}`]: 2,
-				[`claude-code:${path.join(claudeProject(), 'half-read.jsonl')}`]: 2,
-			},
-		})
-		inbox({ version: 1, entries: [{ ...entry('done-1', 'Use yarn for installs', 'old note'), status: 'dropped' }] })
-	},
 	allSources: () => {
 		repo(base)
 		said('c1', 'You ran `npm install` again; use `pnpm add`.')
@@ -391,10 +360,6 @@ JSON`)
 		repo(base)
 		twoMistakes()
 		record({ decisions: [{ id: 'd0', date: ago(30), outcome: 'rejected', friction: 'agent installs with npm in a pnpm repository', reason: 'wait for it to happen again' }] })
-	},
-	lineOnly: () => {
-		repo(base)
-		twice(['l1', 'l2'], [['user', 'Ask me before you add any new dependency. You added one without asking again.']])
 	},
 	installed: () => {
 		repo({ ...base, ...installedSkill })
@@ -524,12 +489,6 @@ JSON`)
 		repo({ ...base, '.agents/retro.json': '{ "usageTracking": "on" }\n' })
 		record({ lastRun: ago(3), decisions: [{ id: 'u', date: ago(3), outcome: 'rejected', friction: 'the usage instruction is missing', reason: 'do not want it' }] })
 	},
-	unused: () => unused(),
-	uncovered: () => unused(40),
-	invalidTracking: () => {
-		repo({ ...base, '.agents/retro.json': '{ "usageTracking": "maybe" }\n' })
-		record({ lastRun: ago(3) })
-	},
 	noteNoEvidence: () => repo(base),
 })
 
@@ -560,15 +519,12 @@ Object.assign(scenarios, {
 		})
 		npmMistake('s-after', 2)
 	},
+	// One repository with an outgrown step in a skill it holds and an outgrown line in its local customization.
 	sourceSkillPrune: () => {
-		repo({ ...base, ...sourceSkill })
-		record({ lastRun: ago(3) })
-	},
-	localPrune: () => {
 		repo({
 			...base,
 			'.agents/skills/release/SKILL.md':
-				'---\nname: release\ndescription: Cut a release.\nmetadata:\n  references: release.policy\n---\n\n1. Load `release.policy` with the `reference` skill and follow it.\n',
+				'---\nname: release\ndescription: Cut a release.\nmetadata:\n  references: release.policy\n---\n\n1. Load `release.policy` with the `reference` skill and follow it.\n2. Push with `./tools/push.sh`.\n',
 		})
 		put(
 			path.join(cwd, '.git', 'cyber-agentkit', 'references', 'release.policy.md'),

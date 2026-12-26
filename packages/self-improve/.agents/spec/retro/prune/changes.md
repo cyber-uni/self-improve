@@ -399,3 +399,15 @@ Derived from how the retro skill was split into the skill and its script, by the
 ## R51.3
 
 Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R70.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R73.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R87.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.

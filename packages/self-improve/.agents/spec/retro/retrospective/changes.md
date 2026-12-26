@@ -981,3 +981,27 @@ Added for the eval cases that exercise this criterion, by the code-controller Wr
 ## R102.3
 
 Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
+
+## R1.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R3.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R14.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R43.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R78.3
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R68.2
+
+Added by the code-controller Write of 2026-12-25 for what moved into the script.
