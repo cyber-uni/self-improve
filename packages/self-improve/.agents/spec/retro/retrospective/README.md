@@ -41,7 +41,7 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967 -->
   - **UC1.4** (assumed) A candidate matches an earlier rejection and no evidence is newer than that rejection: not proposed.
     <!-- ail sdd.from: a482967 -->
-  - **UC1.5** (accepted) A candidate's recurrence for its scope (K16) is one: not proposed as an always-loaded line.
+  - **UC1.5** (accepted) A candidate's recurrence for its scope (K16) is one, and it is not high impact (K28): not proposed as an always-loaded line.
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25 -->
   - **UC1.6** (assumed) An earlier accepted change's signal shows it did not work: proposed for revert or replacement.
     <!-- ail sdd.from: a482967 -->
@@ -71,6 +71,8 @@ The decision graph is in [graph.md](./graph.md).
   - **UC1.18** (accepted) The owner leaves before the run's report: every unanswered proposal stays waiting, the run is not recorded, and nothing it read counts as read, proposed, dropped, or joined.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   - **UC1.19** (accepted) The run cannot save its proposals before the first is put: it stops before asking and reports the failed write.
+    <!-- ail sdd.decided-by: Council 2026-12-25 -->
+  - **UC1.20** (accepted) A high-impact lesson (K28) seen only once is proposed right away, ahead of the others.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
@@ -105,6 +107,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.7 -->
 - **R100** (accepted) A run that cannot save its proposals stops there: it puts no proposal, writes nothing in the agent setup, records no decision, and says the write failed and its source (R81). (UC1.19, UC6.2, E84)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.19 -->
+- **R101** (accepted) A run rates whether each candidate is high impact (K28), and each proposal of a high-impact one shows the owner that rating with the evidence it rests on. (UC1.20, E85)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
+- **R102** (accepted) A high-impact candidate (K28) whose recurrence for its scope (K16) is one is proposed in that run, ahead of every other proposal, earlier waiting ones included, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is left as a waiting proposal, so the next unattended run skips (R43). (UC1.20, E85)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
 
 ### Reading (UC1)
 
@@ -149,7 +155,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
 - **R9** (accepted) A candidate whose friction is the friction of a rejection in the decision record is not proposed unless the session record or the learnings inbox holds evidence of that friction dated after the rejection, or, for a candidate about the retro skill (R84), the decision record holds a failure with that same friction recorded after the rejection. (UC1.4, E8)
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.4 -->
-- **R10** (accepted) A candidate whose recurrence for its scope (K16) is one is never proposed as an always-loaded instruction line. (UC1.5, E10, E57)
+- **R10** (accepted) A candidate whose recurrence for its scope (K16) is one and that is not high impact (K28) is never proposed as an always-loaded instruction line. (UC1.5, E10, E57)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.5 -->
 - **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
@@ -168,7 +174,7 @@ The decision graph is in [graph.md](./graph.md).
   session in which the guidance was loaded and its friction recurred anyway counts as contradicting it. Counting uses
   (R51) is not evidence of either kind. (UC1, E4, E5, E39)
   <!-- ail sdd.from: 4da2a95; sdd.serves: UC1 -->
-- **R79** (accepted) A candidate not proposed because its recurrence for its scope (K16) is one and only an always-loaded line would stop it is kept as seen once, in an unattended run as in an attended one, and not as a waiting proposal; a later run that shows the same friction adds to it. (UC1.5, E57)
+- **R79** (accepted) A candidate not proposed because it is not high impact (K28), its recurrence for its scope (K16) is one, and only an always-loaded line would stop it, is kept as seen once, in an unattended run as in an attended one, and not as a waiting proposal; a later run that shows the same friction adds to it. (UC1.5, E57)
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.5 -->
 
 ### Routing and scope (UC1)
@@ -223,8 +229,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R15** (assumed) A proposal changes an existing file of the agent setup by an itemized edit of named lines, never by rewriting the file; it may also create a new file, such as a check or a skill, or delete a whole file it proposes to remove, naming that file. (UC1, E10)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R16** (accepted) Each waiting proposal is challenged again before it is put to the owner; one that no longer survives is not put, and the report names it and why; those that survive are put before any candidate the current run drew. (UC1.7, E6)
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.7 -->
+- **R16** (accepted) Each waiting proposal is challenged again before it is put to the owner; one that no longer survives is not put, and the report names it and why; those that survive are put before any candidate the current run drew, except the current run's high-impact ones seen once (R102). (UC1.7, E6)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.7 -->
 - **R50** (accepted) A proposal that changes a skill, or writes or changes a skill's customization (K22), where the repository has an eval for that skill, names that eval as its gate, and is written only once the eval, run on the changed skill or with the changed customization, shows no criterion worse than before the change. Where it shows one worse, nothing is written, no decision is recorded, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report names that criterion; where the eval cannot be run, R76 says what follows. A skill with no eval is proposed like any other. (UC1, E12, E55)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R67** (approved) A proposal in the deterministic-check form shows the check failing on the past mistake its evidence cites,

@@ -101,6 +101,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-25 -->
 - **K27** (accepted) environment opt-out: the environment variable `RETRO_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
   <!-- ail sdd.from: conclusion; sdd.decided-by: Council 2026-12-24 -->
+- **K28** (accepted) high impact: a lesson for which any of these is true: the owner gave a direction on how agents should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad publish; or one occurrence wasted a lot of time or money. Any other lesson is not high impact.
+  <!-- ail sdd.decided-by: Council 2026-12-25 -->
 
 ## Non-goals
 

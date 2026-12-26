@@ -23,9 +23,10 @@ flowchart TD
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
   cand -->|E8 matches a rejection or an earlier hand-over, no newer evidence| dropped
   cand -->|E83 matches a waiting proposal| joined[[Joined to that waiting proposal, not proposed beside it]]
-  cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line]
+  cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line unless high impact]
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
-  form -->|E57 recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
+  form -->|E57 not high impact, recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
+  form -->|E85 high impact and recurrence one: proposed ahead of the others| who
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
   who -->|E18 no| waiting[[Left as a waiting proposal]]

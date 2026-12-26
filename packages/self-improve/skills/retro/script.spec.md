@@ -20,7 +20,7 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID. Not yet tested, since the script does not do them yet: E30 to E37, the joined entry of E16, and the session read to its end of E22.
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID. Not yet tested, since the script does not do them yet: E30 to E39, the joined entry of E16, and the session read to its end of E22.
 
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->
@@ -101,6 +101,10 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R100; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R100 -->
 - **E37** (accepted) Recurrence is counted as K16 says, from the sightings the agent says show one friction: those kept from earlier runs count; one session counts once, also when read again; an entry and its session count once, as do a failure and its session; an entry with no identifiable session adds nothing beside a counted session of its date and harness with the same friction; another repository's sighting counts for user scope only.
   <!-- ail sdd.from: retrospective#R10; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R10 -->
+- **E38** (accepted) From a candidate's recurrence (E37) and its rating, one rule decides whether it may take an always-loaded line, is kept as seen once, or is put first: below a recurrence of two, one that is not high impact and needs such a line is kept, and a high-impact one is proposed and ordered ahead of every other proposal. The threshold of two is held in that one place.
+  <!-- ail sdd.from: retrospective#R102; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R102 -->
+- **E39** (accepted) A waiting proposal keeps its rating and the evidence for it, so a later run that puts it shows both and orders it as E38 says.
+  <!-- ail sdd.from: retrospective#R101; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R101 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
@@ -173,4 +177,6 @@ flowchart TD
   s3([UC4]) -->|E35| t35[Test 35]
   s3([UC4]) -->|E36| t36[Test 36]
   s3([UC4]) -->|E37| t37[Test 37]
+  s3([UC4]) -->|E38| t38[Test 38]
+  s3([UC4]) -->|E39| t39[Test 39]
 ```
