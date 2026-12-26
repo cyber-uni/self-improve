@@ -7,8 +7,10 @@ It ships skills only. Its retrospective reads what happened in a repository's ag
 turns it into changes to the agent setup that the owner approves one at a time.
 
 The plugin ships one skill, `retro`, in `packages/self-improve/skills/retro/`, built from the spec in
-`packages/self-improve/.agents/spec/retro/` and its `retrospective`, `due`, `prune`, and `inbox` children. The
-`skill-usage` child is not: it holds open questions for the owner to answer in its own design session.
+`packages/self-improve/.agents/spec/retro/` and its `retrospective`, `due`, `prune`, and `inbox` children, each
+recorded ready in its `verdicts.md`. The `retrospective` spec holds two open questions, Q61 and Q62, for the owner:
+build what the spec says until they are answered. What needs no judgment is in the skill's script and its tests. The
+`skill-usage` child is not built: it holds open questions for the owner to answer in its own design session.
 Do not build it until they are answered, and do not answer them yourself.
 
 | Where | What |
