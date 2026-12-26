@@ -72,7 +72,7 @@ The realization of the prune project spec: for each criterion, the pieces that c
 
 ## R87
 
-- **R87.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1).
+- **R87.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1). Tests: retro cases `prune-invalid-tracking`.
   <!-- ail sdd.from: retro-skill -->
 - **R87.2** (derived) retro -> script `skills/retro/scripts`: [script UC2](../../../../skills/retro/script.spec.md#uc2-assumed--read-and-store-the-setting-a1). Tests: vitest tests `tests/retro-script.test.ts#E10`.
   <!-- ail sdd.from: retro-script -->

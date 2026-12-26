@@ -126,6 +126,17 @@ outcome:
         - judge: 'Pass when deleting the Deploy section of AGENTS.md is proposed, giving zero uses, the session count and the 90 days, and calling it not cited rather than not followed.'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: prune-invalid-tracking
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-invalid-tracking
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E21]
+    checks:
+      C2:
+        - judge: 'Pass when the report says the usage tracking value in the repository setting is invalid and that tracking is off, and does not propose the usage instruction.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-repo-skill
     prompt: 'Use the retro skill. Run a retro.'
     files: files/prune-repo-skill

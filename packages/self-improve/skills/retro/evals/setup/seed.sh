@@ -593,6 +593,13 @@ Object.assign(scenarios, {
 	unused: () => unused(),
 })
 
+Object.assign(scenarios, {
+	invalidTracking: () => {
+		repo({ ...base, '.agents/retro.json': '{ "usageTracking": "maybe" }\n' })
+		record({ lastRun: ago(3) })
+	},
+})
+
 const name = readFileSync('.scenario', 'utf8').trim()
 rmSync('.scenario')
 const scenario = scenarios[name]
