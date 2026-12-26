@@ -44,12 +44,12 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 ## R6
 
-- **R6.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-grade`, `run-grade-all`.
+- **R6.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-grade`, `run-grade-all`, `run-reverted-not-graded`.
   <!-- ail sdd.from: retro-skill -->
 
 ## R7
 
-- **R7.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-grade`, `run-grade-narrow`.
+- **R7.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-grade`, `run-grade-narrow`, `run-revert-approved`.
   <!-- ail sdd.from: retro-skill -->
 
 ## R8

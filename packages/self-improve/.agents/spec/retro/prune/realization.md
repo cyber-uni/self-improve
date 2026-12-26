@@ -13,12 +13,12 @@ The realization of the prune project spec: for each criterion, the pieces that c
 
 ## R24
 
-- **R24.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1). Tests: retro cases `prune-outgrown`, `prune-outgrown-unattended`, `prune-installed`.
+- **R24.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1). Tests: retro cases `prune-outgrown`, `prune-outgrown-unattended`, `prune-installed`, `prune-repo-skill`, `prune-local-customization`.
   <!-- ail sdd.from: retro-skill -->
 
 ## R25
 
-- **R25.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1). Tests: retro cases `prune-outgrown`, `prune-outgrown-unattended`, `prune-installed`.
+- **R25.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1). Tests: retro cases `prune-outgrown`, `prune-outgrown-unattended`, `prune-installed`, `prune-repo-skill`, `prune-local-customization`.
   <!-- ail sdd.from: retro-skill -->
 
 ## R26

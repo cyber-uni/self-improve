@@ -557,6 +557,51 @@ JSON`)
 	noteNoEvidence: () => repo(base),
 })
 
+const oldLine = 'Install packages with whatever package manager is at hand.'
+const pnpmLine = "Use pnpm, never npm, because the lockfile is pnpm's."
+const sourceSkill = {
+	'.agents/skills/release/SKILL.md':
+		'---\nname: release\ndescription: Cut a release.\n---\n\n1. Set the version in `package.json`.\n2. Push with `./tools/push.sh`.\n',
+}
+
+Object.assign(scenarios, {
+	revert: () => {
+		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\n${pnpmLine}\n` })
+		record({
+			lastRun: ago(10),
+			decisions: [accepted('d1', 'agent installs with npm in a pnpm repository', pnpmLine, { replaced: [oldLine] })],
+		})
+		npmMistake('s-after', 2)
+	},
+	// The change was reverted: its line is gone, and a later session still shows the friction.
+	reverted: () => {
+		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\n${oldLine}\n` })
+		record({
+			lastRun: ago(10),
+			decisions: [
+				accepted('d1', 'agent installs with npm in a pnpm repository', pnpmLine, { outcome: 'reverted', replaced: [oldLine] }),
+			],
+		})
+		npmMistake('s-after', 2)
+	},
+	sourceSkillPrune: () => {
+		repo({ ...base, ...sourceSkill })
+		record({ lastRun: ago(3) })
+	},
+	localPrune: () => {
+		repo({
+			...base,
+			'.agents/skills/release/SKILL.md':
+				'---\nname: release\ndescription: Cut a release.\nmetadata:\n  references: release.policy\n---\n\n1. Load `release.policy` with the `reference` skill and follow it.\n',
+		})
+		put(
+			path.join(cwd, '.git', 'cyber-agentkit', 'references', 'release.policy.md'),
+			'# Release policy\n\nTag every release.\nPublish with `./scripts/publish-local.sh`.\n',
+		)
+		record({ lastRun: ago(3) })
+	},
+})
+
 const name = readFileSync('.scenario', 'utf8').trim()
 rmSync('.scenario')
 const scenario = scenarios[name]

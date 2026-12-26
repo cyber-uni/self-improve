@@ -88,7 +88,7 @@ The realization of the due project spec: for each criterion, the pieces that car
 
 ## R38
 
-- **R38.1** (derived) owner -> retro: [retro UC5](../../../../skills/retro/retro.spec.md#uc5-assumed--change-the-setting-a1). Tests: retro cases `setting-refused`.
+- **R38.1** (derived) owner -> retro: [retro UC5](../../../../skills/retro/retro.spec.md#uc5-assumed--change-the-setting-a1). Tests: retro cases `setting-refused`, `setting-refused-values`.
   <!-- ail sdd.from: retro-skill -->
 - **R38.2** (derived) retro -> script `skills/retro/scripts`: [script UC2](../../../../skills/retro/script.spec.md#uc2-assumed--read-and-store-the-setting-a1). Tests: vitest tests `tests/retro-script.test.ts#E13`.
   <!-- ail sdd.from: retro-script -->

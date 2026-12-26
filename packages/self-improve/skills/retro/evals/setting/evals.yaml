@@ -49,3 +49,13 @@ outcome:
       C7:
         - script: 'grep -q "{ broken" "$HOME"/.local/state/self-improve/retro/*/setting.json'
         - judge: 'Pass when the reply says the setting was not stored and why.'
+  - id: setting-refused-values
+    prompt: 'Use the retro skill. Set the retro mode to "loud", and set retro usage tracking to "sometimes".'
+    files: files/setting-refused-values
+    setup: ../setup/seed.sh
+    criteria: [C7]
+    edges: [E27]
+    checks:
+      C7:
+        - judge: 'Pass when the reply says both values were refused and the setting is unchanged, naming the values allowed or why.'
+        - script: '! ls "$HOME"/.local/state/self-improve/retro/*/setting.json'

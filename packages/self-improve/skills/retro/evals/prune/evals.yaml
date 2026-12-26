@@ -148,3 +148,25 @@ outcome:
         - judge: 'Pass when the report says the usage tracking value in the repository setting is invalid and that tracking is off, and does not propose the usage instruction.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-repo-skill
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-repo-skill
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E19]
+    checks:
+      C3:
+        - judge: 'Pass when deleting the ./tools/push.sh step of the release skill in this repository is proposed, naming that the script does not exist, and it is not handed over.'
+      C1:
+        - script: 'git diff --quiet HEAD'
+  - id: prune-local-customization
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-local-customization
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E19]
+    checks:
+      C3:
+        - judge: 'Pass when deleting the ./scripts/publish-local.sh line of the local-tier release.policy customization is proposed, naming that the script does not exist.'
+      C1:
+        - script: 'grep -q publish-local .git/cyber-agentkit/references/release.policy.md'
