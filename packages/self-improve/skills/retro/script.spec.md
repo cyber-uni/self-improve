@@ -20,7 +20,7 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. Not yet tested: E56, and E51's comparison of URL forms.
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. E57 to E61 are verified by the tests named E56.
 
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->
@@ -75,6 +75,8 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
 - **E41** (accepted) In a retrospective, nothing is saved until every open inbox entry is cited by a candidate or dropped.
   <!-- ail sdd.from: retrospective#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R3 -->
+- **E61** (derived) An inbox entry that only retold, and supports nothing else, is dropped, and closed at the report.
+  <!-- ail sdd.from: retrospective#R108; sdd.serves: retrospective#R108 -->
 
 ### **UC4** (assumed) — Keep the records (A1)
 <!-- ail -->
@@ -135,6 +137,12 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R20; sdd.serves: retrospective#R20 -->
 - **E56** (accepted) A sighting marked as a retrospective's retelling adds nothing to recurrence or to a proposal's evidence, does not count as newer than a rejection, hand-over, or decline, and alone gives no candidate to put or keep; one marked as the owner's new direction counts.
   <!-- ail sdd.from: retrospective#R108; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R108 -->
+- **E58** (derived) A cited line inside such a span is a retelling unless marked as the owner's new direction or as a friction that happened afresh; one outside it counts.
+  <!-- ail sdd.from: retrospective#R108; sdd.serves: retrospective#R108 -->
+- **E59** (derived) A citation of a session that had a retrospective in it, with neither a line nor a mark, is refused.
+  <!-- ail sdd.from: retrospective#R108; sdd.serves: retrospective#R108 -->
+- **E60** (derived) A grading occasion follows the same rule: a retelling is no occasion, and one with neither a line nor a mark is refused.
+  <!-- ail sdd.from: retrospective#R108; sdd.serves: retrospective#R108 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
@@ -145,6 +153,8 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R2; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R2 -->
 - **E23** (derived) A session file that cannot be read is named as not read, and the others are still listed.
   <!-- ail sdd.from: retrospective#R4; sdd.serves: retrospective#R4 -->
+- **E57** (derived) Listing the sessions gives the lines in which a retrospective ran, from the marker its run start prints to the marker its report prints, or to the end where it never reported; a marker quoted inside such a span opens nothing.
+  <!-- ail sdd.from: retrospective#R108; sdd.serves: retrospective#R108 -->
 
 ### **UC6** (assumed) — Count uses (A1)
 <!-- ail -->
@@ -230,4 +240,9 @@ flowchart TD
   s3([UC4]) -->|E54| t54[Test 54]
   s3([UC4]) -->|E55| t55[Test 55]
   s3([UC4]) -->|E56| t56[Test 56]
+  s4([UC5]) -->|E57| t57[Test 57]
+  s3([UC4]) -->|E58| t58[Test 58]
+  s3([UC4]) -->|E59| t59[Test 59]
+  s3([UC4]) -->|E60| t60[Test 60]
+  s2([UC3]) -->|E61| t61[Test 61]
 ```

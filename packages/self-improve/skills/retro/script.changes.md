@@ -267,3 +267,23 @@ Derived from the script and its tests at commit 49c0996, fixes from a cold revie
 ## E56
 
 Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D8: what follows from the agent's mark is mechanics. Council 2026-12-25, D8: judge finding, settled by the pod within the D2 limits since it follows from that answer. F181.
+
+## E57
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E58
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E59
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E60
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E61
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
