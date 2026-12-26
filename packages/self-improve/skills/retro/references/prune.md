@@ -8,7 +8,14 @@ none proposes none. Answers, writes, records, and unattended runs follow [run.md
 Read the instruction files, standards a reviewer reads, docs the agent reads, skills whose source is in this
 repository, and skill customizations at the `repo` and `local` tiers, never `user`. Customizations are files under
 `.agents/references/` (`repo`) and under `cyber-agentkit/references/` in the git common directory (`local`, from
-`git rev-parse --git-common-dir`). Propose deleting an instruction
+`git rev-parse --git-common-dir`). No one sees the `local` ones in the working tree, so
+list both folders and read every file there before you judge anything:
+
+```sh
+ls .agents/references "$(git rev-parse --git-common-dir)/cyber-agentkit/references" 2>/dev/null
+```
+
+Propose deleting an instruction
 line, naming what shows it, when:
 
 - a check in the repository now enforces its rule (name the check); or

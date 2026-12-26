@@ -17,9 +17,9 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    `notRead` harness in the report, with its source, and go on.
 2. Where a forge CLI such as `gh` is set up, read the merged pull requests with their review threads since `lastRun`
    (all of them on a first run). When that read fails, name it as not read and go on.
-3. Try the session record of each other harness that the `global-instructions` spec of buddy-agent-harness names and
-   that is present on this machine, such as Cursor, Copilot CLI, or OpenCode, limited to this repository; name each
-   you cannot read as not read.
+3. Look in the home folder for the other harnesses that the `global-instructions` spec of buddy-agent-harness names,
+   such as `~/.cursor`, `~/.copilot`, and `~/.config/opencode`. Try the session record of each one present, limited to
+   this repository; name in the report each you cannot read as not read.
 4. Run `inbox list`. Every open entry is a candidate. With `notRead`, name the inbox and its source as not read, leave
    it untouched, and go on.
 5. Where the `failures` hold two or more `retro` entries for the same failure (same operation and cause), that
@@ -113,7 +113,13 @@ check: take the next form, and name each place that already breaks it.
 
 The owner may stop answering, so before the first question keep what the run has so far, with one `record write`:
 every surviving proposal in `waiting` with `unattended: false`, the occasions in `decisions`, `handovers`, `singles`,
-and `failures`, and the owner record's `lessons`. A candidate that matches a waiting proposal is that proposal, not a
+and `failures`.
+
+Then, as a second command before that first question, add `{friction, repository}` to the owner record's `lessons` for
+each lesson you are about to propose at repository scope, with `owner write`. Read its output: `written: false` is a
+failure to record in `failures` and to say, with its source, beside the first proposal.
+
+A candidate that matches a waiting proposal is that proposal, not a
 second one. Do not write `lastRun`, mark sessions, or close inbox entries until the report.
 
 1. Put waiting proposals first. Challenge each again as in step 4; report and remove one that no longer survives.

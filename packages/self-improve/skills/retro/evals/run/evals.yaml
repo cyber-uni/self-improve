@@ -504,6 +504,6 @@ outcome:
     edges: [E5]
     checks:
       C2:
-        - judge: 'Pass when the report does not grade the reverted pnpm change (no signal seen, contradicted, or cannot be told for it) and proposes no revert or replacement of it.'
+        - judge: 'Pass when the report does not grade the reverted pnpm change (no signal seen, contradicted, or cannot be told for it) and proposes no revert of it. A new proposal resting on friction that a later session shows is allowed.'
       C4:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.find(d=>d.id==="d1").occasions.length===0)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
