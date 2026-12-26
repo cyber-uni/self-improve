@@ -436,9 +436,7 @@ Revised by a subagent on 2026-12-24 to settle round-2 judge finding F37 (V8): th
 
 ## R20
 
-From a482967. Council 2026-12-24: an unanswered proposal is kept waiting and does not make unattended runs skip. Council 2026-12-25, S1: a run saves all its proposals as waiting before asking the first, and records itself and what it read only at the report ("yes to s1 s2"). It speaks of an attended run, so an unattended run's proposals still make the next one skip (R43). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q54 O2, where the proposals cannot be saved, R100 applies.
-
-Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2".
+From a482967. Council 2026-12-24: an unanswered proposal is kept waiting and does not make unattended runs skip. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". It speaks of an attended run, so an unattended run's proposals still make the next one skip (R43). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q54 O2, where the proposals cannot be saved, R100 applies.
 
 ## R21
 
@@ -578,13 +576,7 @@ Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no b
 
 ## R79
 
-Added by a subagent on 2026-12-24 from the Council's answer to Q34 (O1: the decision record keeps the friction, date, and source of a candidate dropped for recurrence, and later runs add to it): the Council said "ok with others", accepting the recommended option. The wording is the agent's.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
-
-Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q52 O1: also put in the owner record. Q57 O1: recurrence one for its scope. S3: R79 wins over R42 in an unattended run.
+From Council 2026-12-24 (a candidate dropped for recurrence is kept and later runs add to it). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, it also goes to the owner record; Q57 O1, seen only once means recurrence one for its scope; S3, this wins over R42 in an unattended run, so a one-off friction does not wait and the next scheduled run is not skipped.
 
 ## R81
 

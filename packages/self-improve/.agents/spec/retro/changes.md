@@ -202,7 +202,7 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## K26
 
-From 4da2a95; its earlier wording was the Council's own. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, the owner record also gets a friction dropped as seen once, so another repository can count the sighting. Accepted, since the added words rest on a bare ok.
+From 4da2a95; the earlier wording was approved by the Council's yes to P18, as recorded in self-improve#8. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, the owner record also gets a friction dropped as seen once, so another repository can count the sighting. Accepted, since the added words rest on a bare ok.
 
 ## N1
 
