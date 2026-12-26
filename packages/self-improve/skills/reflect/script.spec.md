@@ -63,7 +63,7 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: due#R38; sdd.serves: due#R38 -->
 - **E14** (derived) A change that cannot be stored says why and leaves the file as it is.
   <!-- ail sdd.from: due#R74; sdd.serves: due#R74 -->
-- **E63** (derived) What 0.1.0 wrote outside a repository as `retro`, the state folder and the user setting, is moved to the new name once, on the first command that finds it and nothing under the new name, and never over what is there.
+- **E63** (derived) What 0.1.0 wrote outside a repository as `retro`, the state folder and the user setting, is moved to the new name once, by the first command that finds it and nothing under the new name, and never over what is there; a due check and an offer check move nothing and use the old names where they are.
   <!-- ail sdd.from: due#R114, reflection#R109; sdd.serves: due#R114, reflection#R109 -->
 - **E64** (derived) Where 0.1.0's state folder or user setting cannot be moved, the old one stays in use.
   <!-- ail sdd.from: due#R114, reflection#R109; sdd.serves: due#R114, reflection#R109 -->

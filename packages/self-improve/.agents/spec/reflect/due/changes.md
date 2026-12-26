@@ -416,6 +416,8 @@ Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. sel
 
 Revised 2026-12-25 on the cold spec judge's findings: the owner's value for this repository was not covered, and which value applies when both exist was unstated. The script moves both (ebf1dcd: the state folder holds the value for this repository).
 
+Revised 2026-12-25 from the code at 13e23e3: a due check and an offer check move nothing 0.1.0 wrote, so R36, R71, and R72 hold unchanged.
+
 ## R115
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.

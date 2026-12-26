@@ -296,6 +296,8 @@ recorded the behavior the per-run test already checks; no behavior change
 
 Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
 
+Revised 2026-12-25 from the code at 13e23e3: a due check and an offer check move nothing 0.1.0 wrote, so R36, R71, and R72 hold unchanged.
+
 ## E64
 
 Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.

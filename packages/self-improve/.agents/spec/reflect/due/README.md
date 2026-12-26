@@ -125,11 +125,11 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4.1 -->
 - **R39** (decided) Where no layer of the reflection setting sets a value, the mode is remind, the frequency is 7 days, and usage tracking is off. (UC4, E32)
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
-- **R114** (derived) Either of the owner's two user-local values that 0.1.0 stored still applies while none has been stored under the new name: it is moved to the new name once, never over one already there, which then applies instead, and while it cannot be moved it goes on being read and written where it is. (UC3, UC4, E92)
+- **R114** (derived) Either of the owner's two user-local values that 0.1.0 stored still applies while none has been stored under the new name: it is moved to the new name once, never over one already there, which then applies instead. A due check moves nothing, and reads it where it is, and while it cannot be moved it goes on being read and written where it is. (UC3, UC4, E92)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4, UC3 -->
 - **R115** (derived) The repository default 0.1.0 wrote in `.agents/retro.json` is the repository default while no `.agents/reflect.json` exists. The skill never moves or changes it, and the first change to the repository default carries its values over to the new one. (UC3, UC4, E92, E93)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4, UC3 -->
 
 ## Open questions
 
-- Q1: R114 moves 0.1.0's value on the first command that finds it, which may be a due check (script spec E63). R36 (accepted) says a due check writes nothing but the clock start and the raise, and R71 and R72 say it writes nothing outside git or over an unreadable record. Options: (a) except the one-time move from those three, recommended since it changes no value or record; (b) move only on a command other than a due check, and have a due check read the old place.
+None open.
