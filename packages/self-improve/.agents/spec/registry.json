@@ -3988,6 +3988,15 @@
 						}
 					]
 				},
+				"R20.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retro-script",
+							"resolved": []
+						}
+					]
+				},
 				"R23.1": {
 					"references": [
 						{
@@ -6797,6 +6806,24 @@
 							"item": "retrospective#R108",
 							"resolved": [
 								".agents/spec/retro/retrospective/README.md#R108"
+							]
+						}
+					]
+				},
+				"E62": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "retrospective#R20",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R20"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "retrospective#R20",
+							"resolved": [
+								".agents/spec/retro/retrospective/README.md#R20"
 							]
 						}
 					]

@@ -793,7 +793,7 @@ describe('a retrospective retelling a friction', () => {
 })
 
 describe('two runs at once, and a subagent of a retrospective', () => {
-	it("R20: keeps one run's drops and joins through another run's save, and adds up what both joined", () => {
+	it("E62: keeps one run's drops and joins through another run's save, and adds up what both joined", () => {
 		start()
 		const [a, b] = save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'])] }).put.map(
 			(p: { id: string }) => p.id,

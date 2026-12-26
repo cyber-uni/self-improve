@@ -287,3 +287,7 @@ Derived from the script and its E56 tests at commit 6061096; it follows from ret
 ## E61
 
 Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E62
+
+recorded the behavior the per-run test already checks; no behavior change

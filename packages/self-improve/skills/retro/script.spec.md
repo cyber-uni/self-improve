@@ -143,6 +143,8 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R108; sdd.serves: retrospective#R108 -->
 - **E60** (derived) A grading occasion follows the same rule: a retelling is no occasion, and one with neither a line nor a mark is refused.
   <!-- ail sdd.from: retrospective#R108; sdd.serves: retrospective#R108 -->
+- **E62** (derived) Drops and joins are held per run, so one run's save never erases another's, and two runs' joins on one proposal add up (extends E55).
+  <!-- ail sdd.from: retrospective#R20; sdd.serves: retrospective#R20 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)
 <!-- ail -->
@@ -245,4 +247,5 @@ flowchart TD
   s3([UC4]) -->|E59| t59[Test 59]
   s3([UC4]) -->|E60| t60[Test 60]
   s2([UC3]) -->|E61| t61[Test 61]
+  s3([UC4]) -->|E62| t62[Test 62]
 ```
