@@ -136,6 +136,8 @@ The realization of the retrospective project spec: for each criterion, the piece
   <!-- ail sdd.from: retro-script -->
 - **R20.4** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E62`.
   <!-- ail sdd.from: retro-script -->
+- **R20.5** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#R20`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R23
 

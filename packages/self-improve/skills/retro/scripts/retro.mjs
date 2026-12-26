@@ -1053,7 +1053,7 @@ function runSave(repo, record, stage) {
 	try {
 		const decisions = record.decisions?.map((d) => (d.offer && lifted.has(d.id) ? { ...d, outcome: 'lifted' } : d))
 		const before = record.waiting ?? []
-		const saved = [...before.map((w) => (dropped.has(w.id) ? w : flag(w))), ...waiting.filter((w) => fresh.has(w.id))]
+		const saved = [...before.map(flag), ...waiting.filter((w) => fresh.has(w.id))]
 		// Held by run, so another run's save leaves it, until this run's report.
 		const pending = {
 			drop: [...dropped],

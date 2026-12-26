@@ -699,6 +699,18 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(record().pending?.[runId]).toBeUndefined()
 	})
 
+	it('R20: a proposal dropped by a run the owner leaves does not make an unattended run skip', () => {
+		start('--unattended')
+		const [left] = save({ candidates: [line('a', ['1', '2'])] }).put
+		report()
+		expect(waiting().map((w) => w.unattended)).toEqual([true])
+		start()
+		save({ drop: [left.id] })
+		// The owner leaves here.
+		expect(waiting()).toMatchObject([{ id: left.id, unattended: false }])
+		expect(start('--unattended').stop).toBeUndefined()
+	})
+
 	it('E55: answers a joined proposal with the evidence joined to it, and keeps a one-lesson join for its report', () => {
 		const [a] = both()
 		start('--one')
