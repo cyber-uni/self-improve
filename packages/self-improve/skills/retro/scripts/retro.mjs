@@ -519,9 +519,7 @@ function usage(command) {
 		const last = spans.at(-1)?.to
 		const oldest = opt.oldest ? new Date(opt.oldest) : now
 		const from = last && oldest <= new Date(last) ? last : oldest.toISOString()
-		// These three keep the agent's own text, so what it named under the usage instruction can be read back.
-		const citable = opt.citable ? opt.citable === 'true' : ['claude-code', 'codex', 'gemini-cli'].includes(opt.harness)
-		const span = { from, to: now.toISOString(), covered: tracking, citable }
+		const span = { from, to: now.toISOString(), covered: tracking, citable: opt.citable === 'true' }
 		data.coverage[opt.harness] = [...spans, span]
 		return persist({ written: true, span })
 	}

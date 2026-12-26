@@ -40,9 +40,8 @@ With it `on`:
    always-loaded instructions lack it, propose adding it, on its own with its reason, unless the owner declined it in
    an earlier run or it is already waiting.
 2. **Coverage.** For each harness whose session record for this repository was found, readable or not:
-   `retro.mjs usage cover --run <id> --harness <name> --oldest <oldest time still there, from sessions>`. For a harness
-   other than Claude Code, Codex, or Gemini CLI, add `--citable true` only when its record shows what the agent named
-   under the usage instruction.
+   `retro.mjs usage cover --run <id> --harness <name> --oldest <oldest time still there, from sessions> --citable <true|false>`.
+   `citable` is true only when the record shows what the agent named under the usage instruction.
 3. **Count.** Count only from what the agent named under the usage instruction. Pipe to `retro.mjs usage count --run <id>`:
    `{"instructionSpans": [{"from": ..., "to": null}], "sections": [...], "sessions": [{"id", "date",
    "available": [...], "used": [...]}]}`. `instructionSpans` are the days the usage instruction was in the

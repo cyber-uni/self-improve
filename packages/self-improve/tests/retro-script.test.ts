@@ -694,16 +694,17 @@ describe('what needs no judgment', () => {
 		start()
 		retro(['sessions', '--run', runId])
 		expect(retro(['usage', 'eligible', '--run', runId]).withheld).toContain('claude-code')
-		retro(['usage', 'cover', '--run', runId, '--harness', 'claude-code', '--oldest', daysAgo(100)])
+		retro(['usage', 'cover', '--run', runId, '--harness', 'claude-code', '--oldest', daysAgo(100), '--citable', 'true'])
 		const result = retro(['usage', 'eligible', '--run', runId])
 		expect(result.eligible[0].say).toContain('Not cited')
 	})
 
-	it('R73: takes a harness that keeps what the agent said as one that would show a use', () => {
+	it('R73: takes a record as one that would show a use only when told so', () => {
 		retro(['setting', 'set', '--usage', 'on'])
 		start()
-		const cover = (harness: string) => retro(['usage', 'cover', '--run', runId, '--harness', harness]).span.citable
-		expect([cover('codex'), cover('cursor')]).toEqual([true, false])
+		const cover = (...args: string[]) => retro(['usage', 'cover', '--run', runId, '--harness', ...args]).span.citable
+		expect([cover('claude-code'), cover('codex'), cover('gemini-cli')]).toEqual([false, false, false])
+		expect([cover('codex', '--citable', 'true'), cover('codex', '--citable', 'false')]).toEqual([true, false])
 	})
 })
 
