@@ -32,6 +32,8 @@ The realization of the prune project spec: for each criterion, the pieces that c
   <!-- ail sdd.from: retro-skill -->
 - **R51.2** (derived) retro -> script `skills/retro/scripts`: [script UC6](../../../../skills/retro/script.spec.md#uc6-assumed--count-uses-a1). Tests: vitest tests `tests/retro-script.test.ts#E29`.
   <!-- ail sdd.from: retro-script -->
+- **R51.3** (derived) retro -> script `skills/retro/scripts`: [script UC6](../../../../skills/retro/script.spec.md#uc6-assumed--count-uses-a1). Tests: vitest tests `tests/retro-script.test.ts#E36`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R52
 

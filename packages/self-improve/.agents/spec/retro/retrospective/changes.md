@@ -935,3 +935,55 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. "Ahead of the others" is read as every other proposal, earlier waiting ones included.
 
 Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+
+## R10.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R20.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R23.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R58.3
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R79.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R99.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R99.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R100.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R100.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R101.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R101.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R102.1
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R102.2
+
+Added by the code-controller Write of 2026-12-25 for the run commands the script gained.

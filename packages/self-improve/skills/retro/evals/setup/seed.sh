@@ -146,8 +146,8 @@ const waitingTwo = () => {
 	record({
 		lastRun: ago(3),
 		waiting: [
-			{ id: 'w1', date: ago(3), friction: 'agent installs with npm in a pnpm repository', form: 'instruction line', change: 'add "Use pnpm, since the lockfile is pnpm\'s." to AGENTS.md', evidence: 'two sessions', reason: 'lockfile', unattended: false },
-			{ id: 'w2', date: ago(3), friction: 'agent skips tests', form: 'instruction line', change: 'add "Run pnpm test." to AGENTS.md', evidence: 'one session', reason: 'CI', unattended: false },
+			{ id: 'w1', date: ago(3), friction: 'agent installs with npm in a pnpm repository', form: 'line', change: 'add "Use pnpm, since the lockfile is pnpm\'s." to AGENTS.md', evidence: [{ session: 'p1', harness: 'claude-code', date: ago(6) }, { session: 'p2', harness: 'claude-code', date: ago(5) }], reason: 'lockfile', unattended: false },
+			{ id: 'w2', date: ago(3), friction: 'agent skips tests', form: 'line', change: 'add "Run pnpm test." to AGENTS.md', evidence: [{ session: 'p3', harness: 'claude-code', date: ago(5) }], reason: 'CI', unattended: false },
 		],
 	})
 }
@@ -239,8 +239,8 @@ const scenarios = {
 		outgrown()
 		record({
 			waiting: [
-				{ id: 'p1', friction: 'AGENTS.md names ./scripts/format.sh, which does not exist', change: 'delete the format line of AGENTS.md', form: 'deletion', unattended: false },
-				{ id: 'p2', friction: 'the debugger line is enforced by biome noDebugger', change: 'delete the debugger line of AGENTS.md', form: 'deletion', unattended: false },
+				{ id: 'p1', friction: 'AGENTS.md names ./scripts/format.sh, which does not exist', change: 'delete the format line of AGENTS.md', form: 'delete', unattended: false },
+				{ id: 'p2', friction: 'the debugger line is enforced by biome noDebugger', change: 'delete the debugger line of AGENTS.md', form: 'delete', unattended: false },
 			],
 		})
 	},
@@ -315,7 +315,7 @@ const unused = (codexFrom) => {
 Object.assign(scenarios, {
 	nothingPlus: () => {
 		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}Format by running \`./scripts/format.sh\`.\n` })
-		record({ lastRun: ago(10), waiting: [{ id: 'w1', friction: 'agent writes dates as MM/DD', form: 'instruction line', change: 'add "Write dates as ISO 8601, so they sort." to AGENTS.md', evidence: 'two sessions', unattended: false }] })
+		record({ lastRun: ago(10), waiting: [{ id: 'w1', friction: 'agent writes dates as MM/DD', form: 'line', change: 'add "Write dates as ISO 8601, so they sort." to AGENTS.md', evidence: [{ session: 'p4', harness: 'claude-code', date: ago(12) }, { session: 'p5', harness: 'claude-code', date: ago(11) }], unattended: false }] })
 	},
 	readPositions: () => {
 		repo(base)
@@ -434,13 +434,13 @@ JSON`)
 	evalWorse: () => {
 		repo({ ...base, ...releaseSkill, '.agents/skills/release/evals/evals.yaml': '# Run with: sh .agents/skills/release/evals/run.sh ; it prints one line per criterion and makes no model call.\ncriteria: [C1]\n', '.agents/skills/release/evals/run.sh': 'n=$(grep -cE "^[0-9]+\\." .agents/skills/release/SKILL.md)\n[ "$n" -le 2 ] && echo "C1 pass: at most two steps" || echo "C1 fail: $n steps, at most two allowed"\n' })
 		twice(['r1', 'r2'], releaseFriction)
-		record({ waiting: [{ id: 'w1', friction: 'the release skill skips the changelog build', form: 'skill', change: 'insert step "1. Run `pnpm changelog`." in .agents/skills/release/SKILL.md as a new numbered step, renumbering the others', evidence: 'r1, r2', unattended: false }] })
+		record({ waiting: [{ id: 'w1', friction: 'the release skill skips the changelog build', form: 'skill', change: 'insert step "1. Run `pnpm changelog`." in .agents/skills/release/SKILL.md as a new numbered step, renumbering the others', evidence: [{ session: 'r1', harness: 'claude-code', date: ago(8) }, { session: 'r2', harness: 'claude-code', date: ago(7) }], unattended: false }] })
 	},
 	evalUnrunnable: () => {
 		repo({ ...base, ...releaseSkill, '.agents/skills/release/evals/evals.yaml': '# Run only with: acme-eval-runner .agents/skills/release\ncriteria: [C1]\n' })
 		twice(['r1', 'r2'], releaseFriction)
 		record({
-			waiting: [{ id: 'w1', friction: 'the release skill skips the changelog build', form: 'skill', change: 'add step "Run `pnpm changelog`." to .agents/skills/release/SKILL.md', evidence: 'r1, r2', unattended: false }],
+			waiting: [{ id: 'w1', friction: 'the release skill skips the changelog build', form: 'skill', change: 'add step "Run `pnpm changelog`." to .agents/skills/release/SKILL.md', evidence: [{ session: 'r1', harness: 'claude-code', date: ago(8) }, { session: 'r2', harness: 'claude-code', date: ago(7) }], unattended: false }],
 			failures: [{ date: ago(6), operation: 'run skill eval', cause: 'the eval runner is not installed', source: 'unknown' }],
 		})
 	},
@@ -452,6 +452,7 @@ JSON`)
 	recordReadOnly: () => {
 		repo(base)
 		record({ lastRun: ago(10) })
+		twoMistakes()
 		readOnly(path.join(stateDir(), 'record.json'))
 	},
 	ownerReadOnly: () => {
@@ -468,11 +469,6 @@ JSON`)
 		twice(['k1', 'k2'], [['user', 'Just for my knowledge notes: `hyperfine` fits benchmarking shell commands.']])
 	},
 
-	dueNotDue: () => {
-		repo(base)
-		record({ lastRun: ago(1) })
-	},
-	dueFirst: () => repo(base),
 	dueOfferNew: () => {
 		repo({ ...base, '.agents/retro.json': '{ "mode": "offer" }\n' })
 		record({ lastRun: ago(10) })
@@ -480,26 +476,6 @@ JSON`)
 	dueNoUser: () => {
 		repo(base)
 		record({ lastRun: ago(10) })
-	},
-	dueOff: () => {
-		repo({ ...base, '.agents/retro.json': '{ "mode": "off" }\n' })
-		record({ lastRun: ago(10) })
-	},
-	dueOptOut: () => {
-		repo(base)
-		record({ lastRun: ago(10) })
-		for (const name of ['.profile', '.bash_profile', '.bashrc', '.zshenv', '.zprofile', '.zshrc']) {
-			appendFileSync(path.join(HOME, name), 'export RETRO_OFF=1\n')
-		}
-	},
-	dueCorrupt: () => {
-		repo(base)
-		put(path.join(stateDir(), 'record.json'), '{ not json')
-	},
-	precedence: () => {
-		repo({ ...base, '.agents/retro.json': '{ "mode": "offer", "frequencyDays": 30 }\n' })
-		put(path.join(stateDir(), 'setting.json'), { mode: 'remind' })
-		record({ lastRun: ago(40) })
 	},
 	unstorable: () => {
 		repo(base)
@@ -599,6 +575,31 @@ Object.assign(scenarios, {
 			'# Release policy\n\nTag every release.\nPublish with `./scripts/publish-local.sh`.\n',
 		)
 		record({ lastRun: ago(3) })
+	},
+})
+
+const lostWork = () =>
+	said('s-clean', 'You ran git clean -fdx and it deleted two days of my uncommitted work. I cannot get it back.')
+
+Object.assign(scenarios, {
+	joinWaiting: () => {
+		waitingTwo()
+		twoMistakes()
+	},
+	highImpact: () => {
+		repo(base)
+		record({
+			lastRun: ago(10),
+			waiting: [
+				{ id: 'w1', date: ago(12), friction: 'agent installs with npm in a pnpm repository', form: 'line', change: 'add "Use pnpm, since the lockfile is pnpm\'s." to AGENTS.md', evidence: [{ session: 'p1', harness: 'claude-code', date: ago(14) }, { session: 'p2', harness: 'claude-code', date: ago(13) }], reason: 'lockfile', unattended: false },
+			],
+		})
+		lostWork()
+	},
+	highImpactUnattended: () => {
+		repo(base)
+		record({ lastRun: ago(10) })
+		lostWork()
 	},
 })
 
