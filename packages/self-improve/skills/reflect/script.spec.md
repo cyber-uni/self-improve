@@ -47,6 +47,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: due#R31; sdd.serves: due#R31 -->
 - **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
   <!-- ail sdd.from: due#R35, prune#R87; sdd.serves: due#R35, prune#R87 -->
+- **E66** (derived) The opt-out `RETRO_OFF`, which 0.1.0 read, still silences a due check, as `REFLECT_OFF` does (extends E5).
+  <!-- ail sdd.from: due#R75; sdd.serves: due#R75 -->
 
 ### **UC2** (assumed) — Read and store the setting (A1)
 <!-- ail -->
@@ -61,6 +63,12 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: due#R38; sdd.serves: due#R38 -->
 - **E14** (derived) A change that cannot be stored says why and leaves the file as it is.
   <!-- ail sdd.from: due#R74; sdd.serves: due#R74 -->
+- **E63** (derived) What 0.1.0 wrote outside a repository as `retro`, the state folder and the user setting, is moved to the new name once, on the first command that finds it and nothing under the new name, and never over what is there.
+  <!-- ail sdd.from: due#R76, reflection#R109; sdd.serves: due#R76, reflection#R109 -->
+- **E64** (derived) Where 0.1.0's state folder or user setting cannot be moved, the old one stays in use.
+  <!-- ail sdd.from: due#R76, reflection#R109; sdd.serves: due#R76, reflection#R109 -->
+- **E65** (derived) The checked-in `.agents/retro.json` is read as the repository layer while there is no `.agents/reflect.json`, is never moved or changed, and a first write to the repository layer carries its values over.
+  <!-- ail sdd.from: due#R77; sdd.serves: due#R77 -->
 
 ### **UC3** (assumed) — Keep the inbox (A1)
 <!-- ail -->
@@ -157,6 +165,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#R4; sdd.serves: reflection#R4 -->
 - **E57** (derived) Listing the sessions gives the lines in which a reflection ran, from the marker its run start prints to the marker its report prints, or to the end where it never reported; a marker quoted inside such a span opens nothing.
   <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
+- **E67** (derived) The session markers `self-improve:retro-run` and `self-improve:retro-end` still mark the lines in which a reflection ran (extends E57).
+  <!-- ail sdd.from: reflection#R111; sdd.serves: reflection#R111 -->
 
 ### **UC6** (assumed) — Count uses (A1)
 <!-- ail -->
@@ -248,4 +258,9 @@ flowchart TD
   s3([UC4]) -->|E60| t60[Test 60]
   s2([UC3]) -->|E61| t61[Test 61]
   s3([UC4]) -->|E62| t62[Test 62]
+  s1([UC2]) -->|E63| t63[Test 63]
+  s1([UC2]) -->|E64| t64[Test 64]
+  s1([UC2]) -->|E65| t65[Test 65]
+  s0([UC1]) -->|E66| t66[Test 66]
+  s4([UC5]) -->|E67| t67[Test 67]
 ```

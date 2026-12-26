@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.self-improve: https://github.com/cyber-uni/self-improve
+---
 
 # due
 
@@ -71,7 +75,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** By the [script spec](../../../../skills/reflect/script.spec.md)'s deterministic tests alone: R27, R28, R29, R30, R34, R36, R38, R39, R44, R49, R71, R72. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+**How these criteria are verified.** By the [script spec](../../../../skills/reflect/script.spec.md)'s deterministic tests alone: R27, R28, R29, R30, R34, R36, R38, R39, R44, R49, R71, R72, R75, R76, R77. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
 
 - **R71** (assumed) A due check outside a git repository says nothing and writes nothing. (UC3.8, E50)
   <!-- ail sdd.serves: UC3.8 -->
@@ -102,8 +106,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.6 -->
 - **R36** (accepted) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E23, E27, E28)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
+- **R75** (derived) `RETRO_OFF`, the name 0.1.0 read for the opt-out, set as K27 says, counts as the environment opt-out set. (UC3.1)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC3.1 -->
 
-### Reflect setting (UC4)
+### Reflection setting (UC4)
 
 - **R37** (decided) A reflection setting the owner sets, as the repository default or as either of their own user-local values, is the one the next due check or reflection uses, unless R44 gives another layer precedence. (UC4, E30)
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
@@ -115,6 +121,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4.1 -->
 - **R39** (decided) Where no layer of the reflection setting sets a value, the mode is remind, the frequency is 7 days, and usage tracking is off. (UC4, E32)
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
+- **R76** (derived) The owner's value for all repositories that 0.1.0 stored still applies: it is moved to the new name once, never over one already stored under the new name, and while it cannot be moved it goes on being read and written where it is. (UC4)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4 -->
+- **R77** (derived) The repository default 0.1.0 wrote in `.agents/retro.json` is the repository default while no `.agents/reflect.json` exists. The skill never moves or changes it, and the first change to the repository default carries its values over to the new one. (UC4)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4 -->
 
 ## Open questions
 None open.

@@ -405,3 +405,15 @@ Derived from how the retro skill was split into the skill and its script, by the
 ## R39.3
 
 Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
+
+## R75
+
+Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
+
+## R76
+
+Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
+
+## R77
+
+Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.

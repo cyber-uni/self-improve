@@ -291,3 +291,23 @@ Derived from the script and its E56 tests at commit 6061096; it follows from ret
 ## E62
 
 recorded the behavior the per-run test already checks; no behavior change
+
+## E63
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E64
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E65
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E66
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E67
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.

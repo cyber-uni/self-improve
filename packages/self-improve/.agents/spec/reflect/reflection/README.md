@@ -3,6 +3,7 @@ metadata:
   ail: "1.0"
   ail.imports.prune: ../prune/spec.md
   ail.imports.inbox: ../inbox/spec.md
+  ail.imports.self-improve: https://github.com/cyber-uni/self-improve
 ---
 
 # reflection
@@ -121,7 +122,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43, R104, R107. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
+**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43, R104, R107, R109, R111. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
@@ -161,6 +162,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.15 -->
 - **R90** (accepted) A run whose read of the merged pull requests (R48) fails names that source as not read in its report and still reads every other source. A learnings inbox that exists and cannot be read, or is in a format the run does not recognize, is named as not read, with its source (R81), and left untouched, and the run reads every other source; one that does not exist yet is read as empty. (UC1.1, E2)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.1 -->
+- **R112** (derived) A customization of `retro.direction`, 0.1.0's name for the reference, applies to `reflect.direction`. (UC1)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 
 ### Grading earlier changes (UC1)
 
@@ -200,6 +203,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: 4da2a95; sdd.serves: UC1 -->
 - **R79** (accepted) A candidate not proposed because it is not high impact (K28), its recurrence for its scope (K16) is one, and only an always-loaded line would stop it, is kept as seen once, in an unattended run as in an attended one, and not as a waiting proposal; a later run that shows the same friction adds to it. (UC1.5, E57)
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.5 -->
+- **R111** (derived) A reflection 0.1.0 ran is still recognized as a reflection in the session record, so R108 holds for what it retold. (UC1)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 
 ### Routing and scope (UC1)
 
@@ -292,6 +297,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R84** (accepted) A failure whose source is the reflect skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the reflect skill itself behaves: it cites the recorded failures by their dates, alongside any sessions and inbox entries that show the same friction, and its recurrence is counted as K16 says. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E34, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
+- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: they are moved to the new name once, never over records already under the new name, and while they cannot be moved they go on being read and written where they are. (UC1)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
+- **R110** (derived) A failure the decision record holds with the source `retro`, 0.1.0's name for the skill (R81), counts as one whose source is the reflect skill. (UC1.14)
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1.14 -->
 
 ### Unattended (UC6)
 

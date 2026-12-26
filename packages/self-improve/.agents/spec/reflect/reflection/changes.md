@@ -468,6 +468,8 @@ Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations"; judge finding F165: a friction R79 keeps is not proposed.
 
+Renamed 2026-12-25 as self-improve#12 orders, at ebf1dcd: the skill `retro` is `reflect`, its command `/self-improve:reflect`, the run it makes a reflection, and the trigger wording "reflect on this session". Q2 of that issue asks whether this child spec, then `retrospective`, is renamed too, with "Suggested: yes, for one vocabulary."; the child is now `reflection`, the suggestion taken as built, with no separate answer to Q2 recorded. Earlier entries keep the old names.
+
 ## UC6
 
 Record before 2026-12-24: Trigger (assumed, from a482967)
@@ -1129,3 +1131,19 @@ edge for script E62
 ## R20.5
 
 edge for the script test named R20, added with the fix in d56f85f
+
+## R109
+
+Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
+
+## R110
+
+Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
+
+## R111
+
+Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
+
+## R112
+
+Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
