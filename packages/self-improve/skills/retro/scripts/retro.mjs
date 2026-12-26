@@ -20,6 +20,7 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 
 const DAY = 86_400_000
+const HOUR = 3_600_000
 const MODES = ['off', 'remind', 'offer']
 const DEFAULTS = { mode: 'remind', frequencyDays: 7, usageTracking: 'off' }
 const VALID = {
@@ -31,26 +32,38 @@ const HOME = process.env.HOME || homedir()
 const STATE = path.join(process.env.XDG_STATE_HOME || path.join(HOME, '.local', 'state'), 'self-improve', 'retro')
 const CONFIG = path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.config'), 'self-improve')
 
+const VALUED = [
+	'now',
+	'layer',
+	'mode',
+	'frequency',
+	'usage',
+	'lesson',
+	'evidence',
+	'session',
+	'harness',
+	'date',
+	'as',
+	'oldest',
+	'citable',
+]
+
+// A value that opens with a dash, such as `-3` or `--frozen-lockfile missing`, is still that option's value.
+function joined(args) {
+	const out = []
+	for (let i = 0; i < args.length; i++) {
+		if (args[i].startsWith('--') && VALUED.includes(args[i].slice(2)) && i + 1 < args.length) {
+			out.push(`${args[i]}=${args[++i]}`)
+		} else out.push(args[i])
+	}
+	return out
+}
+
 const { values: opt, positionals } = parseArgs({
+	args: joined(process.argv.slice(2)),
 	allowPositionals: true,
-	options: Object.fromEntries([
-		['no-user', { type: 'boolean' }],
-		...[
-			'now',
-			'layer',
-			'mode',
-			'frequency',
-			'usage',
-			'lesson',
-			'evidence',
-			'session',
-			'harness',
-			'date',
-			'as',
-			'oldest',
-			'citable',
-		].map((name) => [name, { type: 'string' }]),
-	]),
+	strict: false,
+	options: Object.fromEntries([['no-user', { type: 'boolean' }], ...VALUED.map((name) => [name, { type: 'string' }])]),
 })
 
 const now = opt.now ? new Date(opt.now) : new Date()
@@ -109,16 +122,19 @@ function load(file, empty, shape = () => true) {
 	}
 }
 
+// `save` replaces the file through a temporary one beside it, so both the file and its folder must be writable.
 function writable(file) {
-	let target = file
-	while (!existsSync(target)) {
-		const parent = path.dirname(target)
-		if (parent === target) return false
-		target = parent
+	let folder = path.dirname(file)
+	while (!existsSync(folder)) {
+		const parent = path.dirname(folder)
+		if (parent === folder) return false
+		folder = parent
 	}
 	try {
-		accessSync(target, constants.W_OK)
-		return target === file || statSync(target).isDirectory()
+		if (!statSync(folder).isDirectory()) return false
+		accessSync(folder, constants.W_OK)
+		if (existsSync(file)) accessSync(file, constants.W_OK)
+		return true
 	} catch {
 		return false
 	}
@@ -271,12 +287,17 @@ function inbox(command, ids) {
 	if (command === 'list') return { entries: current.data.entries.filter((e) => e.status === 'open') }
 	if (!['proposed', 'dropped'].includes(opt.as)) return { error: '--as is proposed or dropped' }
 	const entries = current.data.entries.map((e) => (ids.includes(e.id) ? { ...e, status: opt.as } : e))
-	save(repo.inbox, { version: 1, entries })
+	try {
+		save(repo.inbox, { version: 1, entries })
+	} catch (error) {
+		return { written: false, reason: error.message }
+	}
 	return { closed: ids }
 }
 
 /** Reads or shallow-merges one local store. A store that cannot be read is never written over. */
 function store(file, command) {
+	if (command !== 'read' && command !== 'write') return { error: 'this takes read or write' }
 	const current = load(file, emptyRecord)
 	if (current.error) return { corrupt: true, reason: current.error }
 	if (command === 'read') return { data: current.data, absent: current.absent ?? false, file }
@@ -286,6 +307,9 @@ function store(file, command) {
 	} catch (error) {
 		return { written: false, reason: `the input is not JSON (${error.message})` }
 	}
+	if (change === null || typeof change !== 'object' || Array.isArray(change)) {
+		return { written: false, reason: 'the input is not a JSON object' }
+	}
 	try {
 		save(file, { ...current.data, ...change, version: 1 })
 	} catch (error) {
@@ -294,16 +318,17 @@ function store(file, command) {
 	return { written: true, file }
 }
 
-function walk(dir, match, found = []) {
+function walk(dir, match, fail, found = []) {
 	let entries
 	try {
 		entries = readdirSync(dir, { withFileTypes: true })
-	} catch {
+	} catch (error) {
+		if (error.code !== 'ENOENT') fail(dir, error)
 		return found
 	}
 	for (const entry of entries) {
 		const full = path.join(dir, entry.name)
-		if (entry.isDirectory()) walk(full, match, found)
+		if (entry.isDirectory()) walk(full, match, fail, found)
 		else if (match(entry.name)) found.push(full)
 	}
 	return found
@@ -329,7 +354,8 @@ function sessions() {
 	const record = loadRecord(repo)
 	if (record.error) return { corrupt: true, reason: record.error }
 	const read = record.data.sessions ?? {}
-	const roots = repo.worktrees
+	// Worktrees an earlier marked run saw are still this repository's after they are removed.
+	const roots = [...new Set([...repo.worktrees, ...(record.data.roots ?? [])])]
 	const inRepo = (cwd) => roots.some((root) => cwd === root || cwd?.startsWith(root + path.sep))
 	const list = []
 	const notRead = []
@@ -337,7 +363,11 @@ function sessions() {
 	const add = (harness, file, count, time) => {
 		if (!oldest[harness] || time < oldest[harness]) oldest[harness] = time
 		const key = `${harness}:${file}`
-		if (count > (read[key] ?? 0)) list.push({ harness, key, path: file, from: read[key] ?? 0, to: count })
+		// A subagent's transcript belongs to the session that started it.
+		const parts = file.split(path.sep)
+		const at = parts.lastIndexOf('subagents')
+		const session = at > 0 ? parts[at - 1] : path.basename(file).replace(/\.jsonl?$/, '')
+		if (count > (read[key] ?? 0)) list.push({ harness, key, session, path: file, from: read[key] ?? 0, to: count })
 	}
 	const fail = (harness, source, error) => notRead.push({ harness, source, reason: error.code ?? error.message })
 	const started = (entries, file) => entries.find((e) => e?.timestamp)?.timestamp ?? statSync(file).mtime.toISOString()
@@ -353,7 +383,8 @@ function sessions() {
 	const memory = []
 	for (const project of projects.filter((p) => roots.some((r) => p === slug(r) || p.startsWith(`${slug(r)}-`)))) {
 		const dir = path.join(claude, project)
-		for (const file of walk(dir, (name) => name.endsWith('.jsonl'))) {
+		const claudeFail = (source, error) => fail('claude-code', source, error)
+		for (const file of walk(dir, (name) => name.endsWith('.jsonl'), claudeFail)) {
 			try {
 				const entries = jsonLines(file)
 				const cwd = entries.find((e) => e?.cwd)?.cwd
@@ -365,7 +396,7 @@ function sessions() {
 			}
 		}
 		if (!roots.some((r) => project === slug(r))) continue
-		for (const file of walk(path.join(dir, 'memory'), (name) => name.endsWith('.md'))) {
+		for (const file of walk(path.join(dir, 'memory'), (name) => name.endsWith('.md'), claudeFail)) {
 			const changed = Math.trunc(statSync(file).mtimeMs)
 			const key = `memory:${file}`
 			if (changed > (read[key] ?? 0)) memory.push({ key, path: file, to: changed })
@@ -373,7 +404,11 @@ function sessions() {
 	}
 
 	const codex = path.join(process.env.CODEX_HOME || path.join(HOME, '.codex'), 'sessions')
-	for (const file of walk(codex, (name) => name.endsWith('.jsonl'))) {
+	for (const file of walk(
+		codex,
+		(name) => name.endsWith('.jsonl'),
+		(s, e) => fail('codex', s, e),
+	)) {
 		try {
 			const entries = jsonLines(file)
 			const cwd = entries.find((e) => e?.payload?.cwd)?.payload.cwd
@@ -386,7 +421,11 @@ function sessions() {
 
 	const gemini = path.join(HOME, '.gemini', 'tmp')
 	const hashes = roots.map((r) => createHash('sha256').update(r).digest('hex'))
-	for (const file of walk(gemini, (name) => /\.jsonl?$/.test(name))) {
+	for (const file of walk(
+		gemini,
+		(name) => /\.jsonl?$/.test(name),
+		(s, e) => fail('gemini-cli', s, e),
+	)) {
 		const [project, folder] = path.relative(gemini, file).split(path.sep)
 		if (folder !== 'chats') continue
 		let projectRoot
@@ -415,7 +454,12 @@ function markSessions(pairs) {
 		pairs.map((pair) => [pair.slice(0, pair.lastIndexOf('=')), Number(pair.slice(pair.lastIndexOf('=') + 1))]),
 	)
 	try {
-		save(repo.record, { ...record.data, version: 1, sessions: { ...record.data.sessions, ...marked } })
+		save(repo.record, {
+			...record.data,
+			version: 1,
+			sessions: { ...record.data.sessions, ...marked },
+			roots: [...new Set([...(record.data.roots ?? []), ...repo.worktrees])],
+		})
 	} catch (error) {
 		return { written: false, reason: error.message }
 	}
@@ -425,17 +469,17 @@ function markSessions(pairs) {
 const WINDOW = 90 * DAY
 const MIN_SESSIONS = 20
 
-/** Whether contiguous spans (gaps of a day or less) cover the whole window up to now. */
+/** Whether contiguous spans, with no gap between them, cover the whole window up to now (within the run's hour). */
 function covers(spans, since) {
 	let reached = since
 	for (const span of [...spans].sort((a, b) => new Date(a.from) - new Date(b.from))) {
 		const from = new Date(span.from).getTime()
 		const to = span.to ? new Date(span.to).getTime() : now.getTime()
 		if (to < reached) continue
-		if (from > reached + (reached === since ? 0 : DAY)) return false
+		if (from > reached) return false
 		reached = to
 	}
-	return reached >= now.getTime() - DAY
+	return reached >= now.getTime() - HOUR
 }
 
 function usage(command) {
@@ -486,13 +530,15 @@ function usage(command) {
 			const union = (key) => [...new Set([...(old?.[key] ?? []), ...(session[key] ?? [])])]
 			byId.set(session.id, {
 				id: session.id,
-				date: old?.date ?? session.date,
+				// The latest day the session was read at, so a use in a resumed session stays inside the window.
+				date: old && new Date(old.date) > new Date(session.date) ? old.date : session.date,
 				available: union('available'),
 				used: union('used'),
 			})
 			total += 1
 		}
 		data.sessions = [...byId.values()]
+		if (input.sections) data.current = input.sections
 		return persist({ counted: total })
 	}
 
@@ -515,6 +561,7 @@ function usage(command) {
 	const eligible = []
 	for (const [section, info] of Object.entries(data.sections)) {
 		if (waiting.has(section) || new Date(info.firstSeen) > since) continue
+		if (data.current && !data.current.includes(section)) continue
 		const declined = info.declined ? new Date(info.declined) : undefined
 		if (declined && declined > since) continue
 		if (inWindow.some((s) => s.used.includes(section))) continue
@@ -566,4 +613,10 @@ function run() {
 	}
 }
 
-process.stdout.write(`${JSON.stringify(run())}\n`)
+let result
+try {
+	result = run()
+} catch (error) {
+	result = { error: error.message }
+}
+process.stdout.write(`${JSON.stringify(result)}\n`)
