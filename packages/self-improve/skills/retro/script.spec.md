@@ -101,9 +101,9 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R100; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R100 -->
 - **E37** (accepted) Recurrence is counted as K16 says, from the sightings the agent says show one friction: those kept from earlier runs count; one session counts once, also when read again; an entry and its session count once, as do a failure and its session; an entry with no identifiable session adds nothing beside a counted session of its date and harness with the same friction; another repository's sighting counts for user scope only.
   <!-- ail sdd.from: retrospective#R10; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R10 -->
-- **E38** (accepted) From a candidate's recurrence (E37) and its rating, one rule decides whether it may take an always-loaded line, is kept as seen once, or is put first: below a recurrence of two, one that is not high impact and needs such a line is kept, and a high-impact one is proposed and ordered ahead of every other proposal. The threshold of two is held in that one place.
+- **E38** (accepted) From a candidate's recurrence (E37) and its rating, one rule decides whether it may take an always-loaded line, is kept as seen once, or is put first: below a recurrence of two, one that is not high impact and needs such a line is kept, and a high-impact one is proposed and ordered ahead of every proposal that is not such a one, waiting ones first among them. The threshold of two is held in that one place.
   <!-- ail sdd.from: retrospective#R102; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R102 -->
-- **E39** (accepted) A waiting proposal keeps its rating and the evidence for it, so a later run that puts it shows both and orders it as E38 says.
+- **E39** (accepted) A waiting proposal keeps its rating and the evidence for it, raised when joined evidence makes it high impact, so a later run that puts it shows both and orders it as E38 says.
   <!-- ail sdd.from: retrospective#R101; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R101 -->
 
 ### **UC5** (assumed) — List unread sessions (A1)

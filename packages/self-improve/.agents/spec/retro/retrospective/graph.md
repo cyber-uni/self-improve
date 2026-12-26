@@ -30,7 +30,7 @@ flowchart TD
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
   who -->|E18 no| waiting[[Left as a waiting proposal]]
-  who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first| route{Does the skill write at this lesson's scope and owner?}
+  who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first, high-impact ones seen once ahead of all| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
   route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
   where -->|E47 named, the location recorded| ask

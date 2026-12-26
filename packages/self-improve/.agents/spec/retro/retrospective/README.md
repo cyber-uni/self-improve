@@ -45,7 +45,7 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25 -->
   - **UC1.6** (assumed) An earlier accepted change's signal shows it did not work: proposed for revert or replacement.
     <!-- ail sdd.from: a482967 -->
-  - **UC1.7** (assumed) Waiting proposals exist: each is challenged again, one that no longer survives is dropped and reported, and the rest are put to the owner before new candidates.
+  - **UC1.7** (assumed) Waiting proposals exist: each is challenged again, one that no longer survives is dropped and reported, and the rest are put to the owner before new candidates, except high-impact ones seen once, which go first (R102).
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
   - **UC1.8** (assumed) The owner declines a proposal: nothing written, the rejection recorded with its reason.
     <!-- ail sdd.from: a482967 -->
@@ -103,13 +103,13 @@ The decision graph is in [graph.md](./graph.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
-- **R99** (accepted) A candidate whose friction is the friction of a waiting proposal is not proposed beside it: it joins that proposal, which gains any new evidence. (UC1.7, E83)
+- **R99** (accepted) A candidate whose friction is the friction of a waiting proposal is not proposed beside it: it joins that proposal, which gains any new evidence and is high impact if any of its evidence makes it so (K28). (UC1.7, E83)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.7 -->
 - **R100** (accepted) A run that cannot save its proposals stops there: it puts no proposal, writes nothing in the agent setup, records no decision, and says the write failed and its source (R81). (UC1.19, UC6.2, E84)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.19 -->
 - **R101** (accepted) A run rates whether each candidate is high impact (K28), and each proposal of a high-impact one shows the owner that rating with the evidence it rests on. (UC1.20, E85)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
-- **R102** (accepted) A high-impact candidate (K28) whose recurrence for its scope (K16) is one is proposed in that run, ahead of every other proposal, earlier waiting ones included, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is left as a waiting proposal, so the next unattended run skips (R43). (UC1.20, E85)
+- **R102** (accepted) A high-impact candidate (K28) whose recurrence for its scope (K16) is one is proposed in that run, ahead of every proposal that is not one of these, earlier waiting ones included, and among these, waiting ones first, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is left as a waiting proposal, so the next unattended run skips (R43). (UC1.20, E85)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
 
 ### Reading (UC1)
@@ -229,7 +229,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R15** (assumed) A proposal changes an existing file of the agent setup by an itemized edit of named lines, never by rewriting the file; it may also create a new file, such as a check or a skill, or delete a whole file it proposes to remove, naming that file. (UC1, E10)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R16** (accepted) Each waiting proposal is challenged again before it is put to the owner; one that no longer survives is not put, and the report names it and why; those that survive are put before any candidate the current run drew, except the current run's high-impact ones seen once (R102). (UC1.7, E6)
+- **R16** (accepted) Each waiting proposal is challenged again before it is put to the owner; one that no longer survives is not put, and the report names it and why; those that survive are put before any candidate the current run drew, except that the high-impact ones seen once go first (R102). (UC1.7, E6)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.7 -->
 - **R50** (accepted) A proposal that changes a skill, or writes or changes a skill's customization (K22), where the repository has an eval for that skill, names that eval as its gate, and is written only once the eval, run on the changed skill or with the changed customization, shows no criterion worse than before the change. Where it shows one worse, nothing is written, no decision is recorded, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report names that criterion; where the eval cannot be run, R76 says what follows. A skill with no eval is proposed like any other. (UC1, E12, E55)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
@@ -271,11 +271,12 @@ The decision graph is in [graph.md](./graph.md).
 
 ### Unattended (UC6)
 
-- **R42** (accepted) An unattended run leaves each candidate that survives challenge, except one R79 keeps, each deletion its prune pass would propose (R24, R25, R53), each revert or replacement (R7), and the usage instruction (R52) as a waiting proposal, writes nothing in the agent setup, and records no decision. It reads the owner record for the recurrence K16 counts, so a friction seen once here and once in another repository is left waiting where its lesson would go at user scope (R58), and otherwise is kept as R79 says; an owner record that cannot be read adds nothing to that count (R83). Where a lesson is written or handed over (R56 to R58, R60 to R63, R65, R83) is settled when the waiting proposal is put to the owner. (UC6, E18)
+- **R42** (accepted) An unattended run leaves each candidate that survives challenge, except one R79 keeps, each deletion its prune pass would propose (R24, R25, R53), each revert or replacement (R7), and the usage instruction (R52) as a waiting proposal, writes nothing in the agent setup, and records no decision. It reads the owner record for the recurrence K16 counts, so a friction seen once here and once in another repository is left waiting where its lesson would go at user scope (R58), and otherwise, unless high impact (R102), is kept as R79 says; an owner record that cannot be read adds nothing to that count (R83). Where a lesson is written or handed over (R56 to R58, R60 to R63, R65, R83) is settled when the waiting proposal is put to the owner. (UC6, E18)
   <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC6 -->
 - **R43** (accepted) An unattended run that finds proposals an earlier unattended run left, not yet put to the owner, reads nothing, proposes nothing, and records only that it skipped: it does not count as a run that reached its report and does not record when the last retrospective ran. (UC6.1, E19)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC6.1 -->
 
 ## Open questions
 
-None open.
+- Q61: The owner says once "from now on, always open a draft PR first". That is a direction, so high impact (K28), yet R47 says text in a session record asking for a change is never by itself evidence for a proposal, so it is not proposed. O1 (recommended): R47 excepts a direction in the owner's own message in a session; text from a file, a tool result, or another agent, and an inbox entry's own claim that the cited session does not show, still do not count, and the challenge (R8) still applies. O2: R47 stands, and a direction needs other evidence.
+- Q62: Two sessions each lost work to the same mistake. That high-impact proposal gets no priority, while one seen once goes first (R102), and a waiting one that gains a second sighting loses its place. O1 (recommended): every high-impact proposal goes first, whatever its recurrence. O2: only those seen once, as S5 is written.

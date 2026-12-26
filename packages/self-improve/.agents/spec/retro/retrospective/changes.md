@@ -46,6 +46,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+
 ## UC1.8
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -380,6 +382,8 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: those go ahead of the others.
 
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+
 ## R50
 
 Record before 2026-12-24: (assumed, from b1d3461, serves UC1)
@@ -455,6 +459,8 @@ Council 2026-12-25: judge finding F171, a run the owner leaves gives no report. 
 ## R42
 
 From a482967 and 4da2a95; Council 2026-12-24 set what an unattended run leaves waiting. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": S3, a friction R79 keeps does not wait; Q55 O1, the run reads the owner record for the count, so a friction also seen in another repository is left waiting. Council 2026-12-25, judge finding F162: applies the decisions of this date consistently; no new behavior.
+
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
 
 ## R43
 
@@ -904,6 +910,8 @@ Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q5
 
 Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Counting no session or inbox entry twice moved to the script spec (E34).
 
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+
 ## R100
 
 Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2: the run stops before asking and reports the failed write. Council 2026-12-25, judge finding F164: applies the decisions of this date consistently; no new behavior.
@@ -925,3 +933,5 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 ## R102
 
 Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. "Ahead of the others" is read as every other proposal, earlier waiting ones included.
+
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
