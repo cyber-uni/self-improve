@@ -42,11 +42,7 @@ Record before 2026-12-24: (assumed, from a482967)
 
 ## UC1.7
 
-Record before 2026-12-24: (assumed, from a482967)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+Record before 2026-12-24: (assumed, from a482967) Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
 ## UC1.8
 
@@ -208,13 +204,7 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## R47
 
-Record before 2026-12-24: (assumed, from 258835e, serves UC1)
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path).
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
+Record before 2026-12-24: (assumed, from 258835e, serves UC1) Source, moved from the retro spec's References on 2026-12-24 (finding F19): amosblomqvist/learnharness (coverage fingerprints, an audit against the existing store, provenance merged on identity) and Anthropic's Managed Agents memory and dreams docs (versioned edits; memory an agent can write as a prompt-injection path). Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved. Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100). Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q61 O1, with the addition that text pasted or relayed into the owner's messages does not count.
 
 ## R66
 
@@ -372,17 +362,7 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F10 (ver
 
 ## R16
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1.7)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
-
-Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: those go ahead of the others.
-
-Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+Record before 2026-12-24: (assumed, from a482967, serves UC1.7) Revised by a subagent on 2026-12-24 from the Council's answer to Q20 (O1: challenge a waiting proposal again, and drop and report one that no longer survives): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24. Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed. Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted. Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: those go ahead of the others. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
 ## R50
 
@@ -924,7 +904,7 @@ Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the po
 
 ## UC1.20
 
-Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5.
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
 ## R101
 
@@ -932,9 +912,7 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 
 ## R102
 
-Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. "Ahead of the others" is read as every other proposal, earlier waiting ones included.
-
-Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. "Ahead of the others" is read as every other proposal, earlier waiting ones included. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
 ## R10.2
 
@@ -987,3 +965,7 @@ Added by the code-controller Write of 2026-12-25 for the run commands the script
 ## R102.2
 
 Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
+
+## R103
+
+Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." The Q61 behavior is the customization point. Reference name settled by the pod: retro.direction.

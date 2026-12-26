@@ -190,9 +190,7 @@ Council 2026-12-25: judge finding: names the K16 cases the test covers. No new b
 
 ## E38
 
-Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: what follows from the rating is mechanics.
-
-Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: what follows from the rating is mechanics. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
 ## E39
 

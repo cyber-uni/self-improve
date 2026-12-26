@@ -26,11 +26,11 @@ flowchart TD
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line unless high impact]
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
   form -->|E57 not high impact, recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
-  form -->|E85 high impact and recurrence one: proposed ahead of the others| who
+  form -->|E85 high impact: proposed ahead of the others, whatever its recurrence| who
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
   who -->|E18 no| waiting[[Left as a waiting proposal]]
-  who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first, high-impact ones seen once ahead of all| route{Does the skill write at this lesson's scope and owner?}
+  who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first, high-impact ones ahead of all| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
   route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
   where -->|E47 named, the location recorded| ask

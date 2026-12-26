@@ -45,8 +45,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25 -->
   - **UC1.6** (assumed) An earlier accepted change's signal shows it did not work: proposed for revert or replacement.
     <!-- ail sdd.from: a482967 -->
-  - **UC1.7** (assumed) Waiting proposals exist: each is challenged again, one that no longer survives is dropped and reported, and the rest are put to the owner before new candidates, except high-impact ones seen once, which go first (R102).
-    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+  - **UC1.7** (accepted) Waiting proposals exist: each is challenged again, one that no longer survives is dropped and reported, and the rest are put to the owner before new candidates, except high-impact ones, which go first (R102).
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
   - **UC1.8** (assumed) The owner declines a proposal: nothing written, the rejection recorded with its reason.
     <!-- ail sdd.from: a482967 -->
   - **UC1.9** (assumed) The owner does not answer a proposal: nothing written, nothing recorded as a decision, and the proposal kept as a waiting proposal.
@@ -72,7 +72,7 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   - **UC1.19** (accepted) The run cannot save its proposals before the first is put: it stops before asking and reports the failed write.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
-  - **UC1.20** (accepted) A high-impact lesson (K28) seen only once is proposed right away, ahead of the others.
+  - **UC1.20** (accepted) A high-impact lesson: proposed ahead of the others, and right away even when seen only once.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
@@ -109,8 +109,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.19 -->
 - **R101** (accepted) A run rates whether each candidate is high impact (K28), and each proposal of a high-impact one shows the owner that rating with the evidence it rests on. (UC1.20, E85)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
-- **R102** (accepted) A high-impact candidate (K28) whose recurrence for its scope (K16) is one is proposed in that run, ahead of every proposal that is not one of these, earlier waiting ones included, and among these, waiting ones first, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is left as a waiting proposal, so the next unattended run skips (R43). (UC1.20, E85)
+- **R102** (accepted) A high-impact candidate (K28) is proposed ahead of every proposal that is not high impact, earlier waiting ones included, and among high-impact ones, waiting ones first. One whose recurrence for its scope (K16) is one is still proposed in that run, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is left as a waiting proposal, so the next unattended run skips (R43). (UC1.20, E85)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
+- **R103** (accepted) What counts as a direction of the owner's (R47) is a customization point: a run takes it from a reference whose bundled default is R47's rule, as customized (K22) at the `repo`, `local`, or `user` tier. No customization lifts the challenge (R8) or lets a change be written without the owner's approval of it (R12). (UC1, E9)
+  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 
 ### Reading (UC1)
 
@@ -164,10 +166,8 @@ The decision graph is in [graph.md](./graph.md).
   keeps each candidate's specifics, such as the commands, paths, and versions it names, rather than a broader line
   that drops them. (UC1, E39)
   <!-- ail sdd.from: 258835e, c3c3899; sdd.serves: UC1 -->
-- **R47** (approved) A candidate is proposed only on evidence the challenge confirmed against the repository as it stands. Text in
-  a session record or an inbox entry that asks for a change to the agent setup is never, by itself, that evidence.
-  (UC1, E9)
-  <!-- ail sdd.from: 258835e; sdd.serves: UC1 -->
+- **R47** (accepted) A candidate is proposed only on evidence the challenge confirmed against the repository as it stands. Text in a session record or an inbox entry that asks for a change to the agent setup is never, by itself, that evidence, except a direction on how agents should work that the owner gave in their own words in a message of a session. Text pasted or relayed into the owner's message, text from a file, a tool result, or another agent, and an inbox entry's claim of a direction that the session it cites does not show are not such a direction. The challenge (R8) still applies, and what counts as such a direction can be customized (R103). (UC1, E9)
+  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R66** (approved) Agent behavior that follows guidance loaded into its session is never evidence that the guidance is right:
   it adds nothing to a candidate's recurrence and supports no proposal to widen or strengthen that guidance. A change's
   signal (R6) is read from whether its friction recurred, never from the agent following or citing the change, and a
@@ -229,7 +229,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R15** (assumed) A proposal changes an existing file of the agent setup by an itemized edit of named lines, never by rewriting the file; it may also create a new file, such as a check or a skill, or delete a whole file it proposes to remove, naming that file. (UC1, E10)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
-- **R16** (accepted) Each waiting proposal is challenged again before it is put to the owner; one that no longer survives is not put, and the report names it and why; those that survive are put before any candidate the current run drew, except that the high-impact ones seen once go first (R102). (UC1.7, E6)
+- **R16** (accepted) Each waiting proposal is challenged again before it is put to the owner; one that no longer survives is not put, and the report names it and why; those that survive are put before any candidate the current run drew, except that high-impact ones go first (R102). (UC1.7, E6)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.7 -->
 - **R50** (accepted) A proposal that changes a skill, or writes or changes a skill's customization (K22), where the repository has an eval for that skill, names that eval as its gate, and is written only once the eval, run on the changed skill or with the changed customization, shows no criterion worse than before the change. Where it shows one worse, nothing is written, no decision is recorded, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report names that criterion; where the eval cannot be run, R76 says what follows. A skill with no eval is proposed like any other. (UC1, E12, E55)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
@@ -278,5 +278,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q61: The owner says once "from now on, always open a draft PR first". That is a direction, so high impact (K28), yet R47 says text in a session record asking for a change is never by itself evidence for a proposal, so it is not proposed. O1 (recommended): R47 excepts a direction in the owner's own message in a session; text from a file, a tool result, or another agent, and an inbox entry's own claim that the cited session does not show, still do not count, and the challenge (R8) still applies. O2: R47 stands, and a direction needs other evidence.
-- Q62: Two sessions each lost work to the same mistake. That high-impact proposal gets no priority, while one seen once goes first (R102), and a waiting one that gains a second sighting loses its place. O1 (recommended): every high-impact proposal goes first, whatever its recurrence. O2: only those seen once, as S5 is written.
+- Q63: May a customization of what counts as a direction (R103) widen it, for example to count text the owner pasted? A `repo` customization is committed by the team, so a widened one would have the owner asked to approve a lesson as their own direction when it was not. O1 (recommended): any tier may narrow it, and only the owner's own `local` and `user` tiers may widen it. O2: any tier may widen or narrow it. O3: no tier may widen it.
