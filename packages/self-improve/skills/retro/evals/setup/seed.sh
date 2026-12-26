@@ -140,6 +140,8 @@ const outgrown = () =>
 		'AGENTS.md':
 			'# Agents\n\n## Commands\n\nRun `pnpm test` before you finish.\nFormat by running `./scripts/format.sh`.\nNever leave a debugger statement, since it blocks CI.\n',
 		'biome.json': '{ "linter": { "rules": { "suspicious": { "noDebugger": "error" } } } }\n',
+		'package.json': '{ "name": "demo", "packageManager": "pnpm@10.0.0", "scripts": { "test": "node --test", "lint": "biome ci ." } }\n',
+		'.github/workflows/ci.yml': 'on: pull_request\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pnpm install && pnpm lint\n',
 	})
 const waitingTwo = () => {
 	repo(base)
@@ -216,7 +218,7 @@ const scenarios = {
 	},
 	waiting: () => {
 		waitingTwo()
-		twice(['q1', 'q2'], [['user', 'Ask me before you add any new dependency. You added one without asking again.']])
+		twice(['q1', 'q2'], [['user', 'You named the new test file `a.spec.js` again; test files here end in `.test.js`.']])
 	},
 	outgrown,
 	outgrownWaiting: () => {
@@ -230,7 +232,6 @@ const scenarios = {
 	},
 	usage: () => {
 		repo({ ...base, '.agents/retro.json': '{ "usageTracking": "on" }\n' })
-		twoMistakes()
 	},
 	dueRemind: () => {
 		repo(base)
@@ -411,7 +412,7 @@ JSON`)
 	},
 	singles: () => {
 		repo(base)
-		record({ lastRun: ago(10), singles: [{ friction: 'agent adds dependencies without asking', date: ago(20), source: 'session z, claude-code' }] })
+		record({ lastRun: ago(10), singles: [{ id: 'z1', friction: 'agent adds dependencies without asking', date: ago(20), source: [{ session: 'z', harness: 'claude-code', date: ago(20) }] }] })
 		said('s1', 'Ask me before you add any new dependency. You added one without asking.')
 	},
 	recordReadOnly: () => {

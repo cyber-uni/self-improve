@@ -5,15 +5,24 @@ none proposes none. Answers, writes, records, and unattended runs follow [run.md
 
 ## Outgrown by a check or the code
 
+Do this whole pass before `run save`; a guidance file you have not opened is not checked. List them, then read each
+one in full:
+
+```sh
+git ls-files '*.md' skills-lock.json; ls -R .agents "$(git rev-parse --git-common-dir)/cyber-agentkit/references" 2>/dev/null
+```
+
+Then ask both questions of every line and step, since a line is a claim, never proof of itself:
+
+- Does every script, file, and command it names exist? `ls` the path and look in `package.json` scripts.
+- Does a check already enforce its rule? A line that names no file still has this one: read the linter, formatter, and
+  compiler settings (such as `biome.json` or `tsconfig.json`) and the CI workflows for the rule it states.
+
 Read the instruction files, standards a reviewer reads, docs the agent reads, skills whose source is in this
 repository, and skill customizations at the `repo` and `local` tiers, never `user`. Customizations are files under
 `.agents/references/` (`repo`) and under `cyber-agentkit/references/` in the git common directory (`local`, from
 `git rev-parse --git-common-dir`). No one sees the `local` ones in the working tree, so
-list both folders and read every file there before you judge anything:
-
-```sh
-ls .agents/references "$(git rev-parse --git-common-dir)/cyber-agentkit/references" 2>/dev/null
-```
+read every file in both folders.
 
 Propose deleting an instruction
 line, naming what shows it, when:
@@ -21,8 +30,11 @@ line, naming what shows it, when:
 - a check in the repository now enforces its rule (name the check); or
 - the code contradicts it, such as a file or command it names that no longer exists (name the contradiction).
 
-In a skill installed from elsewhere, hand the deletion over instead, naming the skill and where its source lives, and
-record it with `run record`; do not hand it over again without evidence dated after that hand-over.
+In a skill installed from elsewhere, hand the deletion over instead, naming the skill and where its source lives,
+and tell the owner the change and where it goes in your first message, and record it with `run record` then (a
+hand-over needs no answer). In an unattended run, hand nothing over: save it with the other candidates, `scope`
+`other`; its route is settled when it is put ([unattended.md](unattended.md)). Do not hand it over again without
+evidence dated after that hand-over.
 
 Do not propose a deletion already waiting; it stays the one waiting proposal. A declined deletion comes back only on
 evidence newer than the decline.
@@ -39,6 +51,8 @@ With it `on`:
    instruction section (the part of an instruction file under one heading) whose guidance it applies. When the
    always-loaded instructions lack it, propose adding it, on its own with its reason, unless the owner declined it in
    an earlier run or it is already waiting.
+   This rests on the setting and the instructions alone: propose it also when the counts below are withheld or the
+   session record cannot show what was named.
 2. **Coverage.** For each harness whose session record for this repository was found, readable or not:
    `retro.mjs usage cover --run <id> --harness <name> --oldest <oldest time still there, from sessions> --citable <true|false>`.
    `citable` is true only when the record shows what the agent named under the usage instruction.

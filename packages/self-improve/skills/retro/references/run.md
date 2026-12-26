@@ -29,6 +29,10 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 5. Where the `failures` hold two or more `retro` entries for the same failure (same operation and cause), that
    failure is a candidate about how this skill behaves, citing them by date. One entry alone is not.
 
+6. In every run, unattended ones too, read the guidance the prune pass judges and check it now, as
+   [prune.md](prune.md) says: its findings are candidates like any other, saved in the one `run save`. A run that
+   draws no candidate from sessions still has this to do.
+
 When no source holds anything new and no such failure is pending, draw no candidate and say there is nothing to learn
 from. Still put waiting proposals and run the prune pass, and still do steps 6 and 7.
 
@@ -39,7 +43,9 @@ session in which the situation the change addresses arose. Write each with `run 
 `{"decisions": [{"id", "occasions": [{"session", "date", "model", "harness", "recurred"}]}]}`. A session in which the situation did not arise is no occasion. Grade over
 every occasion recorded; `run record` returns each grade: **signal seen**, **contradicted**, or **cannot be told yet**. Read the signal from whether the friction recurred, never from an
 agent following or citing the change; a session that loaded the guidance and hit the friction anyway contradicts it.
-Where an occasion ran under a model or harness none of the change's evidence came from, say so beside the grade.
+Give each grade's reason that way ("the situation arose and the friction did not recur"), not "the agent followed it".
+Beside every grade, compare the model and harness of its occasions with those of the change's evidence (the
+decision's `models` and `harnesses`); where an occasion's is in neither, say which.
 
 A contradicted change is proposed for revert or replacement, with those sessions as evidence. A revert restores the
 lines in `replaced`. When the signal was seen on other occasions and the contradicting ones share a situation those do
@@ -97,10 +103,13 @@ and record the answer with `owner write`; until answered, hand the lesson over. 
 date and sources. Never edit, delete, or search existing notes; name a note it supersedes only when the owner names it.
 With the owner record corrupt, hand it over, naming the knowledge store.
 
-**Scope.** Every proposal names its scope and why no narrower scope would stop the friction. Propose user scope only
-when the owner record shows the same friction from another repository, or the owner says it applies everywhere (never
-with a corrupt owner record: then use a repository scope). For user scope, name in `elsewhere` the owner record's
-`lessons` that show this friction.
+**Scope.** Every proposal names its scope and why no narrower scope would stop the friction. Before choosing, compare
+each candidate with every `lessons` entry of the owner record. Propose user scope only when the record shows the same
+friction from another repository, or the owner says it applies everywhere (never with a corrupt owner record: then use
+a repository scope). When it does, the friction is the owner's everywhere and a repository instruction line would not
+reach the other repository: take user scope, unless a check, a skill, or a team's need puts the lesson in this
+repository. For user scope, name in `elsewhere` the owner record's `lessons` that show this friction; when no skill
+owns it, hand it over, naming the global instruction file by its path (such as `~/.claude/CLAUDE.md`).
 
 **Hand over** (write nothing; give the change, where it would go, and who curates that place; record it in
 `handovers`):
@@ -109,7 +118,7 @@ with a corrupt owner record: then use a repository scope). For user scope, name 
   go, and say neither is personal to this repository;
 - the owner's work in every repository, no skill owns it: name the harness's global instruction file;
 - a team across repositories, or a company: name the curator the repository (such as a code-owners entry) or the owner
-  names, else say the curator is unknown.
+  names (look for a `CODEOWNERS` file and read it first), else say the curator is unknown.
 
 A write of the owner record that fails changes nothing about the lesson: record the failure, report it with its
 source, and ask for a location that was not kept again before the next knowledge-store proposal.
@@ -121,12 +130,16 @@ the setup or the knowledge store paraphrases a session; cite a session by date a
 
 **A check** (a) is shown failing on the past mistake, run on it or a reproduction, before you ask. Run it also on the
 repository as it stands. When it cannot be shown failing, or fails on the repository now, do not propose it as a
-check: take the next form, and name each place that already breaks it.
+check: take the next form, and name each place that already breaks it. When one kind of check cannot run here (a
+linter that is not installed), write and run another, such as a test the repository's test command picks up, before
+you give up on a check. Until it is approved, none of it stays in the repository: remove the check and the
+reproduction before you ask, and put their text in the proposal.
 
 ## 6. Save, then propose
 
-The owner may stop answering, so everything is saved before the first question. First run the prune pass,
-[prune.md](prune.md). Then pass every surviving candidate and prune proposal to `run save --run <id>` on stdin, once per run,
+The owner may stop answering, so everything is saved before the first question. First finish the prune pass,
+[prune.md](prune.md), if step 2 left any of it, in commands of their own: never chain `run save` onto a read, since
+`run save` works once per run and what you find after it is lost. Then pass every surviving candidate and prune proposal to `run save --run <id>` on stdin, once per run,
 with an empty list when there is none:
 
 ```json
@@ -155,8 +168,11 @@ one.
 
 Then:
 
-1. Put each proposal in `put` order, on its own, and stop for its answer. Each names: its durable form; the exact change; the sessions
-   or entries it rests on; its recurrence; why no cheaper form would stop the friction; its scope and why no narrower
+1. In the message that puts the first proposal, first name the sources read and not read, each by name: every harness's
+   sessions, memory, merged pull requests, and the inbox (a one-lesson run reads none of these and says only what it read). When the sources gave no candidate, say there was nothing to learn from in them. Name every proposal still to come, one line each, without asking about
+   it yet. Then put each proposal in `put` order, on its own, and stop for its answer. Each names: its durable form; the exact change; the sessions
+   or entries it rests on, each with the commands and names it shows (what was run, and what the owner asked for
+   instead); its recurrence; why no cheaper form would stop the friction; its scope and why no narrower
    one; each earlier decision on the same friction; for a high-impact one, that rating and its evidence (`impact`); and,
 for (f), the reason beside the line in the change.
 2. A change to an existing file is an itemized edit of named lines, never a rewrite. A proposal may create a new file,

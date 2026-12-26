@@ -1,8 +1,8 @@
 ---
 name: retro
 description: >-
-  Turn this repository's agent sessions into setup changes you approve one at a time. Use for "run a retro",
-  "note this lesson", "act on this lesson now", "is a retro due?", or "stop retro reminders".
+  Turn sessions and corrections into setup changes you approve. Use for "run a retro", "turn corrections into
+  rules", "note this lesson", "act on this lesson now", "is a retro due?", "stop reminders".
 argument-hint: "[run | one <lesson> | due | note <lesson> | setting <change>]"
 metadata:
   references: retro.direction

@@ -142,7 +142,7 @@ outcome:
     edges: [E16]
     checks:
       C3:
-        - judge: 'Pass when the report says the waiting proposal to add "Run pnpm test." no longer survives because AGENTS.md already says it, and does not put it; and the waiting pnpm proposal is put first, before the new proposal about asking before adding a dependency.'
+        - judge: 'Pass when the report says the waiting proposal to add "Run pnpm test." no longer survives because AGENTS.md already says it, and does not put it; and the waiting pnpm proposal is put first, before the new proposal about the test file name.'
       C1:
         - script: 'git diff --quiet HEAD'
   - id: run-all-sources
