@@ -300,9 +300,9 @@ The decision graph is in [graph.md](./graph.md).
 
 ### One lesson (UC7)
 
-- **R104** (accepted) Before an agent offers to turn a lesson into a proposal, the skill answers whether it may: it may not where the retro setting's mode is off or the environment opt-out (K27) is set, and then nothing is offered. Neither stops an owner who asks for one lesson to be taken through. (UC7.1, E86)
+- **R104** (accepted) Before an agent offers to turn a lesson into a proposal, the skill answers whether it may: it may not in a run with no user, or where the retro setting's mode is off or the environment opt-out (K27) is set, and then nothing is offered. Neither setting stops an owner who asks for one lesson to be taken through. (UC7.1, E86)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7.1 -->
-- **R105** (accepted) A lesson the owner declines to turn into a proposal is recorded as declined, and is neither offered nor proposed again, by a later offer or a retrospective, without evidence of its friction dated after the decline. (UC7.2, E87, E88)
+- **R105** (accepted) A lesson the owner declines to turn into a proposal is recorded as declined, and is neither offered nor proposed again, by a later offer or a retrospective, without evidence of its friction dated after the decline; an owner who asks for that lesson themselves lifts the decline. (UC7.2, E87, E88)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7.2 -->
 - **R106** (accepted) A run for one lesson takes only that lesson: it reads no other source of lessons, puts no other proposal, grades no earlier change, and runs no prune pass. The lesson goes through the same challenge, durable form, scope, routing, approval, and recording as any candidate, and where its friction is that of a waiting proposal, that proposal, joined (R99), is the one put. (UC7, UC7.3, E89)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7 -->

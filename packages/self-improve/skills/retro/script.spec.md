@@ -117,7 +117,7 @@ The `retro.mjs` commands for this.
   <!-- ail sdd.from: retrospective#R68; sdd.serves: retrospective#R68 -->
 - **E47** (derived) A run over a decision record that cannot be read stops, names the file, and leaves it as it is.
   <!-- ail sdd.from: retrospective#R78; sdd.serves: retrospective#R78 -->
-- **E48** (accepted) Whether a one-lesson offer may be made is no where the mode is off or the opt-out is set, outside a git repository, or over a decision record that cannot be read, and answering writes nothing.
+- **E48** (accepted) Whether a one-lesson offer may be made is no with no user, where the mode is off or the opt-out is set, outside a git repository, or over a decision record that cannot be read, and answering writes nothing.
   <!-- ail sdd.from: retrospective#R104; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R104 -->
 - **E49** (accepted) A declined one-lesson offer is kept in the decision record with its friction, date, and source.
   <!-- ail sdd.from: retrospective#R105; sdd.decided-by: Council 2026-12-25; sdd.serves: retrospective#R105 -->

@@ -234,7 +234,7 @@ Derived from the script and its test, at commit 8d37715, when the Council asked 
 
 ## E48
 
-Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7. Outside git and over an unreadable record it stays silent, as a due check does.
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7. Outside git and over an unreadable record it stays silent, as a due check does. Council 2026-12-25, D3, "yes, accept all and file the two issues": the allowed review round found this; settled by the pod within the D2 limits, since it follows from S7 (retrospective R104).
 
 ## E49
 

@@ -1024,11 +1024,11 @@ Council 2026-12-25: asked "Do you accept all six recommendations, including fili
 
 ## R104
 
-Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: quiet when reminders are off. Settled by the pod: the opt-out silences offers as it silences due checks, and an owner's own request is not a reminder.
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: quiet when reminders are off. Settled by the pod: the opt-out silences offers as it silences due checks, and an owner's own request is not a reminder. Council 2026-12-25, D3, "yes, accept all and file the two issues": the allowed review round found this; settled by the pod within the D2 limits, since it follows from S7: an offer asks the owner, and a run with no user has nobody to ask.
 
 ## R105
 
-Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: "not raised again without new evidence". Settled by the pod: a retrospective does not propose it either, as with any rejection (R9).
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: "not raised again without new evidence". Settled by the pod: a retrospective does not propose it either, as with any rejection (R9). Council 2026-12-25, D3, "yes, accept all and file the two issues": the allowed review round found this; settled by the pod within the D2 limits, since it follows from S7: "not raised again" limits the agent raising it, not the owner asking.
 
 ## R106
 
