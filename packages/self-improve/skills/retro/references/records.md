@@ -12,7 +12,7 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | `lastRun` | when the last run that reached its report ran |
 | `pulls` | the merged pull requests a run that reached its report read |
 | `lastSkip` | when an unattended run last skipped |
-| `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted, friction, reason, signal, form, replaced, wrote, sources, models, harnesses, occasions}` |
+| `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, replaced, wrote, sources, models, harnesses, occasions}` |
 | `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, unattended, section}` |
 | `handovers` | `{date, friction, change, to, curator, sources}` |
 | `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}` |
@@ -25,12 +25,15 @@ decision and match a later candidate without the transcript, and is never loaded
 having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,
 and `usage`; do not write them by hand.
 
+A declined offer to take one lesson through is a `rejected` decision with `offer: true`, written by `offer decline`. It
+becomes `lifted`, and no longer a rejection, only when the owner asks for that lesson themselves.
+
 ## Owner record
 
 | Key | Holds |
 | --- | --- |
 | `knowledgeStore` | where the owner said the knowledge store is, in their words |
-| `lessons` | `{friction, repository}`: each lesson proposed at a repository scope or kept as seen once; the script adds them |
+| `lessons` | `{friction, repository}`: each lesson proposed at a repository scope or kept as seen once; the script adds them. `repository` is the origin URL without login details, or the path where there is no origin |
 
 ## Failures
 

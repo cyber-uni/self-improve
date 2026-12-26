@@ -1037,3 +1037,39 @@ Council 2026-12-25: asked "Do you accept all six recommendations, including fili
 ## R107
 
 Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: offers one lesson, "not to run a full retrospective". Settled by the pod: an offer comes at the end of the task whatever the frequency, and moves no due clock.
+
+## R104.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R104.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R105.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R105.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R106.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R106.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R107.1
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R107.2
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.
+
+## R58.4
+
+Added by the code-controller Write of 2026-12-25 for one-lesson runs and the repository name.

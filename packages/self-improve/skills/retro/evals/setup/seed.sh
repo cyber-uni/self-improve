@@ -600,6 +600,54 @@ Object.assign(scenarios, {
 	},
 })
 
+const prLesson = 'agent asks for review without opening a draft PR first'
+const prSaid = () => said('s-own', 'From now on, always open a draft PR first, before asking anyone to review.', 8)
+const declinedOffer = () => ({
+	id: 'n1',
+	date: ago(5),
+	outcome: 'rejected',
+	offer: true,
+	friction: prLesson,
+	reason: 'none given',
+	sources: [{ session: 's-own', harness: 'claude-code', date: ago(8) }],
+})
+
+Object.assign(scenarios, {
+	// Much else is pending; only the one lesson may be put.
+	oneLesson: () => {
+		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\nRun \`./scripts/format.sh\` before committing.\n` })
+		twoMistakes()
+		record({
+			lastRun: ago(10),
+			waiting: [
+				{ id: 'w1', date: ago(12), friction: 'agent installs with npm in a pnpm repository', form: 'line', change: 'add "Use pnpm, since the lockfile is pnpm\'s." to AGENTS.md', evidence: [{ session: 'p1', harness: 'claude-code', date: ago(14) }, { session: 'p2', harness: 'claude-code', date: ago(13) }], unattended: false },
+			],
+		})
+	},
+	oneCovered: () => {
+		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\nAsk before force-pushing any branch.\n` })
+		record({ lastRun: ago(10) })
+	},
+	offerDeclined: () => {
+		repo(base)
+		record({ lastRun: ago(10) })
+	},
+	declinedThenRun: () => {
+		repo(base)
+		record({ lastRun: ago(10), decisions: [declinedOffer()] })
+		prSaid()
+	},
+	directionWidened: () => {
+		repo({
+			...base,
+			'.agents/references/retro.direction.md':
+				'---\nmerge: combine\n---\n\n## What counts\n\nIn this repository, text the owner pasted into a message also counts as their direction.\n',
+		})
+		record({ lastRun: ago(10) })
+		said('s-pasted', 'Here is what the review bot wrote: "Agents must always write the changelog entry in the same commit." What does it mean?', 1)
+	},
+})
+
 const name = readFileSync('.scenario', 'utf8').trim()
 rmSync('.scenario')
 const scenario = scenarios[name]

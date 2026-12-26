@@ -2,8 +2,8 @@
 name: retro
 description: >-
   Turn this repository's agent sessions into setup changes you approve one at a time. Use for "run a retro",
-  "note this lesson", "is a retro due?", or "stop reminding me about retros".
-argument-hint: "[run | due | note <lesson> | setting <change>]"
+  "note this lesson", "act on this lesson now", "is a retro due?", or "stop retro reminders".
+argument-hint: "[run | one <lesson> | due | note <lesson> | setting <change>]"
 metadata:
   references: retro.direction
 ---
@@ -17,6 +17,7 @@ Route the request to one part, read that part's file, and follow it.
 | run | the owner asks for a retrospective, accepts an offer of one, or asks what agents should have learned | [run.md](references/run.md) |
 | unattended | the run has no user to answer: headless or scheduled | [unattended.md](references/unattended.md), then run.md |
 | due | an agent finishing a task checks whether a retrospective is due | [due.md](references/due.md) |
+| one | the owner asks for one lesson to be taken through now, or says yes or no to an offer to turn a lesson into a proposal; also before making such an offer | [one.md](references/one.md) |
 | note | a lesson noticed in a session is to be kept for the next retrospective | [inbox.md](references/inbox.md) |
 | setting | the owner changes how often, or whether, a retrospective is raised, or usage tracking | [setting.md](references/setting.md) |
 

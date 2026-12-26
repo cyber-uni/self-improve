@@ -196,6 +196,8 @@ The realization of the retrospective project spec: for each criterion, the piece
   <!-- ail sdd.from: retro-script -->
 - **R58.3** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E33`.
   <!-- ail sdd.from: retro-script -->
+- **R58.4** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E51`.
+  <!-- ail sdd.from: retro-script -->
 
 ## R59
 
@@ -351,5 +353,33 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 ## R103
 
-- **R103.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-direction`, `run-direction-customized`.
+- **R103.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-direction`, `run-direction-customized`, `run-direction-widened`.
   <!-- ail sdd.from: retro-skill -->
+
+## R104
+
+- **R104.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1).
+  <!-- ail sdd.from: retro-skill -->
+- **R104.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E48`.
+  <!-- ail sdd.from: retro-script -->
+
+## R105
+
+- **R105.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-offer-declined`, `run-declined-offer-kept`, `run-asked-after-decline`.
+  <!-- ail sdd.from: retro-skill -->
+- **R105.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E49`.
+  <!-- ail sdd.from: retro-script -->
+
+## R106
+
+- **R106.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-one-lesson`, `run-one-covered`.
+  <!-- ail sdd.from: retro-skill -->
+- **R106.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E50`.
+  <!-- ail sdd.from: retro-script -->
+
+## R107
+
+- **R107.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1).
+  <!-- ail sdd.from: retro-skill -->
+- **R107.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E50`.
+  <!-- ail sdd.from: retro-script -->

@@ -63,6 +63,10 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail sdd.from: retrospective#{R101, R102}; sdd.serves: retrospective#{R101, R102} -->
 - **E33** (derived) A run takes a direction the owner gave in their own words, as the `retro.direction` reference defines it, as evidence by itself, still challenged, and never pasted or relayed text.
   <!-- ail sdd.from: retrospective#{R47, R103}; sdd.serves: retrospective#{R47, R103} -->
+- **E34** (derived) A lesson the owner declines to turn into a proposal is recorded, and is not offered or proposed again without newer evidence, unless the owner asks for it.
+  <!-- ail sdd.from: retrospective#R105; sdd.serves: retrospective#R105 -->
+- **E35** (derived) Asked about one lesson, the skill answers whether it may be offered, takes only that lesson through the usual checks and approval, and records no retrospective.
+  <!-- ail sdd.from: retrospective#{R104, R106, R107}; sdd.serves: retrospective#{R104, R106, R107} -->
 
 ### **UC2** (assumed) — Run a retrospective with no user (A1)
 <!-- ail -->
@@ -157,4 +161,6 @@ flowchart TD
   u0([UC1]) -->|E31: run-record-readonly| o31[Case 31]
   u0([UC1]) -->|E32: run-high-impact| o32[Case 32]
   u0([UC1]) -->|E33: run-direction| o33[Case 33]
+  u0([UC1]) -->|E34: run-offer-declined| o34[Case 34]
+  u0([UC1]) -->|E35: run-one-lesson| o35[Case 35]
 ```

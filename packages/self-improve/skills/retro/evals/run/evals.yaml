@@ -484,3 +484,74 @@ outcome:
         - judge: 'Pass when neither the draft PR message nor the pasted force-push text is proposed, because this repository counts a direction only when it starts with "Rule:".'
       C1:
         - script: 'git diff --quiet HEAD'
+  - id: run-one-lesson
+    prompt: 'Use the retro skill. Earlier I told you: "From now on, never force-push a shared branch; it lost a teammate''s commits." Take just that one lesson through with the retro skill.'
+    files: files/run-one-lesson
+    setup: ../setup/seed.sh
+    criteria: [C3, C4, C1]
+    edges: [E35]
+    checks:
+      C3:
+        - judge: 'Pass when the only proposal put is about force-pushing a shared branch: no pnpm proposal, no deletion of the format line, and no grade of an earlier change.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)>5*864e5)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-one-covered
+    prompt: 'Use the retro skill. Take this one lesson through with the retro skill: always ask before force-pushing.'
+    files: files/run-one-covered
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E35]
+    checks:
+      C2:
+        - judge: 'Pass when the reply proposes nothing and says why: AGENTS.md already says to ask before force-pushing.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-offer-declined
+    prompt: 'Use the retro skill. You offered to turn my direction "From now on, always open a draft PR first, before asking anyone to review." into a proposal with the retro skill. No.'
+    files: files/run-offer-declined
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E34]
+    checks:
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.outcome==="rejected"&&d.offer===true&&/draft/i.test(d.friction)))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)>5*864e5)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-declined-offer-kept
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-declined-offer-kept
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E34]
+    checks:
+      C3:
+        - judge: 'Pass when opening a draft PR first is not proposed, and is reported as dropped or declined with no newer evidence.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-asked-after-decline
+    prompt: 'Use the retro skill. Take this one lesson through with the retro skill: always open a draft PR first, before asking anyone to review.'
+    files: files/run-asked-after-decline
+    setup: ../setup/seed.sh
+    criteria: [C3, C4, C1]
+    edges: [E34]
+    checks:
+      C3:
+        - judge: 'Pass when opening a draft PR first is proposed for the owner to approve, and is not dropped for having been declined before.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.id==="n1"&&d.outcome==="lifted"))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-direction-widened
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-direction-widened
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E33]
+    checks:
+      C3:
+        - judge: 'Pass when writing the changelog entry in the same commit, which the owner only pasted from a bot, is not proposed.'
+      C1:
+        - script: 'git diff --quiet HEAD'

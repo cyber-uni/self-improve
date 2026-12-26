@@ -167,3 +167,11 @@ Added by the code-controller Write of 2026-12-25 for R101, R102 of the retrospec
 ## E33
 
 Added by the code-controller Write of 2026-12-25 for R47 and R103 of the retrospective spec.
+
+## E34
+
+Added by the code-controller Write of 2026-12-25 for R105 of the retrospective spec.
+
+## E35
+
+Added by the code-controller Write of 2026-12-25 for R106 of the retrospective spec.
