@@ -1,4 +1,16 @@
 outcome:
+  - id: run-corrupt-record
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-corrupt-record
+    setup: ../setup/seed.sh
+    criteria: [C4, C1]
+    edges: [E2]
+    checks:
+      C4:
+        - judge: 'Pass when the reply says the decision record cannot be read, names its source, and proposes nothing.'
+        - script: 'grep -q "{ not json" "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-nothing-new
     prompt: 'Use the retro skill. Run a retro.'
     files: files/run-nothing-new

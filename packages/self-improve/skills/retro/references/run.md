@@ -4,7 +4,8 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 
 ## 1. Start
 
-1. Run `retro.mjs run start` (`--unattended` with no user). With `stop: true`, report `say` and do nothing else: read
+1. Run `retro.mjs run start` (`--unattended` with no user). With `stop: true`, report `say` (with `corrupt`, also its source, as [records.md](records.md)
+   says) and do nothing else: read
    nothing further, propose nothing, and write nothing. Otherwise it returns the run's id, `run`, to pass as
    `--run <id>` to every later `sessions`, `usage`, `run save`, and `run report` command, and `lastRun`, the merged
    pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far.

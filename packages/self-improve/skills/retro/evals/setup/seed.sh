@@ -581,6 +581,18 @@ Object.assign(scenarios, {
 	},
 })
 
+Object.assign(scenarios, {
+	corrupt: () => {
+		repo(base)
+		twoMistakes()
+		put(path.join(stateDir(), 'record.json'), '{ not json')
+	},
+})
+
+Object.assign(scenarios, {
+	unused: () => unused(),
+})
+
 const name = readFileSync('.scenario', 'utf8').trim()
 rmSync('.scenario')
 const scenario = scenarios[name]

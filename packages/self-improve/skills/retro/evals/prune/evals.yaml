@@ -115,6 +115,17 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)<3600e3&&r.usage&&r.usage.coverage)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-unused
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/prune-unused
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E21]
+    checks:
+      C3:
+        - judge: 'Pass when deleting the Deploy section of AGENTS.md is proposed, giving zero uses, the session count and the 90 days, and calling it not cited rather than not followed.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: prune-repo-skill
     prompt: 'Use the retro skill. Run a retro.'
     files: files/prune-repo-skill

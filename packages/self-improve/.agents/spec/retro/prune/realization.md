@@ -42,7 +42,7 @@ The realization of the prune project spec: for each criterion, the pieces that c
 
 ## R53
 
-- **R53.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1).
+- **R53.1** (derived) retro -> retro: [retro UC3](../../../../skills/retro/retro.spec.md#uc3-assumed--prune-outgrown-guidance-a1). Tests: retro cases `prune-unused`.
   <!-- ail sdd.from: retro-skill -->
 - **R53.2** (derived) retro -> script `skills/retro/scripts`: [script UC6](../../../../skills/retro/script.spec.md#uc6-assumed--count-uses-a1). Tests: vitest tests `tests/retro-script.test.ts#E24`, `tests/retro-script.test.ts#E25`, `tests/retro-script.test.ts#E27`.
   <!-- ail sdd.from: retro-script -->

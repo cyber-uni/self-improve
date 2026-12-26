@@ -125,7 +125,7 @@ The part in `references/inbox.md`.
 ```mermaid
 flowchart TD
   u0([UC1]) -->|E1: R1| o1[Case 1]
-  u0([UC1]) -->|E2: R78| o2[Case 2]
+  u0([UC1]) -->|E2: run-corrupt-record| o2[Case 2]
   u0([UC1]) -->|E3: run-nothing-new| o3[Case 3]
   u0([UC1]) -->|E4: run-all-sources| o4[Case 4]
   u0([UC1]) -->|E5: run-grade| o5[Case 5]

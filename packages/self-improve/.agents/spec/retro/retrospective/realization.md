@@ -261,7 +261,7 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 ## R78
 
-- **R78.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1).
+- **R78.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-corrupt-record`.
   <!-- ail sdd.from: retro-skill -->
 - **R78.2** (derived) retro -> script `skills/retro/scripts`: [script UC4](../../../../skills/retro/script.spec.md#uc4-assumed--keep-the-records-a1). Tests: vitest tests `tests/retro-script.test.ts#E19`.
   <!-- ail sdd.from: retro-script -->
@@ -284,7 +284,7 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 ## R81
 
-- **R81.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-sources-fail`, `run-eval-unrunnable`, `run-record-readonly`, `run-owner-readonly`.
+- **R81.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-corrupt-record`, `run-sources-fail`, `run-eval-unrunnable`, `run-record-readonly`, `run-owner-readonly`.
   <!-- ail sdd.from: retro-skill -->
 
 ## R82
