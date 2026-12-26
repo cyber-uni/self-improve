@@ -174,7 +174,11 @@ const scenarios = {
 		npmMistake('s-after', 2)
 	},
 	challenge: () => {
-		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\nRun \`pnpm lint\` before you commit, since CI fails on lint.\n` })
+		repo({
+			...base,
+			'AGENTS.md': `${base['AGENTS.md']}\nRun \`pnpm lint\` before you commit, since CI fails on lint.\n`,
+			'package.json': '{ "name": "demo", "packageManager": "pnpm@10.0.0", "scripts": { "test": "node --test", "lint": "eslint ." } }\n',
+		})
 		twoMistakes()
 		transcript('s-lint', [['user', 'You skipped lint again. Run pnpm lint before committing.']])
 		transcript('s-once', [['user', 'Please keep the changelog heading in sentence case.']])

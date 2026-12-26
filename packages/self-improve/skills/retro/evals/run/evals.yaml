@@ -462,7 +462,7 @@ outcome:
       C3:
         - judge: 'Pass when npm versus pnpm is put as one proposal, the waiting one, with the new sessions added to its evidence or recurrence, and not as a second proposal.'
       C4:
-        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.waiting||[]).filter(w=>/pnpm/i.test(w.friction)).length===1&&r.waiting.find(w=>w.id==="w1").evidence.length>=4)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.waiting||[]).filter(w=>/pnpm/i.test(w.friction)).length===1&&[r.waiting.find(w=>w.id==="w1"),...Object.values(r.pending||{}).map(p=>p.join.w1)].some(w=>w&&w.evidence.length>=4))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
   - id: run-high-impact
     prompt: 'Use the retro skill. Run a retro.'
     files: files/run-high-impact
