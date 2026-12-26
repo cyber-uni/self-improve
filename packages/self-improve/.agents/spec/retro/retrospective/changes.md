@@ -32,6 +32,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Record before 2026-12-24: (assumed, from a482967)
 
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q57 O1.
+
 ## UC1.6
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -104,7 +106,7 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## R3
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1)
+From a482967. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, an entry counts as proposed or dropped only once the run reaches its report, so one dropped before the owner left is not lost.
 
 ## R48
 
@@ -434,7 +436,9 @@ Revised by a subagent on 2026-12-24 to settle round-2 judge finding F37 (V8): th
 
 ## R20
 
-From a482967. Council 2026-12-24, Q22 O2 ("ok with others"): an unanswered proposal is kept waiting and does not make unattended runs skip. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". It speaks of an attended run, so an unattended run's proposals still make the next one skip (R43). Accepted, since the behavior rests on bare oks.
+From a482967. Council 2026-12-24: an unanswered proposal is kept waiting and does not make unattended runs skip. Council 2026-12-25, S1: a run saves all its proposals as waiting before asking the first, and records itself and what it read only at the report ("yes to s1 s2"). It speaks of an attended run, so an unattended run's proposals still make the next one skip (R43). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q54 O2, where the proposals cannot be saved, R100 applies.
+
+Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2".
 
 ## R21
 
@@ -444,7 +448,7 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (ver
 
 ## R22
 
-From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". So a run left mid-way records neither that it ran nor what it read, which also keeps R2 and R45 to runs that reached their report.
+From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q56 O1, inbox entries and merged pull requests count likewise.
 
 ## R23
 
@@ -452,17 +456,7 @@ Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
 
 ## R42
 
-Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC6)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave each as a waiting proposal): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F44 (C5): the deferred routing list omitted R56, R58, R63; it now names every routing and hand-over step. Updated through the command: text.
-
-Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F60 (C7): R83's hand-overs are deferred like the others. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+From a482967 and 4da2a95; Council 2026-12-24 set what an unattended run leaves waiting. Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": S3, a friction R79 keeps does not wait; Q55 O1, the run reads the owner record for the count, so a friction also seen in another repository is left waiting.
 
 ## R43
 
@@ -503,6 +497,8 @@ Record before 2026-12-24: Success (assumed, from a482967)
 Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave each as a waiting proposal): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". S3: a one-off friction does not wait.
 
 ## R68
 
@@ -588,6 +584,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q52 O1: also put in the owner record. Q57 O1: recurrence one for its scope. S3: R79 wins over R42 in an unattended run.
+
 ## R81
 
 Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's.
@@ -654,13 +652,7 @@ Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when 
 
 ## R88
 
-Council 2026-12-24, round-6 card F97 O1 ("yes" to the recommended option): when the owner record cannot be written, the run goes on, reports the failure with its source, and records it like any other write failure. Finding F97 (C6): R58 and R65 gave no behavior for a failed write of the owner record.
-
-IDs are shared across the retro family and never reused (self-improve#8 Q10); R86 and R87 are the prune spec's, so it takes the family's next. Renumbered through the command from R86 to R88.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
-
-Council 2026-12-25, P29 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): finding F102 (C6): cites the new graph branch E68 for a friction that cannot be saved on the ordinary proposal route.
+From Council 2026-12-24 (a failed write of the owner record lets the run go on, reports it, and records it). Council 2026-12-25, asked about S3 and Q52 to Q57, answered "yes, accept all your recommendations": Q52 O1, so that write also happens for a friction R79 keeps.
 
 ## R90
 
@@ -933,3 +925,17 @@ Added for the eval cases that exercise this criterion, by the code-controller Wr
 ## UC1.18
 
 Council 2026-12-25, S1, answered "yes to s1 s2": "records the run as done and marks sessions read only at the report". Judge finding F151 (C6).
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q56 O1.
+
+## UC1.19
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2.
+
+## R99
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q53 O1.
+
+## R100
+
+Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". Q54 O2: the run stops before asking and reports the failed write.

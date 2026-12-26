@@ -22,10 +22,12 @@ flowchart TD
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
   cand -->|E8 matches a rejection or an earlier hand-over, no newer evidence| dropped
-  cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one rules out an always-loaded line]
+  cand -->|E83 matches a waiting proposal| joined[[Joined to that waiting proposal, not proposed beside it]]
+  cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line]
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
-  form -->|E57 seen once, and only an always-loaded line would stop it| dropped
+  form -->|E57 recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record| dropped
   form -->|E10 proposal built| who{Is there a user?}
+  who -->|E84 yes, but the proposals cannot be saved before the first is put| unsaved[[Stopped before asking, the failed write and its source reported]]
   who -->|E18 no| waiting[[Left as a waiting proposal]]
   who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
@@ -35,7 +37,7 @@ flowchart TD
   where -->|E48 not named| handed
   route -->|E46 yes| ask{The owner's answer to this proposal}
   route -->|E68 yes, but the lesson's friction cannot be saved in the owner record: the failure recorded and reported| ask
-  ask -->|E82 the owner leaves before the report| left[[Run not recorded, sessions not counted as read, every unanswered proposal kept waiting]]
+  ask -->|E82 the owner leaves before the report| left[[Run not recorded, nothing it read counted as read, proposed, or dropped, every unanswered proposal kept waiting]]
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded, kept waiting]]
@@ -45,6 +47,7 @@ flowchart TD
   undecided --> report
   failed --> report
   dropped --> report
+  joined --> report
   waiting --> report
   handed --> report
   report{Record the run} -->|E65 recorded| reported[[Run recorded, report given]]

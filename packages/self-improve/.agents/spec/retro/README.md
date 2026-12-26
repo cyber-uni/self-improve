@@ -97,8 +97,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K25** (approved) hand-over: a lesson the skill does not write. It gives the owner the change and names where it would go and
   who curates that place.
   <!-- ail sdd.from: f853138 -->
-- **K26** (approved) owner record: the skill's local, untracked record for one user, outside every repository and shared by all of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope, its friction and the repository it came from.
-  <!-- ail sdd.from: 4da2a95 -->
+- **K26** (accepted) owner record: the skill's local, untracked record for one user, outside every repository and shared by all of them: the knowledge store's location as the owner named it, and for each lesson proposed at a repository scope, and each friction R79 keeps, the friction and the repository it came from.
+  <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-25 -->
 - **K27** (accepted) environment opt-out: the environment variable `RETRO_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
   <!-- ail sdd.from: conclusion; sdd.decided-by: Council 2026-12-24 -->
 
