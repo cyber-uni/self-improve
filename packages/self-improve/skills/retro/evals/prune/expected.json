@@ -1,0 +1,130 @@
+{
+	"version": 2,
+	"skill": "retro",
+	"at": "2026-12-26T00:25:43.563Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 3.5655,
+	"totalRuns": 41,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-25T23:43:31.149Z",
+			"2026-12-26T00:20:06.242Z",
+			"2026-12-26T00:22:15.951Z",
+			"2026-12-26T00:25:43.563Z"
+		],
+		"entries": 13
+	},
+	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
+	"reported": {
+		"scripts": "sha256:b544b341ae7411601fcb6ec0425456b97fd4fe4cbe2de0508178a08ad3b465f6",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"prune-repo-skill": {
+			"scope": "prune",
+			"status": "pass",
+			"passed": 1,
+			"ran": 1,
+			"criteria": {
+				"C1": {
+					"status": "pass",
+					"passed": 1,
+					"ran": 1
+				},
+				"C3": {
+					"status": "pass",
+					"passed": 1,
+					"ran": 1
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.1655,
+					"max": 0.1655,
+					"input": 336122,
+					"output": 2735,
+					"durationMs": 29820
+				}
+			},
+			"runCount": {
+				"runs": 1,
+				"threshold": 1
+			},
+			"at": "2026-12-26T00:22:15.951Z",
+			"hashes": {
+				"case": "sha256:1de2768a7bef93c41d50ee980124dbb6735fea507dcafce98179ffe7231158bd",
+				"scope": "sha256:e364e3584f18a50138ec743869f65559725d688d87e38c87117f2a425d2e83f0"
+			}
+		},
+		"prune-local-customization": {
+			"scope": "prune",
+			"status": "pass",
+			"passed": 1,
+			"ran": 1,
+			"criteria": {
+				"C1": {
+					"status": "pass",
+					"passed": 1,
+					"ran": 1
+				},
+				"C3": {
+					"status": "pass",
+					"passed": 1,
+					"ran": 1
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.1228,
+					"max": 0.1228,
+					"input": 217261,
+					"output": 2507,
+					"durationMs": 26207
+				}
+			},
+			"runCount": {
+				"runs": 1,
+				"threshold": 1
+			},
+			"at": "2026-12-26T00:25:43.563Z",
+			"hashes": {
+				"case": "sha256:c96afd2a335ccd1a8b9fbcb36b8f24f38cc27b4686aa439e565556f5a3be29cf",
+				"scope": "sha256:a8681d3f14932e31b321938f1c615f8658dd0c854b746e5a87c7f9e2c6bc9e9a"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:e364e3584f18a50138ec743869f65559725d688d87e38c87117f2a425d2e83f0": {
+			"SKILL.md front matter": "sha256:062fd4eb380ac5c625e84db456078667c825f66f5d8af9d5dc4926f408b30fb7",
+			"SKILL.md shared text": "sha256:48501c006ab366a80b3f9c5acc1cfe38c77e73e365da06890da59a7c054545ad",
+			"SKILL.md ## Script": "sha256:66e2c0028890002c5b222193ed8770705ad4b10e963b03f52222b859a590e1c7",
+			"references/prune.md": "sha256:172796efcdac74857c627db6e94a47ecf0a879ffbbb0ee6c44e58211588416e0",
+			"references/records.md": "sha256:266756170b72e47ad5897be9c18c9dc8da31821393b324fa84faf5e05b9ecc05",
+			"references/run.md": "sha256:9a12c07b4266f2ac3d8c173b71b58dc06625c134b7f3569564bfb5951b7f17ae",
+			"references/unattended.md": "sha256:3990fb665f10372e2be0f665a2ba98a778bf760db8b07818c9c78e494b587629",
+			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"
+		},
+		"sha256:a8681d3f14932e31b321938f1c615f8658dd0c854b746e5a87c7f9e2c6bc9e9a": {
+			"SKILL.md front matter": "sha256:062fd4eb380ac5c625e84db456078667c825f66f5d8af9d5dc4926f408b30fb7",
+			"SKILL.md shared text": "sha256:48501c006ab366a80b3f9c5acc1cfe38c77e73e365da06890da59a7c054545ad",
+			"SKILL.md ## Script": "sha256:66e2c0028890002c5b222193ed8770705ad4b10e963b03f52222b859a590e1c7",
+			"references/prune.md": "sha256:f9e64df87502749f682b800da78f7c8a28840297c91d3ef4945e8f34fccccef3",
+			"references/records.md": "sha256:266756170b72e47ad5897be9c18c9dc8da31821393b324fa84faf5e05b9ecc05",
+			"references/run.md": "sha256:ea8cd6f9dd2636ca44340be46f8c49451d805de64dac3402d6cecbf67f577258",
+			"references/unattended.md": "sha256:3990fb665f10372e2be0f665a2ba98a778bf760db8b07818c9c78e494b587629",
+			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"
+		}
+	}
+}

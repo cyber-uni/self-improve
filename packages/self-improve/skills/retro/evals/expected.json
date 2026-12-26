@@ -1,22 +1,36 @@
 {
 	"version": 2,
 	"skill": "retro",
-	"at": "2026-12-25T23:43:31.149Z",
+	"at": "2026-12-26T00:25:43.563Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
-	"baseline": "without the skill",
+	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 1.4952,
-	"totalRuns": 24,
+	"cost": 3.5655,
+	"totalRuns": 41,
 	"totalsFrom": {
-		"runs": ["2026-12-25T23:43:31.149Z"],
-		"entries": 4
+		"runs": [
+			"2026-12-25T23:43:31.149Z",
+			"2026-12-26T00:20:06.242Z",
+			"2026-12-26T00:22:15.951Z",
+			"2026-12-26T00:25:43.563Z"
+		],
+		"entries": 13
 	},
-	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8"
+	],
 	"reported": {
-		"scripts": "sha256:fab72029a999b7418778e60930636d82cbbbb08661b084781b714308bb3a8468",
+		"scripts": "sha256:b544b341ae7411601fcb6ec0425456b97fd4fe4cbe2de0508178a08ad3b465f6",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
