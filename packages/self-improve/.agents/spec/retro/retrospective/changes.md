@@ -182,7 +182,7 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 ## R10
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1.5)
+From a482967. Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". So the bar on an always-loaded line at recurrence one does not hold such a friction back at user scope, and still does at repository scope.
 
 ## R11
 
@@ -260,13 +260,7 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 ## R58
 
-Record before 2026-12-24: (assumed, from f853138, from 4da2a95, serves UC1)
-
-Source, moved from the retro spec's References on 2026-12-24 (finding F19): research topic .research/lesson-destinations/conclusion.md, verdict items 1 to 12 and its reference tables.
-
-Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the Council gave in self-improve#8 and its text is unchanged since (compared against b3d292a), so its state is raised to approved. Updated through the command: state assumed to approved.
-
-Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F61 (C7): R83 adds nothing to an unreadable owner record. The wording is now partly the agent's, so the state is directed. Updated through the command: text. Updated through the command: state approved to directed; text.
+From f853138 and 4da2a95; the research verdict behind it is .research/lesson-destinations/conclusion.md, items 1 and 12. Council 2026-12-24: the answer in self-improve#8 (Q30 O2 P18 "yes") and the judge wording fix F61 (P23, "ok"). Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". Accepted, since the wording now rests on a bare ok.
 
 ## R59
 
@@ -440,13 +434,7 @@ Revised by a subagent on 2026-12-24 to settle round-2 judge finding F37 (V8): th
 
 ## R20
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1.9)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+From a482967. Council 2026-12-24, Q22 O2 ("ok with others"): an unanswered proposal is kept as a waiting proposal and does not make unattended runs skip. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". Accepted, since the behavior rests on bare oks (Q44 O1 "yes").
 
 ## R21
 
@@ -456,11 +444,7 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F20 (ver
 
 ## R22
 
-Record before 2026-12-24: (assumed, from a482967, serves UC1)
-
-Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E65. No behavior changes.
-
-Round-7 cold judge (claude-sonnet-5-6), finding F103 (C7): R82 covers a run whose write of the decision record fails.
+From a482967. Council 2026-12-25, P27 ("yes"): the criterion cites E65; round-7 finding F103: R82 covers a failed write of the decision record. Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2". So a run left mid-way records neither that it ran nor what it read.
 
 ## R23
 

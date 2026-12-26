@@ -24,10 +24,10 @@ flowchart TD
   cand -->|E8 matches a rejection or an earlier hand-over, no newer evidence| dropped
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one rules out an always-loaded line]
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
-  form -->|E57 seen once, and only an always-loaded line would stop it| dropped
+  form -->|E57 recurrence one for its scope (K16), and only an always-loaded line would stop it| dropped
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E18 no| waiting[[Left as a waiting proposal]]
-  who -->|E6 yes, waiting proposals first| route{Does the skill write at this lesson's scope and owner?}
+  who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
   route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
   where -->|E47 named, the location recorded| ask

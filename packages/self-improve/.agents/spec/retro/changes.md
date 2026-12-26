@@ -78,15 +78,7 @@ Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended opti
 
 ## K12
 
-Record before 2026-12-24: (assumed, from a482967)
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24 answered Q39 with O1: a proposal whose approved change could not be written is kept as a waiting proposal, like one an eval gate stopped. The wording is the agent's. Updated through the command: text.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+From a482967. The Council accepted the recommended options with "ok with others" (Council 2026-12-24, Q22 O2: an unanswered proposal and one an eval gate stopped are kept as waiting proposals) and answered Q39 with O1 (one whose approved change could not be written is kept too). Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2"; so one saved and not yet put is a waiting proposal. Accepted, since the behavior rests on bare oks (Council 2026-12-25, Q44 O1 "yes").
 
 ## K13
 
@@ -130,23 +122,7 @@ Record before 2026-12-24: (assumed, from a482967)
 
 ## K16
 
-Record before 2026-12-24: (assumed, from 258835e)
-
-Revised by a subagent on 2026-12-24 to settle round-2 judge finding F26 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Revised by a subagent on 2026-12-24 from the Council's answer to Q34 (O1: the decision record keeps the friction, date, and source of a candidate dropped for recurrence, and later runs add to it): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F46 (C7): the inbox-session rule was stated differently in K16 and R40; it is now stated once, here. Updated through the command: text.
-
-Council 2026-12-24, round-3 card F58 O1 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): an inbox note that cannot be tied to its session adds nothing when a same-day, same-harness session already shows the friction; two such sessions still count as two. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-24, P24 ("approve"): apply the round-4 judge's wording fixes to settled statements, which change no behavior. Findings F80 (C7): R84 counts recorded failures, which K16 now names; F81 (C5): the rule holds whatever the counting order. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-24, round-5 card F87 O1 ("yes" to the recommended option): a recorded failure of the retro skill counts toward recurrence alongside sessions and inbox entries, and a failure and the session it happened in count as one. Finding F87 (C5, C7): recurrence of any retro-skill candidate counted only failures, which broke R10, R79 and R46. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+From 258835e. Council 2026-12-24: "ok with others" to Q34 with O1 (a candidate dropped for recurrence is kept and later runs add to it); F58 O1 (an inbox note that cannot be tied to its session adds nothing beside a same-day, same-harness session); F87 O1 ("yes": a recorded failure of the retro skill counts too); judge wording fixes under P22 ("ok") and P24 ("approve"). Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". Accepted, since the behavior rests on bare oks (Q44 O1 "yes").
 
 ## K17
 
