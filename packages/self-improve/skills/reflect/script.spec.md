@@ -1,0 +1,251 @@
+---
+tests:
+  - ../../tests/reflect-script.test.ts
+metadata:
+  ail: "1.0"
+  ail.implements.reflection: ../../.agents/spec/reflect/reflection/README.md
+  ail.implements.due: ../../.agents/spec/reflect/due/README.md
+  ail.implements.prune: ../../.agents/spec/reflect/prune/spec.md
+  ail.implements.inbox: ../../.agents/spec/reflect/inbox/spec.md
+---
+
+# reflect: the script
+
+The code spec of `scripts/reflect.mjs`, which holds the rules that need no judgment, so that the skill does not work
+them out in prose. Node with no dependencies; it prints one JSON object and keeps every record outside the
+repository.
+
+- **A1** (assumed) The agent that loads the skill.
+  <!-- ail -->
+
+## Use cases
+
+**How these statements are verified.** Each by a deterministic test in `tests/reflect-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. E57 to E61 are verified by the tests named E56.
+
+### **UC1** (assumed) — Answer a due check (A1)
+<!-- ail -->
+
+The `reflect.mjs` commands for this.
+
+- **E1** (derived) A due check outside a git repository says nothing and writes nothing.
+  <!-- ail sdd.from: due#R71; sdd.serves: due#R71 -->
+- **E2** (derived) A due check whose decision record cannot be read or written says nothing and writes nothing.
+  <!-- ail sdd.from: due#R72; sdd.serves: due#R72 -->
+- **E3** (derived) The first due check where no run is recorded, with the mode not off, records when it ran and raises nothing, with or without a user or the opt-out.
+  <!-- ail sdd.from: due#R30; sdd.serves: due#R30 -->
+- **E4** (derived) A due check with the mode off says nothing and writes nothing.
+  <!-- ail sdd.from: due#{R28, R36}; sdd.serves: due#{R28, R36} -->
+- **E5** (derived) The opt-out `REFLECT_OFF` silences a due check when its value is not empty, `0`, or `false`.
+  <!-- ail sdd.from: due#R28; sdd.serves: due#R28 -->
+- **E6** (derived) A due check with no user raises nothing.
+  <!-- ail sdd.from: due#{R27, R36}; sdd.serves: due#{R27, R36} -->
+- **E7** (derived) A reflection is due once the frequency has passed since the last run, or since the first due check where none has run; the check records the raise and says whether to offer.
+  <!-- ail sdd.from: due#{R29, R32, R33}; sdd.serves: due#{R29, R32, R33} -->
+- **E8** (derived) Nothing is raised within the frequency of the last raise.
+  <!-- ail sdd.from: due#R34; sdd.serves: due#R34 -->
+- **E9** (derived) Waiting proposals are named instead of a new reflection, even before one is due.
+  <!-- ail sdd.from: due#R31; sdd.serves: due#R31 -->
+- **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
+  <!-- ail sdd.from: due#R35, prune#R87; sdd.serves: due#R35, prune#R87 -->
+
+### **UC2** (assumed) — Read and store the setting (A1)
+<!-- ail -->
+
+The `reflect.mjs` commands for this.
+
+- **E11** (derived) Each value comes from the local, then user, then repository layer, then the default, and a change with no layer named is stored in the local one.
+  <!-- ail sdd.from: due#{R44, R49}; sdd.serves: due#{R44, R49} -->
+- **E12** (derived) With no layer set the mode is remind, the frequency 7 days, and usage tracking off.
+  <!-- ail sdd.from: due#R39; sdd.serves: due#R39 -->
+- **E13** (derived) A mode, frequency, or usage value outside the allowed ones is refused and changes nothing.
+  <!-- ail sdd.from: due#R38; sdd.serves: due#R38 -->
+- **E14** (derived) A change that cannot be stored says why and leaves the file as it is.
+  <!-- ail sdd.from: due#R74; sdd.serves: due#R74 -->
+
+### **UC3** (assumed) — Keep the inbox (A1)
+<!-- ail -->
+
+The `reflect.mjs` commands for this.
+
+- **E15** (derived) A lesson is kept with its evidence and its session, or its date and harness, and nothing else is written.
+  <!-- ail sdd.from: inbox#R40; sdd.serves: inbox#R40 -->
+- **E16** (accepted) An entry the run proposed, dropped, or joined to a waiting proposal is closed once the run reaches its report, and is not listed again.
+  <!-- ail sdd.from: reflection#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R3 -->
+- **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read is refused with the reason, and the inbox is left as it is.
+  <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
+- **E41** (accepted) In a reflection, nothing is saved until every open inbox entry is cited by a candidate or dropped.
+  <!-- ail sdd.from: reflection#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R3 -->
+- **E61** (derived) An inbox entry that only retold, and supports nothing else, is dropped, and closed at the report.
+  <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
+
+### **UC4** (assumed) — Keep the records (A1)
+<!-- ail -->
+
+The `reflect.mjs` commands for this.
+
+- **E18** (derived) A record write replaces the keys it is given and keeps the others.
+  <!-- ail sdd.from: reflection#R18; sdd.serves: reflection#R18 -->
+- **E19** (derived) A record that exists and cannot be read is reported and never written over.
+  <!-- ail sdd.from: reflection#R78; sdd.serves: reflection#R78 -->
+- **E20** (accepted) Every worktree of a repository reads one record, outside the repository and all its worktrees, which no run stages or commits.
+  <!-- ail sdd.from: reflection#R18; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R18 -->
+- **E21** (derived) The owner record is one for every repository.
+  <!-- ail sdd.from: reflection#R58; sdd.serves: reflection#R58 -->
+- **E30** (accepted) An attended run's proposals are all saved as waiting before the first is put.
+  <!-- ail sdd.from: reflection#R20; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R20 -->
+- **E31** (accepted) A reflection records when it ran, and marks the sessions and merged pull requests it read as read, only once it reaches its report; one that ends before records neither.
+  <!-- ail sdd.from: reflection#R23; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R23 -->
+- **E32** (accepted) A candidate kept as seen once is stored in the decision record with its friction, date, and source, and its friction and repository are added to the owner record, except when that record cannot be read.
+  <!-- ail sdd.from: reflection#R79; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R79 -->
+- **E33** (accepted) Each lesson proposed at a repository scope is added to the owner record, except when that record cannot be read.
+  <!-- ail sdd.from: reflection#R58; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R58 -->
+- **E34** (accepted) A candidate joining a waiting proposal adds its evidence, counting no session or inbox entry twice.
+  <!-- ail sdd.from: reflection#R99; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R99 -->
+- **E35** (accepted) A run that cannot save its proposals is not recorded and marks nothing read, so the next run that is not skipped reads it all again; any proposal already saved stays waiting.
+  <!-- ail sdd.from: reflection#R100; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R100 -->
+- **E37** (accepted) Recurrence is counted as K16 says, from the sightings the agent says show one friction: those kept from earlier runs count; one session counts once, also when read again; an entry and its session count once, as do a failure and its session; an entry with no identifiable session adds nothing beside a counted session of its date and harness with the same friction; another repository's sighting counts for user scope only.
+  <!-- ail sdd.from: reflection#R10; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R10 -->
+- **E38** (accepted) From a candidate's recurrence (E37) and its rating, one rule decides whether it may take an always-loaded line, is kept as seen once, or is put first: below a recurrence of two, one that is not high impact and needs such a line is kept; a high-impact one, whatever its recurrence, is ordered ahead of every proposal that is not high impact, waiting ones first among high-impact ones. The threshold of two is held in that one place.
+  <!-- ail sdd.from: reflection#R102; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R102 -->
+- **E39** (accepted) A waiting proposal keeps its rating and the evidence for it, raised when joined evidence makes it high impact, so a later run that puts it shows both and orders it as E38 says.
+  <!-- ail sdd.from: reflection#R101; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R101 -->
+- **E40** (derived) A run started outside a git repository stops with the text to report, and writes nothing.
+  <!-- ail sdd.from: reflection#R1; sdd.serves: reflection#R1 -->
+- **E42** (derived) A proposal in the always-loaded form that does not carry its reason is refused.
+  <!-- ail sdd.from: reflection#R14; sdd.serves: reflection#R14 -->
+- **E43** (derived) While proposals an unattended run left wait, an unattended run is skipped and only the skip is recorded.
+  <!-- ail sdd.from: reflection#R43; sdd.serves: reflection#R43 -->
+- **E44** (derived) Each accepted change is graded over every occasion recorded, by this run or an earlier one.
+  <!-- ail sdd.from: reflection#R68; sdd.serves: reflection#R68 -->
+- **E47** (derived) A run over a decision record that cannot be read stops, names the file, and leaves it as it is.
+  <!-- ail sdd.from: reflection#R78; sdd.serves: reflection#R78 -->
+- **E48** (accepted) Whether a one-lesson offer may be made is no with no user, where the mode is off or the opt-out is set, outside a git repository, or over a decision record that cannot be read, and answering writes nothing.
+  <!-- ail sdd.from: reflection#R104; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R104 -->
+- **E49** (accepted) A declined one-lesson offer is kept in the decision record with its friction, date, and source.
+  <!-- ail sdd.from: reflection#R105; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R105 -->
+- **E50** (accepted) A one-lesson run saves and puts only the proposal of that lesson, needs no other open inbox entry cited or dropped, records no time of a last run, and marks no session, pull request, or other inbox entry read.
+  <!-- ail sdd.from: reflection#R107; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R107 -->
+- **E51** (accepted) The owner record names a repository by its origin URL with any login details removed, or by its path where it has no origin URL. Two clones are the same repository when the origin URL's host and repository path match, ignoring the URL form, such as SSH or HTTPS, any port, the case of the host, and a trailing `.git` or slash; a name already recorded in either form compares the same.
+  <!-- ail sdd.from: reflection#R58; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R58 -->
+- **E52** (derived) The script gives a decision the id of its proposal, so a later answer never overwrites an earlier one, and refuses an answer that names no proposal it holds.
+  <!-- ail sdd.from: reflection#{R18, R54}; sdd.serves: reflection#{R18, R54} -->
+- **E53** (derived) The mark for merged pull requests moves only when the run says their read succeeded.
+  <!-- ail sdd.from: reflection#R2; sdd.serves: reflection#R2 -->
+- **E54** (derived) An unattended run marks as left by an unattended run only the proposals it adds, so one it only joins does not make the next one skip.
+  <!-- ail sdd.from: reflection#{R43, R50, R76}; sdd.serves: reflection#{R43, R50, R76} -->
+- **E55** (derived) A run's drops and joins take effect only at its report, so one that ends before leaves every waiting proposal and kept candidate as it was; an answer to a joined proposal counts the evidence joined to it.
+  <!-- ail sdd.from: reflection#R20; sdd.serves: reflection#R20 -->
+- **E56** (accepted) A sighting marked as a reflection's retelling adds nothing to recurrence or to a proposal's evidence, does not count as newer than a rejection, hand-over, or decline, and alone gives no candidate to put or keep; one marked as the owner's new direction counts.
+  <!-- ail sdd.from: reflection#R108; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R108 -->
+- **E58** (derived) A cited line inside such a span is a retelling unless marked as the owner's new direction or as a friction that happened afresh; one outside it counts.
+  <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
+- **E59** (derived) A citation of a session that had a reflection in it, with neither a line nor a mark, is refused.
+  <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
+- **E60** (derived) A grading occasion follows the same rule: a retelling is no occasion, and one with neither a line nor a mark is refused.
+  <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
+- **E62** (derived) Drops and joins are held per run, so one run's save never erases another's, and two runs' joins on one proposal add up (extends E55).
+  <!-- ail sdd.from: reflection#R20; sdd.serves: reflection#R20 -->
+
+### **UC5** (assumed) — List unread sessions (A1)
+<!-- ail -->
+
+The `reflect.mjs` commands for this.
+
+- **E22** (accepted) Only sessions of this repository are listed: a session read to its end is not listed again, and one that went on is listed from where the last marked run stopped.
+  <!-- ail sdd.from: reflection#R2; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R2 -->
+- **E23** (derived) A session file that cannot be read is named as not read, and the others are still listed.
+  <!-- ail sdd.from: reflection#R4; sdd.serves: reflection#R4 -->
+- **E57** (derived) Listing the sessions gives the lines in which a reflection ran, from the marker its run start prints to the marker its report prints, or to the end where it never reported; a marker quoted inside such a span opens nothing.
+  <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
+
+### **UC6** (assumed) — Count uses (A1)
+<!-- ail -->
+
+The `reflect.mjs` commands for this.
+
+- **E24** (derived) A section unused over 90 days and 20 counted sessions is eligible.
+  <!-- ail sdd.from: prune#R53; sdd.serves: prune#R53 -->
+- **E25** (derived) A section first seen under 90 days ago, available in under 20 sessions, or used in the window is not eligible.
+  <!-- ail sdd.from: prune#R53; sdd.serves: prune#R53 -->
+- **E26** (derived) While a harness leaves any of the 90 days uncovered, no section is eligible, and the harness is named.
+  <!-- ail sdd.from: prune#R70; sdd.serves: prune#R70 -->
+- **E27** (derived) After a declined deletion, only days and sessions after the decline count.
+  <!-- ail sdd.from: prune#R53; sdd.serves: prune#R53 -->
+- **E28** (derived) A covered span starts where the last ended only when the record still reaches back that far.
+  <!-- ail sdd.from: prune#R73; sdd.serves: prune#R73 -->
+- **E29** (derived) Uses are counted only on days the usage instruction was loaded, and not at all with usage tracking off.
+  <!-- ail sdd.from: prune#R51; sdd.serves: prune#R51 -->
+- **E36** (accepted) Uses, counted sessions, and covered spans are stored only once the run reaches its report, and the run's own eligibility still counts them.
+  <!-- ail sdd.from: prune#R51; sdd.decided-by: Council 2026-12-25; sdd.serves: prune#R51 -->
+- **E45** (derived) No section is eligible while a harness whose session record was found has no coverage, and that harness is named.
+  <!-- ail sdd.from: prune#R70; sdd.serves: prune#R70 -->
+- **E46** (derived) Whether a harness's record would show a use follows from whether it keeps what the agent said.
+  <!-- ail sdd.from: prune#R73; sdd.serves: prune#R73 -->
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  s0([UC1]) -->|E1| t1[Test 1]
+  s0([UC1]) -->|E2| t2[Test 2]
+  s0([UC1]) -->|E3| t3[Test 3]
+  s0([UC1]) -->|E4| t4[Test 4]
+  s0([UC1]) -->|E5| t5[Test 5]
+  s0([UC1]) -->|E6| t6[Test 6]
+  s0([UC1]) -->|E7| t7[Test 7]
+  s0([UC1]) -->|E8| t8[Test 8]
+  s0([UC1]) -->|E9| t9[Test 9]
+  s0([UC1]) -->|E10| t10[Test 10]
+  s1([UC2]) -->|E11| t11[Test 11]
+  s1([UC2]) -->|E12| t12[Test 12]
+  s1([UC2]) -->|E13| t13[Test 13]
+  s1([UC2]) -->|E14| t14[Test 14]
+  s2([UC3]) -->|E15| t15[Test 15]
+  s2([UC3]) -->|E16| t16[Test 16]
+  s2([UC3]) -->|E17| t17[Test 17]
+  s3([UC4]) -->|E18| t18[Test 18]
+  s3([UC4]) -->|E19| t19[Test 19]
+  s3([UC4]) -->|E20| t20[Test 20]
+  s3([UC4]) -->|E21| t21[Test 21]
+  s4([UC5]) -->|E22| t22[Test 22]
+  s4([UC5]) -->|E23| t23[Test 23]
+  s5([UC6]) -->|E24| t24[Test 24]
+  s5([UC6]) -->|E25| t25[Test 25]
+  s5([UC6]) -->|E26| t26[Test 26]
+  s5([UC6]) -->|E27| t27[Test 27]
+  s5([UC6]) -->|E28| t28[Test 28]
+  s5([UC6]) -->|E29| t29[Test 29]
+  s3([UC4]) -->|E30| t30[Test 30]
+  s3([UC4]) -->|E31| t31[Test 31]
+  s3([UC4]) -->|E32| t32[Test 32]
+  s3([UC4]) -->|E33| t33[Test 33]
+  s3([UC4]) -->|E34| t34[Test 34]
+  s3([UC4]) -->|E35| t35[Test 35]
+  s3([UC4]) -->|E36| t36[Test 36]
+  s3([UC4]) -->|E37| t37[Test 37]
+  s3([UC4]) -->|E38| t38[Test 38]
+  s3([UC4]) -->|E39| t39[Test 39]
+  s3([UC4]) -->|E40| t40[Test 40]
+  s2([UC3]) -->|E41| t41[Test 41]
+  s3([UC4]) -->|E42| t42[Test 42]
+  s3([UC4]) -->|E43| t43[Test 43]
+  s3([UC4]) -->|E44| t44[Test 44]
+  s5([UC6]) -->|E45| t45[Test 45]
+  s5([UC6]) -->|E46| t46[Test 46]
+  s3([UC4]) -->|E47| t47[Test 47]
+  s3([UC4]) -->|E48| t48[Test 48]
+  s3([UC4]) -->|E49| t49[Test 49]
+  s3([UC4]) -->|E50| t50[Test 50]
+  s3([UC4]) -->|E51| t51[Test 51]
+  s3([UC4]) -->|E52| t52[Test 52]
+  s3([UC4]) -->|E53| t53[Test 53]
+  s3([UC4]) -->|E54| t54[Test 54]
+  s3([UC4]) -->|E55| t55[Test 55]
+  s3([UC4]) -->|E56| t56[Test 56]
+  s4([UC5]) -->|E57| t57[Test 57]
+  s3([UC4]) -->|E58| t58[Test 58]
+  s3([UC4]) -->|E59| t59[Test 59]
+  s3([UC4]) -->|E60| t60[Test 60]
+  s2([UC3]) -->|E61| t61[Test 61]
+  s3([UC4]) -->|E62| t62[Test 62]
+```

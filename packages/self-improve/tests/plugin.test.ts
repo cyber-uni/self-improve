@@ -5,7 +5,7 @@ import { parse } from 'yaml'
 
 const packageRoot = path.resolve(import.meta.dirname, '..')
 const skillsDir = path.join(packageRoot, 'skills')
-// The retro skill follows its spec in packages/self-improve/.agents/spec/retro.
+// The reflect skill follows its spec in packages/self-improve/.agents/spec/reflect.
 const skills = existsSync(skillsDir) ? readdirSync(skillsDir) : []
 
 function readJson(file: string): Record<string, unknown> {

@@ -1,7 +1,7 @@
 {
 	"name": "self-improve",
 	"version": "0.1.0",
-	"description": "Agent self-improvement: a retrospective that turns what happened in use into lessons the owner approves.",
+	"description": "Agent self-improvement: a reflection that turns what happened in use into lessons the owner approves.",
 	"author": {
 		"name": "unional"
 	},
@@ -9,7 +9,7 @@
 	"repository": "https://github.com/cyber-uni/self-improve",
 	"license": "MIT",
 	"keywords": [
-		"retrospective",
+		"reflection",
 		"self-improvement",
 		"agent",
 		"lessons",
@@ -17,7 +17,7 @@
 	],
 	"category": "productivity",
 	"tags": [
-		"retrospective",
+		"reflection",
 		"self-improvement"
 	]
 }
