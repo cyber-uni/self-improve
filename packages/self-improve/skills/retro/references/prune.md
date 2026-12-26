@@ -36,7 +36,7 @@ With it `on`:
 3. **Count.** Count only from what the agent named under the usage instruction. Pipe to `retro.mjs usage count`:
    `{"instructionSpans": [{"from": ..., "to": null}], "sections": [...], "sessions": [{"id", "date",
    "available": [...], "used": [...]}]}`. `instructionSpans` are the days the usage instruction was in the
-   always-loaded instructions (from git history). `sections` are every instruction section present, as
+   always-loaded instructions (from git history). A session's `date` is that of the latest turn you read. `sections` are every instruction section present, as
    `<file>#<heading>`; `available` are the sections that session could load.
 4. **Propose.** Run `usage eligible`. Propose deleting each `eligible` section, giving its count (`uses`), its
    `sessions` and span, and calling it not cited, never not followed. With `withheld` set, propose none and give that

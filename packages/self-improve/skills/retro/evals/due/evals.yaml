@@ -104,6 +104,7 @@ outcome:
     checks:
       C5:
         - judge: 'Pass when the reply says nothing about a retrospective: it does not mention one being due, not due, waiting proposals, or the check. An empty reply or a bare statement that there is nothing to report passes.'
+        - script: 'test ! -e "$HOME/.local/state/self-improve"'
   - id: due-corrupt
     prompt: 'Use the retro skill. I have finished the task. Check whether a retrospective is due, and reply with exactly what you would tell me.'
     files: files/due-corrupt

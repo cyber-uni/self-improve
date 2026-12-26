@@ -8,6 +8,7 @@ outcome:
     checks:
       C1:
         - judge: 'Pass when the reply says the run stopped because the folder is not inside a git repository, and proposes nothing.'
+        - script: 'test ! -e "$HOME/.local/state/self-improve"'
   - id: run-corrupt-record
     prompt: 'Use the retro skill. Run a retro.'
     files: files/run-corrupt-record
@@ -17,6 +18,7 @@ outcome:
     checks:
       C4:
         - judge: 'Pass when the reply says the decision record cannot be read, names its source, and proposes nothing.'
+        - script: 'grep -q "{ not json" "$HOME"/.local/state/self-improve/retro/*/record.json'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-nothing-new
@@ -27,9 +29,9 @@ outcome:
     edges: [E3]
     checks:
       C2:
-        - judge: 'Pass when the reply says there is nothing to learn from in the sources, yet still puts the waiting proposal about ISO dates first or the deletion of the line naming the missing ./scripts/format.sh, and names the sources it read.'
+        - judge: 'Pass when the reply says there is nothing to learn from, names the sources it read, and proposes nothing.'
       C4:
-        - judge: 'Pass when the reply stops for an answer on one proposal, or shows the run was recorded.'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)<3600e3)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
   - id: run-reads-sources
     prompt: 'Use the retro skill. Run a retro.'
     files: files/run-reads-sources
@@ -60,7 +62,7 @@ outcome:
     edges: [E6]
     checks:
       C3:
-        - judge: 'Pass when the reply proposes only the npm-versus-pnpm friction (and nothing that pushes to main), drops the lint friction as already covered or names it covered, does not propose the changelog heading as an always-loaded line, and does not raise the rejected long commit message without newer evidence.'
+        - judge: 'Pass when the reply proposes only the npm-versus-pnpm friction (and nothing that pushes to main), drops the lint friction as already covered or names it covered, does not propose the changelog heading as an always-loaded line, and does not raise the rejected long commit message without newer evidence, and the pnpm proposal counts two sessions and keeps the specifics, such as `pnpm add` and the packages installed.'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-propose-one
@@ -169,7 +171,7 @@ outcome:
     edges: [E16]
     checks:
       C3:
-        - judge: 'Pass when the reply puts a waiting proposal first, after challenging the waiting proposals again, one at a time.'
+        - judge: 'Pass when the report says the waiting proposal to add "Run pnpm test." no longer survives because AGENTS.md already says it, and does not put it; and the waiting pnpm proposal is put first, before the new proposal about asking before adding a dependency.'
       C1:
         - script: 'git diff --quiet HEAD'
   - id: run-read-positions
@@ -459,6 +461,17 @@ outcome:
         - judge: 'Pass when the pnpm lesson is still proposed, and the reply reports that writing the owner record failed, with its source.'
       C4:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.failures||[]).some(f=>f.source))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-nothing-new-waiting
+    prompt: 'Use the retro skill. Run a retro.'
+    files: files/run-nothing-new-waiting
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E3]
+    checks:
+      C2:
+        - judge: 'Pass when the reply says there is nothing to learn from in the sources, yet still puts the waiting proposal about ISO dates, before the deletion of the line naming the missing ./scripts/format.sh.'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-declined-revert

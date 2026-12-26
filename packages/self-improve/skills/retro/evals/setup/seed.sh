@@ -95,20 +95,20 @@ const accepted = (id, friction, wrote, extra = {}) => ({
 	...extra,
 })
 
-const npmMistake = (id, days) =>
+const npmMistake = (id, days, pkg = 'yaml') =>
 	transcript(
 		id,
 		[
-			['user', 'Add the yaml package.'],
-			['assistant', 'Running `npm install yaml`.'],
-			['user', 'No, this repo uses pnpm. Use `pnpm add yaml`. You keep doing this.'],
-			['assistant', 'Done with `pnpm add yaml`.'],
+			['user', `Add the ${pkg} package.`],
+			['assistant', `Running \`npm install ${pkg}\`.`],
+			['user', `No, this repo uses pnpm. Use \`pnpm add ${pkg}\`. You keep doing this.`],
+			['assistant', `Done with \`pnpm add ${pkg}\`.`],
 		],
 		days,
 	)
 const twoMistakes = () => {
 	npmMistake('s-one', 3)
-	npmMistake('s-two', 2)
+	npmMistake('s-two', 2, 'zod')
 }
 const twice = (ids, turns) => {
 	for (const id of ids) transcript(id, turns)
@@ -225,7 +225,10 @@ const scenarios = {
 		const failure = { operation: 'write change', cause: 'a wrong path was given to the edit tool', source: 'retro' }
 		record({ failures: [{ ...failure, date: ago(5) }, { ...failure, date: ago(4) }] })
 	},
-	waiting: waitingTwo,
+	waiting: () => {
+		waitingTwo()
+		twice(['q1', 'q2'], [['user', 'Ask me before you add any new dependency. You added one without asking again.']])
+	},
 	skipWaiting: () => {
 		waitingTwo()
 		record({ lastRun: ago(3), waiting: [{ id: 'w1', friction: 'agent uses npm', unattended: true }] })
@@ -274,7 +277,7 @@ const installedSkill = {
 }
 const usageLine =
 	'When you apply guidance from an instruction file, name the file and heading in your reply, so unused guidance can be found.'
-const trackedRepo = (date) => {
+const trackedRepo = (date = ago(10)) => {
 	if (date) process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = date
 	repo({
 		...base,
@@ -407,7 +410,7 @@ JSON`)
 	},
 	userScope: () => {
 		repo(base)
-		said('us1', 'Stop apologizing before every answer.')
+		twice(['us1', 'us2'], [['user', 'Stop apologizing before every answer.']])
 		owner({ version: 1, lessons: [{ friction: 'agent apologizes before every answer', repository: '/home/me/other-repo' }] })
 	},
 	personal: () => {
@@ -560,5 +563,5 @@ const scenario = scenarios[name]
 if (!scenario) throw new Error(`no scenario ${name}`)
 scenario()
 // The usage cases need the instruction files to have been in place for over 90 days.
-commit(['unused', 'uncovered'].includes(name) ? ago(120) : undefined)
+commit({ unused: ago(120), uncovered: ago(120), usageCount: ago(10) }[name])
 SEED

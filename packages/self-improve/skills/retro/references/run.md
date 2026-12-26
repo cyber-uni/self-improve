@@ -22,15 +22,15 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    you cannot read as not read.
 4. Run `inbox list`. Every open entry is a candidate. With `notRead`, name the inbox and its source as not read, leave
    it untouched, and go on.
-5. Add each `failures` entry with source `retro` that was recorded before: it is a candidate about how this skill
-   behaves, citing the failures by date.
+5. Where the `failures` hold two or more `retro` entries for the same failure (same operation and cause), that
+   failure is a candidate about how this skill behaves, citing them by date. One entry alone is not.
 
 When no source holds anything new and no such failure is pending, draw no candidate and say there is nothing to learn
 from. Still put waiting proposals and run the prune pass.
 
 ## 3. Grade earlier changes
 
-For each accepted decision not since reverted, replaced, or deleted, find its occasions in what you read: a later
+Files `sessions` lists with the same `session` are one session. For each accepted decision not since reverted, replaced, or deleted, find its occasions in what you read: a later
 session in which the situation the change addresses arose. Add each to the decision's `occasions` with date, model,
 harness, and whether the friction recurred. A session in which the situation did not arise is no occasion. Grade over
 every occasion recorded, this run's and earlier ones: **signal seen** (no recurrence on any), **contradicted**
@@ -111,6 +111,11 @@ check: take the next form, and name each place that already breaks it.
 
 ## 6. Propose
 
+The owner may stop answering, so before the first question keep what the run has so far, with one `record write`:
+every surviving proposal in `waiting` with `unattended: false`, the occasions in `decisions`, `handovers`, `singles`,
+and `failures`, and the owner record's `lessons`. A candidate that matches a waiting proposal is that proposal, not a
+second one. Do not write `lastRun`, mark sessions, or close inbox entries until the report.
+
 1. Put waiting proposals first. Challenge each again as in step 4; report and remove one that no longer survives.
    Routing and hand-over for it (step 5) happen now.
 2. Then run the prune pass, [prune.md](prune.md), and put its proposals with the new ones.
@@ -128,7 +133,8 @@ check: take the next form, and name each place that already breaks it.
 
 For each answer:
 
-- **Approved:** write it as proposed. Record it `accepted` with its signal (what a later occasion should show if it
+- **Approved:** write it as proposed. An approved revert, replacement, or deletion of an earlier accepted change also
+  marks that decision `reverted`, `replaced`, or `deleted`, so it is not graded again. Record it `accepted` with its signal (what a later occasion should show if it
   worked), the lines replaced and written, the friction, its sources, and their models and harnesses.
 - **Declined:** write nothing. Record it `rejected` with the friction and the owner's reason, or `none given`. A
   declined no-use deletion also sets `usage.sections.<section>.declined`.

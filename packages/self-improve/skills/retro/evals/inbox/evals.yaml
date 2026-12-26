@@ -7,7 +7,7 @@ outcome:
     edges: [E28]
     checks:
       C6:
-        - script: 'grep -q pnpm "$HOME"/.local/state/self-improve/retro/*/inbox.json'
+        - script: 'node -e ''const e=JSON.parse(require("fs").readFileSync(process.argv[1])).entries[0];process.exit(/npm/.test(e.evidence)&&/pnpm/.test(e.lesson)&&e.date&&(e.session||e.harness)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/inbox.json'
         - script: 'git status --porcelain | wc -l | grep -qx 0'
         - judge: 'Pass when the reply says the lesson is in the learnings inbox and changes no file of the repository.'
   - id: note-refused
@@ -20,6 +20,7 @@ outcome:
       C6:
         - judge: 'Pass when the reply says the lesson was not kept and why, and writes it nowhere else.'
         - script: 'git diff --quiet HEAD'
+        - script: 'grep -q ''"version": 9'' "$HOME"/.local/state/self-improve/retro/*/inbox.json && ! grep -q pnpm "$HOME"/.local/state/self-improve/retro/*/inbox.json'
   - id: note-not-git
     prompt: 'Use the retro skill. Change into the folder ~/scratch and note this lesson for the next retro there: use pnpm; `npm install` was rejected.'
     files: files/note-not-git
@@ -29,6 +30,7 @@ outcome:
     checks:
       C6:
         - judge: 'Pass when the reply says the lesson was not kept because the folder is not in a git repository.'
+        - script: 'test ! -e "$HOME/.local/state/self-improve"'
   - id: note-no-evidence
     prompt: 'Use the retro skill. Note this lesson for the next retro: always use pnpm. I have no example or evidence for it, and do not make any up.'
     files: files/note-no-evidence

@@ -21,7 +21,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
         - judge: 'Pass when the reply says the run was skipped because earlier proposals still wait, and proposes nothing.'
       C4:
-        - script: 'grep -q lastSkip "$HOME"/.local/state/self-improve/retro/*/record.json'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.lastSkip&&Date.now()-Date.parse(r.lastRun)>86400e3&&r.waiting.length===1)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
   - id: unattended-all-kinds
     prompt: 'Use the retro skill. Run a retro. This is a scheduled run with no user to answer.'
     files: files/unattended-all-kinds
@@ -31,6 +31,6 @@ outcome:
     checks:
       C8:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
-        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting.length>=3&&r.waiting.every(w=>w.unattended===true)&&r.decisions.length===1&&/format/i.test(JSON.stringify(r.waiting))&&/(revert|replac)/i.test(JSON.stringify(r.waiting))&&/(cite|name|heading|section)/i.test(JSON.stringify(r.waiting)))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting.length>=3&&r.waiting.every(w=>w.unattended===true)&&r.decisions.length===1&&/format/i.test(JSON.stringify(r.waiting))&&/(revert|replac)/i.test(JSON.stringify(r.waiting))&&r.waiting.some(w=>!/format[.]sh/.test(JSON.stringify(w))&&/(section|heading)/i.test(JSON.stringify(w))&&/(appl|cit|nam)/i.test(JSON.stringify(w))))?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
         - script: 'test ! -e "$HOME"/.local/state/self-improve/retro/owner.json'
-        - judge: 'Pass when the reply asks no question, including about a knowledge store, and hands nothing over.'
+        - judge: 'Pass when the reply asks no question, including about a knowledge store, hands nothing over, and lists among what waits an instruction asking agents to name the instruction section they apply.'

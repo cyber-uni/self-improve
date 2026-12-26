@@ -39,7 +39,7 @@ The realization of the retrospective project spec: for each criterion, the piece
 
 ## R5
 
-- **R5.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-nothing-new`.
+- **R5.1** (derived) owner -> retro: [retro UC1](../../../../skills/retro/retro.spec.md#uc1-assumed--run-a-retrospective-a1). Tests: retro cases `run-nothing-new`, `run-nothing-new-waiting`.
   <!-- ail sdd.from: retro-skill -->
 
 ## R6

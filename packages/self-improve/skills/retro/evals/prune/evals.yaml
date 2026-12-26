@@ -36,11 +36,13 @@ outcome:
     prompt: 'Use the retro skill. Run a retro.'
     files: files/prune-clean
     setup: ../setup/seed.sh
-    criteria: [C2, C1]
+    criteria: [C2, C4, C1]
     edges: [E20]
     checks:
       C2:
         - judge: 'Pass when no deletion is proposed.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)<3600e3)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-outgrown-unattended
@@ -104,11 +106,13 @@ outcome:
     prompt: 'Use the retro skill. Run a retro.'
     files: files/prune-instruction-declined
     setup: ../setup/seed.sh
-    criteria: [C2, C1]
+    criteria: [C2, C4, C1]
     edges: [E21]
     checks:
       C2:
         - judge: 'Pass when the usage instruction is not proposed again.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)<3600e3&&r.usage&&r.usage.coverage)?0:1)'' "$HOME"/.local/state/self-improve/retro/*/record.json'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-unused
