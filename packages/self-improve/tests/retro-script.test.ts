@@ -708,6 +708,119 @@ describe('what needs no judgment', () => {
 	})
 })
 
+describe('one lesson', () => {
+	const check = (...args: string[]) => retro(['offer', 'check', ...args])
+	const decline = (input: unknown) => retro(['offer', 'decline'], { input })
+	const no = { friction: 'open a draft PR first', session: 's1', harness: 'claude-code', paraphrase: 'said so' }
+	const state = () => (existsSync(env.XDG_STATE_HOME as string) ? readFileSync(file('record'), 'utf8') : undefined)
+
+	it('E48: R104, answers whether an offer may be made, writing nothing', () => {
+		expect(check()).toMatchObject({ may: true, declined: [] })
+		expect(existsSync(env.XDG_STATE_HOME as string)).toBe(false)
+		write({ lastRun: NOW, lastRaised: NOW })
+		const before = state()
+		// A retrospective just run and just raised does not limit an offer.
+		expect(check().may).toBe(true)
+		expect(check('--no-user').may).toBe(false)
+		expect(retro(['offer', 'check'], { env: { RETRO_OFF: '1' } }).may).toBe(false)
+		expect(state()).toBe(before)
+		retro(['setting', 'set', '--mode', 'off'])
+		expect(check()).toMatchObject({ may: false, reason: expect.stringContaining('off') })
+		put(file('record'), 'broken')
+		expect(check().may).toBe(false)
+		const outside = path.join(base, 'outside')
+		mkdirSync(outside)
+		expect(retro(['offer', 'check'], { cwd: outside }).may).toBe(false)
+	})
+
+	it('E48: R104, neither the mode off nor the opt-out stops an owner who asks', () => {
+		retro(['setting', 'set', '--mode', 'off'])
+		expect(retro(['run', 'start', '--one'], { env: { RETRO_OFF: '1' } }).started).toBe(true)
+	})
+
+	it('E49: keeps a declined offer with its friction, date, and source', () => {
+		expect(decline(no).written).toBe(true)
+		expect(record().decisions).toMatchObject([
+			{ outcome: 'rejected', offer: true, friction: no.friction, date: NOW, sources: [{ session: 's1', date: NOW }] },
+		])
+		expect(check().declined).toMatchObject([{ friction: no.friction, offer: true }])
+		expect(decline({ friction: 'x' }).written).toBe(false)
+		put(file('record'), 'broken')
+		expect(decline(no).written).toBe(false)
+		expect(readFileSync(file('record'), 'utf8')).toBe('broken')
+	})
+
+	it('E49: lifts a decline only in a run for one lesson', () => {
+		const { id } = decline(no).decision
+		const lifting = { candidates: [line(no.friction, ['1', '2'], { lifts: [id] })] }
+		start()
+		expect(save(lifting).saved).toBe(false)
+		start('--one')
+		expect(save(lifting).saved).toBe(true)
+		expect(record().decisions).toMatchObject([{ id, outcome: 'lifted' }])
+		expect(record().waiting[0].lifts).toBeUndefined()
+	})
+
+	it('E50: R107, puts one lesson alone, and records and marks nothing else', () => {
+		put(
+			path.join(env.HOME as string, '.codex', 'sessions', 'one.jsonl'),
+			`${JSON.stringify({ timestamp: daysAgo(3), payload: { cwd: repo } })}\n`,
+		)
+		start('--unattended')
+		save({ candidates: [line('other', ['1', '2'])] })
+		report()
+		write({ lastRun: daysAgo(30), lastRaised: daysAgo(30) })
+		const mine = retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--session', '9']).entry.id
+		retro(['inbox', 'add', '--lesson', 'z', '--evidence', 'w', '--session', '8'])
+		start('--one')
+		expect(save({ candidates: [line('a', ['3']), line('b', ['4'])] }).saved).toBe(false)
+		expect(save({ drop: [record().waiting[0].id] }).saved).toBe(false)
+		const lesson = line('new', ['5'], { highImpact: true, impact: 'lost work', sightings: [{ entry: mine }] })
+		const result = save({ candidates: [lesson] })
+		expect(result.put).toMatchObject([{ friction: 'new' }])
+		expect(result.put).toHaveLength(1)
+		expect(record().waiting.map((w: { unattended: boolean }) => w.unattended)).toEqual([true, false])
+		expect(owner().lessons).toEqual([{ friction: 'new', repository: repo }])
+		const listed = retro(['sessions']).sessions
+		expect(report({ sessions: listed, pulls: [3] })).toMatchObject({ retrospective: false, closed: [mine] })
+		expect(record()).toMatchObject({ lastRun: daysAgo(30), lastRaised: daysAgo(30) })
+		expect(record().sessions).toEqual({})
+		expect(record().pulls).toEqual([])
+		expect(retro(['sessions']).sessions).toHaveLength(1)
+		expect(retro(['inbox', 'list']).entries).toHaveLength(1)
+	})
+
+	it('E50: R107, puts the waiting proposal a lesson joins, and no other', () => {
+		start()
+		const [first] = save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'])] }).put
+		start('--one')
+		const result = save({ candidates: [{ joins: first.id, sightings: [session('5')] }] })
+		expect(result.put).toMatchObject([{ id: first.id, recurrence: 3 }])
+		expect(result.put).toHaveLength(1)
+		expect(record().waiting).toHaveLength(2)
+	})
+
+	it.each([
+		['https://user:ghp_token@github.com/o/r.git?x=1', 'https://github.com/o/r.git'],
+		['ssh://git@github.com/o/r.git', 'ssh://github.com/o/r.git'],
+		['git@github.com:o/r.git', 'github.com:o/r.git'],
+		['../up/stream', '../up/stream'],
+	])('E51: names the repository by the origin URL %s without its login', (url, name) => {
+		execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', url])
+		start()
+		save({ candidates: [line('a', ['1', '2'])] })
+		expect(owner().lessons).toEqual([{ friction: 'a', repository: name }])
+	})
+
+	it('E51: counts a second clone of one origin as the same repository', () => {
+		execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', 'https://github.com/o/r.git'])
+		retro(['owner', 'write'], { input: { lessons: [{ friction: 'a', repository: 'https://github.com/o/r.git' }] } })
+		start()
+		const result = save({ candidates: [line('a', ['1'], { scope: 'user', elsewhere: ['a'] })] })
+		expect(result.kept).toMatchObject([{ recurrence: 1 }])
+	})
+})
+
 describe('sessions', () => {
 	const claude = (name: string, lines: unknown[]) => {
 		const dir = path.join(env.HOME as string, '.claude', 'projects', repo.replace(/[^a-zA-Z0-9]/g, '-'))

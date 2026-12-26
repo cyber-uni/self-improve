@@ -20,7 +20,7 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. Not yet tested, since the script does not do them yet: E48 to E51, and the one-lesson exceptions in E31 and E41.
+**How these statements are verified.** Each by a deterministic test in `tests/retro-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78.
 
 ### **UC1** (assumed) — Answer a due check (A1)
 <!-- ail -->

@@ -71,6 +71,7 @@ const { values: opt, positionals } = parseArgs({
 	options: Object.fromEntries([
 		['no-user', { type: 'boolean' }],
 		['unattended', { type: 'boolean' }],
+		['one', { type: 'boolean' }],
 		...VALUED.map((name) => [name, { type: 'string' }]),
 	]),
 })
@@ -704,6 +705,76 @@ function addLessons(lessons) {
 	return { written: true, added }
 }
 
+/** A URL with no user, password, query, or fragment, any of which can carry a login. */
+function withoutLogin(url) {
+	if (/^[a-z][a-z0-9+.-]*:\/\//i.test(url)) {
+		const parsed = URL.parse(url)
+		if (!parsed) return url.replace(/\/\/[^/]*@/, '//').replace(/[?#].*$/, '')
+		parsed.username = ''
+		parsed.password = ''
+		parsed.search = ''
+		parsed.hash = ''
+		return parsed.href
+	}
+	// The scp form, `user@host:path`. A path with no colon before its first slash is left as it is.
+	return url.replace(/^[^/]*@(?=[^/@]+:)/, '')
+}
+
+/** How the owner record names this repository, so that a second clone of it is not another repository. */
+function repositoryName(repo) {
+	const url = git('config', '--get', 'remote.origin.url')
+	return url ? withoutLogin(url) : repo.worktrees[0]
+}
+
+/**
+ * Whether an agent may offer to take one lesson through. Writes nothing. The frequency does not limit an offer, and
+ * neither the mode nor the opt-out stops an owner who asks.
+ */
+function offerCheck() {
+	const no = (reason) => ({ may: false, reason })
+	const repo = repository()
+	if (!repo) return no('not inside a git repository')
+	const record = loadRecord(repo)
+	if (record.error) return no(`the decision record cannot be read (${record.error})`)
+	if (opt['no-user']) return no('there is no user to answer')
+	if (setting(repo).value.mode === 'off') return no('the retro setting is off')
+	if (optedOut()) return no('RETRO_OFF is set')
+	const declined = (record.data.decisions ?? [])
+		.filter((d) => d.outcome === 'rejected')
+		.map(({ id, date, friction, offer }) => ({ id, date, friction, offer: offer === true }))
+	return { may: true, declined }
+}
+
+/** Keeps a no to an offer, with its friction, date, and source. */
+function offerDecline() {
+	const refuse = (reason) => ({ written: false, reason })
+	const repo = repository()
+	if (!repo) return refuse('not inside a git repository')
+	const record = loadRecord(repo)
+	if (record.error) return refuse(`the decision record is left as it is (${record.error})`)
+	const { value, error } = input()
+	if (error) return refuse(error)
+	const { friction, reason, ...source } = value
+	if (!friction) return refuse('give the friction declined')
+	if (!source.session && !source.harness) return refuse('give its source: a session, or the harness')
+	const date = now.toISOString()
+	const decision = {
+		id: randomUUID().slice(0, 8),
+		date,
+		outcome: 'rejected',
+		offer: true,
+		friction,
+		reason: reason ?? 'none given',
+		sources: [{ date, ...source }],
+	}
+	try {
+		save(repo.record, { ...record.data, version: 1, decisions: [...(record.data.decisions ?? []), decision] })
+	} catch (failed) {
+		return refuse(failed.message)
+	}
+	return { written: true, decision }
+}
+
 /** An answer the run ends on: `say` is the text to report, and nothing else follows. */
 const stop = (say, more = {}) => ({ stop: true, say, ...more })
 
@@ -719,6 +790,8 @@ function grade(decision) {
 const grades = (decisions = []) => decisions.filter((d) => d.outcome === 'accepted').map(grade)
 
 function runStart(repo, record) {
+	const one = opt.one === true
+	if (one && opt.unattended) return { started: false, reason: 'one lesson is taken through only with a user' }
 	const unput = (record.waiting ?? []).filter((w) => w.unattended)
 	if (opt.unattended && unput.length) {
 		try {
@@ -731,7 +804,13 @@ function runStart(repo, record) {
 			{ skip: true },
 		)
 	}
-	const stage = { version: 1, id: randomUUID().slice(0, 8), unattended: opt.unattended === true, saved: false }
+	const stage = {
+		version: 1,
+		id: randomUUID().slice(0, 8),
+		unattended: opt.unattended === true,
+		saved: false,
+		...(one ? { one } : {}),
+	}
 	try {
 		save(stageFile(repo, stage.id), stage)
 	} catch (error) {
@@ -763,8 +842,19 @@ function runSave(repo, record, stage) {
 	const inboxStore = loadInbox(repo)
 	const entries = new Map((inboxStore.data?.entries ?? []).map((e) => [e.id, e]))
 	const owner = load(ownerFile, emptyRecord)
-	const here = repo.worktrees[0]
+	const here = repositoryName(repo)
 	const date = now.toISOString()
+	const candidates = value.candidates ?? []
+	if (stage.one) {
+		if (candidates.length > 1) return refuse('a run for one lesson takes one candidate')
+		if (value.drop?.length) return refuse('a run for one lesson drops no waiting proposal')
+		if ((value.droppedEntries?.length ?? 0) > (candidates.length ? 0 : 1))
+			return refuse('a run for one lesson drops no inbox entry but that lesson')
+	} else if (candidates.some((c) => c.lifts?.length)) {
+		return refuse('only a run for one lesson, which the owner asked for, lifts a decline')
+	}
+	const lifted = new Set(candidates.flatMap((c) => c.lifts ?? []))
+	let own
 	const dropped = new Set(value.drop ?? [])
 	let waiting = (record.waiting ?? []).filter((w) => !dropped.has(w.id))
 	let singles = [...(record.singles ?? [])]
@@ -773,7 +863,7 @@ function runSave(repo, record, stage) {
 	const lessons = []
 	const used = new Set()
 
-	for (const candidate of value.candidates ?? []) {
+	for (const candidate of candidates) {
 		const name = JSON.stringify(candidate.friction ?? candidate.joins)
 		const joined = candidate.joins ? waiting.find((w) => w.id === candidate.joins) : undefined
 		if (candidate.joins && !joined) return refuse(`${name}: no waiting proposal ${candidate.joins}`)
@@ -814,7 +904,7 @@ function runSave(repo, record, stage) {
 		const impact = [...new Set([joined?.impact, candidate.highImpact ? candidate.impact : undefined])]
 			.filter(Boolean)
 			.join('; ')
-		const { sightings: _s, earlier: _e, joins: _j, elsewhere: _w, ...given } = candidate
+		const { sightings: _s, earlier: _e, joins: _j, elsewhere: _w, lifts: _l, ...given } = candidate
 		const item = {
 			...given,
 			...joined,
@@ -827,6 +917,7 @@ function runSave(repo, record, stage) {
 			recurrence,
 			evidence,
 		}
+		own = item.id
 		if (joined) {
 			waiting = waiting.map((w) => (w.id === joined.id ? item : w))
 		} else if (decide(item).keep) {
@@ -847,25 +938,28 @@ function runSave(repo, record, stage) {
 	const set = new Map((value.droppedEntries ?? []).map((id) => [id, 'dropped']))
 	const open = (inboxStore.data?.entries ?? []).filter((e) => e.status === 'open')
 	const unread = open.filter((e) => !used.has(e.id) && !set.has(e.id)).map((e) => e.id)
-	if (unread.length) {
+	if (unread.length && !stage.one) {
 		return refuse(
 			`open inbox entries left out: ${unread.join(', ')}; cite each in a sighting or list it in droppedEntries`,
 		)
 	}
 
-	waiting = waiting.map((w) => ({ ...w, unattended: stage.unattended }))
+	// A run for one lesson puts that lesson's proposal alone, and leaves every other waiting one as it was.
+	const mine = (w) => !stage.one || w.id === own
+	waiting = waiting.map((w) => (mine(w) ? { ...w, unattended: stage.unattended } : w))
 	// An attended run puts every waiting proposal, one an unattended run left included; an unattended run puts none.
-	for (const w of stage.unattended ? [] : waiting) {
+	for (const w of stage.unattended ? [] : waiting.filter(mine)) {
 		if (w.scope === 'repository') lessons.push({ friction: w.friction, repository: here })
 	}
 	try {
-		save(repo.record, { ...record, version: 1, waiting, singles })
+		const decisions = record.decisions?.map((d) => (d.offer && lifted.has(d.id) ? { ...d, outcome: 'lifted' } : d))
+		save(repo.record, { ...record, version: 1, waiting, singles, ...(decisions ? { decisions } : {}) })
 		save(stageFile(repo, stage.id), { ...stage, saved: true, entries: [...used], droppedEntries: [...set.keys()] })
 	} catch (error) {
 		return failed(error.message)
 	}
 
-	const put = waiting.map((w) => {
+	const put = waiting.filter(mine).map((w) => {
 		const recurrence = w.recurrence ?? held(w).length
 		const rules = decide({ ...w, recurrence })
 		return {
@@ -942,6 +1036,19 @@ function runReport(repo, record, stage) {
 	if (!stage.saved) return refuse('this run did not save its proposals, so nothing is recorded or marked read')
 	const { value, error } = input()
 	if (error) return refuse(error)
+	const closing = new Map([
+		...(stage.entries ?? []).map((id) => [id, 'proposed']),
+		...(stage.droppedEntries ?? []).map((id) => [id, 'dropped']),
+	])
+	const finish = () => {
+		const closed = closeEntries(repo, closing)
+		try {
+			rmSync(stageFile(repo, stage.id))
+		} catch {}
+		return closed
+	}
+	// A run for one lesson is not a retrospective: it records no run and marks nothing else read.
+	if (stage.one) return { recorded: true, retrospective: false, ...finish() }
 	const marks = Object.fromEntries((value.sessions ?? []).map((s) => [s.key, s.to]))
 	const usage = stage.usage && mergeUsage(record.usage, stage.usage)
 	try {
@@ -957,15 +1064,7 @@ function runReport(repo, record, stage) {
 	} catch (failed) {
 		return refuse(failed.message)
 	}
-	const closing = new Map([
-		...(stage.entries ?? []).map((id) => [id, 'proposed']),
-		...(stage.droppedEntries ?? []).map((id) => [id, 'dropped']),
-	])
-	const closed = closeEntries(repo, closing)
-	try {
-		rmSync(stageFile(repo, stage.id))
-	} catch {}
-	return { recorded: true, marked: Object.keys(marks).length, ...closed }
+	return { recorded: true, marked: Object.keys(marks).length, ...finish() }
 }
 
 function runCommand(command) {
@@ -1016,8 +1115,11 @@ function run() {
 			return usage(sub)
 		case 'run':
 			return runCommand(sub)
+		case 'offer':
+			if (sub === 'check') return offerCheck()
+			return sub === 'decline' ? offerDecline() : { error: 'offer takes check or decline' }
 		default:
-			return { error: 'commands: paths, due, setting, inbox, record, owner, sessions, usage, run' }
+			return { error: 'commands: paths, due, setting, inbox, record, owner, sessions, usage, run, offer' }
 	}
 }
 
