@@ -46,7 +46,7 @@ The `retro.mjs` commands for this.
 - **E9** (derived) Waiting proposals are named instead of a new retrospective, even before one is due.
   <!-- ail sdd.from: due#R31; sdd.serves: due#R31 -->
 - **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
-  <!-- ail sdd.from: due#R35; sdd.serves: due#R35 -->
+  <!-- ail sdd.from: due#R35, prune#R87; sdd.serves: due#R35, prune#R87 -->
 
 ### **UC2** (assumed) — Read and store the setting (A1)
 <!-- ail -->

@@ -5411,10 +5411,24 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "prune#R87",
+							"resolved": [
+								".agents/spec/retro/prune/spec.md#R87"
+							]
+						},
+						{
 							"list": "sdd.serves",
 							"item": "due#R35",
 							"resolved": [
 								".agents/spec/retro/due/README.md#R35"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "prune#R87",
+							"resolved": [
+								".agents/spec/retro/prune/spec.md#R87"
 							]
 						}
 					]

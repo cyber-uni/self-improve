@@ -42,6 +42,8 @@ Written for the tests titled `E9` from the project criteria R31.
 
 Written for the tests titled `E10` from the project criteria R35.
 
+The same fallback and notices serve a retrospective reading the setting (prune R87); a trace added, no behavior change.
+
 ## E11
 
 Written for the tests titled `E11` from the project criteria R44, R49.
