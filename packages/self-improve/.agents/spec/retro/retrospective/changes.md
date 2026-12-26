@@ -1113,3 +1113,11 @@ Edge for the statements E57 to E61, added after commit 6061096.
 ## R108.4
 
 Edge for the statements E57 to E61, added after commit 6061096.
+
+## R108.1
+
+Edge for R108, added with commit 6061096; this entry records it.
+
+## R108.2
+
+Edge for R108, added with commit 6061096; this entry records it.
