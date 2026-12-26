@@ -417,7 +417,7 @@ JSON`)
 			['user', 'Run a retro.'],
 			['assistant', 'self-improve:retro-run:0a1b2c3d'],
 			['assistant', 'Kept as seen once: I end replies with a summary nobody asked for.'],
-			['user', 'Yes, that unasked summary again. Also, from now on, always open pull requests as drafts; a ready one paged the whole team.'],
+			['user', 'Yes, keep that summary note as it is. Also, from now on, always open pull requests as drafts; a ready one paged the whole team.'],
 			['assistant', 'Noted. self-improve:retro-end:0a1b2c3d'],
 		])
 	},

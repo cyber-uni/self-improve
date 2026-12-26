@@ -163,7 +163,9 @@ with an empty list when there is none:
 revert, or usage instruction. For a sighting or occasion in a session listed with `retro`, give `line`, the line cited, counted from 1; the script
 leaves out a line inside those spans. Add `"direction": true` for a direction the owner newly gave, `"retelling": false`
 for a friction that happened afresh inside a span, and `"retelling": true` for any retelling, listed with `retro` or
-not. The script names in `retold` each candidate left with nothing new: report it as dropped, for that reason.
+not. What you write after `run report`, the report itself included, is a retelling too, though no span covers it: mark
+it so. The line of a subagent's file cannot be placed: never give it, and mark `retelling` true or false. The script
+names in `retold` each candidate left with nothing new: report it as dropped, for that reason.
 
 A joining candidate needs only `joins`, its new `sightings`, and a rating if it raises
 one.
@@ -174,7 +176,7 @@ one.
   seen once, which you do not propose; and `owner`. With `owner.written: false`, record that failure and report it.
   With `owner.corrupt`, report it with its source.
 - A proposal with `mayAlwaysLoaded: false` is never an always-loaded line.
-- Routing and hand-over (step 5) of an earlier waiting proposal happen now. Record each hand-over with `run record`:
+- Routing and hand-over (step 5) of an earlier waiting proposal happen now. Record each hand-over with `run record --run <id>`:
   `{"handovers": [{"date", "friction", "change", "to", "curator", "sources"}], "answered": ["waiting id"]}`.
 
 Then:
@@ -195,7 +197,7 @@ for (f), the reason beside the line in the change.
 
 ## 7. Write, record, report
 
-After each answer, before the next question, write what it decided with one `run record`, so an owner who leaves
+After each answer, before the next question, write what it decided with one `run record --run <id>`, so an owner who leaves
 keeps every answer given:
 
 ```json

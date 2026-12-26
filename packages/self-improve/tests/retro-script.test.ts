@@ -695,7 +695,8 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		report()
 		expect(waiting().map((w) => [w.id, w.evidence.length])).toEqual([[a, 4]])
 		expect(record().singles).toEqual([])
-		expect(record().pending).toBeUndefined()
+		// What the abandoned run held back stays its own, and no other run's report applies it.
+		expect(record().pending?.[runId]).toBeUndefined()
 	})
 
 	it('E55: answers a joined proposal with the evidence joined to it, and keeps a one-lesson join for its report', () => {
@@ -707,7 +708,9 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(waiting()[0]?.evidence).toHaveLength(3)
 		start()
 		save({ candidates: [{ joins: a, sightings: [session('6')] }] })
-		answer({ decisions: [{ waiting: a, outcome: 'accepted' }], answered: [a] })
+		retro(['run', 'record', '--run', runId], {
+			input: { decisions: [{ waiting: a, outcome: 'accepted' }], answered: [a] },
+		})
 		expect(record().decisions[0].sources).toHaveLength(4)
 	})
 })
@@ -786,6 +789,43 @@ describe('a retrospective retelling a friction', () => {
 			input: { decisions: [{ id: 'd', occasions: unplaced }] },
 		})
 		expect(refused.written).toBe(false)
+	})
+})
+
+describe('two runs at once, and a subagent of a retrospective', () => {
+	it("R20: keeps one run's drops and joins through another run's save, and adds up what both joined", () => {
+		start()
+		const [a, b] = save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'])] }).put.map(
+			(p: { id: string }) => p.id,
+		)
+		report()
+		const first = start().run
+		save({ drop: [b], candidates: [{ joins: a, sightings: [session('5')] }] }, first)
+		const second = start('--one').run
+		save({ candidates: [] }, second)
+		const third = start().run
+		save({ candidates: [{ joins: a, sightings: [session('6')] }] }, third)
+		report({}, first)
+		report({}, second)
+		report({}, third)
+		expect(record().waiting).toMatchObject([{ id: a, recurrence: 4 }])
+		expect(record().waiting).toHaveLength(1)
+		expect(record().pending).toBeUndefined()
+	})
+
+	it('E59: refuses a line-less citation of a subagent whose session was already read', () => {
+		const dir = path.join(env.HOME as string, '.claude', 'projects', repo.replace(/[^a-zA-Z0-9]/g, '-'))
+		const marker = start().marker as string
+		const entry = (text: string) => JSON.stringify({ cwd: repo, text })
+		put(path.join(dir, 'main.jsonl'), entry(marker))
+		put(path.join(dir, 'main', 'subagents', 'agent-1.jsonl'), entry('work'))
+		write({ sessions: { [`claude-code:${path.join(dir, 'main.jsonl')}`]: 1 } })
+		start()
+		expect(retro(['sessions', '--run', runId]).sessions).toHaveLength(1)
+		const cited = session('main', { harness: 'claude-code' })
+		expect(save({ candidates: [line('a', [], { sightings: [cited], form: 'check' })] })).toMatchObject({
+			saved: false,
+		})
 	})
 })
 

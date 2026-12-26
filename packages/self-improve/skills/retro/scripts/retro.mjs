@@ -418,10 +418,11 @@ function sessions() {
 		const parts = file.split(path.sep)
 		const at = parts.lastIndexOf('subagents')
 		const session = at > 0 ? parts[at - 1] : path.basename(file).replace(/\.jsonl?$/, '')
-		if (count <= (read[key] ?? 0)) return
 		const spans = retroSpans(entries)
-		// A subagent's lines are numbered apart from its session's, so only the session's own file places a sighting.
+		// A subagent's lines are numbered apart from its session's, so only the session's own file places a sighting,
+		// also one already read, while its subagent's file is not.
 		if (spans.length && at <= 0) retro[session] = spans
+		if (count <= (read[key] ?? 0)) return
 		list.push({
 			harness,
 			key,
@@ -855,7 +856,7 @@ function retold(stage, { session, line, direction, retelling }) {
 }
 
 const unplaced = (session) =>
-	`session ${session} had a retrospective in it: give \`line\`, the line cited, or mark it \`retelling\` or \`direction\``
+	`session ${session} had a retrospective in it: give \`line\`, the line cited in its own file, or mark it \`retelling\` or \`direction\` (a subagent's line cannot be placed)`
 
 function runStart(repo, record) {
 	const one = opt.one === true
@@ -1053,19 +1054,18 @@ function runSave(repo, record, stage) {
 		const decisions = record.decisions?.map((d) => (d.offer && lifted.has(d.id) ? { ...d, outcome: 'lifted' } : d))
 		const before = record.waiting ?? []
 		const saved = [...before.map((w) => (dropped.has(w.id) ? w : flag(w))), ...waiting.filter((w) => fresh.has(w.id))]
+		// Held by run, so another run's save leaves it, until this run's report.
 		const pending = {
-			run: stage.id,
 			drop: [...dropped],
 			join: Object.fromEntries([...join.keys()].map((id) => [id, waiting.find((w) => w.id === id)])),
 			singles: [...folded].map((s) => s.id),
 		}
-		const { pending: _left, ...rest } = record
 		save(repo.record, {
-			...rest,
+			...record,
 			version: 1,
 			waiting: saved,
 			singles: [...singles, ...folded],
-			...(dropped.size || join.size ? { pending } : {}),
+			...(dropped.size || join.size ? { pending: { ...record.pending, [stage.id]: pending } } : {}),
 			...(decisions ? { decisions } : {}),
 		})
 		save(stageFile(repo, stage.id), { ...stage, saved: true, entries: [...used], droppedEntries: [...set.keys()] })
@@ -1104,7 +1104,7 @@ function runRecord(repo, record) {
 		const at = decisions.findIndex((d) => d.id === id)
 		const old = decisions[at]
 		const current = all.find((w) => w.id === from)
-		const proposal = current && (record.pending?.join[from] ?? current)
+		const proposal = current && (record.pending?.[opt.run]?.join[from] ?? current)
 		if (!id || (!old && !proposal)) {
 			const reason = from
 				? `no waiting proposal ${from}`
@@ -1174,12 +1174,23 @@ function runReport(repo, record, stage) {
 		...(stage.droppedEntries ?? []).map((id) => [id, 'dropped']),
 	])
 	// The drops and joins this run saved take effect now that it has reached its report.
-	const { pending, ...rest } = record
-	const mine = pending?.run === stage.id ? pending : undefined
+	const { [stage.id]: mine, ...others } = record.pending ?? {}
+	const { pending: _held, ...rest } = record
+	// Another run may have joined the same proposal and reported since, so what each added is counted together.
+	const joinOnto = (w) => {
+		const join = mine.join[w.id]
+		if (!join) return w
+		const evidence = distinct([...held(w), ...held(join)])
+		const elsewhere = [...new Set([...(w.elsewhere ?? []), ...(join.elsewhere ?? [])])]
+		const recurrence = evidence.length + (join.scope === 'user' ? elsewhere.length : 0)
+		const highImpact = Boolean(w.highImpact || join.highImpact)
+		return { ...w, ...join, evidence, recurrence, highImpact, ...(elsewhere.length ? { elsewhere } : {}) }
+	}
 	const applied = mine
 		? {
 				...rest,
-				waiting: (record.waiting ?? []).filter((w) => !mine.drop.includes(w.id)).map((w) => mine.join[w.id] ?? w),
+				...(Object.keys(others).length ? { pending: others } : {}),
+				waiting: (record.waiting ?? []).filter((w) => !mine.drop.includes(w.id)).map(joinOnto),
 				singles: (record.singles ?? []).filter((s) => !mine.singles.includes(s.id)),
 			}
 		: record
