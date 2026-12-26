@@ -2,14 +2,14 @@
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "self-improve",
 	"version": "0.1.0",
-	"description": "Agent self-improvement: a retrospective that turns what happened in use into lessons the owner approves.",
+	"description": "Agent self-improvement: a reflection that turns what happened in use into lessons the owner approves.",
 	"author": {
 		"name": "unional"
 	},
 	"homepage": "https://github.com/cyber-uni/self-improve",
 	"repository": "https://github.com/cyber-uni/self-improve",
 	"license": "MIT",
-	"keywords": ["retrospective", "self-improvement", "agent", "lessons", "productivity"],
+	"keywords": ["reflection", "self-improvement", "agent", "lessons", "productivity"],
 	"extensions": {
 		"io.github.cyber-uni.plugin-manager": {
 			"dependencies": ["cyber-agentkit"]
@@ -19,7 +19,7 @@
 			"harnesses": {
 				"cursor": {
 					"category": "productivity",
-					"tags": ["retrospective", "self-improvement"]
+					"tags": ["reflection", "self-improvement"]
 				},
 				"codex": {
 					"interface": {

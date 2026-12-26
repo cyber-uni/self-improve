@@ -1,0 +1,315 @@
+# Changes
+
+The record of the statements of `script.spec.md`.
+
+## E1
+
+Written for the tests titled `E1` from the project criteria R71.
+
+## E2
+
+Written for the tests titled `E2` from the project criteria R72.
+
+## E3
+
+Written for the tests titled `E3` from the project criteria R30.
+
+## E4
+
+Written for the tests titled `E4` from the project criteria R28, R36.
+
+## E5
+
+Written for the tests titled `E5` from the project criteria R28.
+
+## E6
+
+Written for the tests titled `E6` from the project criteria R27, R36.
+
+## E7
+
+Written for the tests titled `E7` from the project criteria R29, R32, R33.
+
+## E8
+
+Written for the tests titled `E8` from the project criteria R34.
+
+## E9
+
+Written for the tests titled `E9` from the project criteria R31.
+
+## E10
+
+Written for the tests titled `E10` from the project criteria R35.
+
+The same fallback and notices serve a retrospective reading the setting (prune R87); a trace added, no behavior change.
+
+## E11
+
+Written for the tests titled `E11` from the project criteria R44, R49.
+
+## E12
+
+Written for the tests titled `E12` from the project criteria R39.
+
+## E13
+
+Written for the tests titled `E13` from the project criteria R38.
+
+## E14
+
+Written for the tests titled `E14` from the project criteria R74.
+
+## E15
+
+Written for the tests titled `E15` from the project criteria R40.
+
+## E16
+
+Written for the tests titled `E16` from the project criteria R3.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R3, with Q56 O1.
+
+## E17
+
+Written for the tests titled `E17` from the project criteria R69, R89.
+
+## E18
+
+Written for the tests titled `E18` from the project criteria R18.
+
+## E19
+
+Written for the tests titled `E19` from the project criteria R78.
+
+## E20
+
+Written for the tests titled `E20` from the project criteria R21.
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R21.
+
+## E21
+
+Written for the tests titled `E21` from the project criteria R58.
+
+## E22
+
+Written for the tests titled `E22` from the project criteria R2, R45.
+
+Council 2026-12-25 (mechanics move to the implementation spec): moved from retrospective R45, which the Council had approved. It now rests with R2.
+
+## E23
+
+Written for the tests titled `E23` from the project criteria R4.
+
+## E24
+
+Written for the tests titled `E24` from the project criteria R53.
+
+## E25
+
+Written for the tests titled `E25` from the project criteria R53.
+
+## E26
+
+Written for the tests titled `E26` from the project criteria R70.
+
+## E27
+
+Written for the tests titled `E27` from the project criteria R53.
+
+## E28
+
+Written for the tests titled `E28` from the project criteria R73.
+
+## E29
+
+Written for the tests titled `E29` from the project criteria R51.
+
+## A1
+
+Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## UC1
+
+Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## UC2
+
+Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## UC3
+
+Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## UC4
+
+Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## UC5
+
+Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## UC6
+
+Assumed from the retro project spec by the code-controller Write of 2026-12-25.
+
+## E30
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R20 (S1).
+
+## E31
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R22, with Q56 O1. Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: a one-lesson run is not one (E50).
+
+## E32
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R79 (Q52 O1).
+
+## E33
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R58.
+
+## E34
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Moved from retrospective R99 (Q53 O1).
+
+## E35
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q54 O2 and Q58 O1.
+
+Council 2026-12-25: judge finding: a saved proposal can make the next unattended run skip. Wording only.
+
+## E36
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Q60 O1.
+
+## E37
+
+Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Counting moved out of prose; K16 keeps the term.
+
+Council 2026-12-25: judge finding: names the K16 cases the test covers. No new behavior.
+
+## E38
+
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5: what follows from the rating is mechanics. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
+
+## E39
+
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S4 and S5.
+
+Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
+
+## E40
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E41
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change. Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: a one-lesson run is exempt (E50).
+
+## E42
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E43
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E44
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E45
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E46
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E47
+
+Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
+
+## E48
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7. Outside git and over an unreadable record it stays silent, as a due check does. Council 2026-12-25, D3, "yes, accept all and file the two issues": the allowed review round found this; settled by the pod within the D2 limits, since it follows from S7 (retrospective R104).
+
+## E49
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: on a no, recorded.
+
+## E50
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: not a full retrospective.
+
+## E51
+
+Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". H1: repository identity in the owner record. Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D9. Settled by the pod: the port, the case of the host, and a trailing slash are ignored; the path is compared as written; a name already recorded is compared the same way.
+
+## E52
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E53
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E54
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E55
+
+Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+## E56
+
+Council 2026-12-25: asked "Do you accept D8 and D9 as recommended, and approve raising the total eval cap to $120 for one final run without the comparison runs (D7)?", answered "yes, accept all and raise the cap to $120". D8: what follows from the agent's mark is mechanics. Council 2026-12-25, D8: judge finding, settled by the pod within the D2 limits since it follows from that answer. F181.
+
+## E57
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E58
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E59
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E60
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E61
+
+Derived from the script and its E56 tests at commit 6061096; it follows from retrospective R108 (D8). No behavior beyond it.
+
+## E62
+
+recorded the behavior the per-run test already checks; no behavior change
+
+## E63
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+Revised 2026-12-25 from the code at 13e23e3: a due check and an offer check move nothing 0.1.0 wrote, so R36, R71, and R72 hold unchanged.
+
+## E64
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E65
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E66
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E67
+
+Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.

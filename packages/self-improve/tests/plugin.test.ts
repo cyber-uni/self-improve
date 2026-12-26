@@ -5,7 +5,7 @@ import { parse } from 'yaml'
 
 const packageRoot = path.resolve(import.meta.dirname, '..')
 const skillsDir = path.join(packageRoot, 'skills')
-// The retro skill follows its spec in packages/self-improve/.agents/spec/retro.
+// The reflect skill follows its spec in packages/self-improve/.agents/spec/reflect.
 const skills = existsSync(skillsDir) ? readdirSync(skillsDir) : []
 
 function readJson(file: string): Record<string, unknown> {
@@ -58,6 +58,11 @@ describe('the shipped plugin', () => {
 		]) {
 			expect(files).toContain(entry)
 		}
+	})
+
+	it('keeps customizations of the reference 0.1.0 named retro.direction', () => {
+		const reference = path.join(skillsDir, 'reflect/references/reflect.direction.default.md')
+		expect(frontmatter(reference).aliases).toContain('retro.direction')
 	})
 
 	it('publishes no eval of its skills', () => {

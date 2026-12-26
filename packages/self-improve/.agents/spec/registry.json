@@ -1,11 +1,11 @@
 {
 	"version": 1,
 	"files": {
-		".agents/spec/retro/due/graph.md": {
+		".agents/spec/reflect/due/graph.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/due/README.md": {
+		".agents/spec/reflect/due/README.md": {
 			"statements": {
 				"R27": {
 					"references": [
@@ -18,7 +18,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.5",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.5"
+								".agents/spec/reflect/due/README.md#UC3.5"
 							]
 						}
 					]
@@ -34,7 +34,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.1",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.1"
+								".agents/spec/reflect/due/README.md#UC3.1"
 							]
 						}
 					]
@@ -50,7 +50,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.2",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.2"
+								".agents/spec/reflect/due/README.md#UC3.2"
 							]
 						}
 					]
@@ -66,7 +66,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.7",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.7"
+								".agents/spec/reflect/due/README.md#UC3.7"
 							]
 						},
 						{
@@ -87,7 +87,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.3",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.3"
+								".agents/spec/reflect/due/README.md#UC3.3"
 							]
 						},
 						{
@@ -108,7 +108,7 @@
 							"list": "sdd.serves",
 							"item": "UC3",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3"
+								".agents/spec/reflect/due/README.md#UC3"
 							]
 						}
 					]
@@ -124,7 +124,7 @@
 							"list": "sdd.serves",
 							"item": "UC3",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3"
+								".agents/spec/reflect/due/README.md#UC3"
 							]
 						}
 					]
@@ -140,7 +140,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.4",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.4"
+								".agents/spec/reflect/due/README.md#UC3.4"
 							]
 						},
 						{
@@ -161,7 +161,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.6",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.6"
+								".agents/spec/reflect/due/README.md#UC3.6"
 							]
 						},
 						{
@@ -182,7 +182,7 @@
 							"list": "sdd.serves",
 							"item": "UC3",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3"
+								".agents/spec/reflect/due/README.md#UC3"
 							]
 						},
 						{
@@ -203,7 +203,7 @@
 							"list": "sdd.serves",
 							"item": "UC4",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC4"
+								".agents/spec/reflect/due/README.md#UC4"
 							]
 						},
 						{
@@ -224,7 +224,7 @@
 							"list": "sdd.serves",
 							"item": "UC4.1",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC4.1"
+								".agents/spec/reflect/due/README.md#UC4.1"
 							]
 						},
 						{
@@ -245,7 +245,7 @@
 							"list": "sdd.serves",
 							"item": "UC4",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC4"
+								".agents/spec/reflect/due/README.md#UC4"
 							]
 						},
 						{
@@ -266,7 +266,7 @@
 							"list": "sdd.serves",
 							"item": "UC3",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3"
+								".agents/spec/reflect/due/README.md#UC3"
 							]
 						},
 						{
@@ -287,7 +287,7 @@
 							"list": "sdd.serves",
 							"item": "UC4",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC4"
+								".agents/spec/reflect/due/README.md#UC4"
 							]
 						},
 						{
@@ -303,7 +303,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.8",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.8"
+								".agents/spec/reflect/due/README.md#UC3.8"
 							]
 						}
 					]
@@ -314,7 +314,7 @@
 							"list": "sdd.serves",
 							"item": "UC3.9",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC3.9"
+								".agents/spec/reflect/due/README.md#UC3.9"
 							]
 						}
 					]
@@ -325,7 +325,84 @@
 							"list": "sdd.serves",
 							"item": "UC4.2",
 							"resolved": [
-								".agents/spec/retro/due/README.md#UC4.2"
+								".agents/spec/reflect/due/README.md#UC4.2"
+							]
+						}
+					]
+				},
+				"R113": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "self-improve#12",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC3.1",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#UC3.1"
+							]
+						}
+					]
+				},
+				"R114": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "self-improve#12",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC4",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#UC4"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC3",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#UC3"
+							]
+						}
+					]
+				},
+				"R115": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "self-improve#12",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC4",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#UC4"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC3",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#UC3"
 							]
 						}
 					]
@@ -417,6 +494,15 @@
 				"UC3.9": {
 					"references": []
 				},
+				"UC3.10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						}
+					]
+				},
 				"UC4": {
 					"references": []
 				},
@@ -436,17 +522,30 @@
 				},
 				"UC4.2": {
 					"references": []
+				},
+				"UC4.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						}
+					]
 				}
 			},
-			"retired": []
+			"retired": [
+				"R75",
+				"R76",
+				"R77"
+			]
 		},
-		".agents/spec/retro/due/realization.md": {
+		".agents/spec/reflect/due/realization.md": {
 			"statements": {
 				"R27.1": {
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -455,7 +554,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -464,7 +563,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -473,7 +572,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -482,7 +581,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -491,7 +590,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -500,7 +599,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -509,7 +608,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -518,7 +617,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -527,7 +626,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -536,7 +635,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -545,7 +644,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -554,7 +653,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -563,7 +662,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -572,7 +671,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -581,7 +680,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -590,7 +689,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -599,7 +698,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -608,7 +707,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -617,7 +716,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -626,7 +725,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -635,7 +734,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -644,7 +743,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -653,7 +752,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -662,7 +761,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -671,7 +770,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -680,7 +779,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -689,7 +788,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -698,7 +797,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -707,7 +806,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -716,7 +815,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -725,7 +824,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -734,7 +833,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -743,7 +842,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -752,7 +851,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -761,7 +860,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -769,21 +868,21 @@
 			},
 			"retired": []
 		},
-		".agents/spec/retro/due/verdicts.md": {
+		".agents/spec/reflect/due/verdicts.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/inbox/graph.md": {
+		".agents/spec/reflect/inbox/graph.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/inbox/realization.md": {
+		".agents/spec/reflect/inbox/realization.md": {
 			"statements": {
 				"R40.1": {
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -792,7 +891,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -801,7 +900,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -810,7 +909,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -819,7 +918,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -828,7 +927,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -837,7 +936,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -845,7 +944,7 @@
 			},
 			"retired": []
 		},
-		".agents/spec/retro/inbox/spec.md": {
+		".agents/spec/reflect/inbox/spec.md": {
 			"statements": {
 				"R40": {
 					"references": [
@@ -858,7 +957,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#UC1"
+								".agents/spec/reflect/inbox/spec.md#UC1"
 							]
 						}
 					]
@@ -874,7 +973,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#UC1"
+								".agents/spec/reflect/inbox/spec.md#UC1"
 							]
 						}
 					]
@@ -885,21 +984,21 @@
 							"list": "sdd.serves",
 							"item": "UC1.1",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#UC1.1"
+								".agents/spec/reflect/inbox/spec.md#UC1.1"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "UC1.2",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#UC1.2"
+								".agents/spec/reflect/inbox/spec.md#UC1.2"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "UC1.3",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#UC1.3"
+								".agents/spec/reflect/inbox/spec.md#UC1.3"
 							]
 						}
 					]
@@ -910,7 +1009,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.3",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#UC1.3"
+								".agents/spec/reflect/inbox/spec.md#UC1.3"
 							]
 						},
 						{
@@ -940,21 +1039,21 @@
 				"R70"
 			]
 		},
-		".agents/spec/retro/inbox/verdicts.md": {
+		".agents/spec/reflect/inbox/verdicts.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/prune/graph.md": {
+		".agents/spec/reflect/prune/graph.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/prune/realization.md": {
+		".agents/spec/reflect/prune/realization.md": {
 			"statements": {
 				"R24.1": {
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -963,7 +1062,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -972,7 +1071,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -981,7 +1080,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -990,7 +1089,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -999,7 +1098,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -1008,7 +1107,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1017,7 +1116,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1026,7 +1125,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -1035,7 +1134,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1044,7 +1143,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -1053,7 +1152,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -1062,7 +1161,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1071,7 +1170,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -1080,7 +1179,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -1089,7 +1188,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1098,7 +1197,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1107,7 +1206,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -1116,7 +1215,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1125,7 +1224,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1134,7 +1233,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1142,7 +1241,7 @@
 			},
 			"retired": []
 		},
-		".agents/spec/retro/prune/spec.md": {
+		".agents/spec/reflect/prune/spec.md": {
 			"statements": {
 				"R24": {
 					"references": [
@@ -1155,7 +1254,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1176,7 +1275,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1197,7 +1296,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1.1"
+								".agents/spec/reflect/prune/spec.md#UC1.1"
 							]
 						}
 					]
@@ -1213,7 +1312,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1234,14 +1333,14 @@
 							"list": "sdd.from",
 							"item": "UC1.4",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1.4"
+								".agents/spec/reflect/prune/spec.md#UC1.4"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1262,14 +1361,14 @@
 							"list": "sdd.from",
 							"item": "UC1.3",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1.3"
+								".agents/spec/reflect/prune/spec.md#UC1.3"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1285,7 +1384,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.5",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1.5"
+								".agents/spec/reflect/prune/spec.md#UC1.5"
 							]
 						},
 						{
@@ -1306,7 +1405,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1322,7 +1421,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						}
 					]
@@ -1333,7 +1432,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						}
 					]
@@ -1344,7 +1443,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1360,7 +1459,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.2",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1.2"
+								".agents/spec/reflect/prune/spec.md#UC1.2"
 							]
 						}
 					]
@@ -1371,7 +1470,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1"
+								".agents/spec/reflect/prune/spec.md#UC1"
 							]
 						},
 						{
@@ -1451,11 +1550,11 @@
 				"R94"
 			]
 		},
-		".agents/spec/retro/prune/verdicts.md": {
+		".agents/spec/reflect/prune/verdicts.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/README.md": {
+		".agents/spec/reflect/README.md": {
 			"statements": {
 				"A1": {
 					"references": [
@@ -2160,7 +2259,7 @@
 				"UC6.1"
 			]
 		},
-		".agents/spec/retro/retrospective/graph.md": {
+		".agents/spec/reflect/reflection/graph.md": {
 			"statements": {},
 			"retired": [
 				"E20",
@@ -2182,7 +2281,7 @@
 				"E40"
 			]
 		},
-		".agents/spec/retro/retrospective/README.md": {
+		".agents/spec/reflect/reflection/README.md": {
 			"statements": {
 				"R1": {
 					"references": [
@@ -2195,7 +2294,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.10",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.10"
+								".agents/spec/reflect/reflection/README.md#UC1.10"
 							]
 						}
 					]
@@ -2211,7 +2310,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2227,7 +2326,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2248,7 +2347,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.1"
+								".agents/spec/reflect/reflection/README.md#UC1.1"
 							]
 						}
 					]
@@ -2264,7 +2363,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.2",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.2"
+								".agents/spec/reflect/reflection/README.md#UC1.2"
 							]
 						}
 					]
@@ -2285,7 +2384,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2311,7 +2410,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.6",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.6"
+								".agents/spec/reflect/reflection/README.md#UC1.6"
 							]
 						}
 					]
@@ -2327,7 +2426,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.3",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.3"
+								".agents/spec/reflect/reflection/README.md#UC1.3"
 							]
 						}
 					]
@@ -2343,7 +2442,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.4",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.4"
+								".agents/spec/reflect/reflection/README.md#UC1.4"
 							]
 						},
 						{
@@ -2364,7 +2463,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.5",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.5"
+								".agents/spec/reflect/reflection/README.md#UC1.5"
 							]
 						},
 						{
@@ -2385,7 +2484,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.3",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.3"
+								".agents/spec/reflect/reflection/README.md#UC1.3"
 							]
 						}
 					]
@@ -2401,7 +2500,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2422,7 +2521,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2438,7 +2537,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2454,7 +2553,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2470,7 +2569,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.7",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.7"
+								".agents/spec/reflect/reflection/README.md#UC1.7"
 							]
 						},
 						{
@@ -2496,7 +2595,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2522,7 +2621,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2538,14 +2637,14 @@
 							"list": "sdd.from",
 							"item": "prune#UC1.2",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1.2"
+								".agents/spec/reflect/prune/spec.md#UC1.2"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "UC1.8",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.8"
+								".agents/spec/reflect/reflection/README.md#UC1.8"
 							]
 						}
 					]
@@ -2561,7 +2660,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.9",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.9"
+								".agents/spec/reflect/reflection/README.md#UC1.9"
 							]
 						},
 						{
@@ -2592,7 +2691,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2618,7 +2717,7 @@
 							"list": "sdd.serves",
 							"item": "UC6",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC6"
+								".agents/spec/reflect/reflection/README.md#UC6"
 							]
 						},
 						{
@@ -2644,7 +2743,7 @@
 							"list": "sdd.serves",
 							"item": "UC6.1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC6.1"
+								".agents/spec/reflect/reflection/README.md#UC6.1"
 							]
 						},
 						{
@@ -2670,7 +2769,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2686,7 +2785,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2707,7 +2806,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2723,7 +2822,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2744,7 +2843,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2760,7 +2859,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2781,7 +2880,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2802,7 +2901,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.11",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.11"
+								".agents/spec/reflect/reflection/README.md#UC1.11"
 							]
 						},
 						{
@@ -2828,7 +2927,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -2849,7 +2948,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2865,7 +2964,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.11",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.11"
+								".agents/spec/reflect/reflection/README.md#UC1.11"
 							]
 						},
 						{
@@ -2886,7 +2985,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.11",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.11"
+								".agents/spec/reflect/reflection/README.md#UC1.11"
 							]
 						}
 					]
@@ -2907,7 +3006,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.11",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.11"
+								".agents/spec/reflect/reflection/README.md#UC1.11"
 							]
 						}
 					]
@@ -2928,7 +3027,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.11",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.11"
+								".agents/spec/reflect/reflection/README.md#UC1.11"
 							]
 						},
 						{
@@ -2954,7 +3053,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -2970,7 +3069,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.12",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.12"
+								".agents/spec/reflect/reflection/README.md#UC1.12"
 							]
 						}
 					]
@@ -2986,7 +3085,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -3002,7 +3101,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.13",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.13"
+								".agents/spec/reflect/reflection/README.md#UC1.13"
 							]
 						}
 					]
@@ -3013,7 +3112,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						}
 					]
@@ -3024,7 +3123,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.14",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.14"
+								".agents/spec/reflect/reflection/README.md#UC1.14"
 							]
 						},
 						{
@@ -3040,7 +3139,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.14",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.14"
+								".agents/spec/reflect/reflection/README.md#UC1.14"
 							]
 						},
 						{
@@ -3056,7 +3155,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.15",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.15"
+								".agents/spec/reflect/reflection/README.md#UC1.15"
 							]
 						},
 						{
@@ -3072,7 +3171,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.5",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.5"
+								".agents/spec/reflect/reflection/README.md#UC1.5"
 							]
 						},
 						{
@@ -3093,14 +3192,14 @@
 							"list": "sdd.serves",
 							"item": "UC1.8",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.8"
+								".agents/spec/reflect/reflection/README.md#UC1.8"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#UC1.2",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#UC1.2"
+								".agents/spec/reflect/prune/spec.md#UC1.2"
 							]
 						},
 						{
@@ -3116,14 +3215,14 @@
 							"list": "sdd.serves",
 							"item": "UC1.14",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.14"
+								".agents/spec/reflect/reflection/README.md#UC1.14"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "UC1.15",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.15"
+								".agents/spec/reflect/reflection/README.md#UC1.15"
 							]
 						},
 						{
@@ -3139,7 +3238,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -3155,7 +3254,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.16",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.16"
+								".agents/spec/reflect/reflection/README.md#UC1.16"
 							]
 						},
 						{
@@ -3171,7 +3270,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.14",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.14"
+								".agents/spec/reflect/reflection/README.md#UC1.14"
 							]
 						},
 						{
@@ -3187,7 +3286,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.13",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.13"
+								".agents/spec/reflect/reflection/README.md#UC1.13"
 							]
 						},
 						{
@@ -3203,7 +3302,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.17",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.17"
+								".agents/spec/reflect/reflection/README.md#UC1.17"
 							]
 						},
 						{
@@ -3224,7 +3323,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.1"
+								".agents/spec/reflect/reflection/README.md#UC1.1"
 							]
 						},
 						{
@@ -3240,7 +3339,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.7",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.7"
+								".agents/spec/reflect/reflection/README.md#UC1.7"
 							]
 						},
 						{
@@ -3256,7 +3355,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.19",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.19"
+								".agents/spec/reflect/reflection/README.md#UC1.19"
 							]
 						},
 						{
@@ -3272,7 +3371,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.20"
+								".agents/spec/reflect/reflection/README.md#UC1.20"
 							]
 						},
 						{
@@ -3288,7 +3387,7 @@
 							"list": "sdd.serves",
 							"item": "UC1.20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1.20"
+								".agents/spec/reflect/reflection/README.md#UC1.20"
 							]
 						},
 						{
@@ -3304,7 +3403,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
@@ -3320,7 +3419,7 @@
 							"list": "sdd.serves",
 							"item": "UC7.1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC7.1"
+								".agents/spec/reflect/reflection/README.md#UC7.1"
 							]
 						},
 						{
@@ -3336,7 +3435,7 @@
 							"list": "sdd.serves",
 							"item": "UC7.2",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC7.2"
+								".agents/spec/reflect/reflection/README.md#UC7.2"
 							]
 						},
 						{
@@ -3352,7 +3451,7 @@
 							"list": "sdd.serves",
 							"item": "UC7",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC7"
+								".agents/spec/reflect/reflection/README.md#UC7"
 							]
 						},
 						{
@@ -3368,7 +3467,7 @@
 							"list": "sdd.serves",
 							"item": "UC7",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC7"
+								".agents/spec/reflect/reflection/README.md#UC7"
 							]
 						},
 						{
@@ -3384,13 +3483,97 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#UC1"
+								".agents/spec/reflect/reflection/README.md#UC1"
 							]
 						},
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						}
+					]
+				},
+				"R109": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "self-improve#12",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC1"
+							]
+						}
+					]
+				},
+				"R110": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "self-improve#12",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1.14",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC1.14"
+							]
+						}
+					]
+				},
+				"R111": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "self-improve#12",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC1"
+							]
+						}
+					]
+				},
+				"R112": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "self-improve#12",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC1"
+							]
 						}
 					]
 				},
@@ -3698,13 +3881,13 @@
 				"UC5.3"
 			]
 		},
-		".agents/spec/retro/retrospective/realization.md": {
+		".agents/spec/reflect/reflection/realization.md": {
 			"statements": {
 				"R1.1": {
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3713,7 +3896,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3722,7 +3905,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3731,7 +3914,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3740,7 +3923,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3749,7 +3932,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3758,7 +3941,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3767,7 +3950,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3776,7 +3959,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3785,7 +3968,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3794,7 +3977,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3803,7 +3986,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3812,7 +3995,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3821,7 +4004,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3830,7 +4013,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3839,7 +4022,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3848,7 +4031,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3857,7 +4040,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3866,7 +4049,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3875,7 +4058,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3884,7 +4067,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3893,7 +4076,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3902,7 +4085,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3911,7 +4094,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3920,7 +4103,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3929,7 +4112,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3938,7 +4121,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3947,7 +4130,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3956,7 +4139,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3965,7 +4148,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -3974,7 +4157,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3983,7 +4166,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -3992,7 +4175,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4001,7 +4184,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4010,7 +4193,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4019,7 +4202,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4028,7 +4211,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4037,7 +4220,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4046,7 +4229,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4055,7 +4238,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4064,7 +4247,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4073,7 +4256,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4082,7 +4265,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4091,7 +4274,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4100,7 +4283,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4109,7 +4292,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4118,7 +4301,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4127,7 +4310,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4136,7 +4319,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4145,7 +4328,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4154,7 +4337,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4163,7 +4346,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4172,7 +4355,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4181,7 +4364,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4190,7 +4373,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4199,7 +4382,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4208,7 +4391,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4217,7 +4400,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4226,7 +4409,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4235,7 +4418,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4244,7 +4427,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4253,7 +4436,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4262,7 +4445,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4271,7 +4454,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4280,7 +4463,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4289,7 +4472,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4298,7 +4481,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4307,7 +4490,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4316,7 +4499,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4325,7 +4508,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4334,7 +4517,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4343,7 +4526,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4352,7 +4535,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4361,7 +4544,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4370,7 +4553,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4379,7 +4562,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4388,7 +4571,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4397,7 +4580,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4406,7 +4589,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4415,7 +4598,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4424,7 +4607,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4433,7 +4616,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4442,7 +4625,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4451,7 +4634,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4460,7 +4643,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4469,7 +4652,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4478,7 +4661,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4487,7 +4670,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4496,7 +4679,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4505,7 +4688,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4514,7 +4697,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4523,7 +4706,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4532,7 +4715,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4541,7 +4724,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4550,7 +4733,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4559,7 +4742,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4568,7 +4751,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4577,7 +4760,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4586,7 +4769,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4595,7 +4778,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4604,7 +4787,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4613,7 +4796,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-skill",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -4622,7 +4805,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4631,7 +4814,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4640,7 +4823,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retro-script",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4654,15 +4837,15 @@
 				"R45.2"
 			]
 		},
-		".agents/spec/retro/retrospective/verdicts.md": {
+		".agents/spec/reflect/reflection/verdicts.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/skill-usage/graph.md": {
+		".agents/spec/reflect/skill-usage/graph.md": {
 			"statements": {},
 			"retired": []
 		},
-		".agents/spec/retro/skill-usage/spec.md": {
+		".agents/spec/reflect/skill-usage/spec.md": {
 			"statements": {
 				"K28": {
 					"references": []
@@ -4673,7 +4856,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/skill-usage/spec.md#UC1"
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
 						},
 						{
@@ -4689,7 +4872,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/skill-usage/spec.md#UC1"
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
 						},
 						{
@@ -4705,7 +4888,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/skill-usage/spec.md#UC1"
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
 						},
 						{
@@ -4721,7 +4904,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/skill-usage/spec.md#UC1"
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
 						},
 						{
@@ -4737,7 +4920,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/skill-usage/spec.md#UC1"
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
 						},
 						{
@@ -4753,7 +4936,7 @@
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
-								".agents/spec/retro/skill-usage/spec.md#UC1"
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
 						},
 						{
@@ -4789,11 +4972,11 @@
 				"R99"
 			]
 		},
-		".agents/spec/retro/verdicts.md": {
+		".agents/spec/reflect/verdicts.md": {
 			"statements": {},
 			"retired": []
 		},
-		"skills/retro/retro.spec.md": {
+		"skills/reflect/reflect.spec.md": {
 			"statements": {
 				"A1": {
 					"references": []
@@ -4802,16 +4985,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R1",
+							"item": "reflection#R1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R1"
+								".agents/spec/reflect/reflection/README.md#R1"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R1",
+							"item": "reflection#R1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R1"
+								".agents/spec/reflect/reflection/README.md#R1"
 							]
 						}
 					]
@@ -4820,18 +5003,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R78, R81}",
+							"item": "reflection#{R78, R81}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R78",
-								".agents/spec/retro/retrospective/README.md#R81"
+								".agents/spec/reflect/reflection/README.md#R78",
+								".agents/spec/reflect/reflection/README.md#R81"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R78, R81}",
+							"item": "reflection#{R78, R81}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R78",
-								".agents/spec/retro/retrospective/README.md#R81"
+								".agents/spec/reflect/reflection/README.md#R78",
+								".agents/spec/reflect/reflection/README.md#R81"
 							]
 						}
 					]
@@ -4840,18 +5023,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R5, R23}",
+							"item": "reflection#{R5, R23}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R5",
-								".agents/spec/retro/retrospective/README.md#R23"
+								".agents/spec/reflect/reflection/README.md#R5",
+								".agents/spec/reflect/reflection/README.md#R23"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R5, R23}",
+							"item": "reflection#{R5, R23}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R5",
-								".agents/spec/retro/retrospective/README.md#R23"
+								".agents/spec/reflect/reflection/README.md#R5",
+								".agents/spec/reflect/reflection/README.md#R23"
 							]
 						}
 					]
@@ -4860,24 +5043,24 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R2, R48, R4, R90, R3}",
+							"item": "reflection#{R2, R48, R4, R90, R3}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R2",
-								".agents/spec/retro/retrospective/README.md#R48",
-								".agents/spec/retro/retrospective/README.md#R4",
-								".agents/spec/retro/retrospective/README.md#R90",
-								".agents/spec/retro/retrospective/README.md#R3"
+								".agents/spec/reflect/reflection/README.md#R2",
+								".agents/spec/reflect/reflection/README.md#R48",
+								".agents/spec/reflect/reflection/README.md#R4",
+								".agents/spec/reflect/reflection/README.md#R90",
+								".agents/spec/reflect/reflection/README.md#R3"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R2, R48, R4, R90, R3}",
+							"item": "reflection#{R2, R48, R4, R90, R3}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R2",
-								".agents/spec/retro/retrospective/README.md#R48",
-								".agents/spec/retro/retrospective/README.md#R4",
-								".agents/spec/retro/retrospective/README.md#R90",
-								".agents/spec/retro/retrospective/README.md#R3"
+								".agents/spec/reflect/reflection/README.md#R2",
+								".agents/spec/reflect/reflection/README.md#R48",
+								".agents/spec/reflect/reflection/README.md#R4",
+								".agents/spec/reflect/reflection/README.md#R90",
+								".agents/spec/reflect/reflection/README.md#R3"
 							]
 						}
 					]
@@ -4886,22 +5069,22 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R6, R7, R68, R66}",
+							"item": "reflection#{R6, R7, R68, R66}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R6",
-								".agents/spec/retro/retrospective/README.md#R7",
-								".agents/spec/retro/retrospective/README.md#R68",
-								".agents/spec/retro/retrospective/README.md#R66"
+								".agents/spec/reflect/reflection/README.md#R6",
+								".agents/spec/reflect/reflection/README.md#R7",
+								".agents/spec/reflect/reflection/README.md#R68",
+								".agents/spec/reflect/reflection/README.md#R66"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R6, R7, R68, R66}",
+							"item": "reflection#{R6, R7, R68, R66}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R6",
-								".agents/spec/retro/retrospective/README.md#R7",
-								".agents/spec/retro/retrospective/README.md#R68",
-								".agents/spec/retro/retrospective/README.md#R66"
+								".agents/spec/reflect/reflection/README.md#R6",
+								".agents/spec/reflect/reflection/README.md#R7",
+								".agents/spec/reflect/reflection/README.md#R68",
+								".agents/spec/reflect/reflection/README.md#R66"
 							]
 						}
 					]
@@ -4910,30 +5093,30 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R8, R9, R11, R46, R47, R66, R10, R79}",
+							"item": "reflection#{R8, R9, R11, R46, R47, R66, R10, R79}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R8",
-								".agents/spec/retro/retrospective/README.md#R9",
-								".agents/spec/retro/retrospective/README.md#R11",
-								".agents/spec/retro/retrospective/README.md#R46",
-								".agents/spec/retro/retrospective/README.md#R47",
-								".agents/spec/retro/retrospective/README.md#R66",
-								".agents/spec/retro/retrospective/README.md#R10",
-								".agents/spec/retro/retrospective/README.md#R79"
+								".agents/spec/reflect/reflection/README.md#R8",
+								".agents/spec/reflect/reflection/README.md#R9",
+								".agents/spec/reflect/reflection/README.md#R11",
+								".agents/spec/reflect/reflection/README.md#R46",
+								".agents/spec/reflect/reflection/README.md#R47",
+								".agents/spec/reflect/reflection/README.md#R66",
+								".agents/spec/reflect/reflection/README.md#R10",
+								".agents/spec/reflect/reflection/README.md#R79"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R8, R9, R11, R46, R47, R66, R10, R79}",
+							"item": "reflection#{R8, R9, R11, R46, R47, R66, R10, R79}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R8",
-								".agents/spec/retro/retrospective/README.md#R9",
-								".agents/spec/retro/retrospective/README.md#R11",
-								".agents/spec/retro/retrospective/README.md#R46",
-								".agents/spec/retro/retrospective/README.md#R47",
-								".agents/spec/retro/retrospective/README.md#R66",
-								".agents/spec/retro/retrospective/README.md#R10",
-								".agents/spec/retro/retrospective/README.md#R79"
+								".agents/spec/reflect/reflection/README.md#R8",
+								".agents/spec/reflect/reflection/README.md#R9",
+								".agents/spec/reflect/reflection/README.md#R11",
+								".agents/spec/reflect/reflection/README.md#R46",
+								".agents/spec/reflect/reflection/README.md#R47",
+								".agents/spec/reflect/reflection/README.md#R66",
+								".agents/spec/reflect/reflection/README.md#R10",
+								".agents/spec/reflect/reflection/README.md#R79"
 							]
 						}
 					]
@@ -4942,24 +5125,24 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R12, R13, R14, R15, R10}",
+							"item": "reflection#{R12, R13, R14, R15, R10}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R12",
-								".agents/spec/retro/retrospective/README.md#R13",
-								".agents/spec/retro/retrospective/README.md#R14",
-								".agents/spec/retro/retrospective/README.md#R15",
-								".agents/spec/retro/retrospective/README.md#R10"
+								".agents/spec/reflect/reflection/README.md#R12",
+								".agents/spec/reflect/reflection/README.md#R13",
+								".agents/spec/reflect/reflection/README.md#R14",
+								".agents/spec/reflect/reflection/README.md#R15",
+								".agents/spec/reflect/reflection/README.md#R10"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R12, R13, R14, R15, R10}",
+							"item": "reflection#{R12, R13, R14, R15, R10}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R12",
-								".agents/spec/retro/retrospective/README.md#R13",
-								".agents/spec/retro/retrospective/README.md#R14",
-								".agents/spec/retro/retrospective/README.md#R15",
-								".agents/spec/retro/retrospective/README.md#R10"
+								".agents/spec/reflect/reflection/README.md#R12",
+								".agents/spec/reflect/reflection/README.md#R13",
+								".agents/spec/reflect/reflection/README.md#R14",
+								".agents/spec/reflect/reflection/README.md#R15",
+								".agents/spec/reflect/reflection/README.md#R10"
 							]
 						}
 					]
@@ -4968,22 +5151,22 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R55, R56, R57, R17}",
+							"item": "reflection#{R55, R56, R57, R17}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R55",
-								".agents/spec/retro/retrospective/README.md#R56",
-								".agents/spec/retro/retrospective/README.md#R57",
-								".agents/spec/retro/retrospective/README.md#R17"
+								".agents/spec/reflect/reflection/README.md#R55",
+								".agents/spec/reflect/reflection/README.md#R56",
+								".agents/spec/reflect/reflection/README.md#R57",
+								".agents/spec/reflect/reflection/README.md#R17"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R55, R56, R57, R17}",
+							"item": "reflection#{R55, R56, R57, R17}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R55",
-								".agents/spec/retro/retrospective/README.md#R56",
-								".agents/spec/retro/retrospective/README.md#R57",
-								".agents/spec/retro/retrospective/README.md#R17"
+								".agents/spec/reflect/reflection/README.md#R55",
+								".agents/spec/reflect/reflection/README.md#R56",
+								".agents/spec/reflect/reflection/README.md#R57",
+								".agents/spec/reflect/reflection/README.md#R17"
 							]
 						}
 					]
@@ -4992,26 +5175,26 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R58, R59, R60, R61, R62, R63}",
+							"item": "reflection#{R58, R59, R60, R61, R62, R63}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58",
-								".agents/spec/retro/retrospective/README.md#R59",
-								".agents/spec/retro/retrospective/README.md#R60",
-								".agents/spec/retro/retrospective/README.md#R61",
-								".agents/spec/retro/retrospective/README.md#R62",
-								".agents/spec/retro/retrospective/README.md#R63"
+								".agents/spec/reflect/reflection/README.md#R58",
+								".agents/spec/reflect/reflection/README.md#R59",
+								".agents/spec/reflect/reflection/README.md#R60",
+								".agents/spec/reflect/reflection/README.md#R61",
+								".agents/spec/reflect/reflection/README.md#R62",
+								".agents/spec/reflect/reflection/README.md#R63"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R58, R59, R60, R61, R62, R63}",
+							"item": "reflection#{R58, R59, R60, R61, R62, R63}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58",
-								".agents/spec/retro/retrospective/README.md#R59",
-								".agents/spec/retro/retrospective/README.md#R60",
-								".agents/spec/retro/retrospective/README.md#R61",
-								".agents/spec/retro/retrospective/README.md#R62",
-								".agents/spec/retro/retrospective/README.md#R63"
+								".agents/spec/reflect/reflection/README.md#R58",
+								".agents/spec/reflect/reflection/README.md#R59",
+								".agents/spec/reflect/reflection/README.md#R60",
+								".agents/spec/reflect/reflection/README.md#R61",
+								".agents/spec/reflect/reflection/README.md#R62",
+								".agents/spec/reflect/reflection/README.md#R63"
 							]
 						}
 					]
@@ -5020,18 +5203,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R64, R65}",
+							"item": "reflection#{R64, R65}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R64",
-								".agents/spec/retro/retrospective/README.md#R65"
+								".agents/spec/reflect/reflection/README.md#R64",
+								".agents/spec/reflect/reflection/README.md#R65"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R64, R65}",
+							"item": "reflection#{R64, R65}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R64",
-								".agents/spec/retro/retrospective/README.md#R65"
+								".agents/spec/reflect/reflection/README.md#R64",
+								".agents/spec/reflect/reflection/README.md#R65"
 							]
 						}
 					]
@@ -5040,18 +5223,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R83, R88}",
+							"item": "reflection#{R83, R88}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R83",
-								".agents/spec/retro/retrospective/README.md#R88"
+								".agents/spec/reflect/reflection/README.md#R83",
+								".agents/spec/reflect/reflection/README.md#R88"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R83, R88}",
+							"item": "reflection#{R83, R88}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R83",
-								".agents/spec/retro/retrospective/README.md#R88"
+								".agents/spec/reflect/reflection/README.md#R83",
+								".agents/spec/reflect/reflection/README.md#R88"
 							]
 						}
 					]
@@ -5060,18 +5243,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R67, R85}",
+							"item": "reflection#{R67, R85}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R67",
-								".agents/spec/retro/retrospective/README.md#R85"
+								".agents/spec/reflect/reflection/README.md#R67",
+								".agents/spec/reflect/reflection/README.md#R85"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R67, R85}",
+							"item": "reflection#{R67, R85}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R67",
-								".agents/spec/retro/retrospective/README.md#R85"
+								".agents/spec/reflect/reflection/README.md#R67",
+								".agents/spec/reflect/reflection/README.md#R85"
 							]
 						}
 					]
@@ -5080,18 +5263,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R50, R76}",
+							"item": "reflection#{R50, R76}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R50",
-								".agents/spec/retro/retrospective/README.md#R76"
+								".agents/spec/reflect/reflection/README.md#R50",
+								".agents/spec/reflect/reflection/README.md#R76"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R50, R76}",
+							"item": "reflection#{R50, R76}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R50",
-								".agents/spec/retro/retrospective/README.md#R76"
+								".agents/spec/reflect/reflection/README.md#R50",
+								".agents/spec/reflect/reflection/README.md#R76"
 							]
 						}
 					]
@@ -5100,26 +5283,26 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R18, R19, R20, R54, R80, R59}",
+							"item": "reflection#{R18, R19, R20, R54, R80, R59}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18",
-								".agents/spec/retro/retrospective/README.md#R19",
-								".agents/spec/retro/retrospective/README.md#R20",
-								".agents/spec/retro/retrospective/README.md#R54",
-								".agents/spec/retro/retrospective/README.md#R80",
-								".agents/spec/retro/retrospective/README.md#R59"
+								".agents/spec/reflect/reflection/README.md#R18",
+								".agents/spec/reflect/reflection/README.md#R19",
+								".agents/spec/reflect/reflection/README.md#R20",
+								".agents/spec/reflect/reflection/README.md#R54",
+								".agents/spec/reflect/reflection/README.md#R80",
+								".agents/spec/reflect/reflection/README.md#R59"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R18, R19, R20, R54, R80, R59}",
+							"item": "reflection#{R18, R19, R20, R54, R80, R59}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18",
-								".agents/spec/retro/retrospective/README.md#R19",
-								".agents/spec/retro/retrospective/README.md#R20",
-								".agents/spec/retro/retrospective/README.md#R54",
-								".agents/spec/retro/retrospective/README.md#R80",
-								".agents/spec/retro/retrospective/README.md#R59"
+								".agents/spec/reflect/reflection/README.md#R18",
+								".agents/spec/reflect/reflection/README.md#R19",
+								".agents/spec/reflect/reflection/README.md#R20",
+								".agents/spec/reflect/reflection/README.md#R54",
+								".agents/spec/reflect/reflection/README.md#R80",
+								".agents/spec/reflect/reflection/README.md#R59"
 							]
 						}
 					]
@@ -5128,24 +5311,24 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R76, R77, R81, R82, R84}",
+							"item": "reflection#{R76, R77, R81, R82, R84}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R76",
-								".agents/spec/retro/retrospective/README.md#R77",
-								".agents/spec/retro/retrospective/README.md#R81",
-								".agents/spec/retro/retrospective/README.md#R82",
-								".agents/spec/retro/retrospective/README.md#R84"
+								".agents/spec/reflect/reflection/README.md#R76",
+								".agents/spec/reflect/reflection/README.md#R77",
+								".agents/spec/reflect/reflection/README.md#R81",
+								".agents/spec/reflect/reflection/README.md#R82",
+								".agents/spec/reflect/reflection/README.md#R84"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R76, R77, R81, R82, R84}",
+							"item": "reflection#{R76, R77, R81, R82, R84}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R76",
-								".agents/spec/retro/retrospective/README.md#R77",
-								".agents/spec/retro/retrospective/README.md#R81",
-								".agents/spec/retro/retrospective/README.md#R82",
-								".agents/spec/retro/retrospective/README.md#R84"
+								".agents/spec/reflect/reflection/README.md#R76",
+								".agents/spec/reflect/reflection/README.md#R77",
+								".agents/spec/reflect/reflection/README.md#R81",
+								".agents/spec/reflect/reflection/README.md#R82",
+								".agents/spec/reflect/reflection/README.md#R84"
 							]
 						}
 					]
@@ -5154,18 +5337,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R16, R20}",
+							"item": "reflection#{R16, R20}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R16",
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R16",
+								".agents/spec/reflect/reflection/README.md#R20"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R16, R20}",
+							"item": "reflection#{R16, R20}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R16",
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R16",
+								".agents/spec/reflect/reflection/README.md#R20"
 							]
 						}
 					]
@@ -5174,16 +5357,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R42",
+							"item": "reflection#R42",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R42"
+								".agents/spec/reflect/reflection/README.md#R42"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R42",
+							"item": "reflection#R42",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R42"
+								".agents/spec/reflect/reflection/README.md#R42"
 							]
 						}
 					]
@@ -5192,16 +5375,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R43",
+							"item": "reflection#R43",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R43"
+								".agents/spec/reflect/reflection/README.md#R43"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R43",
+							"item": "reflection#R43",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R43"
+								".agents/spec/reflect/reflection/README.md#R43"
 							]
 						}
 					]
@@ -5212,22 +5395,22 @@
 							"list": "sdd.from",
 							"item": "prune#{R24, R25, R91, R92, R98}",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R24",
-								".agents/spec/retro/prune/spec.md#R25",
-								".agents/spec/retro/prune/spec.md#R91",
-								".agents/spec/retro/prune/spec.md#R92",
-								".agents/spec/retro/prune/spec.md#R98"
+								".agents/spec/reflect/prune/spec.md#R24",
+								".agents/spec/reflect/prune/spec.md#R25",
+								".agents/spec/reflect/prune/spec.md#R91",
+								".agents/spec/reflect/prune/spec.md#R92",
+								".agents/spec/reflect/prune/spec.md#R98"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#{R24, R25, R91, R92, R98}",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R24",
-								".agents/spec/retro/prune/spec.md#R25",
-								".agents/spec/retro/prune/spec.md#R91",
-								".agents/spec/retro/prune/spec.md#R92",
-								".agents/spec/retro/prune/spec.md#R98"
+								".agents/spec/reflect/prune/spec.md#R24",
+								".agents/spec/reflect/prune/spec.md#R25",
+								".agents/spec/reflect/prune/spec.md#R91",
+								".agents/spec/reflect/prune/spec.md#R92",
+								".agents/spec/reflect/prune/spec.md#R98"
 							]
 						}
 					]
@@ -5238,16 +5421,16 @@
 							"list": "sdd.from",
 							"item": "prune#{R26, R86}",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R26",
-								".agents/spec/retro/prune/spec.md#R86"
+								".agents/spec/reflect/prune/spec.md#R26",
+								".agents/spec/reflect/prune/spec.md#R86"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#{R26, R86}",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R26",
-								".agents/spec/retro/prune/spec.md#R86"
+								".agents/spec/reflect/prune/spec.md#R26",
+								".agents/spec/reflect/prune/spec.md#R86"
 							]
 						}
 					]
@@ -5258,24 +5441,24 @@
 							"list": "sdd.from",
 							"item": "prune#{R51, R52, R53, R70, R73, R87}",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R51",
-								".agents/spec/retro/prune/spec.md#R52",
-								".agents/spec/retro/prune/spec.md#R53",
-								".agents/spec/retro/prune/spec.md#R70",
-								".agents/spec/retro/prune/spec.md#R73",
-								".agents/spec/retro/prune/spec.md#R87"
+								".agents/spec/reflect/prune/spec.md#R51",
+								".agents/spec/reflect/prune/spec.md#R52",
+								".agents/spec/reflect/prune/spec.md#R53",
+								".agents/spec/reflect/prune/spec.md#R70",
+								".agents/spec/reflect/prune/spec.md#R73",
+								".agents/spec/reflect/prune/spec.md#R87"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#{R51, R52, R53, R70, R73, R87}",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R51",
-								".agents/spec/retro/prune/spec.md#R52",
-								".agents/spec/retro/prune/spec.md#R53",
-								".agents/spec/retro/prune/spec.md#R70",
-								".agents/spec/retro/prune/spec.md#R73",
-								".agents/spec/retro/prune/spec.md#R87"
+								".agents/spec/reflect/prune/spec.md#R51",
+								".agents/spec/reflect/prune/spec.md#R52",
+								".agents/spec/reflect/prune/spec.md#R53",
+								".agents/spec/reflect/prune/spec.md#R70",
+								".agents/spec/reflect/prune/spec.md#R73",
+								".agents/spec/reflect/prune/spec.md#R87"
 							]
 						}
 					]
@@ -5286,18 +5469,18 @@
 							"list": "sdd.from",
 							"item": "due#{R32, R29, R34}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R32",
-								".agents/spec/retro/due/README.md#R29",
-								".agents/spec/retro/due/README.md#R34"
+								".agents/spec/reflect/due/README.md#R32",
+								".agents/spec/reflect/due/README.md#R29",
+								".agents/spec/reflect/due/README.md#R34"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R32, R29, R34}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R32",
-								".agents/spec/retro/due/README.md#R29",
-								".agents/spec/retro/due/README.md#R34"
+								".agents/spec/reflect/due/README.md#R32",
+								".agents/spec/reflect/due/README.md#R29",
+								".agents/spec/reflect/due/README.md#R34"
 							]
 						}
 					]
@@ -5308,16 +5491,16 @@
 							"list": "sdd.from",
 							"item": "due#{R33, R31}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R33",
-								".agents/spec/retro/due/README.md#R31"
+								".agents/spec/reflect/due/README.md#R33",
+								".agents/spec/reflect/due/README.md#R31"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R33, R31}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R33",
-								".agents/spec/retro/due/README.md#R31"
+								".agents/spec/reflect/due/README.md#R33",
+								".agents/spec/reflect/due/README.md#R31"
 							]
 						}
 					]
@@ -5328,24 +5511,24 @@
 							"list": "sdd.from",
 							"item": "due#{R27, R28, R30, R36, R71, R72}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R27",
-								".agents/spec/retro/due/README.md#R28",
-								".agents/spec/retro/due/README.md#R30",
-								".agents/spec/retro/due/README.md#R36",
-								".agents/spec/retro/due/README.md#R71",
-								".agents/spec/retro/due/README.md#R72"
+								".agents/spec/reflect/due/README.md#R27",
+								".agents/spec/reflect/due/README.md#R28",
+								".agents/spec/reflect/due/README.md#R30",
+								".agents/spec/reflect/due/README.md#R36",
+								".agents/spec/reflect/due/README.md#R71",
+								".agents/spec/reflect/due/README.md#R72"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R27, R28, R30, R36, R71, R72}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R27",
-								".agents/spec/retro/due/README.md#R28",
-								".agents/spec/retro/due/README.md#R30",
-								".agents/spec/retro/due/README.md#R36",
-								".agents/spec/retro/due/README.md#R71",
-								".agents/spec/retro/due/README.md#R72"
+								".agents/spec/reflect/due/README.md#R27",
+								".agents/spec/reflect/due/README.md#R28",
+								".agents/spec/reflect/due/README.md#R30",
+								".agents/spec/reflect/due/README.md#R36",
+								".agents/spec/reflect/due/README.md#R71",
+								".agents/spec/reflect/due/README.md#R72"
 							]
 						}
 					]
@@ -5356,14 +5539,14 @@
 							"list": "sdd.from",
 							"item": "due#R35",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R35"
+								".agents/spec/reflect/due/README.md#R35"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R35",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R35"
+								".agents/spec/reflect/due/README.md#R35"
 							]
 						}
 					]
@@ -5374,20 +5557,20 @@
 							"list": "sdd.from",
 							"item": "due#{R37, R39, R44, R49}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R37",
-								".agents/spec/retro/due/README.md#R39",
-								".agents/spec/retro/due/README.md#R44",
-								".agents/spec/retro/due/README.md#R49"
+								".agents/spec/reflect/due/README.md#R37",
+								".agents/spec/reflect/due/README.md#R39",
+								".agents/spec/reflect/due/README.md#R44",
+								".agents/spec/reflect/due/README.md#R49"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R37, R39, R44, R49}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R37",
-								".agents/spec/retro/due/README.md#R39",
-								".agents/spec/retro/due/README.md#R44",
-								".agents/spec/retro/due/README.md#R49"
+								".agents/spec/reflect/due/README.md#R37",
+								".agents/spec/reflect/due/README.md#R39",
+								".agents/spec/reflect/due/README.md#R44",
+								".agents/spec/reflect/due/README.md#R49"
 							]
 						}
 					]
@@ -5398,16 +5581,16 @@
 							"list": "sdd.from",
 							"item": "due#{R38, R74}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R38",
-								".agents/spec/retro/due/README.md#R74"
+								".agents/spec/reflect/due/README.md#R38",
+								".agents/spec/reflect/due/README.md#R74"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R38, R74}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R38",
-								".agents/spec/retro/due/README.md#R74"
+								".agents/spec/reflect/due/README.md#R38",
+								".agents/spec/reflect/due/README.md#R74"
 							]
 						}
 					]
@@ -5418,16 +5601,16 @@
 							"list": "sdd.from",
 							"item": "inbox#{R40, R41}",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R40",
-								".agents/spec/retro/inbox/spec.md#R41"
+								".agents/spec/reflect/inbox/spec.md#R40",
+								".agents/spec/reflect/inbox/spec.md#R41"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "inbox#{R40, R41}",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R40",
-								".agents/spec/retro/inbox/spec.md#R41"
+								".agents/spec/reflect/inbox/spec.md#R40",
+								".agents/spec/reflect/inbox/spec.md#R41"
 							]
 						}
 					]
@@ -5438,16 +5621,16 @@
 							"list": "sdd.from",
 							"item": "inbox#{R69, R89}",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R69",
-								".agents/spec/retro/inbox/spec.md#R89"
+								".agents/spec/reflect/inbox/spec.md#R69",
+								".agents/spec/reflect/inbox/spec.md#R89"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "inbox#{R69, R89}",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R69",
-								".agents/spec/retro/inbox/spec.md#R89"
+								".agents/spec/reflect/inbox/spec.md#R69",
+								".agents/spec/reflect/inbox/spec.md#R89"
 							]
 						}
 					]
@@ -5456,16 +5639,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R99",
+							"item": "reflection#R99",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R99"
+								".agents/spec/reflect/reflection/README.md#R99"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R99",
+							"item": "reflection#R99",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R99"
+								".agents/spec/reflect/reflection/README.md#R99"
 							]
 						}
 					]
@@ -5474,16 +5657,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R100",
+							"item": "reflection#R100",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R100"
+								".agents/spec/reflect/reflection/README.md#R100"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R100",
+							"item": "reflection#R100",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R100"
+								".agents/spec/reflect/reflection/README.md#R100"
 							]
 						}
 					]
@@ -5492,18 +5675,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R101, R102}",
+							"item": "reflection#{R101, R102}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R101",
-								".agents/spec/retro/retrospective/README.md#R102"
+								".agents/spec/reflect/reflection/README.md#R101",
+								".agents/spec/reflect/reflection/README.md#R102"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R101, R102}",
+							"item": "reflection#{R101, R102}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R101",
-								".agents/spec/retro/retrospective/README.md#R102"
+								".agents/spec/reflect/reflection/README.md#R101",
+								".agents/spec/reflect/reflection/README.md#R102"
 							]
 						}
 					]
@@ -5512,18 +5695,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R47, R103}",
+							"item": "reflection#{R47, R103}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R47",
-								".agents/spec/retro/retrospective/README.md#R103"
+								".agents/spec/reflect/reflection/README.md#R47",
+								".agents/spec/reflect/reflection/README.md#R103"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R47, R103}",
+							"item": "reflection#{R47, R103}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R47",
-								".agents/spec/retro/retrospective/README.md#R103"
+								".agents/spec/reflect/reflection/README.md#R47",
+								".agents/spec/reflect/reflection/README.md#R103"
 							]
 						}
 					]
@@ -5532,16 +5715,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R105",
+							"item": "reflection#R105",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R105"
+								".agents/spec/reflect/reflection/README.md#R105"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R105",
+							"item": "reflection#R105",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R105"
+								".agents/spec/reflect/reflection/README.md#R105"
 							]
 						}
 					]
@@ -5550,20 +5733,20 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R104, R106, R107}",
+							"item": "reflection#{R104, R106, R107}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R104",
-								".agents/spec/retro/retrospective/README.md#R106",
-								".agents/spec/retro/retrospective/README.md#R107"
+								".agents/spec/reflect/reflection/README.md#R104",
+								".agents/spec/reflect/reflection/README.md#R106",
+								".agents/spec/reflect/reflection/README.md#R107"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R104, R106, R107}",
+							"item": "reflection#{R104, R106, R107}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R104",
-								".agents/spec/retro/retrospective/README.md#R106",
-								".agents/spec/retro/retrospective/README.md#R107"
+								".agents/spec/reflect/reflection/README.md#R104",
+								".agents/spec/reflect/reflection/README.md#R106",
+								".agents/spec/reflect/reflection/README.md#R107"
 							]
 						}
 					]
@@ -5589,7 +5772,7 @@
 			},
 			"retired": []
 		},
-		"skills/retro/script.spec.md": {
+		"skills/reflect/script.spec.md": {
 			"statements": {
 				"A1": {
 					"references": []
@@ -5600,14 +5783,14 @@
 							"list": "sdd.from",
 							"item": "due#R71",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R71"
+								".agents/spec/reflect/due/README.md#R71"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R71",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R71"
+								".agents/spec/reflect/due/README.md#R71"
 							]
 						}
 					]
@@ -5618,14 +5801,14 @@
 							"list": "sdd.from",
 							"item": "due#R72",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R72"
+								".agents/spec/reflect/due/README.md#R72"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R72",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R72"
+								".agents/spec/reflect/due/README.md#R72"
 							]
 						}
 					]
@@ -5636,14 +5819,14 @@
 							"list": "sdd.from",
 							"item": "due#R30",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R30"
+								".agents/spec/reflect/due/README.md#R30"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R30",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R30"
+								".agents/spec/reflect/due/README.md#R30"
 							]
 						}
 					]
@@ -5654,16 +5837,16 @@
 							"list": "sdd.from",
 							"item": "due#{R28, R36}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R28",
-								".agents/spec/retro/due/README.md#R36"
+								".agents/spec/reflect/due/README.md#R28",
+								".agents/spec/reflect/due/README.md#R36"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R28, R36}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R28",
-								".agents/spec/retro/due/README.md#R36"
+								".agents/spec/reflect/due/README.md#R28",
+								".agents/spec/reflect/due/README.md#R36"
 							]
 						}
 					]
@@ -5674,14 +5857,14 @@
 							"list": "sdd.from",
 							"item": "due#R28",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R28"
+								".agents/spec/reflect/due/README.md#R28"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R28",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R28"
+								".agents/spec/reflect/due/README.md#R28"
 							]
 						}
 					]
@@ -5692,16 +5875,16 @@
 							"list": "sdd.from",
 							"item": "due#{R27, R36}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R27",
-								".agents/spec/retro/due/README.md#R36"
+								".agents/spec/reflect/due/README.md#R27",
+								".agents/spec/reflect/due/README.md#R36"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R27, R36}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R27",
-								".agents/spec/retro/due/README.md#R36"
+								".agents/spec/reflect/due/README.md#R27",
+								".agents/spec/reflect/due/README.md#R36"
 							]
 						}
 					]
@@ -5712,18 +5895,18 @@
 							"list": "sdd.from",
 							"item": "due#{R29, R32, R33}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R29",
-								".agents/spec/retro/due/README.md#R32",
-								".agents/spec/retro/due/README.md#R33"
+								".agents/spec/reflect/due/README.md#R29",
+								".agents/spec/reflect/due/README.md#R32",
+								".agents/spec/reflect/due/README.md#R33"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R29, R32, R33}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R29",
-								".agents/spec/retro/due/README.md#R32",
-								".agents/spec/retro/due/README.md#R33"
+								".agents/spec/reflect/due/README.md#R29",
+								".agents/spec/reflect/due/README.md#R32",
+								".agents/spec/reflect/due/README.md#R33"
 							]
 						}
 					]
@@ -5734,14 +5917,14 @@
 							"list": "sdd.from",
 							"item": "due#R34",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R34"
+								".agents/spec/reflect/due/README.md#R34"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R34",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R34"
+								".agents/spec/reflect/due/README.md#R34"
 							]
 						}
 					]
@@ -5752,14 +5935,14 @@
 							"list": "sdd.from",
 							"item": "due#R31",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R31"
+								".agents/spec/reflect/due/README.md#R31"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R31",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R31"
+								".agents/spec/reflect/due/README.md#R31"
 							]
 						}
 					]
@@ -5770,28 +5953,28 @@
 							"list": "sdd.from",
 							"item": "due#R35",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R35"
+								".agents/spec/reflect/due/README.md#R35"
 							]
 						},
 						{
 							"list": "sdd.from",
 							"item": "prune#R87",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R87"
+								".agents/spec/reflect/prune/spec.md#R87"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R35",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R35"
+								".agents/spec/reflect/due/README.md#R35"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R87",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R87"
+								".agents/spec/reflect/prune/spec.md#R87"
 							]
 						}
 					]
@@ -5802,16 +5985,16 @@
 							"list": "sdd.from",
 							"item": "due#{R44, R49}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R44",
-								".agents/spec/retro/due/README.md#R49"
+								".agents/spec/reflect/due/README.md#R44",
+								".agents/spec/reflect/due/README.md#R49"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#{R44, R49}",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R44",
-								".agents/spec/retro/due/README.md#R49"
+								".agents/spec/reflect/due/README.md#R44",
+								".agents/spec/reflect/due/README.md#R49"
 							]
 						}
 					]
@@ -5822,14 +6005,14 @@
 							"list": "sdd.from",
 							"item": "due#R39",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R39"
+								".agents/spec/reflect/due/README.md#R39"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R39",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R39"
+								".agents/spec/reflect/due/README.md#R39"
 							]
 						}
 					]
@@ -5840,14 +6023,14 @@
 							"list": "sdd.from",
 							"item": "due#R38",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R38"
+								".agents/spec/reflect/due/README.md#R38"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R38",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R38"
+								".agents/spec/reflect/due/README.md#R38"
 							]
 						}
 					]
@@ -5858,14 +6041,14 @@
 							"list": "sdd.from",
 							"item": "due#R74",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R74"
+								".agents/spec/reflect/due/README.md#R74"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "due#R74",
 							"resolved": [
-								".agents/spec/retro/due/README.md#R74"
+								".agents/spec/reflect/due/README.md#R74"
 							]
 						}
 					]
@@ -5876,14 +6059,14 @@
 							"list": "sdd.from",
 							"item": "inbox#R40",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R40"
+								".agents/spec/reflect/inbox/spec.md#R40"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "inbox#R40",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R40"
+								".agents/spec/reflect/inbox/spec.md#R40"
 							]
 						}
 					]
@@ -5892,16 +6075,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R3",
+							"item": "reflection#R3",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R3"
+								".agents/spec/reflect/reflection/README.md#R3"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R3",
+							"item": "reflection#R3",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R3"
+								".agents/spec/reflect/reflection/README.md#R3"
 							]
 						},
 						{
@@ -5917,16 +6100,16 @@
 							"list": "sdd.from",
 							"item": "inbox#{R69, R89}",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R69",
-								".agents/spec/retro/inbox/spec.md#R89"
+								".agents/spec/reflect/inbox/spec.md#R69",
+								".agents/spec/reflect/inbox/spec.md#R89"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "inbox#{R69, R89}",
 							"resolved": [
-								".agents/spec/retro/inbox/spec.md#R69",
-								".agents/spec/retro/inbox/spec.md#R89"
+								".agents/spec/reflect/inbox/spec.md#R69",
+								".agents/spec/reflect/inbox/spec.md#R89"
 							]
 						}
 					]
@@ -5935,16 +6118,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R18",
+							"item": "reflection#R18",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18"
+								".agents/spec/reflect/reflection/README.md#R18"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R18",
+							"item": "reflection#R18",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18"
+								".agents/spec/reflect/reflection/README.md#R18"
 							]
 						}
 					]
@@ -5953,16 +6136,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R78",
+							"item": "reflection#R78",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R78"
+								".agents/spec/reflect/reflection/README.md#R78"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R78",
+							"item": "reflection#R78",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R78"
+								".agents/spec/reflect/reflection/README.md#R78"
 							]
 						}
 					]
@@ -5971,16 +6154,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R18",
+							"item": "reflection#R18",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18"
+								".agents/spec/reflect/reflection/README.md#R18"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R18",
+							"item": "reflection#R18",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18"
+								".agents/spec/reflect/reflection/README.md#R18"
 							]
 						},
 						{
@@ -5994,16 +6177,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R58",
+							"item": "reflection#R58",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58"
+								".agents/spec/reflect/reflection/README.md#R58"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R58",
+							"item": "reflection#R58",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58"
+								".agents/spec/reflect/reflection/README.md#R58"
 							]
 						}
 					]
@@ -6012,16 +6195,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R2",
+							"item": "reflection#R2",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R2"
+								".agents/spec/reflect/reflection/README.md#R2"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R2",
+							"item": "reflection#R2",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R2"
+								".agents/spec/reflect/reflection/README.md#R2"
 							]
 						},
 						{
@@ -6035,16 +6218,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R4",
+							"item": "reflection#R4",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R4"
+								".agents/spec/reflect/reflection/README.md#R4"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R4",
+							"item": "reflection#R4",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R4"
+								".agents/spec/reflect/reflection/README.md#R4"
 							]
 						}
 					]
@@ -6055,14 +6238,14 @@
 							"list": "sdd.from",
 							"item": "prune#R53",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R53"
+								".agents/spec/reflect/prune/spec.md#R53"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R53",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R53"
+								".agents/spec/reflect/prune/spec.md#R53"
 							]
 						}
 					]
@@ -6073,14 +6256,14 @@
 							"list": "sdd.from",
 							"item": "prune#R53",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R53"
+								".agents/spec/reflect/prune/spec.md#R53"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R53",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R53"
+								".agents/spec/reflect/prune/spec.md#R53"
 							]
 						}
 					]
@@ -6091,14 +6274,14 @@
 							"list": "sdd.from",
 							"item": "prune#R70",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R70"
+								".agents/spec/reflect/prune/spec.md#R70"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R70",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R70"
+								".agents/spec/reflect/prune/spec.md#R70"
 							]
 						}
 					]
@@ -6109,14 +6292,14 @@
 							"list": "sdd.from",
 							"item": "prune#R53",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R53"
+								".agents/spec/reflect/prune/spec.md#R53"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R53",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R53"
+								".agents/spec/reflect/prune/spec.md#R53"
 							]
 						}
 					]
@@ -6127,14 +6310,14 @@
 							"list": "sdd.from",
 							"item": "prune#R73",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R73"
+								".agents/spec/reflect/prune/spec.md#R73"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R73",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R73"
+								".agents/spec/reflect/prune/spec.md#R73"
 							]
 						}
 					]
@@ -6145,14 +6328,14 @@
 							"list": "sdd.from",
 							"item": "prune#R51",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R51"
+								".agents/spec/reflect/prune/spec.md#R51"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R51",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R51"
+								".agents/spec/reflect/prune/spec.md#R51"
 							]
 						}
 					]
@@ -6161,16 +6344,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R20",
+							"item": "reflection#R20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R20"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R20",
+							"item": "reflection#R20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R20"
 							]
 						},
 						{
@@ -6184,16 +6367,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R23",
+							"item": "reflection#R23",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R23"
+								".agents/spec/reflect/reflection/README.md#R23"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R23",
+							"item": "reflection#R23",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R23"
+								".agents/spec/reflect/reflection/README.md#R23"
 							]
 						},
 						{
@@ -6207,16 +6390,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R79",
+							"item": "reflection#R79",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R79"
+								".agents/spec/reflect/reflection/README.md#R79"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R79",
+							"item": "reflection#R79",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R79"
+								".agents/spec/reflect/reflection/README.md#R79"
 							]
 						},
 						{
@@ -6230,16 +6413,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R58",
+							"item": "reflection#R58",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58"
+								".agents/spec/reflect/reflection/README.md#R58"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R58",
+							"item": "reflection#R58",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58"
+								".agents/spec/reflect/reflection/README.md#R58"
 							]
 						},
 						{
@@ -6253,16 +6436,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R99",
+							"item": "reflection#R99",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R99"
+								".agents/spec/reflect/reflection/README.md#R99"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R99",
+							"item": "reflection#R99",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R99"
+								".agents/spec/reflect/reflection/README.md#R99"
 							]
 						},
 						{
@@ -6276,16 +6459,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R100",
+							"item": "reflection#R100",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R100"
+								".agents/spec/reflect/reflection/README.md#R100"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R100",
+							"item": "reflection#R100",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R100"
+								".agents/spec/reflect/reflection/README.md#R100"
 							]
 						},
 						{
@@ -6301,14 +6484,14 @@
 							"list": "sdd.from",
 							"item": "prune#R51",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R51"
+								".agents/spec/reflect/prune/spec.md#R51"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R51",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R51"
+								".agents/spec/reflect/prune/spec.md#R51"
 							]
 						},
 						{
@@ -6322,16 +6505,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R10",
+							"item": "reflection#R10",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R10"
+								".agents/spec/reflect/reflection/README.md#R10"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R10",
+							"item": "reflection#R10",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R10"
+								".agents/spec/reflect/reflection/README.md#R10"
 							]
 						},
 						{
@@ -6345,16 +6528,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R102",
+							"item": "reflection#R102",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R102"
+								".agents/spec/reflect/reflection/README.md#R102"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R102",
+							"item": "reflection#R102",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R102"
+								".agents/spec/reflect/reflection/README.md#R102"
 							]
 						},
 						{
@@ -6368,16 +6551,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R101",
+							"item": "reflection#R101",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R101"
+								".agents/spec/reflect/reflection/README.md#R101"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R101",
+							"item": "reflection#R101",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R101"
+								".agents/spec/reflect/reflection/README.md#R101"
 							]
 						},
 						{
@@ -6391,16 +6574,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R1",
+							"item": "reflection#R1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R1"
+								".agents/spec/reflect/reflection/README.md#R1"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R1",
+							"item": "reflection#R1",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R1"
+								".agents/spec/reflect/reflection/README.md#R1"
 							]
 						}
 					]
@@ -6409,16 +6592,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R3",
+							"item": "reflection#R3",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R3"
+								".agents/spec/reflect/reflection/README.md#R3"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R3",
+							"item": "reflection#R3",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R3"
+								".agents/spec/reflect/reflection/README.md#R3"
 							]
 						},
 						{
@@ -6432,16 +6615,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R14",
+							"item": "reflection#R14",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R14"
+								".agents/spec/reflect/reflection/README.md#R14"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R14",
+							"item": "reflection#R14",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R14"
+								".agents/spec/reflect/reflection/README.md#R14"
 							]
 						}
 					]
@@ -6450,16 +6633,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R43",
+							"item": "reflection#R43",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R43"
+								".agents/spec/reflect/reflection/README.md#R43"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R43",
+							"item": "reflection#R43",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R43"
+								".agents/spec/reflect/reflection/README.md#R43"
 							]
 						}
 					]
@@ -6468,16 +6651,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R68",
+							"item": "reflection#R68",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R68"
+								".agents/spec/reflect/reflection/README.md#R68"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R68",
+							"item": "reflection#R68",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R68"
+								".agents/spec/reflect/reflection/README.md#R68"
 							]
 						}
 					]
@@ -6488,14 +6671,14 @@
 							"list": "sdd.from",
 							"item": "prune#R70",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R70"
+								".agents/spec/reflect/prune/spec.md#R70"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R70",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R70"
+								".agents/spec/reflect/prune/spec.md#R70"
 							]
 						}
 					]
@@ -6506,14 +6689,14 @@
 							"list": "sdd.from",
 							"item": "prune#R73",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R73"
+								".agents/spec/reflect/prune/spec.md#R73"
 							]
 						},
 						{
 							"list": "sdd.serves",
 							"item": "prune#R73",
 							"resolved": [
-								".agents/spec/retro/prune/spec.md#R73"
+								".agents/spec/reflect/prune/spec.md#R73"
 							]
 						}
 					]
@@ -6522,16 +6705,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R78",
+							"item": "reflection#R78",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R78"
+								".agents/spec/reflect/reflection/README.md#R78"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R78",
+							"item": "reflection#R78",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R78"
+								".agents/spec/reflect/reflection/README.md#R78"
 							]
 						}
 					]
@@ -6540,16 +6723,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R104",
+							"item": "reflection#R104",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R104"
+								".agents/spec/reflect/reflection/README.md#R104"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R104",
+							"item": "reflection#R104",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R104"
+								".agents/spec/reflect/reflection/README.md#R104"
 							]
 						},
 						{
@@ -6563,16 +6746,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R105",
+							"item": "reflection#R105",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R105"
+								".agents/spec/reflect/reflection/README.md#R105"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R105",
+							"item": "reflection#R105",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R105"
+								".agents/spec/reflect/reflection/README.md#R105"
 							]
 						},
 						{
@@ -6586,16 +6769,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R107",
+							"item": "reflection#R107",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R107"
+								".agents/spec/reflect/reflection/README.md#R107"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R107",
+							"item": "reflection#R107",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R107"
+								".agents/spec/reflect/reflection/README.md#R107"
 							]
 						},
 						{
@@ -6609,16 +6792,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R58",
+							"item": "reflection#R58",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58"
+								".agents/spec/reflect/reflection/README.md#R58"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R58",
+							"item": "reflection#R58",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R58"
+								".agents/spec/reflect/reflection/README.md#R58"
 							]
 						},
 						{
@@ -6632,18 +6815,18 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R18, R54}",
+							"item": "reflection#{R18, R54}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18",
-								".agents/spec/retro/retrospective/README.md#R54"
+								".agents/spec/reflect/reflection/README.md#R18",
+								".agents/spec/reflect/reflection/README.md#R54"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R18, R54}",
+							"item": "reflection#{R18, R54}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R18",
-								".agents/spec/retro/retrospective/README.md#R54"
+								".agents/spec/reflect/reflection/README.md#R18",
+								".agents/spec/reflect/reflection/README.md#R54"
 							]
 						}
 					]
@@ -6652,16 +6835,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R2",
+							"item": "reflection#R2",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R2"
+								".agents/spec/reflect/reflection/README.md#R2"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R2",
+							"item": "reflection#R2",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R2"
+								".agents/spec/reflect/reflection/README.md#R2"
 							]
 						}
 					]
@@ -6670,20 +6853,20 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#{R43, R50, R76}",
+							"item": "reflection#{R43, R50, R76}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R43",
-								".agents/spec/retro/retrospective/README.md#R50",
-								".agents/spec/retro/retrospective/README.md#R76"
+								".agents/spec/reflect/reflection/README.md#R43",
+								".agents/spec/reflect/reflection/README.md#R50",
+								".agents/spec/reflect/reflection/README.md#R76"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#{R43, R50, R76}",
+							"item": "reflection#{R43, R50, R76}",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R43",
-								".agents/spec/retro/retrospective/README.md#R50",
-								".agents/spec/retro/retrospective/README.md#R76"
+								".agents/spec/reflect/reflection/README.md#R43",
+								".agents/spec/reflect/reflection/README.md#R50",
+								".agents/spec/reflect/reflection/README.md#R76"
 							]
 						}
 					]
@@ -6692,16 +6875,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R20",
+							"item": "reflection#R20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R20"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R20",
+							"item": "reflection#R20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R20"
 							]
 						}
 					]
@@ -6710,16 +6893,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						},
 						{
@@ -6733,16 +6916,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						}
 					]
@@ -6751,16 +6934,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						}
 					]
@@ -6769,16 +6952,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						}
 					]
@@ -6787,16 +6970,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						}
 					]
@@ -6805,16 +6988,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R108",
+							"item": "reflection#R108",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R108"
+								".agents/spec/reflect/reflection/README.md#R108"
 							]
 						}
 					]
@@ -6823,16 +7006,134 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "retrospective#R20",
+							"item": "reflection#R20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R20"
 							]
 						},
 						{
 							"list": "sdd.serves",
-							"item": "retrospective#R20",
+							"item": "reflection#R20",
 							"resolved": [
-								".agents/spec/retro/retrospective/README.md#R20"
+								".agents/spec/reflect/reflection/README.md#R20"
+							]
+						}
+					]
+				},
+				"E63": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "due#R114",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R114"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "reflection#R109",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R109"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "due#R114",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R114"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "reflection#R109",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R109"
+							]
+						}
+					]
+				},
+				"E64": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "due#R114",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R114"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "reflection#R109",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R109"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "due#R114",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R114"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "reflection#R109",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R109"
+							]
+						}
+					]
+				},
+				"E65": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "due#R115",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R115"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "due#R115",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R115"
+							]
+						}
+					]
+				},
+				"E66": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "due#R113",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R113"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "due#R113",
+							"resolved": [
+								".agents/spec/reflect/due/README.md#R113"
+							]
+						}
+					]
+				},
+				"E67": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflection#R111",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R111"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "reflection#R111",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R111"
 							]
 						}
 					]
