@@ -40,15 +40,16 @@ With it `on`:
    always-loaded instructions lack it, propose adding it, on its own with its reason, unless the owner declined it in
    an earlier run or it is already waiting.
 2. **Coverage.** For each harness whose session record for this repository was found, readable or not:
-   `retro.mjs usage cover --run <id> --harness <name> --oldest <oldest time still there, from sessions> --citable <true|false>`.
-   `citable` is true only when the record shows what the agent named under the usage instruction.
+   `retro.mjs usage cover --run <id> --harness <name> --oldest <oldest time still there, from sessions>`. For a harness
+   other than Claude Code, Codex, or Gemini CLI, add `--citable true` only when its record shows what the agent named
+   under the usage instruction.
 3. **Count.** Count only from what the agent named under the usage instruction. Pipe to `retro.mjs usage count --run <id>`:
    `{"instructionSpans": [{"from": ..., "to": null}], "sections": [...], "sessions": [{"id", "date",
    "available": [...], "used": [...]}]}`. `instructionSpans` are the days the usage instruction was in the
    always-loaded instructions (from git history). A session's `date` is that of the latest turn you read. `sections` are every instruction section present, as
    `<file>#<heading>`; `available` are the sections that session could load.
-4. **Propose.** Run `usage eligible --run <id>`. Propose deleting each `eligible` section, giving its count (`uses`), its
-   `sessions` and span, and calling it not cited, never not followed. With `withheld` set, propose none and give that
+4. **Propose.** Run `usage eligible --run <id>`. Propose deleting each `eligible` section, giving its `say` line as its
+   evidence. With `withheld` set, propose none and give that
    reason, naming the harness or span, in the report.
 
 A skill or an install of skills with no use is out of scope here.

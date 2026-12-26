@@ -79,7 +79,8 @@ const line = (friction: string, ids: string[], over: object = {}) => ({
 	friction,
 	form: 'line',
 	scope: 'repository',
-	change: `say ${friction}`,
+	change: `say ${friction}, because it breaks`,
+	lineReason: 'because it breaks',
 	sightings: ids.map((id) => session(id)),
 	...over,
 })
@@ -249,24 +250,25 @@ describe('inbox', () => {
 	})
 
 	it('E16: closes what the run proposed, dropped, or joined, and only at its report', () => {
+		start()
+		const first = save({ candidates: [line('old', ['a', 'b'])] }).put[0].id
+		report()
 		const proposed = add('--session', 's1').entry.id
 		const joining = add('--session', 's2').entry.id
 		const dropping = add('--session', 's3').entry.id
 		const untouched = add('--session', 's4').entry.id
-		start()
-		const first = save({ candidates: [line('old', ['a', 'b'])] }).put[0].id
-		report()
 		start()
 		save({
 			candidates: [
 				{ friction: 'new', form: 'check', sightings: [{ entry: proposed }] },
 				{ joins: first, sightings: [{ entry: joining }] },
 			],
+			droppedEntries: [dropping, untouched],
 		})
 		const open = () => retro(['inbox', 'list']).entries.map((e: { id: string }) => e.id)
 		expect(open()).toHaveLength(4)
-		expect(report({ dropped: [dropping] }).closed).toEqual([proposed, joining, dropping])
-		expect(open()).toEqual([untouched])
+		expect(report().closed).toEqual([proposed, joining, dropping, untouched])
+		expect(open()).toEqual([])
 	})
 
 	it('E17: refuses outside git, without evidence, and over an unrecognized inbox', () => {
@@ -410,10 +412,10 @@ describe('a run', () => {
 		sessionFile()
 		start()
 		const listed = retro(['sessions']).sessions
-		const entry = retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--session', '1']).entry.id
+		retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--session', '1'])
 		expect(report({ sessions: listed })).toMatchObject({ recorded: false })
 		expect(save({ candidates: [{ form: 'line' }] }).saved).toBe(false)
-		expect(report({ sessions: listed, dropped: [entry] }).recorded).toBe(false)
+		expect(report({ sessions: listed }).recorded).toBe(false)
 		expect(record().lastRun).toBeUndefined()
 		expect(retro(['sessions']).sessions).toHaveLength(1)
 		expect(retro(['inbox', 'list']).entries).toHaveLength(1)
@@ -612,6 +614,96 @@ describe('a run', () => {
 		answer({ decisions: [{ id: 'd1', occasions: [{ session: '4', recurred: false }] }] })
 		expect(record().decisions[0].occasions).toHaveLength(2)
 		expect(record().lastRun).toBeUndefined()
+	})
+})
+
+describe('what needs no judgment', () => {
+	it('R1: stops a run outside a git repository with the text to report, writing nothing', () => {
+		const outside = path.join(base, 'outside')
+		mkdirSync(outside)
+		expect(retro(['run', 'start'], { cwd: outside })).toMatchObject({ stop: true, say: expect.any(String) })
+		expect(existsSync(env.XDG_STATE_HOME as string)).toBe(false)
+	})
+
+	it('R78: stops over a decision record that cannot be read, and leaves it', () => {
+		put(file('record'), 'broken')
+		expect(start()).toMatchObject({ stop: true, corrupt: true, say: expect.stringContaining('record.json') })
+		expect(readFileSync(file('record'), 'utf8')).toBe('broken')
+	})
+
+	it('R43: skips an unattended run while unattended proposals wait, recording only the skip', () => {
+		start('--unattended')
+		save({ candidates: [line('a', ['1', '2'])] })
+		report()
+		const before = record()
+		expect(start('--unattended')).toMatchObject({ stop: true, skip: true, say: expect.any(String) })
+		expect(record()).toEqual({ ...before, lastSkip: NOW })
+		expect(start().stop).toBeUndefined()
+	})
+
+	it('R3: saves nothing until every open inbox entry is cited or dropped', () => {
+		const id = retro(['inbox', 'add', '--lesson', 'x', '--evidence', 'y', '--session', '1']).entry.id
+		start()
+		expect(save()).toMatchObject({ saved: false, reason: expect.stringContaining(id) })
+		expect(save({ droppedEntries: [id] }).saved).toBe(true)
+		report()
+		expect(retro(['inbox', 'list']).entries).toEqual([])
+	})
+
+	it('R14: refuses an always-loaded line that does not carry its reason', () => {
+		start()
+		expect(save({ candidates: [line('a', ['1', '2'], { lineReason: 'absent' })] })).toMatchObject({ saved: false })
+		expect(save({ candidates: [line('a', ['1', '2'], { lineReason: undefined })] }).saved).toBe(false)
+		expect(save({ candidates: [line('a', ['1', '2'])] }).saved).toBe(true)
+	})
+
+	it('R68: grades each accepted change over every occasion recorded', () => {
+		const accepted = (id: string) => ({ id, friction: id, outcome: 'accepted' })
+		write({ decisions: [accepted('a'), accepted('b'), { id: 'c', outcome: 'reverted' }] })
+		answer({ decisions: [{ id: 'a', occasions: [{ session: '1', recurred: true }] }] })
+		answer({ decisions: [{ id: 'a', occasions: [{ session: '2', recurred: false }] }] })
+		expect(start().grades).toEqual([
+			{ id: 'a', friction: 'a', grade: 'contradicted', occasions: 2 },
+			{ id: 'b', friction: 'b', grade: 'cannot be told yet', occasions: 0 },
+		])
+		expect(
+			answer({ decisions: [{ id: 'b', occasions: [{ session: '3', recurred: false }] }] }).grades[1],
+		).toMatchObject({
+			grade: 'signal seen',
+		})
+	})
+
+	it('R70: withholds while a harness whose record was found has no coverage', () => {
+		retro(['setting', 'set', '--usage', 'on'])
+		write({
+			usage: {
+				countingSince: daysAgo(100),
+				instructionSpans: [{ from: daysAgo(100), to: null }],
+				coverage: { codex: [{ from: daysAgo(100), to: NOW, covered: true, citable: true }] },
+				sections: { 'A#x': { firstSeen: daysAgo(100) } },
+				sessions: Array.from({ length: 20 }, (_, i) => ({
+					id: `s${i}`,
+					date: daysAgo(80 - i),
+					available: ['A#x'],
+					used: [],
+				})),
+			},
+		})
+		put(path.join(env.HOME as string, '.codex', 'sessions', 'bad.jsonl'), 'garbage\n')
+		put(path.join(env.HOME as string, '.claude', 'projects', repo.replace(/[^a-zA-Z0-9]/g, '-'), 'a.jsonl'), '{}\n')
+		start()
+		retro(['sessions', '--run', runId])
+		expect(retro(['usage', 'eligible', '--run', runId]).withheld).toContain('claude-code')
+		retro(['usage', 'cover', '--run', runId, '--harness', 'claude-code', '--oldest', daysAgo(100)])
+		const result = retro(['usage', 'eligible', '--run', runId])
+		expect(result.eligible[0].say).toContain('Not cited')
+	})
+
+	it('R73: takes a harness that keeps what the agent said as one that would show a use', () => {
+		retro(['setting', 'set', '--usage', 'on'])
+		start()
+		const cover = (harness: string) => retro(['usage', 'cover', '--run', runId, '--harness', harness]).span.citable
+		expect([cover('codex'), cover('cursor')]).toEqual([true, false])
 	})
 })
 

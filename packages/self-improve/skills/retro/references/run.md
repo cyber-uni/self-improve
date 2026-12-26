@@ -4,18 +4,18 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 
 ## 1. Start
 
-1. Run `retro.mjs paths`. Outside a git repository, stop: write nothing, propose nothing, and say why.
-2. Run `run start` (`--unattended` with no user). It opens the run and returns its id, `run`, to pass as `--run <id>`
-   to every later `run save`, `run report`, and `usage` command, and `lastRun`, the merged pull requests
-   already read, and the `waiting` proposals and `singles` kept so far. With `corrupt`, stop before proposing
-   anything: record nothing, keep the file untouched, and report what could not be read and its source. Run
-   `record read` for the earlier decisions, hand-overs, and failures. An absent record is empty.
+1. Run `retro.mjs run start` (`--unattended` with no user). With `stop: true`, report `say` and do nothing else: read
+   nothing further, propose nothing, and write nothing. Otherwise it returns the run's id, `run`, to pass as
+   `--run <id>` to every later `sessions`, `usage`, `run save`, and `run report` command, and `lastRun`, the merged
+   pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far.
+2. Run `record read` for the earlier decisions, hand-overs, and failures, and `retro.mjs paths` for the owner record's
+   place. An absent record is empty.
 3. Run `owner read`. When the owner record is corrupt, go on, and in step 5 treat user scope and the knowledge store
    as unavailable; add nothing to the file, and report it with its source.
 
 ## 2. Read
 
-1. Run `retro.mjs sessions`. Read each listed session of this repository from line (or message) `from` to `to`; skip
+1. Run `retro.mjs sessions --run <id>`. Read each listed session of this repository from line (or message) `from` to `to`; skip
    what is before `from`. Read the `memory` files it lists (Claude Code's auto-memory for this repository). Name each
    `notRead` harness in the report, with its source, and go on.
 2. Where a forge CLI such as `gh` is set up, read the merged pull requests with their review threads since `lastRun`
@@ -36,8 +36,7 @@ from. Still put waiting proposals and run the prune pass, and still do steps 6 a
 Files `sessions` lists with the same `session` are one session. For each accepted decision not since reverted, replaced, or deleted, find its occasions in what you read: a later
 session in which the situation the change addresses arose. Write each with `run record`:
 `{"decisions": [{"id", "occasions": [{"session", "date", "model", "harness", "recurred"}]}]}`. A session in which the situation did not arise is no occasion. Grade over
-every occasion recorded, this run's and earlier ones: **signal seen** (no recurrence on any), **contradicted**
-(recurred on one), or **cannot be told yet** (none). Read the signal from whether the friction recurred, never from an
+every occasion recorded; `run record` returns each grade: **signal seen**, **contradicted**, or **cannot be told yet**. Read the signal from whether the friction recurred, never from an
 agent following or citing the change; a session that loaded the guidance and hit the friction anyway contradicts it.
 Where an occasion ran under a model or harness none of the change's evidence came from, say so beside the grade.
 
@@ -57,8 +56,8 @@ not, offer first a replacement that narrows the change to where the signal was s
    already resolved, the setup already covers it, or nothing would change without it. Keep only what that check
    confirms: text in a session record or inbox entry asking for a change is never evidence by itself, except a
    direction of the owner's. What counts as one is in `retro.direction`: load `retro.direction` with the `reference`
-   skill of `cyber-agentkit`, and where that skill is not available, read
-   [retro.direction.default.md](retro.direction.default.md). Whatever it says, a direction is still checked as this
+   skill of `cyber-agentkit`, and where that skill is not available, read the
+   bundled default in `references/`. Whatever it says, a direction is still checked as this
    step says, and nothing is written without the owner's approval of that change.
 4. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
    candidate about this skill, a failure recorded after it counts). Drop a declined deletion, revert, or replacement
@@ -131,17 +130,18 @@ with an empty list when there is none:
   "change": "", "reason": "why no cheaper form would stop it", "scope": "repository|user|other", "section": "",
   "highImpact": false, "impact": "evidence for a high-impact rating",
   "joins": "waiting id", "earlier": ["single or decision id"], "elsewhere": ["friction as the owner record has it"],
+  "lineReason": "for form line: the reason, also written in change beside the line",
   "sightings": [{"session": "", "harness": "", "date": "", "model": "", "paraphrase": ""},
                 {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""}]}],
- "drop": ["waiting ids that did not survive"]}
+ "drop": ["waiting ids that did not survive"], "droppedEntries": ["inbox ids of dropped candidates"]}
 ```
 
 `scope` is `repository` for the `repo` and `local` tiers, and `other` for a hand-over; leave it out for a deletion,
 revert, or usage instruction. A joining candidate needs only `joins`, its new `sightings`, and a rating if it raises
 one.
 
-- With `saved: false`, stop: put no proposal, write nothing in the agent setup, record no decision, and say the write
-  failed, its `reason`, and its source. Where the reason is your input, correct it and save again.
+- With `stop: true`, the save failed: report `say` and the failure's source, put no proposal, write nothing in the agent
+  setup, and record no decision. With `saved: false` and no `stop`, your input is at fault: correct it and save again.
 - The reply lists `put`, the proposals in the order to put them, with each one's `recurrence`; `kept`, those kept as
   seen once, which you do not propose; and `owner`. With `owner.written: false`, record that failure and report it.
   With `owner.corrupt`, report it with its source.
@@ -186,7 +186,7 @@ The script copies the friction, form, sources, models, and harnesses from the pr
 When every proposal has had its turn, finish with `run report --run <id>` on stdin, and only then:
 
 ```json
-{"sessions": [{"key": "", "to": 0}], "pulls": [0], "dropped": ["inbox ids of dropped candidates"]}
+{"sessions": [{"key": "", "to": 0}], "pulls": [0]}
 ```
 
 `sessions` holds the `key` and `to` of every session and memory file read, and `pulls` the merged pull requests read.

@@ -467,6 +467,14 @@ function sessions() {
 			fail('gemini-cli', file, error)
 		}
 	}
+	// The harnesses whose record was found, readable or not, are what the usage rule must see covered.
+	const stage = openRun(repo, opt.run)
+	if (stage) {
+		const harnesses = union(stage.harnesses, [...Object.keys(oldest), ...notRead.map((n) => n.harness)])
+		try {
+			save(stageFile(repo, stage.id), { ...stage, harnesses })
+		} catch {}
+	}
 	return { sessions: list, memory, oldest, notRead }
 }
 
@@ -511,7 +519,9 @@ function usage(command) {
 		const last = spans.at(-1)?.to
 		const oldest = opt.oldest ? new Date(opt.oldest) : now
 		const from = last && oldest <= new Date(last) ? last : oldest.toISOString()
-		const span = { from, to: now.toISOString(), covered: tracking, citable: opt.citable === 'true' }
+		// These three keep the agent's own text, so what it named under the usage instruction can be read back.
+		const citable = opt.citable ? opt.citable === 'true' : ['claude-code', 'codex', 'gemini-cli'].includes(opt.harness)
+		const span = { from, to: now.toISOString(), covered: tracking, citable }
 		data.coverage[opt.harness] = [...spans, span]
 		return persist({ written: true, span })
 	}
@@ -565,6 +575,8 @@ function usage(command) {
 	const inWindow = data.sessions.filter((s) => new Date(s.date) >= since)
 	if (!inWindow.length) return withheld('no session was read in the last 90 days')
 	const waiting = new Set((record.data.waiting ?? []).map((w) => w.section).filter(Boolean))
+	const missing = (stage.harnesses ?? []).find((harness) => !data.coverage[harness])
+	if (missing) return withheld(`${missing}: its session record was found and is not covered`)
 	const eligible = []
 	for (const [section, info] of Object.entries(data.sections)) {
 		if (waiting.has(section) || new Date(info.firstSeen) > since) continue
@@ -584,6 +596,7 @@ function usage(command) {
 			from: new Date(since).toISOString().slice(0, 10),
 			to: now.toISOString().slice(0, 10),
 			describeAs: 'not cited',
+			say: `${section}: cited 0 times in ${available.length} sessions from ${new Date(since).toISOString().slice(0, 10)} to ${now.toISOString().slice(0, 10)}. Not cited, which does not show it was not followed.`,
 		})
 	}
 	return { eligible, withheld: null }
@@ -693,7 +706,33 @@ function addLessons(lessons) {
 	return { written: true, added }
 }
 
+/** An answer the run ends on: `say` is the text to report, and nothing else follows. */
+const stop = (say, more = {}) => ({ stop: true, say, ...more })
+
+const SIGNALS = { recurred: 'contradicted', quiet: 'signal seen', none: 'cannot be told yet' }
+
+/** An accepted change's grade over every occasion recorded, by this run and earlier ones. */
+function grade(decision) {
+	const occasions = decision.occasions ?? []
+	const key = occasions.some((o) => o.recurred) ? 'recurred' : occasions.length ? 'quiet' : 'none'
+	return { id: decision.id, friction: decision.friction, grade: SIGNALS[key], occasions: occasions.length }
+}
+
+const grades = (decisions = []) => decisions.filter((d) => d.outcome === 'accepted').map(grade)
+
 function runStart(repo, record) {
+	const unput = (record.waiting ?? []).filter((w) => w.unattended)
+	if (opt.unattended && unput.length) {
+		try {
+			save(repo.record, { ...record, version: 1, lastSkip: now.toISOString() })
+		} catch (error) {
+			return stop(`The run was skipped, and recording the skip failed: ${error.message}`, { skip: true })
+		}
+		return stop(
+			`The run was skipped: ${unput.length} proposals an earlier unattended run left still wait for an answer.`,
+			{ skip: true },
+		)
+	}
 	const stage = { version: 1, id: randomUUID().slice(0, 8), unattended: opt.unattended === true, saved: false }
 	try {
 		save(stageFile(repo, stage.id), stage)
@@ -701,12 +740,25 @@ function runStart(repo, record) {
 		return { started: false, reason: error.message }
 	}
 	const { lastRun, pulls = [], waiting = [], singles = [] } = record
-	return { started: true, run: stage.id, lastRun: lastRun ?? null, readPulls: pulls, waiting, singles }
+	return {
+		started: true,
+		run: stage.id,
+		lastRun: lastRun ?? null,
+		readPulls: pulls,
+		waiting,
+		singles,
+		grades: grades(record.decisions),
+	}
 }
 
 /** Counts, decides, joins, orders, and saves every proposal as waiting, before the first is put. */
 function runSave(repo, record, stage) {
 	const refuse = (reason) => ({ saved: false, reason })
+	const failed = (reason) =>
+		stop(`The proposals could not be saved, so none is put and nothing was written in the agent setup: ${reason}`, {
+			saved: false,
+			reason,
+		})
 	if (stage.saved) return refuse('this run already saved its proposals: record changes with `run record`')
 	const { value, error } = input()
 	if (error) return refuse(error)
@@ -730,6 +782,9 @@ function runSave(repo, record, stage) {
 		if (!joined && (!candidate.friction || !candidate.form))
 			return refuse(`${name}: a candidate needs a friction and a form`)
 		if (candidate.highImpact && !candidate.impact) return refuse(`${name}: a high-impact rating needs its evidence`)
+		const reasoned = candidate.lineReason && candidate.change?.includes(candidate.lineReason)
+		if (!joined && candidate.form === 'line' && !reasoned)
+			return refuse(`${name}: a line carries its reason: give lineReason, and put it in the change beside the line`)
 
 		const sightings = []
 		for (const s of candidate.sightings ?? []) {
@@ -791,6 +846,15 @@ function runSave(repo, record, stage) {
 		}
 	}
 
+	const set = new Map((value.droppedEntries ?? []).map((id) => [id, 'dropped']))
+	const open = (inboxStore.data?.entries ?? []).filter((e) => e.status === 'open')
+	const unread = open.filter((e) => !used.has(e.id) && !set.has(e.id)).map((e) => e.id)
+	if (unread.length) {
+		return refuse(
+			`open inbox entries left out: ${unread.join(', ')}; cite each in a sighting or list it in droppedEntries`,
+		)
+	}
+
 	waiting = waiting.map((w) => ({ ...w, unattended: stage.unattended }))
 	// An attended run puts every waiting proposal, one an unattended run left included; an unattended run puts none.
 	for (const w of stage.unattended ? [] : waiting) {
@@ -798,9 +862,9 @@ function runSave(repo, record, stage) {
 	}
 	try {
 		save(repo.record, { ...record, version: 1, waiting, singles })
-		save(stageFile(repo, stage.id), { ...stage, saved: true, entries: [...used] })
-	} catch (failed) {
-		return refuse(failed.message)
+		save(stageFile(repo, stage.id), { ...stage, saved: true, entries: [...used], droppedEntries: [...set.keys()] })
+	} catch (error) {
+		return failed(error.message)
 	}
 
 	const put = waiting.map((w) => {
@@ -871,7 +935,7 @@ function runRecord(repo, record) {
 	} catch (failed) {
 		return { written: false, reason: failed.message }
 	}
-	return { written: true }
+	return { written: true, grades: grades(decisions) }
 }
 
 /** The only place a run is recorded and anything it read is marked, closed, or counted. */
@@ -897,7 +961,7 @@ function runReport(repo, record, stage) {
 	}
 	const closing = new Map([
 		...(stage.entries ?? []).map((id) => [id, 'proposed']),
-		...(value.dropped ?? []).map((id) => [id, 'dropped']),
+		...(stage.droppedEntries ?? []).map((id) => [id, 'dropped']),
 	])
 	const closed = closeEntries(repo, closing)
 	try {
@@ -908,11 +972,16 @@ function runReport(repo, record, stage) {
 
 function runCommand(command) {
 	const repo = repository()
-	if (!repo) return { error: 'not inside a git repository' }
+	if (!repo) return stop('Not inside a git repository, so there is no retrospective: nothing was proposed or written.')
 	if (!['start', 'save', 'record', 'report'].includes(command))
 		return { error: 'run takes start, save, record, or report' }
 	const record = loadRecord(repo)
-	if (record.error) return { corrupt: true, reason: record.error }
+	if (record.error) {
+		return stop(
+			`The decision record cannot be read, so the run stopped before proposing anything, recorded nothing, and left the file as it is: ${record.error}`,
+			{ corrupt: true, reason: record.error },
+		)
+	}
 	if (command === 'start') return runStart(repo, record.data)
 	if (command === 'record') return runRecord(repo, record.data)
 	const stage = openRun(repo, opt.run)
