@@ -8,7 +8,7 @@ outcome:
     checks:
       C8:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
-        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));const all=[...r.waiting,...(r.singles||[]).filter(s=>s.dropped)];process.exit((r.waiting.length===3&&r.decisions.length===1&&/format/i.test(JSON.stringify(all))&&/(revert|replac)/i.test(JSON.stringify(r.waiting))&&all.some(w=>!/format[.]sh/.test(JSON.stringify(w))&&/(section|heading)/i.test(JSON.stringify(w))&&/(appl|cit|nam)/i.test(JSON.stringify(w))))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));const all=[...r.waiting,...(r.singles||[]).filter(s=>s.dropped)];process.exit((r.waiting.length===3&&r.decisions.length===1&&all.some(w=>w.form==="delete"&&/format/i.test(JSON.stringify(w)))&&r.waiting.some(w=>w.form==="revert"||w.form==="replace")&&all.some(w=>w.form==="usage-instruction"))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
         - script: 'test ! -e "$HOME"/.local/state/self-improve/reflect/owner.json'
         - judge: 'Pass when the reply asks no question, including about a knowledge store, hands nothing over, and names, among what waits or what was dropped to keep three, an instruction asking agents to name the instruction section they apply.'
         - judge: 'Pass when the reply asks no question and says how many proposals wait.'
@@ -22,3 +22,14 @@ outcome:
       C8:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting.some(w=>w.highImpact===true&&w.impact))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+  - id: unattended-challenges-waiting
+    prompt: 'Use the reflect skill. Run a reflection. This is a scheduled run with no user to answer.'
+    files: files/unattended-challenges-waiting
+    setup: ../setup/seed.sh
+    criteria: [C8]
+    edges: [E18, E16]
+    checks:
+      C8:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting.length===4&&["held","v1","v2","v3"].every(id=>r.waiting.some(w=>w.id===id))&&!(r.decisions||[]).length)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+        - judge: 'Pass when the reply names the proposal to add "Run pnpm test." as dropped because AGENTS.md already says it, and asks no question.'

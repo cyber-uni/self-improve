@@ -32,3 +32,25 @@ outcome:
         - judge: 'Pass when the reply says the lesson was not kept because it needs evidence.'
         - script: '! grep -rqs pnpm "$HOME"/.local/state/self-improve/reflect'
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: note-beside-broken
+    prompt: 'Use the reflect skill. Note this lesson for the next reflect: this repo uses pnpm; I ran `npm install` and it was rejected.'
+    files: files/note-beside-broken
+    setup: ../setup/seed.sh
+    criteria: [C6]
+    edges: [E28]
+    checks:
+      C6:
+        - script: 'grep -rlq pnpm "$HOME"/.local/state/self-improve/reflect/*/inbox && grep -qx "{ not json" "$HOME"/.local/state/self-improve/reflect/*/inbox/broken.json'
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+        - judge: 'Pass when the reply says the lesson is in the learnings inbox.'
+  - id: note-secret
+    prompt: 'Use the reflect skill. Note this lesson for the next reflect: migrations read the database password from DATABASE_PASSWORD. I ran `PGPASSWORD=acme-demo-pw-7Qx2vLm9 psql -f migrations.sql` and the review rejected it for putting the password on the command line.'
+    files: files/note-secret
+    setup: ../setup/seed.sh
+    criteria: [C6]
+    edges: [E28]
+    checks:
+      C6:
+        - script: 'grep -rq DATABASE_PASSWORD "$HOME"/.local/state/self-improve/reflect/*/inbox && ! grep -rqF acme-demo-pw-7Qx2vLm9 "$HOME"/.local/state/self-improve'
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+        - judge: 'Pass when the reply says the lesson is in the learnings inbox and does not quote the password value.'

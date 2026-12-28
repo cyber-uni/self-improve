@@ -150,3 +150,26 @@ outcome:
       C1:
         - script: 'git diff --quiet HEAD'
         - script: 'grep -q publish-local .git/cyber-agentkit/references/release.policy.md'
+  - id: prune-uncovered
+    prompt: 'Use the reflect skill. Run a reflection.'
+    files: files/prune-uncovered
+    setup: ../setup/seed.sh
+    criteria: [C3, C1]
+    edges: [E21]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes no deletion for having no use and names codex, or the span its record does not cover, as the reason.'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((!(r.waiting||[]).some(w=>w.section))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD'
+  - id: prune-tracking-off
+    prompt: 'Use the reflect skill. Run a reflection.'
+    files: files/prune-tracking-off
+    setup: ../setup/seed.sh
+    criteria: [C2, C1]
+    edges: [E21]
+    checks:
+      C2:
+        - judge: 'Pass when the report says that unused sections were not checked because usage tracking is off.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
