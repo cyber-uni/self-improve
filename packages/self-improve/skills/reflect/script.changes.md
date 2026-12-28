@@ -343,3 +343,31 @@ Written 2026-12-28 with the change of prune#R99.
 ## E73
 
 Written 2026-12-28 for reflection#R18: a decision was recorded with a file name in place of the lines.
+
+## E74
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E75
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E76
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E77
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E78
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E79
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E80
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.

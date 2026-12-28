@@ -468,3 +468,15 @@ The realization of the reflection project spec: for each criterion, the pieces t
 
 - **R122.1** (derived) scheduler -> reflect: [reflect UC2](../../../../skills/reflect/reflect.spec.md#uc2--run-a-reflection-with-no-user-a1).
   <!-- ail sdd.from: reflect-skill -->
+
+## R123
+
+- **R123.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-partial-read`, `run-filtered-read`.
+  <!-- ail sdd.from: reflect-skill -->
+- **R123.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC5](../../../../skills/reflect/script.spec.md#uc5--list-unread-sessions-a1). Tests: vitest tests `tests/reflect-script.test.ts#E75`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R124
+
+- **R124.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC5](../../../../skills/reflect/script.spec.md#uc5--list-unread-sessions-a1). Tests: vitest tests `tests/reflect-script.test.ts#E78`.
+  <!-- ail sdd.from: reflect-script -->

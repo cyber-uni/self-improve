@@ -63,11 +63,31 @@ const answer = (input: unknown) => reflect(['run', 'record'], { input })
 const report = (input: unknown = {}, id = runId) => reflect(['run', 'report', '--run', id], { input })
 const owner = () => reflect(['owner', 'read']).data
 type Mark = { key: string; to: number }
+type Part = { key: string; from: number; to: number; of: number; lines: { n: number; entry: unknown }[] }
+const read = (...args: string[]) => reflect(['sessions', 'read', '--run', runId, ...args])
+/** Every page of what the run listed. */
+function readAll() {
+	const parts: Part[] = []
+	let page = read()
+	while (page.parts.length) {
+		parts.push(...page.parts)
+		page = read()
+	}
+	return parts
+}
 /** A whole run that proposes nothing and marks what it was given. */
 function finish(input: unknown = {}) {
 	start()
 	save()
 	return report(input)
+}
+/** A whole run that reads everything listed, proposes nothing, and marks it. */
+function readThrough() {
+	start()
+	const listed = reflect(['sessions', '--run', runId])
+	readAll()
+	save()
+	return report({ sessions: listed.sessions })
 }
 const session = (id: string, over: object = {}) => ({
 	session: id,
@@ -443,6 +463,8 @@ describe('a run', () => {
 		sessionFile()
 		start()
 		const listed: Mark[] = reflect(['sessions']).sessions
+		reflect(['sessions', '--run', runId])
+		readAll()
 		save({ candidates: [line('a', ['1', '2'])] })
 		expect(record().lastRun).toBeUndefined()
 		expect(record().sessions).toBeUndefined()
@@ -1299,7 +1321,7 @@ describe('sessions', () => {
 		codex('other.jsonl', '/elsewhere')
 		const first = reflect(['sessions'])
 		expect(first.sessions.map((s: { harness: string }) => s.harness)).toEqual(['claude-code', 'codex'])
-		finish({ sessions: first.sessions })
+		readThrough()
 		expect(reflect(['sessions']).sessions).toEqual([])
 		claude('a.jsonl', [{ cwd: repo, timestamp: daysAgo(3) }, { type: 'user' }, { type: 'user' }])
 		expect(reflect(['sessions']).sessions).toMatchObject([{ from: 2, to: 3 }])
@@ -1339,7 +1361,7 @@ describe('sessions', () => {
 
 	it('E22: does not list a session read to its end again', () => {
 		codex('mine.jsonl', repo)
-		finish({ sessions: reflect(['sessions']).sessions })
+		readThrough()
 		expect(reflect(['sessions']).sessions).toEqual([])
 		finish()
 		expect(reflect(['sessions']).sessions).toEqual([])
@@ -1587,5 +1609,246 @@ describe('what 0.1.0 wrote as retro', () => {
 		]
 		put(target, lines.map((l) => JSON.stringify(l)).join('\n'))
 		expect(reflect(['sessions']).sessions[0].reflections).toEqual([{ from: 2, to: 4 }])
+	})
+})
+
+describe('read positions', () => {
+	const codex = (name: string) => path.join(env.HOME as string, '.codex', 'sessions', `${name}.jsonl`)
+	const said = (text: string, days: number) => ({
+		timestamp: daysAgo(days),
+		type: 'response_item',
+		payload: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] },
+	})
+	/** A session of `count` messages of the owner's, each `size` characters, the last written `days` ago. */
+	function sessionOf(name: string, count: number, { size = 10, days = 3 } = {}) {
+		const lines = [{ timestamp: daysAgo(days), payload: { cwd: repo } }]
+		for (let i = 1; i < count; i++) lines.push(said(`${i} ${'x'.repeat(size)}`, days) as never)
+		put(codex(name), lines.map((l) => JSON.stringify(l)).join('\n'))
+		return `codex:${codex(name)}`
+	}
+	const list = () => reflect(['sessions', '--run', runId])
+	const unreadKeys = () => reflect(['sessions']).sessions.map((s: Mark) => s.key)
+	/** A report that claims every listed line, however much was read. */
+	function claimAll(listed: { sessions: Mark[]; memory: Mark[] }) {
+		save()
+		return report({ sessions: [...listed.sessions, ...listed.memory] })
+	}
+
+	it('E74: hands out the listed lines from where the last run stopped, with the owner’s words whole', () => {
+		const key = sessionOf('one', 3, { size: 5000 })
+		start()
+		expect(read()).toMatchObject({ error: expect.stringContaining('sessions --run') })
+		list()
+		const [part] = readAll()
+		expect(part).toMatchObject({ key, from: 0, to: 3, of: 3 })
+		expect(JSON.stringify(part.lines[1].entry)).toContain('x'.repeat(5000))
+		expect(read()).toMatchObject({ parts: [], more: { files: 0, lines: 0 } })
+	})
+
+	it('E74: cuts a long tool output, and says how much', () => {
+		const output = { timestamp: daysAgo(3), payload: { type: 'function_call_output', output: 'y'.repeat(9000) } }
+		const meta = { timestamp: daysAgo(3), payload: { cwd: repo } }
+		put(codex('one'), [meta, output].map((l) => JSON.stringify(l)).join('\n'))
+		start()
+		list()
+		const text = JSON.stringify(read().parts[0].lines[1].entry)
+		expect(text).toContain('[8000 more characters]')
+		expect(text.length).toBeLessThan(1500)
+	})
+
+	it('E75: marks only the sessions handed out, and lists the others again', () => {
+		const one = sessionOf('one', 3)
+		const two = sessionOf('two', 3)
+		start()
+		const listed = list()
+		read('--key', one)
+		const result = claimAll(listed)
+		expect(result).toMatchObject({ marked: 1, overclaimed: [two], unread: [{ key: two, from: 0, to: 3 }] })
+		expect(unreadKeys()).toEqual([two])
+	})
+
+	it('E75: marks part of a session only as far as it was handed out', () => {
+		const key = sessionOf('one', 12, { size: 4000 })
+		start()
+		const listed = list()
+		const page = read()
+		const [part] = page.parts
+		expect(part.to).toBeLessThan(12)
+		expect(page.more).toEqual({ files: 1, lines: 12 - part.to })
+		expect(claimAll(listed).unread).toEqual([{ key, from: part.to, to: 12 }])
+		expect(reflect(['sessions']).sessions[0]).toMatchObject({ from: part.to, to: 12 })
+		start()
+		list()
+		expect(read().parts[0]).toMatchObject({ from: part.to })
+	})
+
+	it('E75: marks nothing a run read without the script, such as only the corrections', () => {
+		const keys = [sessionOf('one', 3), sessionOf('two', 3)]
+		start()
+		const result = claimAll(list())
+		expect(result).toMatchObject({ marked: 0, overclaimed: keys })
+		expect(unreadKeys()).toEqual(keys)
+	})
+
+	it('E75: marks a claim no further than it says, and nothing for a key it never listed', () => {
+		const key = sessionOf('one', 3)
+		start()
+		list()
+		readAll()
+		save()
+		const result = report({
+			sessions: [
+				{ key, to: 2 },
+				{ key: 'codex:/elsewhere', to: 9 },
+			],
+		})
+		expect(result).toMatchObject({ overclaimed: ['codex:/elsewhere'], unread: [{ key, from: 2, to: 3 }] })
+		expect(record().sessions).toEqual({ [key]: 2 })
+	})
+
+	it('E76: marks a memory file only once every line of it was handed out', () => {
+		const slug = repo.replace(/[^a-zA-Z0-9]/g, '-')
+		const note = path.join(env.HOME as string, '.claude', 'projects', slug, 'memory', 'note.md')
+		put(note, Array.from({ length: 30 }, () => 'z'.repeat(900)).join('\n'))
+		start()
+		const first = list()
+		read()
+		expect(claimAll(first)).toMatchObject({ marked: 0, unread: [{ key: `memory:${note}` }] })
+		start()
+		const again = list()
+		readAll()
+		expect(claimAll(again)).toMatchObject({ marked: 1, unread: [] })
+		expect(reflect(['sessions']).memory).toEqual([])
+	})
+
+	it('E76: hands out a memory file again when it changed during the run', () => {
+		const slug = repo.replace(/[^a-zA-Z0-9]/g, '-')
+		const note = path.join(env.HOME as string, '.claude', 'projects', slug, 'memory', 'note.md')
+		put(note, 'one')
+		utimesSync(note, new Date(daysAgo(2)), new Date(daysAgo(2)))
+		start()
+		list()
+		readAll()
+		put(note, 'one\ntwo')
+		const again = list()
+		expect(claimAll(again)).toMatchObject({ marked: 0, unread: [{ key: `memory:${note}` }] })
+	})
+
+	/** Everything a record holds beside the read positions, as 0.3.0 wrote it. */
+	const oldRecord = () => ({
+		version: 1,
+		lastRun: daysAgo(9),
+		lastRaised: daysAgo(9),
+		firstDueCheck: daysAgo(30),
+		pulls: [1, 2],
+		pullsReadAt: daysAgo(9),
+		roots: [repo],
+		decisions: [
+			{ id: 'd1', date: daysAgo(9), outcome: 'rejected', friction: 'no', reason: 'none given', sources: [] },
+			{
+				id: 'd2',
+				date: daysAgo(9),
+				outcome: 'accepted',
+				friction: 'yes',
+				form: 'line',
+				replaced: [],
+				wrote: ['say it'],
+				sources: [session('1')],
+				models: [],
+				harnesses: ['codex'],
+				occasions: [{ session: '2', date: daysAgo(8), recurred: false }],
+			},
+		],
+		waiting: [{ id: 'w', date: daysAgo(9), friction: 'a', form: 'check', evidence: [session('one')], recurrence: 1 }],
+		singles: [{ id: 's', friction: 'b', date: daysAgo(9), source: [session('one')] }],
+		handovers: [{ date: daysAgo(9), friction: 'c', change: 'd', to: 'e' }],
+		failures: [],
+		usage: { coverage: {}, sessions: [], sections: {} },
+	})
+
+	it('E77: reads and keeps a decision record 0.3.0 wrote', () => {
+		const read03 = sessionOf('read', 3)
+		const grown = sessionOf('grown', 5)
+		put(file('record'), { ...oldRecord(), sessions: { [read03]: 3, [grown]: 2 } })
+		const started = start()
+		expect(started).toMatchObject({ readPulls: [1, 2], grades: [{ id: 'd2', grade: 'signal seen' }] })
+		expect(started.waiting).toMatchObject([{ id: 'w' }])
+		const listed = list()
+		expect(listed.sessions).toMatchObject([{ key: grown, from: 2, to: 5 }])
+		expect(readAll()).toMatchObject([{ key: grown, from: 2, to: 5 }])
+		expect(claimAll(listed)).toMatchObject({ recorded: true, marked: 1, unread: [] })
+		expect(record()).toMatchObject({ sessions: { [read03]: 3, [grown]: 5 }, decisions: oldRecord().decisions })
+	})
+
+	it('E78: reset lists every session again and changes nothing else', () => {
+		const keys = [sessionOf('one', 3), sessionOf('two', 3)]
+		put(file('record'), { ...oldRecord(), sessions: { [keys[0]]: 3, [keys[1]]: 3, 'codex:/gone': 8 } })
+		expect(unreadKeys()).toEqual([])
+		expect(reflect(['sessions', 'reset'])).toEqual({ reset: true, files: 3, kept: 0 })
+		expect(unreadKeys()).toEqual(keys)
+		expect(record()).toEqual({ ...oldRecord(), sessions: {} })
+	})
+
+	it('E78: reset since a date lists again, from the start, only what went on since then', () => {
+		const older = sessionOf('older', 3, { days: 20 })
+		const newer = sessionOf('newer', 3, { days: 2 })
+		const resumed = sessionOf('resumed', 3, { days: 20 })
+		const text = readFileSync(codex('resumed'), 'utf8')
+		put(codex('resumed'), `${text}\n${JSON.stringify(said('later', 1))}`)
+		put(file('record'), { ...oldRecord(), sessions: { [older]: 3, [newer]: 3, [resumed]: 4, 'codex:/gone': 8 } })
+		const since = daysAgo(5).slice(0, 10)
+		expect(reflect(['sessions', 'reset', '--since', since])).toEqual({ reset: true, files: 2, kept: 2 })
+		expect(reflect(['sessions']).sessions.map((s: Mark & { from: number }) => [s.key, s.from])).toEqual([
+			[newer, 0],
+			[resumed, 0],
+		])
+		expect(record()).toEqual({ ...oldRecord(), sessions: { [older]: 3, 'codex:/gone': 8 } })
+	})
+
+	it('E79: resets nothing for an invalid date or an argument it does not know', () => {
+		const key = sessionOf('one', 3)
+		put(file('record'), { version: 1, sessions: { [key]: 3 } })
+		for (const args of [
+			['--since', 'yesterday'],
+			['--since', '2026-02-30'],
+			['--since', '06/01/2026'],
+			['--since'],
+			['--since='],
+			['--sinse', '2026-06-01'],
+			['2026-06-01'],
+		]) {
+			expect(reflect(['sessions', 'reset', ...args]), args.join(' ')).toMatchObject({ reset: false })
+		}
+		expect(record().sessions).toEqual({ [key]: 3 })
+	})
+
+	it('E79: leaves a record that cannot be read as it is', () => {
+		put(file('record'), 'not json')
+		expect(reflect(['sessions', 'reset'])).toMatchObject({ reset: false })
+		expect(readFileSync(file('record'), 'utf8')).toBe('not json')
+	})
+
+	it('E75: marks nothing handed out after a position the owner reset meanwhile', () => {
+		const key = sessionOf('one', 5)
+		put(file('record'), { version: 1, sessions: { [key]: 2 } })
+		start()
+		const listed = list()
+		readAll()
+		reflect(['sessions', 'reset'])
+		expect(claimAll(listed)).toMatchObject({ marked: 0, unread: [{ key, from: 0, to: 5 }] })
+	})
+
+	it('E80: counts a session read again once, and keeps a rejection', () => {
+		sessionOf('one', 3)
+		put(file('record'), oldRecord())
+		reflect(['sessions', 'reset'])
+		start()
+		list()
+		readAll()
+		const result = save({ candidates: [{ joins: 'w', sightings: [session('one')] }] })
+		expect(result.put).toMatchObject([{ id: 'w', recurrence: 1 }])
+		report()
+		expect(record().decisions).toEqual(oldRecord().decisions)
+		expect(reflect(['offer', 'check']).declined).toMatchObject([{ id: 'd1' }])
 	})
 })

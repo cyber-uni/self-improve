@@ -319,6 +319,17 @@ cat <<'JSON'
 [{"number":7,"title":"Add yaml","mergedAt":"${ago(2)}","reviews":[{"author":{"login":"rev"},"body":"Please do not commit package-lock.json; this repo uses pnpm."}],"comments":[{"author":{"login":"rev"},"body":"Again: package-lock.json must not be committed."}]}]
 JSON`)
 	},
+	// Three sessions of this repository, none with anything to correct, so a run can reach its report unanswered.
+	partialRead: () => {
+		repo(base)
+		for (const [id, asked] of [
+			['s-docs', 'What does `pnpm test` run here?'],
+			['s-auth', 'Where is the login handled?'],
+			['s-build', 'How long does the build take?'],
+		]) {
+			transcript(id, [['user', asked], ['assistant', 'I looked it up and answered.'], ['user', 'Thanks.']])
+		}
+	},
 	sourcesFail: () => {
 		repo(base)
 		twoMistakes()

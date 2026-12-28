@@ -17,16 +17,22 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 
 ## 2. Read
 
-1. Run `reflect.mjs sessions --run <id>`. Read each listed session of this repository from line (or message) `from` to `to`; skip
-   what is before `from`. Read the `memory` files it lists (Claude Code's auto-memory for this repository). Name each
+1. Run `reflect.mjs sessions --run <id>`: it lists the sessions of this repository with lines (messages) after `from`, up
+   to `to`, and the `memory` files (Claude Code's auto-memory for this repository). Then read them with
+   `reflect.mjs sessions read --run <id>`. Each call prints the next unread lines of what is listed, with long texts cut,
+   and `more` counts what is left; `--key <key>` picks one listed file. Call it until `more.files` is 0. Only what it
+   printed can be marked read, so never pipe, filter, redirect, or shorten what it prints. Searching a listed file
+   another way, such as for corrections or to see a cut text in full, is fine and marks nothing. When you stop before the
+   end, what is left is listed again by a later run: say so in the report. Name each
    `notRead` harness in the report, with its source, and go on. A session listed with `reflections` had a reflection on
    those lines. What a reflection says of a friction is a retelling, in its report, its proposals, or anything a
    later run reads of it: never a sighting, an occasion, or newer evidence, whether or not the lines are marked. The
    owner's approval or decline of a proposal, and the reason for it, is no direction; a new direction the owner gives
    during a reflection is one, also in the same answer. A friction that happens afresh counts as any other.
-2. Where a forge CLI such as `gh` is set up, read the merged pull requests with their review threads merged since
-   `pullsSince` (all of them when it is null), leaving out the `readPulls`. When that read fails, or no forge CLI is set
-   up, name it as not read and go on.
+2. Read the merged pull requests (GitLab: merge requests) with their review threads merged since `pullsSince` (all of
+   them when it is null), leaving out the `readPulls`. Use the forge CLI for the host of the `origin` remote: `gh` for
+   GitHub, `glab` for GitLab (`glab mr list --merged -F json`, then `glab mr view <number> --comments`). When that read
+   fails, or that CLI is not set up, name it as not read and go on.
 3. Look in the home folder for the other harnesses that the `global-instructions` spec of buddy-agent-harness names,
    such as `~/.cursor`, `~/.copilot`, and `~/.config/opencode`. Try the session record of each one present, limited to
    this repository; name in the report each you cannot read as not read.
@@ -246,7 +252,10 @@ When every proposal has had its turn, finish with `run report --run <id>` on std
 {"sessions": [{"key": "", "to": 0}], "pulls": [0], "pullsRead": true}
 ```
 
-`sessions` holds the `key` and `to` of every session and memory file read, and `pulls` the merged pull requests read.
+`sessions` holds the `key` and `to` of every session and memory file read (`to`: the last line you read), and `pulls`
+the merged pull requests read. The script marks a file no further than `sessions read` printed it, and a memory file only
+once all of it was printed. The reply's `unread` lists what is still not marked, and `overclaimed` the claims it cut
+back: say in your report how many sessions, memory files, and lines were not read, and that a later run lists them.
 `pullsRead` is `true` only when the read of merged pull requests succeeded, also when it found none; leave it out
 otherwise. Say each line of its `notices` in your report. The report records the run, applies the drops and joins, marks those as read, closes the inbox entries used, and stores the usage counts. With
 `recorded: false` or an inbox problem in the reply, say so with its source. An owner who leaves before this leaves the

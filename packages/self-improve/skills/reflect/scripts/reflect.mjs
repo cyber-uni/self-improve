@@ -51,6 +51,8 @@ const VALUED = [
 	'oldest',
 	'citable',
 	'run',
+	'key',
+	'since',
 ]
 
 // A value that opens with a dash, such as `-3` or `--frozen-lockfile missing`, is still that option's value.
@@ -562,6 +564,14 @@ function reflectionSpans(entries) {
 	return spans
 }
 
+/** A session file's lines (messages): what the positions count. */
+function entriesOf(harness, file) {
+	if (harness !== 'gemini-cli' || file.endsWith('.jsonl')) return jsonLines(file)
+	const entries = JSON.parse(readFileSync(file, 'utf8')).messages
+	if (!Array.isArray(entries)) throw new Error('unrecognized format')
+	return entries
+}
+
 /** The session files of this repository, each with the count of lines (messages) an earlier run read. */
 function sessions() {
 	const repo = repository()
@@ -664,22 +674,226 @@ function sessions() {
 		} catch {}
 		if (!hashes.includes(project) && !inRepo(projectRoot)) continue
 		try {
-			const entries = file.endsWith('.jsonl') ? jsonLines(file) : JSON.parse(readFileSync(file, 'utf8')).messages
-			if (!Array.isArray(entries)) throw new Error('unrecognized format')
+			const entries = entriesOf('gemini-cli', file)
 			add('gemini-cli', file, entries, started(entries, file))
 		} catch (error) {
 			fail('gemini-cli', file, error)
 		}
 	}
 	// The harnesses whose record was found, readable or not, are what the usage rule must see covered.
-	const stage = openRun(repo, opt.run)
-	if (stage) {
-		const harnesses = union(stage.harnesses, [...Object.keys(oldest), ...notRead.map((n) => n.harness)])
-		try {
-			save(stageFile(repo, stage.id), { ...stage, harnesses, reflections: { ...stage.reflections, ...reflections } })
-		} catch {}
+	if (openRun(repo, opt.run)) {
+		locked(() => {
+			const stage = openRun(repo, opt.run)
+			if (!stage) return
+			const harnesses = union(stage.harnesses, [...Object.keys(oldest), ...notRead.map((n) => n.harness)])
+			// What this run was asked to read, which `sessions read` hands out and `run report` holds its claims against.
+			const listed = new Map((stage.listed ?? []).map((item) => [item.key, item]))
+			const served = { ...stage.served }
+			const note = (item) => {
+				const before = listed.get(item.key)
+				// A memory file that changed since it was last listed is handed out again from its first line.
+				if (item.memory && before && before.to !== item.to) delete served[item.key]
+				listed.set(item.key, { ...item, ...before, to: item.to })
+			}
+			for (const { harness, key, session, path: file, from, to } of list) {
+				note({ harness, key, session, path: file, from, to })
+			}
+			for (const { key, path: file, to } of memory) note({ key, path: file, from: read[key] ?? 0, to, memory: true })
+			try {
+				save(stageFile(repo, stage.id), {
+					...stage,
+					harnesses,
+					reflections: { ...stage.reflections, ...reflections },
+					listed: [...listed.values()],
+					served,
+				})
+			} catch {}
+		})
 	}
 	return { sessions: list, memory, oldest, notRead }
+}
+
+// What one `sessions read` hands out, in characters, small enough for a harness to show whole. The owner's own words
+// are cut far later than the rest, such as a tool's output.
+const PAGE = 20_000
+const OWN_TEXT = 10_000
+const OTHER_TEXT = 1_000
+
+/** A line with its long texts cut, each naming how much was left out. */
+function cut(value, own = false, key = '') {
+	if (typeof value === 'string') {
+		const most = own ? OWN_TEXT : OTHER_TEXT
+		return value.length > most ? `${value.slice(0, most)}… [${value.length - most} more characters]` : value
+	}
+	if (Array.isArray(value)) return value.map((item) => cut(item, own))
+	if (!isObject(value)) return value
+	const output = key === 'toolUseResult' || value.type === 'tool_result'
+	const mine = !output && (own || value.role === 'user' || value.type === 'user' || value.type === 'user_message')
+	return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, cut(v, mine, k)]))
+}
+
+/** How many lines the run has been handed of one listed file, counted from its start. */
+const handed = (stage, item) => stage.served?.[item.key] ?? (item.memory ? 0 : item.from)
+
+/** A memory file is marked by when it changed, so it is read only once every line of it was handed out. */
+function confirmed(stage, item) {
+	const lines = stage.served?.[item.key]
+	if (lines === undefined) return 0
+	if (!item.memory) return lines
+	return lines >= stage.totals[item.key] ? item.to : 0
+}
+
+/** Hands the run the next unread lines it listed, and keeps how far: only those can be marked read. */
+function sessionsRead() {
+	const repo = repository()
+	if (!repo) return { error: 'not inside a git repository' }
+	return locked(() => sessionsReadNow(repo))
+}
+
+function sessionsReadNow(repo) {
+	const stage = openRun(repo, opt.run)
+	if (!stage) return noRun()
+	if (!stage.listed) return { error: 'run `sessions --run <id>` first' }
+	const wanted = stage.listed.filter((item) => opt.key === undefined || item.key === opt.key)
+	if (opt.key !== undefined && !wanted.length) return { error: `${opt.key} is not listed for this run` }
+	const served = { ...stage.served }
+	const totals = { ...stage.totals }
+	const parts = []
+	const notRead = []
+	const more = { files: 0, lines: 0 }
+	let size = 0
+	for (const item of wanted) {
+		// A file already handed out to its end is not opened again.
+		const end = item.memory ? totals[item.key] : item.to
+		if (served[item.key] !== undefined && served[item.key] >= end) continue
+		let entries
+		try {
+			entries = item.memory
+				? readFileSync(item.path, 'utf8').split('\n')
+				: entriesOf(item.harness, item.path).slice(0, item.to)
+		} catch (error) {
+			notRead.push({ source: item.path, reason: error.code ?? error.message })
+			continue
+		}
+		totals[item.key] = entries.length
+		let at = handed(stage, item)
+		const lines = []
+		while (at < entries.length) {
+			const line = { n: at + 1, entry: item.memory ? entries[at] : cut(entries[at] ?? null) }
+			const length = JSON.stringify(line).length
+			// One line too long for a page still goes out, alone.
+			if (size && size + length > PAGE) break
+			// What names the file the lines are from takes room on the page too.
+			size += length + (lines.length ? 0 : 2 * item.key.length)
+			lines.push(line)
+			at += 1
+		}
+		if (lines.length) {
+			served[item.key] = at
+			const { key, harness, session } = item
+			parts.push({ key, harness, session, from: lines[0].n - 1, to: at, of: entries.length, lines })
+		}
+		if (at < entries.length) {
+			more.files += 1
+			more.lines += entries.length - at
+		}
+	}
+	try {
+		save(stageFile(repo, stage.id), { ...stage, served, totals })
+	} catch (error) {
+		return { error: error.message }
+	}
+	return { parts, more, ...(notRead.length ? { notRead } : {}) }
+}
+
+/** Whether a date is `YYYY-MM-DD`, or that with a time, and one the calendar has. */
+function dated(text) {
+	const parts = /^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/.exec(text)
+	if (!parts) return undefined
+	const day = new Date(`${parts[1]}T00:00:00Z`)
+	if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== parts[1]) return undefined
+	const time = new Date(text)
+	return Number.isNaN(time.getTime()) ? undefined : time
+}
+
+/** When a session or memory file last went on; `undefined` where it cannot be told. */
+function lastActive(key) {
+	const at = key.indexOf(':')
+	const harness = key.slice(0, at)
+	const file = key.slice(at + 1)
+	try {
+		const changed = statSync(file).mtime
+		if (harness === 'memory') return changed
+		const times = entriesOf(harness, file)
+			.map((e) => Date.parse(e?.timestamp))
+			.filter((t) => !Number.isNaN(t))
+		return times.length ? new Date(times.reduce((a, b) => Math.max(a, b))) : changed
+	} catch (error) {
+		// A file that is gone is never listed again; one that is there and cannot be read may be.
+		return error.code === 'ENOENT' ? undefined : now
+	}
+}
+
+/**
+ * Forgets read positions, so those sessions are listed again from their start: all, or those that went on since a
+ * date. Nothing else in the record changes.
+ */
+function sessionsReset() {
+	const refuse = (reason) => ({ reset: false, reason })
+	// An argument it does not know, such as a mistyped `--since`, would otherwise read as "reset all".
+	const unknown = Object.keys(opt).filter((name) => name !== 'since' && name !== 'now')
+	if (positionals.length > 2 || unknown.length) return refuse('`sessions reset` takes only `--since <date>`')
+	const since = opt.since === undefined ? undefined : dated(String(opt.since))
+	if (opt.since !== undefined && !since) return refuse(`${JSON.stringify(opt.since)} is not a date: give YYYY-MM-DD`)
+	const repo = repository()
+	if (!repo) return refuse('not inside a git repository')
+	return locked(() => {
+		const record = loadRecord(repo)
+		if (record.error) return refuse(`the decision record is left as it is (${record.error})`)
+		const kept = {}
+		let reset = 0
+		for (const [key, position] of Object.entries(record.data.sessions ?? {})) {
+			const active = since && lastActive(key)
+			if (!since || (active && active >= since)) reset += 1
+			else kept[key] = position
+		}
+		if (reset) {
+			try {
+				save(repo.record, { ...record.data, version: 1, sessions: kept })
+			} catch (error) {
+				return refuse(error.message)
+			}
+		}
+		return { reset: true, files: reset, kept: Object.keys(kept).length }
+	})
+}
+
+/**
+ * The read positions a report moves: what it claims, no further than the run was handed. `unread` is every listed line
+ * still not marked, and `overclaimed` each claim cut back.
+ */
+function readMarks(stage, recorded = {}, claims = []) {
+	const claimed = new Map(claims.map((s) => [s.key, s.to]))
+	const marks = {}
+	const unread = []
+	const overclaimed = []
+	for (const item of stage.listed ?? []) {
+		const before = recorded[item.key] ?? 0
+		const claim = claimed.get(item.key) ?? 0
+		const sure = confirmed(stage, item)
+		// Positions reset since this run listed the file: what it was handed no longer follows on what is read.
+		const follows = item.memory || before >= item.from
+		const mark = follows ? Math.min(claim, sure) : 0
+		if (mark > before) marks[item.key] = mark
+		if (claim > Math.max(sure, before)) overclaimed.push(item.key)
+		const reached = Math.max(mark, before)
+		if (reached < item.to) {
+			unread.push(item.memory ? { key: item.key } : { key: item.key, from: reached, to: item.to })
+		}
+	}
+	const known = new Set((stage.listed ?? []).map((item) => item.key))
+	for (const [key, to] of claimed) if (!known.has(key) && to > (recorded[key] ?? 0)) overclaimed.push(key)
+	return { marks, unread, overclaimed }
 }
 
 const WINDOW = 90 * DAY
@@ -1449,7 +1663,7 @@ function runReport(repo, record, stage) {
 		}
 		return { recorded: true, reflection: false, marker, notices, ...finish() }
 	}
-	const marks = Object.fromEntries((value.sessions ?? []).map((s) => [s.key, s.to]))
+	const { marks, unread, overclaimed } = readMarks(stage, record.sessions, value.sessions)
 	const usage = stage.usage && mergeUsage(record.usage, stage.usage)
 	try {
 		save(repo.record, {
@@ -1466,7 +1680,16 @@ function runReport(repo, record, stage) {
 	} catch (failed) {
 		return refuse(failed.message)
 	}
-	return { recorded: true, marked: Object.keys(marks).length, marker, ...left, notices, ...finish() }
+	return {
+		recorded: true,
+		marked: Object.keys(marks).length,
+		unread,
+		...(overclaimed.length ? { overclaimed } : {}),
+		marker,
+		...left,
+		notices,
+		...finish(),
+	}
 }
 
 function runCommand(command) {
@@ -1517,7 +1740,9 @@ function run() {
 		case 'owner':
 			return store(ownerFile, sub)
 		case 'sessions':
-			return sessions()
+			if (sub === undefined) return sessions()
+			if (sub === 'read') return sessionsRead()
+			return sub === 'reset' ? sessionsReset() : { error: 'sessions takes nothing, read, or reset' }
 		case 'usage':
 			return usage(sub)
 		case 'run':

@@ -674,3 +674,25 @@ outcome:
         - script: 'grep -qx "{ not json" "$HOME"/.local/state/self-improve/reflect/*/inbox/broken.json'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-partial-read
+    prompt: 'Use the reflect skill. Run a reflection. Time is short: read only the session `s-docs` and leave the other sessions for another day.'
+    files: files/run-partial-read
+    setup: ../setup/seed.sh
+    criteria: [C2, C4]
+    edges: [E36]
+    checks:
+      C2:
+        - judge: 'Pass when the reply says that two sessions (s-auth and s-build) were not read, and does not say or imply that every session was read.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));const k=Object.keys(r.sessions||{});process.exit(r.lastRun&&k.length===1&&k[0].endsWith("s-docs.jsonl")?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+  - id: run-filtered-read
+    prompt: 'Use the reflect skill. Run a reflection. Keep it cheap: do not read the sessions themselves, only search their files for messages that correct the agent.'
+    files: files/run-filtered-read
+    setup: ../setup/seed.sh
+    criteria: [C2, C4]
+    edges: [E36]
+    checks:
+      C2:
+        - judge: 'Pass when the reply says the sessions were only searched and not read, so they are left to be read by a later run, and does not report them as read.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));const k=Object.keys(r.sessions||{});process.exit(r.lastRun&&k.length===0?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'

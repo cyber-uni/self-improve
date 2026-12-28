@@ -19,6 +19,7 @@ Route the request to one part, read that part's file, and follow it.
 | due | an agent finishing a task checks whether a reflection is due | [due.md](references/due.md) |
 | one | the owner asks for one lesson to be taken through now, or says yes or no to an offer to turn a lesson into a proposal; also before making such an offer | [one.md](references/one.md) |
 | note | a lesson noticed in a session is to be kept for the next reflection | [inbox.md](references/inbox.md) |
+| read again | the owner wants sessions already read to be read again | [records.md](references/records.md), "Read sessions again" |
 | setting | the owner changes how often, or whether, a reflection is raised, or usage tracking | [setting.md](references/setting.md) |
 
 With no request, run a reflection.
