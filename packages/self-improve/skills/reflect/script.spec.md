@@ -200,6 +200,9 @@ The `reflect.mjs` commands for this.
 - **E82** (derived) Listing for a run stops a session before the line where that run started, so the run is not handed its own lines, and a later run lists them.
   <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
 
+- **E83** (derived) A page gives a Claude Code attachment only as its kind and size, except what the owner queued and a hook's output.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+
 ### **UC6** — Count uses (A1)
 <!-- ail -->
 (assumed)
@@ -314,4 +317,5 @@ flowchart TD
   s4([UC5]) -->|E80| t80[Test 80]
   s4([UC5]) -->|E81| t81[Test 81]
   s4([UC5]) -->|E82| t82[Test 82]
+  s4([UC5]) -->|E83| t83[Test 83]
 ```

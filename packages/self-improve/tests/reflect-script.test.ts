@@ -1757,6 +1757,25 @@ describe('read positions', () => {
 		expect(reflect(['sessions']).sessions).toMatchObject([{ key, from: 3, to: 5 }])
 	})
 
+	it('E83: leaves out the harness’s own lists, and keeps what the owner queued', () => {
+		const slug = repo.replace(/[^a-zA-Z0-9]/g, '-')
+		const attached = (attachment: object) => ({ type: 'attachment', cwd: repo, timestamp: daysAgo(3), attachment })
+		const lines = [
+			attached({ type: 'skill_listing', content: 's'.repeat(50_000) }),
+			attached({ type: 'queued_command', prompt: 'use pnpm' }),
+		]
+		put(
+			path.join(env.HOME as string, '.claude', 'projects', slug, 'a.jsonl'),
+			lines.map((l) => JSON.stringify(l)).join('\n'),
+		)
+		start()
+		list()
+		const [first, second] = read().parts[0].lines
+		expect(first.entry).toMatchObject({ attachment: { type: 'skill_listing', leftOut: expect.any(Number) } })
+		expect(JSON.stringify(first).length).toBeLessThan(300)
+		expect(second.entry).toMatchObject({ attachment: { prompt: 'use pnpm' } })
+	})
+
 	it('E76: marks a memory file only once every line of it was handed out', () => {
 		const slug = repo.replace(/[^a-zA-Z0-9]/g, '-')
 		const note = path.join(env.HOME as string, '.claude', 'projects', slug, 'memory', 'note.md')

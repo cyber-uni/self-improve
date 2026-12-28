@@ -379,3 +379,7 @@ Written 2026-12-28 by an agent for self-improve#31: eval runs piped a page throu
 ## E82
 
 Written 2026-12-28 by an agent for self-improve#31: an eval run paged through its own session and passed its cost cap. The lines are left unread rather than skipped, since a new direction given during a reflection counts.
+
+## E83
+
+Written 2026-12-28 by an agent for self-improve#31: a session's first lines held about 50,000 characters of the harness's own lists, which every session repeats.

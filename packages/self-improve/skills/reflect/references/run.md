@@ -20,7 +20,7 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 1. Run `reflect.mjs sessions --run <id>`: it lists the sessions of this repository with lines (messages) after `from`, up
    to `to` (never this run's own lines: a later run lists them), and the `memory` files (Claude Code's auto-memory for this repository). Then read them with
    `reflect.mjs sessions read --run <id>`, which prints one page: the next unread lines of what is listed, long texts
-   cut, `more` counting what is left, and a `receipt` at its end. Once you have read the page, run
+   and the harness's own lists cut, `more` counting what is left, and a `receipt` at its end. Once you have read the page, run
    `reflect.mjs sessions read --run <id> --got <receipt>`: that counts its lines and prints the next page. Go on until a
    call gives no `receipt`. A page without your `--got` counts for nothing. Run each call by itself, with no pipe,
    `cut`, `head`, redirect, or loop: a page is small enough to be shown whole, and a shortened one loses its receipt.

@@ -727,6 +727,12 @@ const OTHER_TEXT = 1_000
 
 /** A line with its long texts cut, each naming how much was left out. */
 function cut(value, own = false, key = '') {
+	// Claude Code writes its own lists, such as of skills and tools, as attachments: every session carries them. Only
+	// one that holds what the owner typed, or a hook's answer, is read in full.
+	if (value?.type === 'attachment' && isObject(value.attachment) && !/queued|hook/.test(value.attachment.type)) {
+		const { type, timestamp, attachment } = value
+		return { type, timestamp, attachment: { type: attachment.type, leftOut: JSON.stringify(attachment).length } }
+	}
 	if (typeof value === 'string') {
 		const most = own ? OWN_TEXT : OTHER_TEXT
 		return value.length > most ? `${value.slice(0, most)}… [${value.length - most} more characters]` : value
