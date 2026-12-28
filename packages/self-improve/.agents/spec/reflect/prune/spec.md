@@ -62,8 +62,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: c3c3899, UC1.4; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R53** (accepted) With usage tracking on, an instruction section of the repository is proposed for deletion on its own for having no use only when it was first seen at least 90 days ago, the first run that counted uses ran at least 90 days ago, uses have been counted for all of the last 90 days with at least one session in them read, no use of it was counted in those days, it has been available to load in at least 20 counted sessions, and no use of it was counted in the last 20 of them. Once the owner declined its deletion, it is proposed again only when all of this holds over days and sessions counted after the decline. R70 can still withhold it. The proposal gives its count and the span it covers, and describes it as not cited rather than as not followed. (UC1, UC1.2, UC1.3, E41, E72, E80)
   <!-- ail sdd.from: c3c3899, UC1.3; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
-- **R70** (accepted) A run proposes no deletion of an instruction section for having no use unless, for every harness whose session record for this repository a run has found, readable or not, the whole 90 days is covered (R73) by a record that would show a use (R51) had there been one, which is a record that shows what the agent named under the usage instruction (K20). The report names the harness or the uncovered span as the reason. (UC1.5, E52)
-  <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.5 -->
+- **R70** (accepted) With usage tracking on, a run proposes no deletion of an instruction section for having no use unless, for every harness whose session record for this repository a run has found, readable or not, the whole 90 days is covered (R73) by a record that would show a use (R51) had there been one, which is a record that shows what the agent named under the usage instruction (K20). The report names the harness or the uncovered span as the reason. (UC1.5, E52)
+  <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28; sdd.serves: UC1.5 -->
 - **R73** (accepted) A run with usage tracking on records in the decision record, for each harness, the span of time whose sessions it read, and whether that harness's record would show what the agent named under the usage instruction (K20). The span starts where the last covered one ended only when the record still reaches back that far, and otherwise at the oldest session still there, leaving a gap that is not covered. Time whose sessions were read with usage tracking off is not covered. (UC1, E61)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R86** (assumed) A prune pass does not propose again a deletion, or the usage instruction, that is already a waiting proposal; it stays the one waiting proposal, handled as R16 says. (UC1, E63)
@@ -76,7 +76,9 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.serves: UC1.2 -->
 - **R98** (accepted) A prune pass proposes no deletion in a skill's customization at the `user` tier. (UC1, E81)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
+- **R99** (decided) With usage tracking off, a run's report says that no instruction section was checked for having no use because usage tracking is off. (UC1.5)
+  <!-- ail sdd.from: UC1.5; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1.5 -->
 
 ## Open questions
 
-- Q61: R70 (accepted) has the report name why no section is proposed for having no use, and does not say it applies only with usage tracking on. Should it say so? Recommend: yes, so a run with tracking off reports nothing about it. Unsure: the words are settled, and either reading gives a different report.
+None open.

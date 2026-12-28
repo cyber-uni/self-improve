@@ -43,14 +43,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K6** (assumed) challenge: checking a candidate against the repository as it stands and dropping it when the friction is
   already resolved, the agent setup already covers it, or nothing would change if it were left out.
   <!-- ail sdd.from: a482967 -->
-- **K7** (approved) durable form: where a lesson is kept, in this order from cheapest: a deterministic check; a standard only the
-  reviewer reads; the skill whose workflow the friction arose in, or its customization (K22); a pointer in a file the
-  agent already reads; a skill or script for a workflow repeated by hand; an always-loaded instruction line with its
-  reason. A lesson goes to the part of the setup responsible for the behavior it corrects, and a lesson tied to one
-  skill loads only when that skill runs. A knowledge lesson (K23) of the owner's is kept in the owner's knowledge store
-  (K21) instead.
-  Deletion is the form for guidance a check now covers or the code no longer supports.
-  <!-- ail sdd.from: a482967, f853138, 4da2a95 -->
+- **K7** (approved) durable form: where a lesson is kept, in this order from cheapest: a deterministic check; a standard only the reviewer reads; the skill whose workflow the friction arose in, or its customization (K22); a pointer in a file the agent already reads; a doc the agent reads; a skill or script for a workflow repeated by hand; an always-loaded instruction line with its reason. A lesson goes to the part of the setup responsible for the behavior it corrects, and a lesson tied to one skill loads only when that skill runs. A knowledge lesson (K23) of the owner's is kept in the owner's knowledge store (K21) instead. Deletion is the form for guidance a check now covers or the code no longer supports.
+  <!-- ail sdd.from: a482967, f853138, 4da2a95; sdd.decided-by: Council 2026-12-28 -->
 - **K8** (assumed) cheapest durable form: the earliest durable form in K7's order that would stop the candidate's friction
   recurring.
   <!-- ail sdd.from: a482967 -->
@@ -203,7 +197,6 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 ## Open questions
 
 - Q16: Do the goals state what the skill is for (G1, G2, G3, G4, G5, G6)? It is assumed.
-- Q17: K7 (approved) lists the durable forms and names no doc the agent reads, while reflection R64 (approved) puts a knowledge lesson the team needs into one. Should K7 list it? Recommend: yes, right after a pointer in a file the agent already reads. Unsure: two settled statements disagree.
 - Q18: Is a script kept for agents part of the agent setup, is a proposal one before it is put to the owner, and is the due check instruction the Reflections addition (K2, K9, N3)? It is assumed.
 
 Each child holds its own questions.

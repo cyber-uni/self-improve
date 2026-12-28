@@ -44,6 +44,8 @@ Council 2026-12-24, Q30 O2 with P18 ("yes"): the statement records an answer the
 
 Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): the Council's "yes" to P18 approved the wording of each self-improve#8 statement whose text was unchanged; that is the approval this state rests on (finding F100).
 
+Council 2026-12-28, Q17: asked to add docs right after "a pointer in a file the agent already reads", the owner answered "q8 ok". It ends the disagreement with reflection R64.
+
 ## K8
 
 Record before 2026-12-24: (assumed, from a482967)

@@ -39,7 +39,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** Every criterion here is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
+**How these criteria are verified.** By a deterministic test alone: R90, R91. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
 
 - **R40** (assumed) A lesson left for the next reflection is added to the learnings inbox with its evidence and the session it was left in, or that session's date and harness where it cannot be identified, and nothing in the agent setup is written; it counts toward recurrence as K16 says. (UC1, E33)
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
@@ -49,8 +49,12 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.serves: UC1.1, UC1.2, UC1.3 -->
 - **R89** (accepted) A lesson left while the learnings inbox exists and cannot be read, or is in a format the skill does not recognize, is not added to the inbox, writes nothing in the agent setup, leaves the inbox untouched, and the reply says why. (UC1.3, E49)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.3 -->
+- **R90** (decided) Lessons that agents leave in one repository at the same moment are all kept. (UC1, E33)
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
+- **R91** (assumed) A lesson left with an earlier version of the skill and still open is read by the next reflection as any other. (UC1, E33)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
 
 ## Open questions
 
-- Q1: Two agents leave a lesson in one repository at the same moment. Are both kept? Recommend: yes, both are kept; today the later write can drop the earlier lesson, though both agents are told theirs was kept. Unsure: no statement covers it, and it changes what the script does.
 - Q2: Is it the Reflections addition that directs an agent to leave a lesson (UC1)? It is assumed.
+- Q3: Is a lesson still open when the way lessons are kept changes carried over (R91)? It is assumed.

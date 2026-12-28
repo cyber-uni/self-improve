@@ -38,6 +38,8 @@ Council 2026-12-24, round-2 card F52 O1: the clock starts in a run with no user 
 
 Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
 
+Council 2026-12-28, due Q2: asked whether the first due check in a repository stays quiet while a proposal waits, the owner answered "should bring the unanswered one up again." So R31 holds over R30 there; the clock still starts.
+
 ## UC3.5
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -92,6 +94,8 @@ Council 2026-12-24, round-2 card F52 O1 (the owner answered "ok" to the recommen
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
+Council 2026-12-28, due Q2: asked whether the first due check in a repository stays quiet while a proposal waits, the owner answered "should bring the unanswered one up again." So R31 holds over R30 there; the clock still starts.
+
 ## R31
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3.3)
@@ -107,6 +111,10 @@ Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended opti
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E59. No behavior changes.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-28, due Q2: asked whether the first due check in a repository stays quiet while a proposal waits, the owner answered "should bring the unanswered one up again." So R31 holds over R30 there; the clock still starts.
+
+Updated through the command: text.
 
 ## R32
 
@@ -159,6 +167,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1: the op
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Updated through the command: text.
 
 ## R37
 

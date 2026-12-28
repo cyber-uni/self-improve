@@ -39,8 +39,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
   - **UC3.4** (assumed) A reflection or the waiting proposals were raised, in this session or another, and the frequency has not passed since: nothing said about either again, whether the user declined it or ignored it.
     <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
-  - **UC3.7** (assumed) No reflection and no due check has run in the repository, and the mode is not off: the clock starts, with or without a user and whether or not the opt-out is set; nothing said about a reflection.
-    <!-- ail sdd.from: b1d3461 -->
+  - **UC3.7** (assumed) No reflection and no due check has run in the repository, and the mode is not off: the clock starts, with or without a user and whether or not the opt-out is set; nothing said about a reflection, and waiting proposals are named as UC3.3 says.
+    <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-28 -->
   - **UC3.5** (assumed) No user in the run: nothing said.
     <!-- ail sdd.from: a482967 -->
   - **UC3.6** (assumed) A value of the reflection setting is invalid, or a layer of it cannot be read: only that falls back, to the next layer and then the default, and the agent says so; a valid off or the opt-out still wins.
@@ -97,10 +97,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC3.1 -->
 - **R29** (assumed) A due check where the frequency has not passed since the last reflection, and no proposals wait (R31), says nothing about a reflection. (UC3.2, E58, E24)
   <!-- ail sdd.from: a482967; sdd.serves: UC3.2 -->
-- **R30** (accepted) A due check where no reflection and no earlier due check has run in the repository, and the mode is not off, starts the clock whether or not the run has a user and whether or not the environment opt-out is set, and says nothing about a reflection: a reflection becomes due once the frequency has passed since that check. (UC3.7, E40, E25)
-  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.7 -->
-- **R31** (accepted) A due check in a run with a user, where the mode is not off, the opt-out is not set, waiting proposals exist, and nothing has been raised within the frequency, names how many wait, instead of saying a new reflection is due; in offer mode it also offers to put them, and a yes starts a reflection (R16). Naming them counts as a raise. (UC3.3, E59, E23)
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.3 -->
+- **R30** (accepted) A due check where no reflection and no earlier due check has run in the repository, and the mode is not off, starts the clock whether or not the run has a user and whether or not the environment opt-out is set, and says nothing about a reflection, though it names waiting proposals as R31 says: a reflection becomes due once the frequency has passed since that check. (UC3.7, E40, E25)
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24, Council 2026-12-28; sdd.serves: UC3.7 -->
+- **R31** (accepted) A due check in a run with a user, where the mode is not off, the opt-out is not set, waiting proposals exist, and nothing has been raised within the frequency, the first due check in the repository included, names how many wait, instead of saying a new reflection is due; in offer mode it also offers to put them, and a yes starts a reflection (R16). Naming them counts as a raise. (UC3.3, E59, E23, E94)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-28; sdd.serves: UC3.3 -->
 - **R32** (assumed) A due check, with a reflection due and no proposals waiting (R31), in remind mode tells the user one is due and how to start it, and starts nothing. (UC3, E37, E59, E38, E27)
   <!-- ail sdd.from: a482967; sdd.serves: UC3 -->
 - **R33** (assumed) A due check, with a reflection due and no proposals waiting (R31), in offer mode offers to start one, and starts it only on a yes. (UC3, E37, E59, E38, E28)
@@ -109,8 +109,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.4 -->
 - **R35** (accepted) A due check in a run with a user, inside a git repository and with a decision record it can read and write, that finds an invalid value in the reflection setting, or a layer of it it cannot read, takes only that value, or that layer's values, from the next layer and then the default, and says that it did, on every such check, whether or not a reflection is due; where the mode that then applies is off, or the opt-out is set, it says nothing. (UC3.6, E35, E22)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.6 -->
-- **R36** (accepted) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E23, E27, E28)
-  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
+- **R36** (accepted) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E94, E23, E27, E28)
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24, Council 2026-12-28; sdd.serves: UC3 -->
 - **R113** (derived) `RETRO_OFF`, the name 0.1.0 read for the opt-out, set as K27 says, counts as the environment opt-out set. (UC3.1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC3.1; sdd.removing: The owner chose to drop RETRO_OFF: only REFLECT_OFF opts out -->
 
@@ -133,5 +133,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q2: On the first due check in a repository, R30 (accepted) starts the clock and says nothing, while R31 (accepted) names the waiting proposals, which a run for one lesson can have left before any due check. Which holds? Recommend: R30, as the script does; the proposals are named at the next check. Unsure: two settled statements disagree.
 - Q3: Does the Reflections addition direct the check, and does a quiet check leave only the reflection unsaid, so that an invalid setting is still reported (UC3, UC3.2, UC3.4, UC3.7)? It is assumed.
