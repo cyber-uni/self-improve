@@ -71,13 +71,7 @@
 
 | Spec | Sections | Statements | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- | --- |
-| README.md | all |  | claude-opus-5-6 | 2026-12-25 | 0c38de9 | statements:README.md@502c5bc90c97 |
-
-## Review rounds
-
-| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 1 | [outcome] C5/C6 R16, R43: whether an unattended run challenges the waiting proposals before it ranks them | claude-sonnet-5-6 |  |  | [outcome] C5/C6 R16, R43: whether an unattended run challenges the waiting proposals before it ranks them |  | Council 2026-12-28, Q12 in the session: asked whether to run one more review round on the reflection spec (O1) or accept it as it is, the owner answered yes | 341898864c5d | 2026-12-28 | 71ffdb8 |
+| README.md | all | all | claude-sonnet-5-6 | 2026-12-28 | 3adce5e | statements:README.md@ce286490c920 |
 
 ## Reader runs
 
