@@ -22,7 +22,7 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, or failure:
 `{session or entry or failure, date, harness, model, paraphrase}`. A paraphrase is short, is enough to grade the
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
-`{date, session, model, harness, recurred}`. `reason` of a rejection is the owner's, or `none given`. A deletion for
+`{date, session, model, harness, recurred}`. `replaced` and `wrote` are the text of the lines, one string each, never a file name. `reason` of a rejection is the owner's, or `none given`. A deletion for
 having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,
 `pullsReadAt`, `pending`, and `usage`; do not write them by hand.
 

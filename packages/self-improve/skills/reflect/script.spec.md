@@ -80,7 +80,7 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: inbox#R40; sdd.serves: inbox#R40 -->
 - **E16** (accepted) An entry the run proposed, dropped, or joined to a waiting proposal is closed once the run reaches its report, and is not listed again.
   <!-- ail sdd.from: reflection#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R3 -->
-- **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read or written is refused with the reason, and the inbox is left as it is.
+- **E17** (derived) A lesson outside git, with no evidence (none given, only a statement that there is none, or the lesson again), or over an inbox that cannot be read or written is refused with the reason, and the inbox is left as it is.
   <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
 - **E41** (accepted) In a reflection, nothing is saved until every open inbox entry is cited by a candidate or dropped.
   <!-- ail sdd.from: reflection#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R3 -->
@@ -205,6 +205,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: prune#R73; sdd.serves: prune#R73 -->
 - **E72** (derived) The report of every run with usage tracking off gives the line that says unused sections were not checked.
   <!-- ail sdd.from: prune#R99; sdd.serves: prune#R99 -->
+- **E73** (derived) An answer that accepts a proposal, or changes an accepted decision's lines, is refused unless `replaced` and `wrote` are lists of text, not both empty, and no entry only names a file.
+  <!-- ail sdd.from: reflection#R18; sdd.serves: reflection#R18 -->
 
 ## Decision graph
 
@@ -281,4 +283,5 @@ flowchart TD
   s3([UC4]) -->|E70| t70[Test 70]
   s3([UC4]) -->|E71| t71[Test 71]
   s5([UC6]) -->|E72| t72[Test 72]
+  s3([UC4]) -->|E73| t73[Test 73]
 ```
