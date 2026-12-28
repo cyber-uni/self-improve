@@ -14,6 +14,8 @@ Round-7 cold judge (claude-sonnet-5-6), finding F105 (C5): waiting proposals are
 
 Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S9 (Q3), confirming all recommended; the owner saw a one-line summary of each.
+
 ## UC3.3
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -30,6 +32,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1): the C
 
 Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S9 (Q3), confirming all recommended; the owner saw a one-line summary of each.
+
 ## UC3.7
 
 Record before 2026-12-24: (assumed, from b1d3461)
@@ -39,6 +43,8 @@ Council 2026-12-24, round-2 card F52 O1: the clock starts in a run with no user 
 Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
 
 Council 2026-12-28, due Q2: asked whether the first due check in a repository stays quiet while a proposal waits, the owner answered "should bring the unanswered one up again." So R31 holds over R30 there; the clock still starts.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S9 (Q3), confirming all recommended; the owner saw a one-line summary of each.
 
 ## UC3.5
 
@@ -231,6 +237,8 @@ Record before 2026-12-24: Extensions (assumed, from a482967)
 Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council first asked "what do you mean?" and then answered "o3": both a per-repository user-local value and an all-repositories user-local value exist, the one for this repository winning, then the one for all repositories, then the repository default, then R39's default. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Updated through the command: text.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S9 (Q3), confirming all recommended; the owner saw a one-line summary of each.
 
 ## UC4
 
@@ -451,6 +459,8 @@ Added 2026-12-25 for R115, on the cold spec judge finding that no use case path 
 ## R116
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to guarantee one or to allow both; allowed, since hearing it twice once costs little.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S8 (Q4), confirming all recommended; the owner saw a one-line summary of each.
 
 ## R114.1
 

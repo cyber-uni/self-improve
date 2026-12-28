@@ -30,8 +30,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 - **K1** (assumed) harness: a coding-agent runtime with its own skill discovery location.
   <!-- ail sdd.from: a482967 -->
-- **K2** (assumed) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier.
-  <!-- ail sdd.from: a482967, 4da2a95 -->
+- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier.
+  <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-28 -->
 - **K3** (assumed) session record: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
@@ -48,8 +48,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K8** (assumed) cheapest durable form: the earliest durable form in K7's order that would stop the candidate's friction
   recurring.
   <!-- ail sdd.from: a482967 -->
-- **K9** (assumed) proposal: a change drawn from a candidate, a grade of an earlier change, or the prune pass, for the owner to approve or decline, with its durable form, its evidence, and its reason. It is a proposal from when the run draws it, whether or not it has been put to the owner yet.
-  <!-- ail sdd.from: a482967 -->
+- **K9** (accepted) proposal: a change drawn from a candidate, a grade of an earlier change, or the prune pass, for the owner to approve or decline, with its durable form, its evidence, and its reason. It is a proposal from when the run draws it, whether or not it has been put to the owner yet.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
 - **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
   <!-- ail sdd.from: 258835e -->
@@ -99,24 +99,24 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 ## Goals
 
-- **G1** (assumed) Friction that recurs across a repository's agent sessions stops recurring, through a change to the agent setup.
-  <!-- ail sdd.serves: A1.1 -->
-- **G2** (assumed) Nothing in the agent setup changes without the owner's approval of that change.
-  <!-- ail sdd.serves: A1.2 -->
-- **G3** (assumed) The owner hears that a reflection is due at the pace they set, and not otherwise.
-  <!-- ail sdd.serves: A1.3 -->
-- **G4** (assumed) Always-loaded instructions stay lean: a lesson goes to the cheapest form that would stop its friction, and outgrown guidance is proposed for removal.
-  <!-- ail sdd.serves: A1.4 -->
-- **G5** (assumed) A later reflection can tell whether an accepted change worked, and does not raise a rejected one again without new evidence.
-  <!-- ail sdd.serves: A4.1 -->
-- **G6** (assumed) An agent can leave a lesson it notices for the next reflection, without changing the agent setup itself.
-  <!-- ail sdd.serves: A3.2 -->
-- **G7** (assumed) Each lesson reaches only whom it concerns, and one for a wider group goes through whoever curates that place.
-  <!-- ail sdd.serves: A1.6 -->
-- **G8** (assumed) A reflection can run with no user and leave its proposals for the owner.
-  <!-- ail sdd.serves: A6.1 -->
-- **G9** (assumed) The shared setup changes only by edits a team member can review, and none of them paraphrases anyone's session.
-  <!-- ail sdd.serves: A5.1 -->
+- **G1** (accepted) Friction that recurs across a repository's agent sessions stops recurring, through a change to the agent setup.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.1 -->
+- **G2** (accepted) Nothing in the agent setup changes without the owner's approval of that change.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.2 -->
+- **G3** (accepted) The owner hears that a reflection is due at the pace they set, and not otherwise.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.3 -->
+- **G4** (accepted) Always-loaded instructions stay lean: a lesson goes to the cheapest form that would stop its friction, and outgrown guidance is proposed for removal.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.4 -->
+- **G5** (accepted) A later reflection can tell whether an accepted change worked, and does not raise a rejected one again without new evidence.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A4.1 -->
+- **G6** (accepted) An agent can leave a lesson it notices for the next reflection, without changing the agent setup itself.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A3.2 -->
+- **G7** (accepted) Each lesson reaches only whom it concerns, and one for a wider group goes through whoever curates that place.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.6 -->
+- **G8** (accepted) A reflection can run with no user and leave its proposals for the owner.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A6.1 -->
+- **G9** (accepted) The shared setup changes only by edits a team member can review, and none of them paraphrases anyone's session.
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A5.1 -->
 
 ## Non-goals
 
@@ -126,8 +126,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **N2** (assumed) Applying a change without the owner's word on that change. No run, attended or not, writes a change to the
   agent setup that the owner has not approved on its own.
   <!-- ail sdd.from: a482967 -->
-- **N3** (assumed) Telling an agent when to check whether a reflection is due. That instruction is the Reflections addition of [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/enhance/README.md) (its N14, R98); this skill answers the check.
-  <!-- ail sdd.from: a482967 -->
+- **N3** (accepted) Telling an agent when to check whether a reflection is due. That instruction is the Reflections addition of [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/enhance/README.md) (its N14, R98); this skill answers the check.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
 - **N4** (assumed) Committing the decision record. It stays local and untracked.
   <!-- ail sdd.from: a482967 -->
 - **N5** (assumed) Fixing the work a session got wrong. A defect in the product is not a lesson about the agent setup; the run
@@ -200,14 +200,12 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 **How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested, except [skill-usage](./skill-usage/spec.md), which names them once its open questions are answered. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
 
-- **R54** (assumed) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it. (UC*)
-  <!-- ail sdd.serves: G9 -->
+- **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it. (UC*)
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: G9 -->
 
 ## Open questions
 
-- Q16: Do the goals state what the skill is for (G1, G2, G3, G4, G5, G6, G7, G8, G9)? It is assumed.
-- Q19: Is a written change left uncommitted for the owner to review (R54)? It is assumed.
-- Q18: Is a script kept for agents part of the agent setup, is a proposal one before it is put to the owner, and is the due check instruction the Reflections addition (K2, K9, N3)? It is assumed.
+None open.
 
 Each child holds its own questions.
 

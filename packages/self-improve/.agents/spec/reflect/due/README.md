@@ -18,8 +18,8 @@ The decision graph is in [graph.md](./graph.md).
 <!-- ail -->
 (assumed)
 
-- Trigger (assumed) an agent finishing a task for the user checks, as the Reflections addition directs, whether a reflection is due.
-  <!-- ail sdd.from: a482967 -->
+- Trigger (accepted) an agent finishing a task for the user checks, as the Reflections addition directs, whether a reflection is due.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
 - Entry node (assumed) `due`.
   <!-- ail sdd.from: a482967 -->
 - Entry points (assumed):
@@ -33,13 +33,13 @@ The decision graph is in [graph.md](./graph.md).
 - Extensions (assumed):
   - **UC3.1** (assumed) Mode off, or the opt-out set: nothing said.
     <!-- ail sdd.from: a482967 -->
-  - **UC3.2** (assumed) Not due, and no proposals wait: nothing said about a reflection.
-    <!-- ail sdd.from: a482967 -->
+  - **UC3.2** (accepted) Not due, and no proposals wait: nothing said about a reflection.
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
   - **UC3.3** (assumed) Waiting proposals exist, and nothing has been raised within the frequency: the agent names them instead of a new reflection; in offer mode, a yes starts a reflection that puts them first.
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
-  - **UC3.4** (assumed) A reflection or the waiting proposals were raised, in this session or another, and the frequency has not passed since: nothing said about either again, whether the user declined it or ignored it.
-    <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
-  - **UC3.7** (assumed) No reflection and no due check has run in the repository, and the mode is not off: the clock starts, with or without a user and whether or not the opt-out is set; nothing said about a reflection, and waiting proposals are named as UC3.3 says.
+  - **UC3.4** (accepted) A reflection or the waiting proposals were raised, in this session or another, and the frequency has not passed since: nothing said about either again, whether the user declined it or ignored it.
+    <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24, Council 2026-12-28 -->
+  - **UC3.7** (accepted) No reflection and no due check has run in the repository, and the mode is not off: the clock starts, with or without a user and whether or not the opt-out is set; nothing said about a reflection, and waiting proposals are named as UC3.3 says.
     <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-28 -->
   - **UC3.5** (assumed) No user in the run: nothing said.
     <!-- ail sdd.from: a482967 -->
@@ -88,8 +88,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.serves: UC3.9 -->
 - **R74** (assumed) A request to change the reflection setting that cannot be stored, or that names the repository default outside a git repository, leaves the setting unchanged, and the reply says it was not stored and why. (UC4.2, E53)
   <!-- ail sdd.serves: UC4.2 -->
-- **R116** (assumed) Two due checks at the same moment may both raise; every later one is held back as R34 says. (UC3.4)
-  <!-- ail sdd.from: UC3; sdd.serves: UC3.4 -->
+- **R116** (accepted) Two due checks at the same moment may both raise; every later one is held back as R34 says. (UC3.4)
+  <!-- ail sdd.from: UC3; sdd.decided-by: Council 2026-12-28; sdd.serves: UC3.4 -->
 
 ### Due check (UC3)
 
@@ -133,5 +133,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q4: May two due checks at the same moment both raise (R116)? It is assumed.
-- Q3: Does the Reflections addition direct the check, and does a quiet check leave only the reflection unsaid, so that an invalid setting is still reported (UC3, UC3.2, UC3.4, UC3.7)? It is assumed.
+None open.

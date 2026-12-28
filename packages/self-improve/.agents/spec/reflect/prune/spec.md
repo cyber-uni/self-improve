@@ -78,9 +78,9 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R99** (decided) With usage tracking off, every run's report says that unused sections were not checked, because usage tracking is off. (UC1.5)
   <!-- ail sdd.from: UC1.5; sdd.decided-by: Council 2026-12-28, Council 2026-12-28 Q11; sdd.serves: UC1.5 -->
-- **R100** (assumed) A run for one lesson, though it runs no prune pass, is a run for R99, so its report carries that line too. (UC1.5)
-  <!-- ail sdd.serves: UC1 -->
+- **R100** (accepted) A run for one lesson, though it runs no prune pass, is a run for R99, so its report carries that line too. (UC1.5)
+  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 
 ## Open questions
 
-- Q63: Does the report of a run for one lesson carry the usage tracking line too (R100)? It is assumed.
+None open.
