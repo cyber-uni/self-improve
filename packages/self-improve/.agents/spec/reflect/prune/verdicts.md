@@ -20,13 +20,7 @@
 
 | Spec | Sections | Statements | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- | --- |
-| spec.md | all |  | claude-opus-5-6 | 2026-12-25 | 0916aa6 | statements:spec.md@1ff9a48f5c29 |
-
-## Review rounds
-
-| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spec.md | 4, 2, 1 | [mechanics] C5/C7 R99, R100: listed as verified by a test alone, though the report's wording needs an eval | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | Settled words R99: decided, but the report line is the writer's reading; C5 E52: usage tracking on is not stated; [mechanics] C5/C7 R99, R100: listed as verified by a test alone, though the report's wording needs an eval | mechanics, mechanics, outcome, mechanics, outcome, outcome |  | b96b37b237d3 | 2026-12-28 | 3f3283a |
+| spec.md | all | all | claude-sonnet-5-6 | 2026-12-28 | 244d05e | statements:spec.md@d8c3608d1132 |
 
 ## Reader runs
 
