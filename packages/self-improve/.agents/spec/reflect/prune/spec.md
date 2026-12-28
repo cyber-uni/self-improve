@@ -81,4 +81,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None open.
+- Q62: With usage tracking off, should each report say in one line that unused sections were not checked (R99, recorded as decided)? Recommend: yes, as R99 says. Unsure: the owner's words, "If we can detect it, yes, mention it", can be read otherwise, and tracking is off by default, so most reports would carry the line.

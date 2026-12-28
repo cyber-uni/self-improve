@@ -453,3 +453,7 @@ Added 2026-12-25 for R114 and R115, on the cold spec judge finding that no use c
 ## UC4.3
 
 Added 2026-12-25 for R115, on the cold spec judge finding that no use case path covered it.
+
+## R116
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to guarantee one or to allow both; allowed, since hearing it twice once costs little.

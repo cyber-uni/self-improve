@@ -88,6 +88,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.serves: UC3.9 -->
 - **R74** (assumed) A request to change the reflection setting that cannot be stored, or that names the repository default outside a git repository, leaves the setting unchanged, and the reply says it was not stored and why. (UC4.2, E53)
   <!-- ail sdd.serves: UC4.2 -->
+- **R116** (assumed) Two due checks at the same moment may both raise; every later one is held back as R34 says. (UC3.4)
+  <!-- ail sdd.from: UC3; sdd.serves: UC3.4 -->
 
 ### Due check (UC3)
 
@@ -133,4 +135,5 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
+- Q4: May two due checks at the same moment both raise (R116)? It is assumed.
 - Q3: Does the Reflections addition direct the check, and does a quiet check leave only the reflection unsaid, so that an invalid setting is still reported (UC3, UC3.2, UC3.4, UC3.7)? It is assumed.

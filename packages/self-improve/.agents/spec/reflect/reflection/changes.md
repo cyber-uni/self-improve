@@ -1160,6 +1160,8 @@ Revised 2026-12-25 on the cold spec judge's finding that records existing under 
 
 Revised 2026-12-25 from the code at 13e23e3: a due check and an offer check move nothing 0.1.0 wrote, so R36, R71, and R72 hold unchanged.
 
+Revised 2026-12-28 by an agent on the cold judge's finding: the unit moved was unstated. The script moves the one folder that holds them all (ebf1dcd).
+
 ## R110
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
@@ -1185,3 +1187,37 @@ Council 2026-12-28, reflection Q9 of the session: whether a dropped proposal can
 ## R114
 
 Written 2026-12-28 by an agent. For an approved change the options were to rank it like any other or to keep it apart; kept apart, since dropping it would undo the owner's answer. For a tie the options were the older or the newer; the older, so that waiting loses nothing.
+
+Revised 2026-12-28 by an agent on the cold judge's finding: a proposal not drawn from a lesson had no rank. The options for a deletion were its own place or after the rest; after the rest, since a recurring friction costs more and a deletion that still holds is drawn again (R116).
+
+## UC7.5
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to take silence as a no or as no answer; no answer, as UC1.9 does for a proposal.
+
+## R115
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. It follows UC7.5.
+
+## R116
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. R113 speaks of a friction, which these have none of; the prune spec proposes them whenever they hold, so a drop leaves that as it is.
+
+## R117
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write the proposal as it stood or the wording the owner approved; only the second is what they approved.
+
+## R118
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write anyway, to drop it, or to show it again; shown again, since the approval was for other text.
+
+## R119
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would repeat one: a written change can be published.
+
+## R120
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The other order would record a change that was never made.
+
+## R121
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The owner chose that lessons left at once are all kept; the same reason holds here.

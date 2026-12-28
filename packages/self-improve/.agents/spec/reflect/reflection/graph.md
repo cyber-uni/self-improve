@@ -56,6 +56,7 @@ flowchart TD
   offered([The owner gives a high-impact direction]) -->|E86 reminders off| quiet[[No offer]]
   offered -->|E87 declined before, and no newer evidence| quiet
   offered -->|E88 offered, and the owner says no| refused[[Recorded as declined]]
+  offered -->|E96 offered, and not answered| unheard[[Nothing recorded; can be offered again]]
   offered -->|E89 the owner says yes, or asks for one lesson| one[Take only that lesson]
   one -->|E1 not inside a git repository| stopped
   one -->|E54 the decision record exists and cannot be read| corrupt

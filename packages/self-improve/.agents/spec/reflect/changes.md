@@ -56,6 +56,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Revised 2026-12-27 by an agent: K12 calls an unput one a waiting proposal, and K5 limits a candidate to a lesson while a revert or a deletion is proposed too (review finding C7/C5, K9 against K5 and K12).
 
+Revised 2026-12-28 by an agent on the cold judge's finding: the defined word had been dropped.
+
 ## K10
 
 Record before 2026-12-24: (assumed, from 258835e)
@@ -383,3 +385,15 @@ Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from t
 ## K29
 
 Added 2026-12-27 by an agent from skills/reflect/scripts/reflect.mjs, which closes an entry only when a run reports: reflection R3 reads every entry still open and nothing defined open (review finding C5).
+
+## G7
+
+Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
+
+## G8
+
+Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
+
+## G9
+
+Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.

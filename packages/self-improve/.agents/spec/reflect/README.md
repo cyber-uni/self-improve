@@ -48,7 +48,7 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K8** (assumed) cheapest durable form: the earliest durable form in K7's order that would stop the candidate's friction
   recurring.
   <!-- ail sdd.from: a482967 -->
-- **K9** (assumed) a change drawn from a candidate, a grade of an earlier change, or the prune pass, for the owner to approve or decline, with its durable form, its evidence, and its reason. It is a proposal from when the run draws it, whether or not it has been put to the owner yet.
+- **K9** (assumed) proposal: a change drawn from a candidate, a grade of an earlier change, or the prune pass, for the owner to approve or decline, with its durable form, its evidence, and its reason. It is a proposal from when the run draws it, whether or not it has been put to the owner yet.
   <!-- ail sdd.from: a482967 -->
 - **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
@@ -111,6 +111,12 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.serves: A4.1 -->
 - **G6** (assumed) An agent can leave a lesson it notices for the next reflection, without changing the agent setup itself.
   <!-- ail sdd.serves: A3.2 -->
+- **G7** (assumed) Each lesson reaches only whom it concerns, and one for a wider group goes through whoever curates that place.
+  <!-- ail sdd.serves: A1.6 -->
+- **G8** (assumed) A reflection can run with no user and leave its proposals for the owner.
+  <!-- ail sdd.serves: A6.1 -->
+- **G9** (assumed) The shared setup changes only by edits a team member can review, and none of them paraphrases anyone's session.
+  <!-- ail sdd.serves: A5.1 -->
 
 ## Non-goals
 
@@ -196,7 +202,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Open questions
 
-- Q16: Do the goals state what the skill is for (G1, G2, G3, G4, G5, G6)? It is assumed.
+- Q16: Do the goals state what the skill is for (G1, G2, G3, G4, G5, G6, G7, G8, G9)? It is assumed.
 - Q18: Is a script kept for agents part of the agent setup, is a proposal one before it is put to the owner, and is the due check instruction the Reflections addition (K2, K9, N3)? It is assumed.
 
 Each child holds its own questions.

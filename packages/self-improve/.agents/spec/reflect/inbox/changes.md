@@ -124,8 +124,16 @@ Derived from how the retro skill was split into the skill and its script, by the
 
 ## R90
 
-Council 2026-12-28, inbox Q1: the owner proposed "Maybe we can randomize it like how change set does, or name it in some way so that conflicts are unlikely", and then "we allow getting multiple files or creating multiple files". One file for each lesson is the method, for the code spec.
+Council 2026-12-28, inbox Q1. The owner was asked "Two agents leave a lesson at the same moment: should both be kept?", with yes recommended, and answered with how: "Maybe we can randomize it like how change set does, or name it in some way so that conflicts are unlikely", and then "we allow getting multiple files or creating multiple files". That both are kept is the outcome asked about; one file for each lesson is the method, for the code spec.
 
 ## R91
 
 Written 2026-12-28 by an agent: keeping each lesson apart changes how the inbox is stored. The options were to carry open lessons over or to lose them; carried over, since the agent that left one was told it was kept.
+
+## R92
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to stop at it or to go on; go on, since lessons are kept apart.
+
+## R93
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would keep one.

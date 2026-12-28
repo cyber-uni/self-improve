@@ -18,12 +18,18 @@
 
 ## Readiness
 
-| Spec | Sections | Judge | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- | --- |
-| spec.md | all | claude-opus-5-6 | 2026-12-25 | 0916aa6 | statements:spec.md@1ff9a48f5c29 |
+| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| spec.md | all |  | claude-opus-5-6 | 2026-12-25 | 0916aa6 | statements:spec.md@1ff9a48f5c29 |
 
 ## Review rounds
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spec.md | 4 | C7 spec.md: R53 listed as test alone but also judged by the eval prune-unused (predates the rename); V12 R70: the report sentence has no test or eval (predates the rename); C5 R70, E52: usage tracking on is not stated (predates the rename); C7/C5 spec.md line 15: omits R50 and R56 (predates the rename) | claude-opus-5-6 |  |  |  | 9b22b90864ea | 2026-12-25 | 9eec77c |
+| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| spec.md | 4, 2 | Settled words R99: decided, but the report line is the writer's reading; C5 E52: usage tracking on is not stated | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | Settled words R99: decided, but the report line is the writer's reading; C5 E52: usage tracking on is not stated | mechanics, mechanics, outcome, mechanics, outcome, outcome |  | 2d02f57d309e | 2026-12-28 | 898756d |
+
+## Reader runs
+
+| Spec | Reader | Intent | Date | Commit |
+| --- | --- | --- | --- | --- |
+| spec.md | claude-haiku-5-5 | 47f472f07424 | 2026-12-28 | 898756d |

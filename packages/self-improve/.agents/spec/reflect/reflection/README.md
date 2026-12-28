@@ -123,6 +123,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   - **UC7.4** (assumed) The owner declines the proposal or does not answer it, an approved change cannot be written, the run is not inside a git repository, or a record cannot be read or written: as in a reflection (UC1.8, UC1.9, UC1.14 to UC1.17, UC1.10, UC1.19).
     <!-- ail -->
+  - **UC7.5** (assumed) The owner does not answer the offer: nothing is recorded, and the lesson can be offered or drawn again.
+    <!-- ail -->
 
 ## Criteria
 
@@ -144,8 +146,22 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R113** (accepted) A proposal an unattended run dropped to keep the top three is not a rejection: when a later run finds new evidence of its friction, it is proposed or ranked again, with its earlier evidence counted in its recurrence. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
-- **R114** (assumed) A waiting proposal whose change the owner approved and that could not be written (R76, R50) is neither dropped by R43 nor counted among its three. Where two proposals rank equal, the one that has waited longer is kept. (UC6.1, E95)
+- **R114** (assumed) A waiting proposal whose change the owner approved and that could not be written (R76, R50) is neither dropped by R43 nor counted among its three. In that ranking, a revert's or replacement's recurrence is the number of occasions that contradicted the change, and a deletion or the usage instruction ranks after every other proposal. Where two rank equal, the one that has waited longer is kept, and between two from the same run either may be. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
+- **R115** (assumed) An offer the owner does not answer records nothing and puts no proposal, and the lesson can be offered again or drawn by the next reflection. (UC7.5, E96)
+  <!-- ail sdd.from: UC7; sdd.serves: UC7.5 -->
+- **R116** (assumed) A deletion or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which it still holds, with no new evidence needed. (UC6.1, E95)
+  <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
+- **R117** (assumed) Where the owner approves a proposal with wording of their own, that wording is what is written and recorded. (UC1, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R118** (assumed) An approved change whose named lines were edited after it was drawn is not written over that edit: the owner is shown the change as it would now be, and it is written only on their approval of that. (UC1, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R119** (assumed) No proposal, written change, or local record repeats a secret, such as a password or a token, that a session or an inbox entry holds. (UC1, E10, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R120** (assumed) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. (UC1.14, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1.14 -->
+- **R121** (assumed) Two runs at once on one repository lose none of each other's proposals or decisions. (UC1)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
 
 ### Reading (UC1)
 
@@ -305,7 +321,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R84** (accepted) A failure whose source is the reflect skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the reflect skill itself behaves: it cites the recorded failures by their dates, alongside any sessions and inbox entries that show the same friction, and its recurrence is counted as K16 says. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E34, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: all of them together are moved to the new name once. A due check and the answer to whether an offer may be made (R104) move nothing, and use them where they are, as every run does while they cannot be moved. Where records are already kept under the new name, those are the ones used, and the old ones are left as they are and no longer read. (UC1)
+- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: all of them, for every repository at once, are moved to the new name once. A due check and the answer to whether an offer may be made (R104) move nothing, and use them where they are, as every run does while they cannot be moved. Where records are already kept under the new name, those are the ones used, and the old ones are left as they are and no longer read. (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 - **R110** (derived) A failure the decision record holds with the source `retro`, 0.1.0's name for the skill (R81), counts as one whose source is the reflect skill. (UC1.14)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1.14 -->
@@ -330,5 +346,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q66: Is an approved change that could not be written kept outside the top three, and does the longer-waiting proposal win a tie (R114)? It is assumed.
+- Q66: Is an approved change that could not be written kept outside the top three, do deletions rank last, does the longer-waiting proposal win a tie, and does a dropped deletion return while it holds (R114, R116)? It is assumed.
+- Q67: Does an offer left unanswered record nothing (UC7.5, R115)? It is assumed.
+- Q68: Is the owner's own wording what is written, is a change shown again when its lines were edited since, are secrets left out, is acceptance recorded only after the write, and do two runs at once keep each other's proposals (R117, R118, R119, R120, R121)? It is assumed.
 - Q65: Can a run whose candidates are all dropped still propose a revert or replacement, and does a refusal or failure in a run for one lesson go as in a reflection (UC1.3, R11, UC7.4)? It is assumed.

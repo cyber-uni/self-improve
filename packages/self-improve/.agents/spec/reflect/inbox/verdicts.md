@@ -9,12 +9,18 @@
 
 ## Readiness
 
-| Spec | Sections | Judge | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- | --- |
-| spec.md | all | claude-opus-5-6 | 2026-12-25 | c7d74f2 | statements:spec.md@acc3ab811799 |
+| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| spec.md | all |  | claude-opus-5-6 | 2026-12-25 | c7d74f2 | statements:spec.md@acc3ab811799 |
 
 ## Review rounds
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spec.md | 2 | C6 UC1, R40: concurrent writes to the inbox unstated (predates the rename); Oracle 3 R69: an inbox that cannot be written has no script statement, skill statement, or test (predates the rename) | claude-opus-5-6 |  |  |  | 002f1eb1d362 | 2026-12-25 | 9eec77c |
+| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| spec.md | 2, 4 | Settled words R90: the record leaves out the question asked, so all kept cannot be compared; Oracle 3 R69: an inbox that cannot be written has no script statement or test; Reader: one lesson that cannot be read among others is unstated; Reader: a secret in a lesson is unstated | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | Settled words R90: the record leaves out the question asked, so all kept cannot be compared; Oracle 3 R69: an inbox that cannot be written has no script statement or test; Reader: one lesson that cannot be read among others is unstated; Reader: a secret in a lesson is unstated | outcome, mechanics, outcome, mechanics, outcome, outcome |  | 5acf3325e765 | 2026-12-28 | 898756d |
+
+## Reader runs
+
+| Spec | Reader | Intent | Date | Commit |
+| --- | --- | --- | --- | --- |
+| spec.md | claude-haiku-5-5 | 7552486f566a | 2026-12-28 | 898756d |

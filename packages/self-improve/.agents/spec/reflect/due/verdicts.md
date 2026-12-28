@@ -23,12 +23,18 @@
 
 ## Readiness
 
-| Spec | Sections | Judge | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- | --- |
-| README.md | all | claude-opus-5-6 | 2026-12-25 | 22115b6 | statements:README.md@2e7d4fe00099 |
+| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| README.md | all |  | claude-opus-5-6 | 2026-12-25 | 22115b6 | statements:README.md@2e7d4fe00099 |
 
 ## Review rounds
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 9 | C6 R76: the owner's value for this repository that 0.1.0 stored is not covered; C5 R76: still applies conflicts with never over a new one; C5/C7 R75-R77: IDs already used by sibling specs; C6/C3 R75-R77: no use-case extension or graph edge; V12 R75-R77: realization.md names no test; realization.md is code-controller's; C8/placement R75-R77: rest on self-improve#12 Q1, which has no recorded answer; V7/C4 R77: names .agents/reflect.json; C7/C5 R30 vs R31: first due check with a proposal waiting (predates the rename); C5 UC3.2, UC3.4, UC3.7: nothing said reads against R35 (predates the rename) | claude-opus-5-6 |  |  |  | bf19674a78b8 | 2026-12-25 | 9eec77c |
+| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| README.md | 9, 1 | Reader: two due checks at the same moment, whether both may raise is unstated | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | Reader: two due checks at the same moment, whether both may raise is unstated | outcome, outcome, mechanics, mechanics, mechanics, outcome, mechanics, outcome, outcome, outcome |  | e245323c0e73 | 2026-12-28 | 898756d |
+
+## Reader runs
+
+| Spec | Reader | Intent | Date | Commit |
+| --- | --- | --- | --- | --- |
+| README.md | claude-haiku-5-5 | d331b355f9e4 | 2026-12-28 | 898756d |

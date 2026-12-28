@@ -5,12 +5,18 @@
 
 ## Readiness
 
-| Spec | Sections | Judge | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- | --- |
-| README.md | all | claude-opus-5-6 | 2026-12-25 | 0dddc19 | statements:README.md@3a32252e6a40 |
+| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| README.md | all |  | claude-opus-5-6 | 2026-12-25 | 0dddc19 | statements:README.md@3a32252e6a40 |
 
 ## Review rounds
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 6 | C7/C10 README.md N3: enhance (buddy-agent-harness#348, another repository) still names the retro skill; C7 README.md K2 vs K7: a standalone script is an allowed durable form but not part of the agent setup (predates the rename); C7/C5 README.md K9 vs K5, K12: proposal is defined as a candidate put to the owner (predates the rename); C5 README.md Criteria intro: skill-usage does not name which criteria are tested (predates the rename); C5 README.md K28: a lot of time or money is unmeasured; accepted, the Council's to bound (predates the rename); C7 README.md K7 vs reflection R64: no durable form names the docs the agent reads; K7 approved, the Council's (predates the rename) | claude-opus-5-6 |  |  |  | 454bd9dea16c | 2026-12-25 | 9eec77c |
+| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| README.md | 6, 2 | C5/C7 K9: the defined word proposal is missing; C3 G1 to G6: no goal for A1.6, A6.1, or A5.1 | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | C5/C7 K9: the defined word proposal is missing; C3 G1 to G6: no goal for A1.6, A6.1, or A5.1 | outcome, outcome, outcome, mechanics, outcome, outcome, outcome, outcome |  | c8845aa710a0 | 2026-12-28 | 898756d |
+
+## Reader runs
+
+| Spec | Reader | Intent | Date | Commit |
+| --- | --- | --- | --- | --- |
+| README.md | claude-haiku-5-5 | ad7e7d88f958 | 2026-12-28 | 898756d |
