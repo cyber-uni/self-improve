@@ -19,9 +19,12 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 
 1. Run `reflect.mjs sessions --run <id>`: it lists the sessions of this repository with lines (messages) after `from`, up
    to `to`, and the `memory` files (Claude Code's auto-memory for this repository). Then read them with
-   `reflect.mjs sessions read --run <id>`. Each call prints the next unread lines of what is listed, with long texts cut,
-   and `more` counts what is left; `--key <key>` picks one listed file. Call it until `more.files` is 0. Only what it
-   printed can be marked read, so never pipe, filter, redirect, or shorten what it prints. Searching a listed file
+   `reflect.mjs sessions read --run <id>`, which prints one page: the next unread lines of what is listed, long texts
+   cut, `more` counting what is left, and a `receipt` at its end. Once you have read the page, run
+   `reflect.mjs sessions read --run <id> --got <receipt>`: that counts its lines and prints the next page. Go on until a
+   call gives no `receipt`. A page without your `--got` counts for nothing. Run each call by itself, with no pipe,
+   `cut`, `head`, redirect, or loop: a page is small enough to be shown whole, and a shortened one loses its receipt.
+   `--key <key>` picks one listed file. Searching a listed file
    another way, such as for corrections or to see a cut text in full, is fine and marks nothing. When you stop before the
    end, what is left is listed again by a later run: say so in the report. Name each
    `notRead` harness in the report, with its source, and go on. A session listed with `reflections` had a reflection on
@@ -253,8 +256,8 @@ When every proposal has had its turn, finish with `run report --run <id>` on std
 ```
 
 `sessions` holds the `key` and `to` of every session and memory file read (`to`: the last line you read), and `pulls`
-the merged pull requests read. The script marks a file no further than `sessions read` printed it, and a memory file only
-once all of it was printed. The reply's `unread` lists what is still not marked, and `overclaimed` the claims it cut
+the merged pull requests read. The script marks a file no further than the pages you gave `--got` for, and a memory
+file only once all of it was. The reply's `unread` lists what is still not marked, and `overclaimed` the claims it cut
 back: say in your report how many sessions, memory files, and lines were not read, and that a later run lists them.
 `pullsRead` is `true` only when the read of merged pull requests succeeded, also when it found none; leave it out
 otherwise. Say each line of its `notices` in your report. The report records the run, applies the drops and joins, marks those as read, closes the inbox entries used, and stores the usage counts. With

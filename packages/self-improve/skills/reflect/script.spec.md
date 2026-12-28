@@ -181,9 +181,9 @@ The `reflect.mjs` commands for this.
 
 - **E74** (derived) Reading what a run listed hands out the next unread lines a page at a time, from where the position stands, with the owner's own words cut far later than other long texts, and each cut saying how much was left out.
   <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
-- **E75** (derived) A report moves a read position no further than the lines handed to that run, nor past what it claims, and not at all where the position was reset below where the run's reading began; it gives what stays unread and each claim cut back.
+- **E75** (derived) A report moves a read position no further than the lines that run confirmed, nor past what it claims, and not at all where the position was reset below where the run's reading began; it gives what stays unread and each claim cut back.
   <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
-- **E76** (derived) A memory file is marked read only once every line of it was handed out.
+- **E76** (derived) A memory file is marked read only once every line of it was confirmed, and starts over if it changed during the run.
   <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
 - **E77** (derived) A decision record 0.3.0 wrote loads as it is, its read positions included.
   <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
@@ -193,6 +193,9 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#R124; sdd.serves: reflection#R124 -->
 - **E80** (derived) A session read again after a reset adds nothing to the recurrence it already counts in, and no rejection or decline is lifted.
   <!-- ail sdd.from: reflection#R124; sdd.serves: reflection#R124 -->
+
+- **E81** (derived) A page's lines count as confirmed only once the run gives back the receipt that ends its output; until then the page is printed again, and every page is short enough for a harness to show whole, a very long line cut.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
 
 ### **UC6** — Count uses (A1)
 <!-- ail -->
@@ -306,4 +309,5 @@ flowchart TD
   s4([UC5]) -->|E78| t78[Test 78]
   s4([UC5]) -->|E79| t79[Test 79]
   s4([UC5]) -->|E80| t80[Test 80]
+  s4([UC5]) -->|E81| t81[Test 81]
 ```

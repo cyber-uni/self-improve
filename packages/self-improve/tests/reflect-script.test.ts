@@ -65,13 +65,15 @@ const owner = () => reflect(['owner', 'read']).data
 type Mark = { key: string; to: number }
 type Part = { key: string; from: number; to: number; of: number; lines: { n: number; entry: unknown }[] }
 const read = (...args: string[]) => reflect(['sessions', 'read', '--run', runId, ...args])
-/** Every page of what the run listed. */
+/** Gives back a page's receipt, which counts its lines as handed out. */
+const confirm = (page: { receipt: string }) => read('--got', page.receipt)
+/** Every page of what the run listed, each confirmed. */
 function readAll() {
 	const parts: Part[] = []
 	let page = read()
 	while (page.parts.length) {
 		parts.push(...page.parts)
-		page = read()
+		page = confirm(page)
 	}
 	return parts
 }
@@ -1661,7 +1663,7 @@ describe('read positions', () => {
 		const two = sessionOf('two', 3)
 		start()
 		const listed = list()
-		read('--key', one)
+		confirm(read('--key', one))
 		const result = claimAll(listed)
 		expect(result).toMatchObject({ marked: 1, overclaimed: [two], unread: [{ key: two, from: 0, to: 3 }] })
 		expect(unreadKeys()).toEqual([two])
@@ -1675,6 +1677,7 @@ describe('read positions', () => {
 		const [part] = page.parts
 		expect(part.to).toBeLessThan(12)
 		expect(page.more).toEqual({ files: 1, lines: 12 - part.to })
+		confirm(page)
 		expect(claimAll(listed).unread).toEqual([{ key, from: part.to, to: 12 }])
 		expect(reflect(['sessions']).sessions[0]).toMatchObject({ from: part.to, to: 12 })
 		start()
@@ -1706,13 +1709,46 @@ describe('read positions', () => {
 		expect(record().sessions).toEqual({ [key]: 2 })
 	})
 
+	it('E81: counts a page only once its receipt is given back, and prints it again until then', () => {
+		const key = sessionOf('one', 3)
+		start()
+		const listed = list()
+		const page = read()
+		expect(Object.keys(page).at(-1)).toBe('receipt')
+		expect(read().parts).toEqual(page.parts)
+		expect(read('--got', 'wrong')).toMatchObject({ error: expect.stringContaining('not the receipt') })
+		// The receipt of a page that another replaced counts for nothing.
+		expect(read('--got', page.receipt).error).toBeDefined()
+		expect(claimAll(listed)).toMatchObject({ marked: 0, unread: [{ key, from: 0, to: 3 }] })
+		start()
+		const again = list()
+		expect(confirm(read())).toEqual({ parts: [], more: { files: 0, lines: 0 } })
+		expect(claimAll(again)).toMatchObject({ marked: 1, unread: [] })
+	})
+
+	it('E81: keeps every page small enough to be shown whole, one very long line included', () => {
+		const meta = { timestamp: daysAgo(3), payload: { cwd: repo } }
+		const huge = { type: 'user', content: Array.from({ length: 30 }, () => ({ text: '"'.repeat(9000) })) }
+		put(codex('one'), [meta, huge, said('after', 3)].map((l) => JSON.stringify(l)).join('\n'))
+		start()
+		list()
+		let page = read()
+		const seen: number[] = []
+		while (page.parts.length) {
+			expect(JSON.stringify(page).length).toBeLessThan(20_000)
+			seen.push(...page.parts.flatMap((part: Part) => part.lines.map((l) => l.n)))
+			page = confirm(page)
+		}
+		expect(seen).toEqual([1, 2, 3])
+	})
+
 	it('E76: marks a memory file only once every line of it was handed out', () => {
 		const slug = repo.replace(/[^a-zA-Z0-9]/g, '-')
 		const note = path.join(env.HOME as string, '.claude', 'projects', slug, 'memory', 'note.md')
 		put(note, Array.from({ length: 30 }, () => 'z'.repeat(900)).join('\n'))
 		start()
 		const first = list()
-		read()
+		confirm(read())
 		expect(claimAll(first)).toMatchObject({ marked: 0, unread: [{ key: `memory:${note}` }] })
 		start()
 		const again = list()

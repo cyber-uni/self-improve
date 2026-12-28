@@ -164,7 +164,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R122** (accepted) Before it ranks them (R43), an unattended run challenges each waiting proposal as R16 says and drops one that no longer survives, naming it and the reason in its report; one R114 protects is kept. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
-- **R123** (accepted) A run marks as read only what was handed to it and it names as read, part of a session or memory file included; a later run that reaches the sources lists the rest again, and the report says what was not read. (UC1, E97)
+- **R123** (accepted) A run marks as read only what was handed to it, it confirmed as received, and it names as read, part of a session or memory file included; a later run that reaches the sources lists the rest again, and the report says what was not read. (UC1, E97)
   <!-- ail sdd.from: UC1, self-improve#31; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R124** (accepted) The owner can have sessions read again, all of them or those that went on since a date they give: a later run reads each from its start, and no decision, waiting proposal, or other record changes. What is not a date changes nothing. A session read again is the same session: it adds nothing to recurrence, and what it holds is no newer than a rejection, hand-over, or decline made since. (UC1)
   <!-- ail sdd.from: UC1, self-improve#31; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->

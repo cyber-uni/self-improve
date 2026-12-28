@@ -19,8 +19,8 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}`. Also each proposal an unattended run dropped to keep its top three, whole, with `dropped`: when |
 | `failures` | `{date, operation, cause, source: harness or reflect or unknown, detail}` |
 
-`sessions` holds how far each session and memory file was read. `run report` moves it no further than `sessions read`
-printed, which shows the lines were handed to the run, not that they were understood.
+`sessions` holds how far each session and memory file was read. `run report` moves it no further than the run
+confirmed with a page's receipt, which shows the end of each page reached the run, not that it was understood.
 
 ### Read sessions again
 

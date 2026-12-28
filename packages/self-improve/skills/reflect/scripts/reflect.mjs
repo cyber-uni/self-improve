@@ -53,6 +53,7 @@ const VALUED = [
 	'run',
 	'key',
 	'since',
+	'got',
 ]
 
 // A value that opens with a dash, such as `-3` or `--frozen-lockfile missing`, is still that option's value.
@@ -692,7 +693,10 @@ function sessions() {
 			const note = (item) => {
 				const before = listed.get(item.key)
 				// A memory file that changed since it was last listed is handed out again from its first line.
-				if (item.memory && before && before.to !== item.to) delete served[item.key]
+				if (item.memory && before && before.to !== item.to) {
+					delete served[item.key]
+					delete stage.page?.served[item.key]
+				}
 				listed.set(item.key, { ...item, ...before, to: item.to })
 			}
 			for (const { harness, key, session, path: file, from, to } of list) {
@@ -715,7 +719,7 @@ function sessions() {
 
 // What one `sessions read` hands out, in characters, small enough for a harness to show whole. The owner's own words
 // are cut far later than the rest, such as a tool's output.
-const PAGE = 20_000
+const PAGE = 16_000
 const OWN_TEXT = 10_000
 const OTHER_TEXT = 1_000
 
@@ -727,7 +731,8 @@ function cut(value, own = false, key = '') {
 	}
 	if (Array.isArray(value)) return value.map((item) => cut(item, own))
 	if (!isObject(value)) return value
-	const output = key === 'toolUseResult' || value.type === 'tool_result'
+	// `isMeta` is text the harness put in the owner's turn, such as a skill's body.
+	const output = key === 'toolUseResult' || value.type === 'tool_result' || value.isMeta === true
 	const mine = !output && (own || value.role === 'user' || value.type === 'user' || value.type === 'user_message')
 	return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, cut(v, mine, k)]))
 }
@@ -743,7 +748,19 @@ function confirmed(stage, item) {
 	return lines >= stage.totals[item.key] ? item.to : 0
 }
 
-/** Hands the run the next unread lines it listed, and keeps how far: only those can be marked read. */
+/** One line as a page holds it: never longer than a page, so that a harness can show it whole. */
+function paged(n, entry) {
+	const line = { n, entry }
+	const text = JSON.stringify(entry)
+	if (JSON.stringify(line).length <= PAGE) return line
+	// Half a page, since quoting the text again can double it.
+	return { n, entry: `${text.slice(0, PAGE / 2 - 100)}… [${text.length - PAGE / 2 + 100} more characters]` }
+}
+
+/**
+ * Hands the run the next unread lines it listed. They count as handed out only once the run gives back the receipt that
+ * ends the page, so a page that was cut short or thrown away counts for nothing and is printed again.
+ */
 function sessionsRead() {
 	const repo = repository()
 	if (!repo) return { error: 'not inside a git repository' }
@@ -756,7 +773,12 @@ function sessionsReadNow(repo) {
 	if (!stage.listed) return { error: 'run `sessions --run <id>` first' }
 	const wanted = stage.listed.filter((item) => opt.key === undefined || item.key === opt.key)
 	if (opt.key !== undefined && !wanted.length) return { error: `${opt.key} is not listed for this run` }
-	const served = { ...stage.served }
+	if (opt.got !== undefined && opt.got !== stage.page?.receipt) {
+		return { error: 'that is not the receipt of the last page: run `sessions read` without --got to print it again' }
+	}
+	// Where the run stands once it has confirmed the page before, and where it will stand once it confirms this one.
+	const served = { ...stage.served, ...(opt.got === undefined ? {} : stage.page.served) }
+	const next = {}
 	const totals = { ...stage.totals }
 	const parts = []
 	const notRead = []
@@ -766,6 +788,7 @@ function sessionsReadNow(repo) {
 		// A file already handed out to its end is not opened again.
 		const end = item.memory ? totals[item.key] : item.to
 		if (served[item.key] !== undefined && served[item.key] >= end) continue
+		const standing = { ...stage, served }
 		let entries
 		try {
 			entries = item.memory
@@ -776,10 +799,10 @@ function sessionsReadNow(repo) {
 			continue
 		}
 		totals[item.key] = entries.length
-		let at = handed(stage, item)
+		let at = handed(standing, item)
 		const lines = []
 		while (at < entries.length) {
-			const line = { n: at + 1, entry: item.memory ? entries[at] : cut(entries[at] ?? null) }
+			const line = paged(at + 1, item.memory ? entries[at] : cut(entries[at] ?? null))
 			const length = JSON.stringify(line).length
 			// One line too long for a page still goes out, alone.
 			if (size && size + length > PAGE) break
@@ -789,21 +812,25 @@ function sessionsReadNow(repo) {
 			at += 1
 		}
 		if (lines.length) {
-			served[item.key] = at
+			next[item.key] = at
 			const { key, harness, session } = item
 			parts.push({ key, harness, session, from: lines[0].n - 1, to: at, of: entries.length, lines })
 		}
+		// An empty file has no line to print, and so nothing to confirm.
+		else if (!entries.length) served[item.key] = 0
 		if (at < entries.length) {
 			more.files += 1
 			more.lines += entries.length - at
 		}
 	}
+	const receipt = parts.length ? randomUUID().slice(0, 8) : undefined
 	try {
-		save(stageFile(repo, stage.id), { ...stage, served, totals })
+		save(stageFile(repo, stage.id), { ...stage, served, totals, page: receipt && { receipt, served: next } })
 	} catch (error) {
 		return { error: error.message }
 	}
-	return { parts, more, ...(notRead.length ? { notRead } : {}) }
+	// The receipt is last, so output cut anywhere before its end loses it.
+	return { parts, more, ...(notRead.length ? { notRead } : {}), ...(receipt ? { receipt } : {}) }
 }
 
 /** Whether a date is `YYYY-MM-DD`, or that with a time, and one the calendar has. */

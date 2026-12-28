@@ -371,3 +371,7 @@ Written 2026-12-28 by an agent for self-improve#31: a run that read part of its 
 ## E80
 
 Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E81
+
+Written 2026-12-28 by an agent for self-improve#31: eval runs piped a page through `cut`, and its lines counted as read. The options were to tell the run not to, or to have it confirm each page; confirm, since the script can check it.
