@@ -1372,12 +1372,6 @@ describe('what 0.1.0 wrote as retro', () => {
 		expect(JSON.parse(text(old))).toEqual({ mode: 'offer' })
 	})
 
-	it('E66: still opts out on RETRO_OFF', () => {
-		write({ firstDueCheck: daysAgo(30) })
-		expect(reflect(['due'], { env: { RETRO_OFF: '1' } }).action).toBe('none')
-		expect(reflect(['due'], { env: { RETRO_OFF: '0' } }).action).toBe('due')
-	})
-
 	it('E67: counts the lines between the old markers as a reflection', () => {
 		const target = path.join(env.HOME as string, '.codex', 'sessions', 'past.jsonl')
 		const lines = [

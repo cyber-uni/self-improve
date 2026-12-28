@@ -306,10 +306,6 @@ Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
 
 Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
 
-## E66
-
-Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
-
 ## E67
 
 Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.

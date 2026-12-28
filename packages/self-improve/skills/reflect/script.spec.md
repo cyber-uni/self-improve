@@ -48,8 +48,6 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: due#R31; sdd.serves: due#R31 -->
 - **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
   <!-- ail sdd.from: due#R35, prune#R87; sdd.serves: due#R35, prune#R87 -->
-- **E66** (derived) The opt-out `RETRO_OFF`, which 0.1.0 read, still silences a due check, as `REFLECT_OFF` does (extends E5).
-  <!-- ail sdd.from: due#R113; sdd.serves: due#R113 -->
 
 ### **UC2** — Read and store the setting (A1)
 <!-- ail -->
@@ -267,6 +265,5 @@ flowchart TD
   s1([UC2]) -->|E63| t63[Test 63]
   s1([UC2]) -->|E64| t64[Test 64]
   s1([UC2]) -->|E65| t65[Test 65]
-  s0([UC1]) -->|E66| t66[Test 66]
   s4([UC5]) -->|E67| t67[Test 67]
 ```

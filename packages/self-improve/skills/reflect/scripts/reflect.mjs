@@ -224,9 +224,7 @@ function setting(repo) {
 	return { value, from, notices }
 }
 
-// `RETRO_OFF` is what 0.1.0 read, so an environment that still sets it stays opted out.
-const optedOut = () =>
-	[process.env.REFLECT_OFF, process.env.RETRO_OFF].some((value) => !['', '0', 'false'].includes(value ?? ''))
+const optedOut = () => !['', '0', 'false'].includes(process.env.REFLECT_OFF ?? '')
 
 function due() {
 	const silent = { action: 'none', notices: [] }

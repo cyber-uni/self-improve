@@ -1190,6 +1190,8 @@ Written 2026-12-28 by an agent. For an approved change the options were to rank 
 
 Revised 2026-12-28 by an agent on the cold judge's finding: a proposal not drawn from a lesson had no rank. The options for a deletion were its own place or after the rest; after the rest, since a recurring friction costs more and a deletion that still holds is drawn again (R116).
 
+Revised 2026-12-28 by an agent on the cold judge's fourth round: an unattended run could drop a proposal a cut-off run had begun to write, so the owner would never be shown it.
+
 ## UC7.5
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to take silence as a no or as no answer; no answer, as UC1.9 does for a proposal.

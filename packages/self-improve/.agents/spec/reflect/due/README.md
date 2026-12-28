@@ -113,8 +113,6 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3.6 -->
 - **R36** (accepted) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E94, E23, E27, E28)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24, Council 2026-12-28; sdd.serves: UC3 -->
-- **R113** (derived) `RETRO_OFF`, the name 0.1.0 read for the opt-out, set as K27 says, counts as the environment opt-out set. (UC3.1)
-  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC3.1; sdd.removing: The owner chose to drop RETRO_OFF: only REFLECT_OFF opts out -->
 
 ### Reflection setting (UC4)
 

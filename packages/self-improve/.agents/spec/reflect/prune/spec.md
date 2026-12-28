@@ -76,8 +76,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.serves: UC1.2 -->
 - **R98** (accepted) A prune pass proposes no deletion in a skill's customization at the `user` tier. (UC1, E81)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
-- **R99** (decided) With usage tracking off, a run's report says that no instruction section was checked for having no use because usage tracking is off. (UC1.5)
-  <!-- ail sdd.from: UC1.5; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1.5 -->
+- **R99** (decided) With usage tracking off, every run's report says that unused sections were not checked, because usage tracking is off. (UC1.5)
+  <!-- ail sdd.from: UC1.5; sdd.decided-by: Council 2026-12-28, Council 2026-12-28 Q11; sdd.serves: UC1.5 -->
 
 ## Open questions
 

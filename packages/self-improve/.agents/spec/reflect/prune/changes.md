@@ -419,3 +419,5 @@ Added by the code-controller Write of 2026-12-25 for what moved into the script.
 Council 2026-12-28, prune Q61: "If we can detect it, yes, mention it." The run reads usage tracking from the setting, so it can detect it; which sections went unused it cannot, since uses are counted only while tracking is on.
 
 Council 2026-12-28, Q62 (put as Q11 in the session): asked "When usage tracking is off, should every report include the line 'Unused sections were not checked: usage tracking is off'?", the owner answered "q11 o1", O1 being "yes, so nobody takes silence to mean every section is in use".
+
+Reworded 2026-12-28 to the line the owner chose in Q11.
