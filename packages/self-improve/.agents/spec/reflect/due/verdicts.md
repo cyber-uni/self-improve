@@ -25,13 +25,7 @@
 
 | Spec | Sections | Statements | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- | --- |
-| README.md | all |  | claude-opus-5-6 | 2026-12-25 | 22115b6 | statements:README.md@2e7d4fe00099 |
-
-## Review rounds
-
-| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 9, 1, 1, 0 |  | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | Reader: two due checks at the same moment, whether both may raise is unstated; [mechanics] C5/C7 line 83, R116: not listed as verified by a script test alone | outcome, outcome, mechanics, mechanics, mechanics, outcome, mechanics, outcome, outcome, outcome |  | 3a1bd60e49db | 2026-12-28 | bdfeb4e |
+| README.md | all | all | claude-sonnet-5-6 | 2026-12-28 | 3f3283a | statements:README.md@9a034af2244d |
 
 ## Reader runs
 
