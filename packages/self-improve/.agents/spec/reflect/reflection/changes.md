@@ -1315,3 +1315,27 @@ Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any ch
 ## R122.1
 
 - Written 2026-12-28 with R122.
+
+## R123
+
+Written 2026-12-28 by an agent for self-improve#31: a run listed 125 sessions, read 26 messages of them, and recorded all as read. The options were a flag per session in the report, which is the same claim again, or having the script hand out the lines and mark no further; the second, since the script can check it.
+
+Council 2026-12-28: asked "Do you confirm the two new rules in #34?", answered "yes to all" (asked by the operator session 7726b9, and relayed). Q70.
+
+## R123.1
+
+- Written 2026-12-28 with R123.
+
+## R124
+
+Written 2026-12-28 by an agent for self-improve#31: the record had no supported way to read sessions again after a shallow run.
+
+Council 2026-12-28: asked "Do you confirm the two new rules in #34?", answered "yes to all" (asked by the operator session 7726b9, and relayed). Q70.
+
+## R124.1
+
+- Written 2026-12-28 with R124.
+
+## R123.2
+
+- Written 2026-12-28 with R123.

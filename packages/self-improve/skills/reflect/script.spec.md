@@ -179,6 +179,30 @@ The `reflect.mjs` commands for this.
 - **E67** (derived) The session markers `self-improve:retro-run` and `self-improve:retro-end` still mark the lines in which a reflection ran (extends E57).
   <!-- ail sdd.from: reflection#R111; sdd.serves: reflection#R111 -->
 
+- **E74** (derived) Reading what a run listed hands out the next unread lines a page at a time, from where the position stands, with the owner's own words cut far later than other long texts, and each cut saying how much was left out.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+- **E75** (derived) A report moves a read position no further than the lines that run confirmed, nor past what it claims, and not at all where the position was reset below where the run's reading began; it gives what stays unread and each claim cut back.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+- **E76** (derived) A memory file is marked read only once every line of it was confirmed, and starts over if it changed during the run.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+- **E77** (derived) A decision record 0.3.0 wrote loads as it is, its read positions included.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+- **E78** (derived) `sessions reset` forgets every read position, or with `--since <date>` those of files that went on since that date, and changes nothing else in the record.
+  <!-- ail sdd.from: reflection#R124; sdd.serves: reflection#R124 -->
+- **E79** (derived) A reset with a date that is not one, an argument it does not know, or a record that cannot be read is refused with the reason and changes nothing.
+  <!-- ail sdd.from: reflection#R124; sdd.serves: reflection#R124 -->
+- **E80** (derived) A session read again after a reset adds nothing to the recurrence it already counts in, and no rejection or decline is lifted.
+  <!-- ail sdd.from: reflection#R124; sdd.serves: reflection#R124 -->
+
+- **E81** (derived) A page's lines count as confirmed only once the run gives back the receipt that ends its output; until then the page is printed again, and every page is short enough for a harness to show whole, a very long line cut.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+
+- **E82** (derived) Listing for a run stops a session before the line where that run started, so the run is not handed its own lines, and a later run lists them.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+
+- **E83** (derived) A page gives a Claude Code attachment only as its kind and size, except what the owner queued and a hook's output.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+
 ### **UC6** — Count uses (A1)
 <!-- ail -->
 (assumed)
@@ -284,4 +308,14 @@ flowchart TD
   s3([UC4]) -->|E71| t71[Test 71]
   s5([UC6]) -->|E72| t72[Test 72]
   s3([UC4]) -->|E73| t73[Test 73]
+  s4([UC5]) -->|E74| t74[Test 74]
+  s4([UC5]) -->|E75| t75[Test 75]
+  s4([UC5]) -->|E76| t76[Test 76]
+  s4([UC5]) -->|E77| t77[Test 77]
+  s4([UC5]) -->|E78| t78[Test 78]
+  s4([UC5]) -->|E79| t79[Test 79]
+  s4([UC5]) -->|E80| t80[Test 80]
+  s4([UC5]) -->|E81| t81[Test 81]
+  s4([UC5]) -->|E82| t82[Test 82]
+  s4([UC5]) -->|E83| t83[Test 83]
 ```

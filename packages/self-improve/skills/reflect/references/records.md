@@ -19,6 +19,22 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}`. Also each proposal an unattended run dropped to keep its top three, whole, with `dropped`: when |
 | `failures` | `{date, operation, cause, source: harness or reflect or unknown, detail}` |
 
+`sessions` holds how far each session and memory file was read. `run report` moves it no further than the run
+confirmed with a page's receipt, which shows the end of each page reached the run, not that it was understood.
+
+### Read sessions again
+
+When the owner asks for sessions already read to be read again, such as after a shallow run, run one of:
+
+```sh
+reflect.mjs sessions reset                      # every session and memory file of this repository
+reflect.mjs sessions reset --since 2026-01-31   # those that went on since that date, each from its start
+```
+
+It forgets read positions only: decisions, waiting proposals, and every other record stay. The reply counts the files
+`reset`; with `reset: false`, say why. Then the next run lists them; offer to run one. A session read again is the same
+session: it counts once, and what it holds is no newer than a rejection, hand-over, or decline made since.
+
 A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, or failure:
 `{session or entry or failure, date, harness, model, paraphrase}`. A paraphrase is short, is enough to grade the
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is

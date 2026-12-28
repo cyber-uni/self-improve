@@ -343,3 +343,43 @@ Written 2026-12-28 with the change of prune#R99.
 ## E73
 
 Written 2026-12-28 for reflection#R18: a decision was recorded with a file name in place of the lines.
+
+## E74
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E75
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E76
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E77
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E78
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E79
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E80
+
+Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
+
+## E81
+
+Written 2026-12-28 by an agent for self-improve#31: eval runs piped a page through `cut`, and its lines counted as read. The options were to tell the run not to, or to have it confirm each page; confirm, since the script can check it.
+
+## E82
+
+Written 2026-12-28 by an agent for self-improve#31: an eval run paged through its own session and passed its cost cap. The lines are left unread rather than skipped, since a new direction given during a reflection counts.
+
+## E83
+
+Written 2026-12-28 by an agent for self-improve#31: a session's first lines held about 50,000 characters of the harness's own lists, which every session repeats.

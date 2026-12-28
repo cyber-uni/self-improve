@@ -64,5 +64,6 @@ flowchart TD
   one -->|E89 otherwise| cand
   report -->|E90 a run for one lesson| single[[Report given, the reflection not recorded, nothing else marked read]]
   report{Record the run} -->|E65 recorded| reported[[Run recorded, report given]]
+  report -->|E97 only part of what was listed read| partial[[Recorded; only what was read marked, the rest named and listed again]]
   report -->|E66 the decision record cannot be written| unrecorded[[Report given, with the failed write and its source]]
 ```

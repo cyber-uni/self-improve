@@ -68,6 +68,8 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail sdd.from: reflection#R105; sdd.serves: reflection#R105 -->
 - **E35** (derived) Asked about one lesson, the skill answers whether it may be offered, takes only that lesson through the usual checks and approval, and records no reflection.
   <!-- ail sdd.from: reflection#{R104, R106, R107}; sdd.serves: reflection#{R104, R106, R107} -->
+- **E36** (derived) A run reads the listed sessions through the script, reports as read only what it read, and says what was not read.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
 
 ### **UC2** — Run a reflection with no user (A1)
 <!-- ail -->
@@ -169,4 +171,5 @@ flowchart TD
   u0([UC1]) -->|E33: run-direction| o33[Case 33]
   u0([UC1]) -->|E34: run-offer-declined| o34[Case 34]
   u0([UC1]) -->|E35: run-one-lesson| o35[Case 35]
+  u0([UC1]) -->|E36: run-partial-read| o36[Case 36]
 ```
