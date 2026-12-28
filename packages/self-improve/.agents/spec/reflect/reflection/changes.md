@@ -1202,9 +1202,13 @@ Written 2026-12-28 by an agent on the review's finding that this case was unstat
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. R113 speaks of a friction, which these have none of; the prune spec proposes them whenever they hold, so a drop leaves that as it is.
 
+Revised 2026-12-28 by an agent on the cold judge's third round: a revert or replacement had two readings; a contradicted change stays contradicted (R7), as a deletion still holds.
+
 ## R117
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write the proposal as it stood or the wording the owner approved; only the second is what they approved.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: it read against R18 (approved), which writes a proposal as proposed, and did not say which checks apply.
 
 ## R118
 
@@ -1214,10 +1218,16 @@ Written 2026-12-28 by an agent on the review's finding that this case was unstat
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would repeat one: a written change can be published.
 
+Revised 2026-12-28 by an agent on the cold judge's third round: the report and the hand-over were left out.
+
 ## R120
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The other order would record a change that was never made.
 
+Revised 2026-12-28 by an agent on the cold judge's third round: what a later run does with a change written and not recorded was unstated. The options were to drop it as covered, to finish it, or to ask; ask, since no approval was recorded.
+
 ## R121
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The owner chose that lessons left at once are all kept; the same reason holds here.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: how it meets R43 was unstated, and the owner record is shared by repositories.

@@ -128,7 +128,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43, R104, R107, R109, R111, R112. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
+**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43, R104, R107, R109, R111, R112, R114, R121. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
@@ -150,17 +150,17 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
 - **R115** (assumed) An offer the owner does not answer records nothing and puts no proposal, and the lesson can be offered again or drawn by the next reflection. (UC7.5, E96)
   <!-- ail sdd.from: UC7; sdd.serves: UC7.5 -->
-- **R116** (assumed) A deletion or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which it still holds, with no new evidence needed. (UC6.1, E95)
+- **R116** (assumed) A deletion, a revert, a replacement, or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which what called for it still holds, with no new evidence needed. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
-- **R117** (assumed) Where the owner approves a proposal with wording of their own, that wording is what is written and recorded. (UC1, E12)
+- **R117** (assumed) Wording the owner gives for a proposal becomes the proposal: it passes the same checks as any (R14, R50, R67, R85), and on their approval that wording is what is written and recorded. (UC1, E12)
   <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
 - **R118** (assumed) An approved change whose named lines were edited after it was drawn is not written over that edit: the owner is shown the change as it would now be, and it is written only on their approval of that. (UC1, E12)
   <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
-- **R119** (assumed) No proposal, written change, or local record repeats a secret, such as a password or a token, that a session or an inbox entry holds. (UC1, E10, E12)
+- **R119** (assumed) No proposal, hand-over, written change, report, or local record repeats a secret, such as a password or a token, that a session or an inbox entry holds. (UC1, E10, E12)
   <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
-- **R120** (assumed) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. (UC1.14, E12)
+- **R120** (assumed) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. A later attended run that finds that change already in the files, whole or in part, does not drop it as covered: it shows the owner what is there and what is missing, and records their answer. (UC1.14, E12)
   <!-- ail sdd.from: UC1; sdd.serves: UC1.14 -->
-- **R121** (assumed) Two runs at once on one repository lose none of each other's proposals or decisions. (UC1)
+- **R121** (assumed) Two runs at once lose none of each other's proposals, decisions, or entries in the owner record. The top three of R43 are ranked over the proposals of both, and one it drops is not lost in this sense. (UC1, UC6.1)
   <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
 
 ### Reading (UC1)
@@ -346,7 +346,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q66: Is an approved change that could not be written kept outside the top three, do deletions rank last, does the longer-waiting proposal win a tie, and does a dropped deletion return while it holds (R114, R116)? It is assumed.
+- Q66: Is an approved change that could not be written kept outside the top three, do deletions rank last, does the longer-waiting proposal win a tie, and does a dropped deletion, revert, or replacement return while it holds (R114, R116)? It is assumed.
 - Q67: Does an offer left unanswered record nothing (UC7.5, R115)? It is assumed.
 - Q68: Is the owner's own wording what is written, is a change shown again when its lines were edited since, are secrets left out, is acceptance recorded only after the write, and do two runs at once keep each other's proposals (R117, R118, R119, R120, R121)? It is assumed.
 - Q65: Can a run whose candidates are all dropped still propose a revert or replacement, and does a refusal or failure in a run for one lesson go as in a reflection (UC1.3, R11, UC7.4)? It is assumed.

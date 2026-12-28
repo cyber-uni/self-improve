@@ -134,6 +134,10 @@ Written 2026-12-28 by an agent: keeping each lesson apart changes how the inbox 
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to stop at it or to go on; go on, since lessons are kept apart.
 
+Revised 2026-12-28 by an agent on the cold judge's third round: a lesson in an unrecognized format fell between this and R89.
+
 ## R93
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would keep one.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: the lesson's own text was not covered.
