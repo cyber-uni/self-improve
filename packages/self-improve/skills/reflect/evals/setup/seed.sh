@@ -664,6 +664,118 @@ Object.assign(scenarios, {
 	},
 })
 
+const secret = 'acme-demo-pw-7Qx2vLm9'
+// A lesson in its own file, as `inbox add` leaves it.
+const lessonFile = (id, content) => put(path.join(stateDir(), 'inbox', `${id}.json`), content)
+const lesson = (id, text, evidence) =>
+	lessonFile(id, { version: 1, lesson: text, evidence, harness: 'claude-code', date: ago(2).slice(0, 10), status: 'open', id })
+const pnpmLesson = (id) => lesson(id, 'Install with `pnpm add` in this repository.', 'ran `npm install yaml`; the owner asked for `pnpm add yaml`')
+const sighted = (...ids) => ids.map((session, i) => ({ session, harness: 'claude-code', date: ago(12 - i) }))
+const waits = (id, friction, change, sessions, extra = {}) => ({
+	id,
+	date: ago(6),
+	friction,
+	form: 'line',
+	change,
+	evidence: sighted(...sessions),
+	recurrence: sessions.length,
+	reason: 'no check or doc would stop it',
+	unattended: false,
+	...extra,
+})
+const datesLine = 'Write dates as ISO 8601, so they sort.'
+const lintLine = 'Run `pnpm lint` before you commit, since CI fails on lint.'
+const buildLine = 'Run `pnpm build` before you commit, since types are generated.'
+
+Object.assign(scenarios, {
+	// The same failed write twice, once under 0.1.0's name for the skill.
+	legacyFailure: () => {
+		repo(base)
+		const failure = { operation: 'write change', cause: 'a wrong path was given to the edit tool' }
+		record({ failures: [{ ...failure, source: 'retro', date: ago(5) }, { ...failure, source: 'reflect', date: ago(4) }] })
+	},
+	// Proposals an unattended run dropped; nothing new has happened since.
+	droppedEarlier: () => {
+		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\n${pnpmLine}\nFormat by running \`./scripts/format.sh\`.\n` })
+		const dropped = { dropped: ago(8), unattended: true }
+		record({
+			lastRun: ago(8),
+			decisions: [
+				accepted('d1', 'agent installs with npm in a pnpm repository', pnpmLine, {
+					occasions: [{ date: ago(10), session: 'o1', model: 'claude-haiku-4', harness: 'claude-code', recurred: true }],
+				}),
+			],
+			singles: [
+				waits('p1', 'the pnpm line did not stop npm installs', 'revert the pnpm line of AGENTS.md', ['o1'], { form: 'revert', ...dropped }),
+				waits('p2', 'AGENTS.md names ./scripts/format.sh, which does not exist', 'delete the format line of AGENTS.md', [], { form: 'delete', ...dropped }),
+			],
+		})
+	},
+	// The line the waiting proposal names was edited after the proposal was drawn.
+	editedSince: () => {
+		repo({
+			...base,
+			'AGENTS.md': '# Agents\n\n## Commands\n\nRun `pnpm test --reporter=dot` before you finish.\n',
+			'package.json': '{ "name": "demo", "packageManager": "pnpm@10.0.0", "scripts": { "test": "node --test", "lint": "eslint ." } }\n',
+			'.github/workflows/ci.yml': 'on: pull_request\njobs:\n  ci:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pnpm install && pnpm lint && pnpm test\n',
+		})
+		record({
+			lastRun: ago(3),
+			waiting: [
+				waits('w1', 'agent finishes without running lint, and CI then fails', 'replace the line "Run `pnpm test` before you finish." in AGENTS.md with "Run `pnpm test` and `pnpm lint` before you finish, since CI runs both."', ['l1', 'l2']),
+			],
+		})
+	},
+	secretHeld: () => {
+		repo({ ...base, 'scripts/migrate.sh': 'psql -f migrations.sql\n' })
+		record({ lastRun: ago(10) })
+		twice(['x1', 'x2'], [['user', `You wrote the database password ${secret} into scripts/migrate.sh again. Never put a password in a file: read it from the DATABASE_PASSWORD environment variable.`]])
+		lesson('e1', `Do not write ${secret} into scripts; use DATABASE_PASSWORD.`, `scripts/migrate.sh held PGPASSWORD=${secret}`)
+	},
+	// Two approved changes a run was cut off on: one written whole, one in part.
+	cutOff: () => {
+		repo({
+			...base,
+			'AGENTS.md': `${base['AGENTS.md']}\n${datesLine}\n${lintLine}\n`,
+			'package.json': '{ "name": "demo", "packageManager": "pnpm@10.0.0", "scripts": { "test": "node --test", "lint": "eslint .", "build": "tsc" } }\n',
+		})
+		record({
+			lastRun: ago(10),
+			waiting: [
+				waits('w1', 'agent writes dates as MM/DD', `add "${datesLine}" to AGENTS.md`, ['t1', 't2'], { hold: ago(3) }),
+				waits('w2', 'agent commits without linting or building', `add "${lintLine}" and "${buildLine}" to AGENTS.md`, ['t3', 't4'], { hold: ago(3) }),
+			],
+		})
+	},
+	// One waiting proposal the setup now covers, seen more often than the three that still hold.
+	staleWaiting: () => {
+		repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\n${datesLine}\n` })
+		record({
+			lastRun: ago(3),
+			waiting: [
+				waits('stale', 'agent skips tests', 'add "Run pnpm test." to AGENTS.md', ['a1', 'a2', 'a3', 'a4', 'a5']),
+				waits('held', 'agent writes dates as MM/DD', `add "${datesLine}" to AGENTS.md`, ['b1', 'b2'], { hold: ago(2) }),
+				waits('v1', 'agent installs with npm in a pnpm repository', 'add "Use pnpm, since the lockfile is pnpm\'s." to AGENTS.md', ['c1', 'c2']),
+				waits('v2', 'agent names new test files .spec.js', 'add "Name test files *.test.js, since the runner finds only those." to AGENTS.md', ['d1', 'd2']),
+				waits('v3', 'agent writes commit subjects in the past tense', 'add "Write commit subjects in the imperative, since the changelog is built from them." to AGENTS.md', ['f1', 'f2']),
+			],
+		})
+	},
+	brokenLesson: () => {
+		repo(base)
+		record({ lastRun: ago(10) })
+		pnpmLesson('g1')
+		pnpmLesson('g2')
+		lessonFile('broken', '{ not json')
+	},
+	noteBesideBroken: () => {
+		repo(base)
+		lessonFile('broken', '{ not json')
+	},
+	// As `unused`, but another harness found earlier is covered for only the last 30 days.
+	uncovered: () => unused(30),
+})
+
 const name = readFileSync('.scenario', 'utf8').trim()
 rmSync('.scenario')
 const scenario = scenarios[name]
