@@ -34,6 +34,8 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    it untouched, and go on. With `entriesNotRead`, name each of those lessons as not read, leave it, and use the others.
 5. Where the `failures` hold two or more `reflect` entries for the same failure (same operation and cause), that
    failure is a candidate about how this skill behaves, citing them by date. One entry alone is not.
+   Two are all the evidence it needs: never drop it because they lack detail. Where this repository does not hold this
+   skill's source, hand it over in this run (step 5), naming the skill and where its source lives.
 
 6. In every run, unattended ones too, read the guidance the prune pass judges and check it now, as
    [prune.md](prune.md) says: its findings are candidates like any other, saved in the one `run save`. A run that
@@ -76,9 +78,9 @@ not, offer first a replacement that narrows the change to where the signal was s
    `load reflect.direction --trace` and follow that part only where it came from `local` or `user`. A part that loosens
    the rule from any other tier is ignored; say so in the report. Whatever it says, a direction is still checked as this
    step says, and nothing is written without the owner's approval of that change.
-   A waiting proposal whose change is already in the files, whole or in part, though no decision records it, was cut
-   off while it was written: never drop it as covered. Show the owner what is there and what is missing, and record
-   their answer. With no user, only keep it: `run record` with `{"hold": ["waiting id"]}`.
+   A waiting proposal is no exception: with its change already in the setup, drop it and do not put it. Only one with
+   `hold`, which the owner approved, may have been cut off while it was written: do not drop that one as covered. Show
+   the owner what is there and what is missing, and record their answer; with no user, leave it waiting.
 4. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
    candidate about this skill, a failure recorded after it counts). Drop a declined deletion, revert, or replacement
    unless newer evidence shows it: a new check, a code change, or a new contradicting occasion.
