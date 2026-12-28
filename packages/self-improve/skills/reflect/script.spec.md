@@ -197,6 +197,9 @@ The `reflect.mjs` commands for this.
 - **E81** (derived) A page's lines count as confirmed only once the run gives back the receipt that ends its output; until then the page is printed again, and every page is short enough for a harness to show whole, a very long line cut.
   <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
 
+- **E82** (derived) Listing for a run stops a session before the line where that run started, so the run is not handed its own lines, and a later run lists them.
+  <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+
 ### **UC6** — Count uses (A1)
 <!-- ail -->
 (assumed)
@@ -310,4 +313,5 @@ flowchart TD
   s4([UC5]) -->|E79| t79[Test 79]
   s4([UC5]) -->|E80| t80[Test 80]
   s4([UC5]) -->|E81| t81[Test 81]
+  s4([UC5]) -->|E82| t82[Test 82]
 ```

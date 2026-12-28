@@ -375,3 +375,7 @@ Written 2026-12-28 by an agent for self-improve#31: a run that read part of its 
 ## E81
 
 Written 2026-12-28 by an agent for self-improve#31: eval runs piped a page through `cut`, and its lines counted as read. The options were to tell the run not to, or to have it confirm each page; confirm, since the script can check it.
+
+## E82
+
+Written 2026-12-28 by an agent for self-improve#31: an eval run paged through its own session and passed its cost cap. The lines are left unread rather than skipped, since a new direction given during a reflection counts.

@@ -588,7 +588,9 @@ function sessions() {
 	const oldest = {}
 	const reflections = {}
 	const add = (harness, file, entries, time) => {
-		const count = entries.length
+		// This run's own lines, from its start on, are left to a later run: reading them would only page through itself.
+		const started = opt.run ? entries.findIndex((entry) => JSON.stringify(entry)?.includes(startMarker(opt.run))) : -1
+		const count = started < 0 ? entries.length : started
 		if (!oldest[harness] || time < oldest[harness]) oldest[harness] = time
 		const key = `${harness}:${file}`
 		// A subagent's transcript belongs to the session that started it.

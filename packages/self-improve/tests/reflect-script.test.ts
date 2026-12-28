@@ -1742,6 +1742,21 @@ describe('read positions', () => {
 		expect(seen).toEqual([1, 2, 3])
 	})
 
+	it('E82: leaves the run’s own lines, from its start on, to a later run', () => {
+		const key = sessionOf('one', 3)
+		start()
+		const text = readFileSync(codex('one'), 'utf8')
+		put(
+			codex('one'),
+			[text, ...[`self-improve:reflect-run:${runId}`, 'reading'].map((t) => JSON.stringify(said(t, 1)))].join('\n'),
+		)
+		const listed = list()
+		expect(listed.sessions).toMatchObject([{ key, to: 3 }])
+		expect(readAll()).toMatchObject([{ key, to: 3, of: 3 }])
+		expect(claimAll(listed)).toMatchObject({ marked: 1, unread: [] })
+		expect(reflect(['sessions']).sessions).toMatchObject([{ key, from: 3, to: 5 }])
+	})
+
 	it('E76: marks a memory file only once every line of it was handed out', () => {
 		const slug = repo.replace(/[^a-zA-Z0-9]/g, '-')
 		const note = path.join(env.HOME as string, '.claude', 'projects', slug, 'memory', 'note.md')
