@@ -53,11 +53,11 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R91** (accepted) A lesson left with an earlier version of the skill and still open is read by the next reflection as any other. (UC1, E33)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
-- **R92** (assumed) One lesson in the learnings inbox that cannot be read, or is in a format the skill does not recognize, stops neither the others from being read nor a new one from being left; the reflection's report names it, and it is left untouched. (UC1, E33)
-  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R92** (accepted) One lesson in the learnings inbox that cannot be read, or is in a format the skill does not recognize, stops neither the others from being read nor a new one from being left; the reflection's report names it, and it is left untouched. (UC1, E33)
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R93** (accepted) A lesson is left without any secret, such as a password or a token, in its text or its evidence. (UC1, E33)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 
 ## Open questions
 
-- Q4: Does one unreadable lesson leave the rest working, named in the report and left untouched (R92)? It is assumed.
+None open.

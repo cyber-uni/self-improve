@@ -1176,6 +1176,11 @@
 							"resolved": [
 								".agents/spec/reflect/inbox/spec.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -2132,6 +2137,11 @@
 							"list": "sdd.from",
 							"item": "4da2a95",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -2214,6 +2224,11 @@
 						{
 							"list": "sdd.from",
 							"item": "a482967",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
 							"resolved": []
 						}
 					]
@@ -2920,6 +2935,11 @@
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#UC1.3"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -4079,6 +4099,11 @@
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#UC6.1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -4120,6 +4145,11 @@
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#UC6.1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -4138,6 +4168,11 @@
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -4202,6 +4237,11 @@
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#UC1.14"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -4220,6 +4260,11 @@
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
+							"resolved": []
 						}
 					]
 				},
@@ -4272,6 +4317,11 @@
 						{
 							"list": "sdd.from",
 							"item": "a482967",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28",
 							"resolved": []
 						}
 					]

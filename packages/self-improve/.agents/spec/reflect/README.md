@@ -30,8 +30,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 - **K1** (assumed) harness: a coding-agent runtime with its own skill discovery location.
   <!-- ail sdd.from: a482967 -->
-- **K2** (assumed) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier.
-  <!-- ail sdd.from: a482967, 4da2a95 -->
+- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier.
+  <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-28 -->
 - **K3** (assumed) session record: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
@@ -48,8 +48,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K8** (assumed) cheapest durable form: the earliest durable form in K7's order that would stop the candidate's friction
   recurring.
   <!-- ail sdd.from: a482967 -->
-- **K9** (assumed) proposal: a change drawn from a candidate, a grade of an earlier change, or the prune pass, for the owner to approve or decline, with its durable form, its evidence, and its reason. It is a proposal from when the run draws it, whether or not it has been put to the owner yet.
-  <!-- ail sdd.from: a482967 -->
+- **K9** (accepted) proposal: a change drawn from a candidate, a grade of an earlier change, or the prune pass, for the owner to approve or decline, with its durable form, its evidence, and its reason. It is a proposal from when the run draws it, whether or not it has been put to the owner yet.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
 - **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
   <!-- ail sdd.from: 258835e -->
@@ -205,7 +205,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Open questions
 
-- Q18: Is agent setup what K2 lists, and is a proposal what K9 describes (K2, K9)? It is assumed.
+None open.
 
 Each child holds its own questions.
 

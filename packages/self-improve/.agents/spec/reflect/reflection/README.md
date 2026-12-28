@@ -39,8 +39,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967 -->
   - **UC1.2** (assumed) No source holds anything since the last reflection, and no repeated failure of the reflect skill is pending (R84): no candidate is drawn; the run completes, with proposals only from waiting proposals or the prune pass.
     <!-- ail sdd.from: a482967 -->
-  - **UC1.3** (assumed) Every candidate is dropped by challenge: none of them is proposed; the run completes, with proposals only from waiting proposals, the prune pass, or an earlier change whose signal is contradicted.
-    <!-- ail sdd.from: a482967 -->
+  - **UC1.3** (accepted) Every candidate is dropped by challenge: none of them is proposed; the run completes, with proposals only from waiting proposals, the prune pass, or an earlier change whose signal is contradicted.
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
   - **UC1.4** (assumed) A candidate matches an earlier rejection and no evidence is newer than that rejection: not proposed.
     <!-- ail sdd.from: a482967 -->
   - **UC1.5** (accepted) A candidate's recurrence for its scope (K16) is one, and it is not high impact (K28): not proposed as an always-loaded line.
@@ -146,22 +146,22 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R113** (accepted) A proposal an unattended run dropped to keep the top three is not a rejection: when a later run finds new evidence of its friction, it is proposed or ranked again, with its earlier evidence counted in its recurrence. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
-- **R114** (assumed) A waiting proposal whose change the owner approved and that could not be written (R76, R50), or whose change is already in the files, whole or in part, and not recorded (R120), is neither dropped by R43 nor counted among its three. In that ranking, a revert's or replacement's recurrence is the number of occasions that contradicted the change, and a deletion or the usage instruction ranks after every other proposal. Where two rank equal, the one that has waited longer is kept, and between two from the same run either may be. (UC6.1, E95)
-  <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
+- **R114** (accepted) A waiting proposal whose change the owner approved and that could not be written (R76, R50), or whose change is already in the files, whole or in part, and not recorded (R120), is neither dropped by R43 nor counted among its three. In that ranking, a revert's or replacement's recurrence is the number of occasions that contradicted the change, and a deletion or the usage instruction ranks after every other proposal. Where two rank equal, the one that has waited longer is kept, and between two from the same run either may be. (UC6.1, E95)
+  <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
 - **R115** (accepted) An offer the owner does not answer records nothing and puts no proposal, and the lesson can be offered again or drawn by the next reflection. (UC7.5, E96)
   <!-- ail sdd.from: UC7; sdd.decided-by: Council 2026-12-28; sdd.serves: UC7.5 -->
-- **R116** (assumed) A deletion, a revert, a replacement, or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which what called for it still holds, with no new evidence needed. (UC6.1, E95)
-  <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
-- **R117** (assumed) Wording the owner gives for a proposal becomes the proposal: it passes the same checks as any (R14, R50, R67, R85), and on their approval that wording is what is written and recorded. (UC1, E12)
-  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R116** (accepted) A deletion, a revert, a replacement, or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which what called for it still holds, with no new evidence needed. (UC6.1, E95)
+  <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
+- **R117** (accepted) Wording the owner gives for a proposal becomes the proposal: it passes the same checks as any (R14, R50, R67, R85), and on their approval that wording is what is written and recorded. (UC1, E12)
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R118** (accepted) An approved change whose named lines were edited after it was drawn is not written over that edit: the owner is shown the change as it would now be, and it is written only on their approval of that. (UC1, E12)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R119** (accepted) No proposal, hand-over, written change, report, or local record repeats a secret, such as a password or a token, that a session or an inbox entry holds. (UC1, E10, E12)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
-- **R120** (assumed) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. A later attended run that finds that change already in the files, whole or in part, does not drop it as covered: it shows the owner what is there and what is missing, and records their answer. (UC1.14, E12)
-  <!-- ail sdd.from: UC1; sdd.serves: UC1.14 -->
-- **R121** (assumed) Two runs at once lose none of each other's proposals, decisions, or entries in the owner record. The top three of R43 are ranked over the proposals of both, and one it drops is not lost in this sense. (UC1, UC6.1)
-  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R120** (accepted) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. A later attended run that finds that change already in the files, whole or in part, does not drop it as covered: it shows the owner what is there and what is missing, and records their answer. (UC1.14, E12)
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1.14 -->
+- **R121** (accepted) Two runs at once lose none of each other's proposals, decisions, or entries in the owner record. The top three of R43 are ranked over the proposals of both, and one it drops is not lost in this sense. (UC1, UC6.1)
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R122** (accepted) Before it ranks them (R43), an unattended run challenges each waiting proposal as R16 says and drops one that no longer survives, naming it and the reason in its report; one R114 protects is kept. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
 
@@ -212,8 +212,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.4 -->
 - **R10** (accepted) A candidate whose recurrence for its scope (K16) is one and that is not high impact (K28) is never proposed as an always-loaded instruction line. (UC1.5, E10, E57)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.5 -->
-- **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals, a revert or replacement of an earlier change (R7), and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
-  <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
+- **R11** (accepted) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals, a revert or replacement of an earlier change (R7), and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1.3 -->
 - **R46** (approved) Candidates from different sessions or inbox entries that show the same friction are challenged and proposed
   as one, citing every session and entry they came from, with the recurrence they add up to. The change it proposes
   keeps each candidate's specifics, such as the commands, paths, and versions it names, rather than a broader line
@@ -348,6 +348,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q66: Is an approved change that could not be written kept outside the top three, do deletions rank last, does the longer-waiting proposal win a tie, and does a dropped deletion, revert, or replacement return while it holds (R114, R116)? It is assumed.
-- Q68: Does the owner's own wording pass the same checks as any proposal, is a change already in the files shown to the owner and not dropped, and do two runs at once also keep each other's decisions and owner record entries (R117, R120, R121)? It is assumed.
-- Q65: Is a run whose candidates are all dropped recorded and reported as complete, still proposing from waiting proposals and the prune pass (UC1.3, R11)? It is assumed.
+None open.

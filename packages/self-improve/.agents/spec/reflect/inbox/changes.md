@@ -140,6 +140,8 @@ Written 2026-12-28 by an agent on the review's finding that this case was unstat
 
 Revised 2026-12-28 by an agent on the cold judge's third round: a lesson in an unrecognized format fell between this and R89.
 
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q4.
+
 ## R93
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would keep one.

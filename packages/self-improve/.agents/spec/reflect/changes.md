@@ -12,6 +12,8 @@ Record before 2026-12-24: (assumed, from a482967, from 4da2a95)
 
 Revised 2026-12-27 by an agent: K7 allows a script as a durable form, so it is part of the agent setup (review finding C7, K2 against K7).
 
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q18.
+
 ## K3
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -57,6 +59,8 @@ Record before 2026-12-24: (assumed, from a482967)
 Revised 2026-12-27 by an agent: K12 calls an unput one a waiting proposal, and K5 limits a candidate to a lesson while a revert or a deletion is proposed too (review finding C7/C5, K9 against K5 and K12).
 
 Revised 2026-12-28 by an agent on the cold judge's finding: the defined word had been dropped.
+
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q18.
 
 ## K10
 

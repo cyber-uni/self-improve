@@ -26,6 +26,8 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verd
 
 Revised 2026-12-27 by an agent: R7 (approved) still proposes a revert or replacement in such a run (review finding C7).
 
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q65.
+
 ## UC1.4
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -195,6 +197,8 @@ Record before 2026-12-24: (assumed, from a482967, serves UC1.3)
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
 
 Revised 2026-12-27 by an agent: R7 (approved) still proposes a revert or replacement in such a run (review finding C7).
+
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q65.
 
 ## R46
 
@@ -1194,6 +1198,8 @@ Revised 2026-12-28 by an agent on the cold judge's finding: a proposal not drawn
 
 Revised 2026-12-28 by an agent on the cold judge's fourth round: an unattended run could drop a proposal a cut-off run had begun to write, so the owner would never be shown it.
 
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q66.
+
 ## UC7.5
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to take silence as a no or as no answer; no answer, as UC1.9 does for a proposal.
@@ -1212,11 +1218,15 @@ Written 2026-12-28 by an agent on the review's finding that this case was unstat
 
 Revised 2026-12-28 by an agent on the cold judge's third round: a revert or replacement had two readings; a contradicted change stays contradicted (R7), as a deletion still holds.
 
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q66.
+
 ## R117
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write the proposal as it stood or the wording the owner approved; only the second is what they approved.
 
 Revised 2026-12-28 by an agent on the cold judge's third round: it read against R18 (approved), which writes a proposal as proposed, and did not say which checks apply.
+
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q68.
 
 ## R118
 
@@ -1238,11 +1248,15 @@ Written 2026-12-28 by an agent on the review's finding that this case was unstat
 
 Revised 2026-12-28 by an agent on the cold judge's third round: what a later run does with a change written and not recorded was unstated. The options were to drop it as covered, to finish it, or to ask; ask, since no approval was recorded.
 
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q68.
+
 ## R121
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The owner chose that lessons left at once are all kept; the same reason holds here.
 
 Revised 2026-12-28 by an agent on the cold judge's third round: how it meets R43 was unstated, and the owner record is shared by repositories.
+
+Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q68.
 
 ## R113.1
 
