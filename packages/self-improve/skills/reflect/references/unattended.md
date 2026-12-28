@@ -4,6 +4,8 @@ No user will answer. Never ask a question, and never treat silence as an answer.
 
 1. Run `run start --unattended`. With `stop: true`, report `say` and do nothing else: read no session and propose
    nothing. Proposals that already wait never stop a run.
+   A waiting proposal without `hold` that `failures` shows was approved and not written gets one now:
+   `run record --run <id>` with `{"hold": ["waiting id"]}`.
 2. Otherwise follow [run.md](run.md) through step 5, choosing each candidate's form and scope, then run the whole prune
    pass, [prune.md](prune.md), which a run with nothing to learn still needs. Do not route or hand
    over anything, ask where the knowledge store is, or write the owner record: that happens when the proposal is put.

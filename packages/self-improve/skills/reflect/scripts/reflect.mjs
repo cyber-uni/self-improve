@@ -177,11 +177,41 @@ function save(file, data) {
 	if (!writable(file)) throw new Error(`${file}: not writable`)
 	mkdirSync(path.dirname(file), { recursive: true })
 	const temp = `${file}.${process.pid}.tmp`
-	writeFileSync(temp, `${JSON.stringify(data, null, '\t')}\n`)
-	renameSync(temp, file)
+	try {
+		writeFileSync(temp, `${JSON.stringify(data, null, '\t')}\n`)
+		renameSync(temp, file)
+	} catch (error) {
+		rmSync(temp, { force: true })
+		throw error
+	}
 }
 
 const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+
+const abandoned = (lock) => {
+	try {
+		return Date.now() - statSync(lock).mtimeMs > 10_000
+	} catch {
+		return false
+	}
+}
+
+/** Removes a lock its command left. Only the command that holds the guard looks again and removes, never two at once. */
+function clearAbandoned(lock) {
+	if (!abandoned(lock)) return
+	const guard = `${lock}.clearing`
+	try {
+		mkdirSync(guard)
+	} catch {
+		if (abandoned(guard)) rmSync(guard, { recursive: true, force: true })
+		return
+	}
+	try {
+		if (abandoned(lock)) rmSync(lock, { recursive: true, force: true })
+	} finally {
+		rmSync(guard, { recursive: true, force: true })
+	}
+}
 
 /**
  * Runs a read and the write that rests on it with no other command between them, so two at once lose nothing. A lock
@@ -198,9 +228,7 @@ function locked(work) {
 		} catch (error) {
 			if (error.code !== 'EEXIST' || !existsSync(STATES)) return work()
 		}
-		try {
-			if (Date.now() - statSync(lock).mtimeMs > 10_000) rmSync(lock, { recursive: true, force: true })
-		} catch {}
+		clearAbandoned(lock)
 		if (Date.now() > deadline) throw new Error(`${lock}: held by another command`)
 		pause(20)
 	}
@@ -377,19 +405,15 @@ function inboxAdd() {
 		status: 'open',
 	}
 	// Each lesson is a file of its own, under a name no other has, so lessons left at the same moment are all kept.
-	for (;;) {
-		const id = randomUUID().slice(0, 8)
-		if (inbox.data.entries.some((e) => e.id === id)) continue
-		try {
-			mkdirSync(repo.inbox, { recursive: true })
-			writeFileSync(path.join(repo.inbox, `${id}.json`), `${JSON.stringify({ ...entry, id }, null, '\t')}\n`, {
-				flag: 'wx',
-			})
-			return { kept: true, entry: { ...entry, id } }
-		} catch (error) {
-			if (error.code !== 'EEXIST' || !existsSync(path.join(repo.inbox, `${id}.json`))) return refuse(error.message)
-		}
+	const taken = (id) => inbox.data.entries.some((e) => e.id === id) || existsSync(path.join(repo.inbox, `${id}.json`))
+	let id = randomUUID().slice(0, 8)
+	while (taken(id)) id = randomUUID().slice(0, 8)
+	try {
+		save(path.join(repo.inbox, `${id}.json`), { ...entry, id })
+	} catch (error) {
+		return refuse(error.message)
 	}
+	return { kept: true, entry: { ...entry, id } }
 }
 
 function inboxList() {
@@ -809,7 +833,8 @@ function mergeUsage(recorded, staged) {
  */
 function decide({ form, recurrence, highImpact }) {
 	const below = recurrence < RECURRENCE_THRESHOLD
-	const mayAlwaysLoaded = !below || highImpact
+	// The usage instruction rests on the setting, not on how often a friction was seen.
+	const mayAlwaysLoaded = !below || highImpact || form === 'usage-instruction'
 	return { mayAlwaysLoaded, keep: form === 'line' && !mayAlwaysLoaded, first: Boolean(highImpact) }
 }
 

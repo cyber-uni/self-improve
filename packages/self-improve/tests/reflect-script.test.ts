@@ -320,9 +320,18 @@ describe('inbox', () => {
 	it.skipIf(asRoot)('E17: refuses over an inbox that cannot be written', () => {
 		add('--session', 's1')
 		chmodSync(file('inbox'), 0o555)
-		expect(add('--session', 's2')).toMatchObject({ kept: false, reason: expect.stringContaining('EACCES') })
+		expect(add('--session', 's2')).toMatchObject({ kept: false, reason: expect.stringContaining('not writable') })
 		chmodSync(file('inbox'), 0o755)
 		expect(readdirSync(file('inbox'))).toHaveLength(1)
+	})
+
+	it('E17: leaves nothing behind when the write of a lesson fails', () => {
+		mkdirSync(file('inbox'), { recursive: true })
+		// A file size limit of zero lets the file be made and refuses what is written to it, as a full disk does.
+		const command = `trap '' XFSZ; ulimit -f 0; node "${script}" inbox add --lesson l --evidence e --harness codex | cat`
+		const out = execFileSync('bash', ['-c', command], { cwd: repo, env, encoding: 'utf8' })
+		expect(JSON.parse(out).kept).toBe(false)
+		expect(readdirSync(file('inbox'))).toEqual([])
 	})
 
 	it('R90: keeps every lesson left at the same moment', async () => {
@@ -1008,6 +1017,16 @@ describe('what needs no judgment', () => {
 			expect(write({ a: 1 }).written).toBe(true)
 			expect(existsSync(lock)).toBe(false)
 		})
+
+		it('R121: loses nothing when several take over a lock at once', async () => {
+			const lock = path.join(env.XDG_STATE_HOME as string, 'self-improve', 'lock')
+			mkdirSync(lock, { recursive: true })
+			utimesSync(lock, new Date(0), new Date(0))
+			const keys = ['a', 'b', 'c', 'd', 'e', 'f']
+			await atOnce(keys.map((key) => ({ args: ['owner', 'write'], input: { [key]: 1 } })))
+			expect(owner()).toMatchObject(Object.fromEntries(keys.map((key) => [key, 1])))
+			expect(readdirSync(path.dirname(lock))).toEqual(['reflect'])
+		})
 	})
 
 	it('R99: says unused sections were not checked, only with usage tracking off', () => {
@@ -1017,6 +1036,9 @@ describe('what needs no judgment', () => {
 		expect(report().notices).toHaveLength(1)
 		repoSetting({ usageTracking: 'on' })
 		expect(finish().notices).toEqual([])
+		start()
+		const instruction = { friction: 'uses are not named', form: 'usage-instruction', sightings: [] }
+		expect(save({ candidates: [instruction] }).put).toMatchObject([{ mayAlwaysLoaded: true }])
 	})
 
 	it('R3: saves nothing until every open inbox entry is cited or dropped', () => {
