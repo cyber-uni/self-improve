@@ -1,5 +1,11 @@
 # @cyber-uni/self-improve
 
+## 0.3.1
+
+### Patch Changes
+
+- 8b02b7a: The shipped `reflect` spec files now declare AIL version `0.1`, which the next `cyber-agentkit` release reads in place of `1.0`.
+
 ## 0.3.0
 
 ### Minor Changes
