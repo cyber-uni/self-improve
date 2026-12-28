@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.prune: ../prune/spec.md
   ail.imports.inbox: ../inbox/spec.md
   ail.imports.self-improve: https://github.com/cyber-uni/self-improve
