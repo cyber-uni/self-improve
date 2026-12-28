@@ -304,6 +304,16 @@ describe('inbox', () => {
 		})
 		expect(refused).toMatchObject({ kept: false, reason: expect.stringContaining('git repository') })
 		expect(reflect(['inbox', 'add', '--lesson', 'x', '--harness', 'codex']).reason).toContain('evidence')
+		for (const evidence of [
+			'no example given',
+			'No evidence.',
+			'none',
+			'n/a',
+			'The owner gave no example',
+			'use pnpm.',
+		]) {
+			expect(add('--harness', 'codex', '--evidence', evidence)).toMatchObject({ kept: false })
+		}
 		put(file('oldInbox'), { version: 2, entries: [] })
 		expect(add('--session', 's1').kept).toBe(false)
 		expect(reflect(['inbox', 'list']).notRead).toBeDefined()
@@ -691,7 +701,7 @@ describe('a run', () => {
 	it('writes an answer as it is given, with the evidence of the proposal it answers', () => {
 		start()
 		const id = save({ candidates: [line('a', ['1', '2'])] }).put[0].id
-		answer({ decisions: [{ waiting: id, outcome: 'accepted', wrote: ['x'] }], answered: [id] })
+		answer({ decisions: [{ waiting: id, outcome: 'accepted', replaced: [], wrote: ['x'] }], answered: [id] })
 		expect(record()).toMatchObject({
 			waiting: [],
 			decisions: [{ id, friction: 'a', harnesses: ['codex'], sources: [{ session: '1' }, { session: '2' }] }],
@@ -714,10 +724,31 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		return ids as [string, string]
 	}
 
+	it('E73: refuses an accepted decision that does not hold the lines', () => {
+		const [a] = both()
+		put(path.join(repo, 'AGENTS.md'), 'old line\n')
+		const accept = (lines: object) =>
+			answer({ decisions: [{ waiting: a, outcome: 'accepted', ...lines }], answered: [a] })
+		const bad = [
+			{},
+			{ replaced: [], wrote: [] },
+			{ replaced: [], wrote: 'a line' },
+			{ replaced: [], wrote: ['AGENTS.md'] },
+			{ replaced: ['./AGENTS.md:3'], wrote: ['a new line'] },
+			{ replaced: [], wrote: [path.join(repo, 'AGENTS.md')] },
+		]
+		for (const lines of bad) expect(accept(lines).written).toBe(false)
+		expect(record()).toMatchObject({ waiting: [{ id: a }, {}] })
+		expect(record().decisions ?? []).toEqual([])
+		expect(accept({ replaced: ['old line'], wrote: ['Read AGENTS.md first.'] }).written).toBe(true)
+		expect(answer({ decisions: [{ id: a, wrote: ['AGENTS.md'] }] }).written).toBe(false)
+		expect(answer({ decisions: [{ id: a, outcome: 'reverted' }] }).written).toBe(true)
+	})
+
 	it('E52: gives each decision its own id, so a later answer never overwrites an earlier one', () => {
 		const [a, b] = both()
 		// The id an agent supplies, empty or reused from another run, is not the decision's.
-		answer({ decisions: [{ id: '', waiting: a, outcome: 'accepted' }], answered: [a] })
+		answer({ decisions: [{ id: '', waiting: a, outcome: 'accepted', replaced: [], wrote: ['x'] }], answered: [a] })
 		start()
 		answer({ decisions: [{ id: '', waiting: b, outcome: 'rejected' }], answered: [b] })
 		expect(record().decisions).toMatchObject([
@@ -781,7 +812,7 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		start()
 		save({ candidates: [{ joins: a, sightings: [session('6')] }] })
 		reflect(['run', 'record', '--run', runId], {
-			input: { decisions: [{ waiting: a, outcome: 'accepted' }], answered: [a] },
+			input: { decisions: [{ waiting: a, outcome: 'accepted', replaced: [], wrote: ['x'] }], answered: [a] },
 		})
 		expect(record().decisions[0].sources).toHaveLength(4)
 	})
@@ -990,7 +1021,7 @@ describe('what needs no judgment', () => {
 			const put = save({ candidates: [line('mine', ['1', '2'])] }, day).put
 			const mine = put.find((p: { friction: string }) => p.friction === 'mine').id
 			expect(report({}, night).dropped).toMatchObject([{ id: mine }])
-			answer({ decisions: [{ waiting: mine, outcome: 'accepted' }], answered: [mine] })
+			answer({ decisions: [{ waiting: mine, outcome: 'accepted', replaced: [], wrote: ['x'] }], answered: [mine] })
 			expect(record().decisions).toMatchObject([{ id: mine, friction: 'mine', outcome: 'accepted' }])
 			expect(record().singles).toEqual([])
 			expect(waiting()).toHaveLength(3)

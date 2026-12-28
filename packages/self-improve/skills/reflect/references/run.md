@@ -223,10 +223,16 @@ named in `waiting`. To change an earlier decision, name its `id` and no `waiting
 - **Approved:** first run `run record` with `{"hold": ["the proposal's id"]}`, so no unattended run drops it if this
   one is cut off. When the named lines changed since the proposal was drawn, do not write over that edit: show the
   change as it would now be, and ask again. Otherwise write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
-  it worked) and the lines replaced and written. An approved revert, replacement, or deletion of an earlier accepted
+  it worked) and the lines replaced and written: `replaced` and `wrote` hold the text of those lines, one string per
+  line, never a file name; `[]` where there were none. An approved revert, replacement, or deletion of an earlier accepted
   change also sets that decision's `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.
-- **Reworded:** wording the owner gives becomes the proposal. Put it through the same checks (its reason for a line, a
-  check shown failing, a skill's eval, the limits of step 5), and on their approval write and record that wording.
+- **Reworded:** wording the owner gives becomes the proposal, not yet an approved change, also when they say to use it
+  exactly and write it. Before writing, put it through the same checks as any proposal: its reason beside an
+  always-loaded line, a check shown failing, a skill's eval, the limits of step 5. When it fails one, write nothing and
+  record no decision: say which check, offer their wording changed only so far as to pass it, and ask them to approve
+  that; with no answer it stays waiting. So a line that gives no reason is never written as is, and a reason kept only
+  in the proposal or the record does not count: say it cannot go into the always-loaded file as it stands because no
+  reason is beside it. When it passes, and they approve it, write and record that wording.
 - **Declined:** write nothing. Record it `rejected` with the owner's `reason`, or `none given`. A declined no-use
   deletion also names its section in `declined`.
 - **Unanswered:** record nothing. It already waits.

@@ -386,12 +386,27 @@ function settingSet() {
 	return { stored: true, layer, file, change, effective: setting(repo).value }
 }
 
+/** Evidence that only says there is none. */
+const NO_EVIDENCE =
+	/^(none|n\/?a|nil|null|unknown|tbd|-*|((the )?(owner|user) )?((gave|has|had|provided|offered) )?no (specific |concrete )?(examples?|evidence)( (or|nor) (examples?|evidence))?( (was )?(given|provided|offered|supplied))?)$/i
+
+function hasEvidence(evidence = '', lesson = '') {
+	const bare = (text) =>
+		text
+			.trim()
+			.replace(/[\s.!()]+$/, '')
+			.replace(/^\(/, '')
+	const said = bare(evidence)
+	return !NO_EVIDENCE.test(said) && said.toLowerCase() !== bare(lesson).toLowerCase()
+}
+
 function inboxAdd() {
 	const refuse = (reason) => ({ kept: false, reason })
 	const repo = repository()
 	if (!repo) return refuse('not inside a git repository')
 	if (!opt.lesson?.trim()) return refuse('there is no lesson to keep')
-	if (!opt.evidence?.trim()) return refuse('a lesson needs evidence')
+	if (!hasEvidence(opt.evidence, opt.lesson))
+		return refuse('a lesson needs evidence: what happened, not the lesson again or that there is none')
 	if (!opt.session && !opt.harness) return refuse('give --session, or --harness when the session cannot be identified')
 	const inbox = loadInbox(repo)
 	if (inbox.error) return refuse(`the learnings inbox is left untouched (${inbox.error})`)
@@ -1264,6 +1279,25 @@ function runSave(repo, record, stage) {
 	return { saved: true, put, kept, retold: retellings, dropped: [...dropped], owner: addLessons(lessons) }
 }
 
+/** Why an accepted change's `replaced` and `wrote` are not the lines it replaced and wrote, or nothing when they are. */
+function notLines(repo, { replaced, wrote }) {
+	const lists = [replaced, wrote]
+	const texts = lists.every((list) => Array.isArray(list) && list.every((text) => typeof text === 'string'))
+	if (!texts || !lists.flat().some((text) => text.trim()))
+		return 'give `replaced` and `wrote` as lists of the lines themselves, one string each'
+	// A lone word that is a file here, with or without a line number, names the file instead of holding its line.
+	const file = lists.flat().find((text) => {
+		const name = text.trim().replace(/(:\d+(-\d+)?)+$/, '')
+		if (!name || /\s/.test(name)) return false
+		try {
+			return statSync(path.resolve(repo.root, name.replace(/^~(?=\/)/, HOME))).isFile()
+		} catch {
+			return false
+		}
+	})
+	if (file) return `${JSON.stringify(file)} names a file: give the lines of it that were replaced and written`
+}
+
 /** Writes answers, hand-overs, occasions, and failures as they happen, so a run cut short keeps them. */
 function runRecord(repo, record) {
 	const { value, error } = input()
@@ -1291,6 +1325,11 @@ function runRecord(repo, record) {
 				: `no decision ${JSON.stringify(id ?? '')}: a new one names the proposal it answers in \`waiting\``
 			return { written: false, reason }
 		}
+		// Checked when the answer is given, and when an earlier decision's lines are changed.
+		const answers = decision.outcome === 'accepted' && proposal
+		const amends = 'replaced' in decision || 'wrote' in decision
+		const bad = (answers || amends) && notLines(repo, { ...old, ...decision })
+		if (bad) return { written: false, reason: `decision ${JSON.stringify(id)}: ${bad}` }
 		const sources = proposal ? held(proposal) : []
 		const list = (key) => [...new Set(sources.map((s) => s[key]).filter(Boolean))]
 		const merged = {

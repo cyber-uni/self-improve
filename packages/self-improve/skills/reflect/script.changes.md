@@ -339,3 +339,7 @@ Written 2026-12-28 with the change of reflection#R121.
 ## E72
 
 Written 2026-12-28 with the change of prune#R99.
+
+## E73
+
+Written 2026-12-28 for reflection#R18: a decision was recorded with a file name in place of the lines.
