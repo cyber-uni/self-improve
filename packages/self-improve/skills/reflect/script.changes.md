@@ -383,3 +383,15 @@ Written 2026-12-28 by an agent for self-improve#31: an eval run paged through it
 ## E83
 
 Written 2026-12-28 by an agent for self-improve#31: a session's first lines held about 50,000 characters of the harness's own lists, which every session repeats.
+
+## E84
+
+Written 2026-12-28 by an agent for self-improve#35: unattended runs sometimes saved without the usage instruction, and `run save` works once. The refusal covers attended runs too, since prune#R52 asks it of every run.
+
+## E85
+
+Written 2026-12-28 by an agent for self-improve#35: unattended runs sometimes saved without the usage instruction, and `run save` works once. A rejection in the decision record is read by the script, so a run need not state it.
+
+## E86
+
+Written 2026-12-28 by an agent for self-improve#35: unattended runs sometimes saved without the usage instruction, and `run save` works once.

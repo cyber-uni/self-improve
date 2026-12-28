@@ -177,8 +177,13 @@ with an empty list when there is none:
   "lineReason": "for form line: the reason, also written in change beside the line",
   "sightings": [{"session": "", "harness": "", "date": "", "model": "", "paraphrase": ""},
                 {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""}]}],
- "drop": ["waiting ids that did not survive"], "droppedEntries": ["inbox ids of dropped candidates"]}
+ "drop": ["waiting ids that did not survive"], "droppedEntries": ["inbox ids of dropped candidates"],
+ "usageInstruction": "loaded"}
 ```
+
+With usage tracking on, `run save` refuses a run that neither proposes the usage instruction nor has it waiting. Give
+`usageInstruction` only when the always-loaded instructions hold it (`loaded`) or the owner declined it (`declined`),
+and otherwise leave it out.
 
 `scope` is `repository` for the `repo` and `local` tiers, and `other` for a hand-over; leave it out for a deletion,
 revert, or usage instruction. A revert or replacement names the decision it undoes in `earlier`. For a sighting or occasion in a session listed with `reflections`, give `line`, the line cited, counted from 1; the script

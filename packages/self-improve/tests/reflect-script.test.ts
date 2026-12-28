@@ -581,7 +581,7 @@ describe('a run', () => {
 		expect(reflect(['usage', 'eligible', '--run', runId]).eligible).toMatchObject([{ section: 'A#x', sessions: 20 }])
 		expect(record().usage.sessions).toHaveLength(19)
 		expect(record().usage.coverage.codex).toHaveLength(1)
-		save()
+		save({ usageInstruction: 'loaded' })
 		report()
 		expect(record().usage.sessions).toHaveLength(20)
 		expect(record().usage.coverage.codex).toHaveLength(2)
@@ -715,9 +715,9 @@ describe('a run', () => {
 		const second = start().run
 		count(first, 'one')
 		count(second, 'two')
-		save({}, first)
+		save({ usageInstruction: 'loaded' }, first)
 		report({}, first)
-		save({}, second)
+		save({ usageInstruction: 'loaded' }, second)
 		report({}, second)
 		expect(record().usage.sessions.map((s: { id: string }) => s.id)).toEqual(['one', 'two'])
 	})
@@ -1090,7 +1090,9 @@ describe('what needs no judgment', () => {
 		save()
 		expect(report().notices).toHaveLength(1)
 		repoSetting({ usageTracking: 'on' })
-		expect(finish().notices).toEqual([])
+		start()
+		save({ usageInstruction: 'loaded' })
+		expect(report().notices).toEqual([])
 		start()
 		const instruction = { friction: 'uses are not named', form: 'usage-instruction', sightings: [] }
 		expect(save({ candidates: [instruction] }).put).toMatchObject([{ mayAlwaysLoaded: true }])
@@ -1920,5 +1922,68 @@ describe('read positions', () => {
 		report()
 		expect(record().decisions).toEqual(oldRecord().decisions)
 		expect(reflect(['offer', 'check']).declined).toMatchObject([{ id: 'd1' }])
+	})
+})
+
+describe('the usage instruction at run save', () => {
+	const instruction = { friction: 'uses are not named', form: 'usage-instruction', sightings: [] }
+	const tracking = () => reflect(['setting', 'set', '--usage', 'on'])
+	const other = line('flaky tests', ['s1', 's2'])
+
+	it('E84 refuses a save that leaves the usage instruction out, and takes the corrected one with nothing lost', () => {
+		tracking()
+		start('--unattended')
+		const refused = save({ candidates: [other] })
+		expect(refused).toMatchObject({ saved: false, reason: expect.stringContaining('usage-instruction') })
+		expect(refused.stop).toBeUndefined()
+		expect(record()?.waiting ?? []).toEqual([])
+		const saved = save({ candidates: [other, instruction] })
+		expect(saved.saved).toBe(true)
+		expect(record().waiting.map((w: { form: string }) => w.form)).toEqual(['line', 'usage-instruction'])
+	})
+
+	it('E84 refuses a save of an attended run too', () => {
+		tracking()
+		start()
+		expect(save({ candidates: [] }).saved).toBe(false)
+	})
+
+	it.each(['loaded', 'declined'])('E85 takes a save that states it %s', (usageInstruction) => {
+		tracking()
+		start('--unattended')
+		expect(save({ candidates: [other], usageInstruction }).saved).toBe(true)
+	})
+
+	it('E85 takes a save while the usage instruction waits, or once it was declined', () => {
+		tracking()
+		start('--unattended')
+		save({ candidates: [instruction] })
+		report()
+		start('--unattended')
+		expect(save().saved).toBe(true)
+		const { id } = record().waiting[0]
+		answer({ decisions: [{ waiting: id, outcome: 'rejected', reason: 'none given' }], answered: [id] })
+		start('--unattended')
+		expect(save().saved).toBe(true)
+	})
+
+	it('E85 refuses when the waiting usage instruction is dropped by the same save', () => {
+		tracking()
+		start('--unattended')
+		save({ candidates: [instruction] })
+		report()
+		start('--unattended')
+		expect(save({ drop: [record().waiting[0].id] }).saved).toBe(false)
+	})
+
+	it('E86 refuses nothing with usage tracking off', () => {
+		start('--unattended')
+		expect(save({ candidates: [other] }).saved).toBe(true)
+	})
+
+	it('E86 refuses nothing in a run for one lesson', () => {
+		tracking()
+		start('--one')
+		expect(save({ candidates: [other] }).saved).toBe(true)
 	})
 })

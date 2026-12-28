@@ -1361,6 +1361,16 @@ function runSave(repo, record, stage) {
 	let waiting = (record.waiting ?? []).filter((w) => !dropped.has(w.id))
 	let singles = [...(record.singles ?? [])]
 	const fresh = new Set()
+	// Checked here because `run save` works once: a usage instruction forgotten now would be lost to this run.
+	const usageSettled =
+		['loaded', 'declined'].includes(value.usageInstruction) ||
+		[...candidates, ...waiting].some((p) => p.form === 'usage-instruction') ||
+		(record.decisions ?? []).some((d) => d.form === 'usage-instruction' && d.outcome === 'rejected')
+	if (!stage.one && !usageSettled && setting(repo).value.usageTracking === 'on') {
+		return refuse(
+			'usage tracking is on, and no usage instruction is proposed or waiting: read the always-loaded instructions; when they lack it, add a candidate with form `usage-instruction` to these, and when they hold it, give `"usageInstruction": "loaded"`; then save again with every candidate',
+		)
+	}
 	// What waits for the report: an owner who leaves before it has had nothing dropped or joined.
 	const join = new Map()
 	const folded = new Set()
