@@ -80,7 +80,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** By the [script spec](../../../../skills/reflect/script.spec.md)'s deterministic tests alone: R27, R28, R29, R30, R34, R36, R38, R39, R44, R49, R71, R72, R114, R115. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+**How these criteria are verified.** By the [script spec](../../../../skills/reflect/script.spec.md)'s deterministic tests alone: R27, R28, R29, R30, R34, R36, R38, R39, R44, R49, R71, R72, R114, R115, R116. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
 
 - **R71** (assumed) A due check outside a git repository says nothing and writes nothing. (UC3.8, E50)
   <!-- ail sdd.serves: UC3.8 -->
