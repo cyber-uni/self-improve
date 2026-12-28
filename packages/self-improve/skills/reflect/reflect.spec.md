@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.reflection: ../../.agents/spec/reflect/reflection/README.md
   ail.implements.due: ../../.agents/spec/reflect/due/README.md
   ail.implements.prune: ../../.agents/spec/reflect/prune/spec.md

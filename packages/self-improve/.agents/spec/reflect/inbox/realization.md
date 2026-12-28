@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.inbox: ./spec.md
   ail.imports.reflect-skill: ../../../../skills/reflect/reflect.spec.md
   ail.imports.reflect-script: ../../../../skills/reflect/script.spec.md
