@@ -91,3 +91,13 @@ The realization of the prune project spec: for each criterion, the pieces that c
 
 - **R98.1** (derived) reflect -> reflect: [reflect UC3](../../../../skills/reflect/reflect.spec.md#uc3--prune-outgrown-guidance-a1). Tests: reflect cases `prune-installed`.
   <!-- ail sdd.from: reflect-skill -->
+
+## R99
+
+- **R99.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#R99`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R100
+
+- **R100.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#R99`.
+  <!-- ail sdd.from: reflect-script -->

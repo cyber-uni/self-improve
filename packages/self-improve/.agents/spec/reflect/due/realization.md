@@ -136,3 +136,18 @@ The realization of the due project spec: for each criterion, the pieces that car
   <!-- ail sdd.from: reflect-skill -->
 - **R74.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC2](../../../../skills/reflect/script.spec.md#uc2--read-and-store-the-setting-a1). Tests: vitest tests `tests/reflect-script.test.ts#E14`.
   <!-- ail sdd.from: reflect-script -->
+
+## R114
+
+- **R114.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC2](../../../../skills/reflect/script.spec.md#uc2--read-and-store-the-setting-a1). Tests: vitest tests `tests/reflect-script.test.ts#E63`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R115
+
+- **R115.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC2](../../../../skills/reflect/script.spec.md#uc2--read-and-store-the-setting-a1). Tests: vitest tests `tests/reflect-script.test.ts#E65`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R116
+
+- **R116.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC1](../../../../skills/reflect/script.spec.md#uc1--answer-a-due-check-a1). Tests: vitest tests `tests/reflect-script.test.ts#E8`.
+  <!-- ail sdd.from: reflect-script -->

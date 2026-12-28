@@ -1608,6 +1608,17 @@
 						}
 					]
 				},
+				"R100": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/prune/spec.md#UC1"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -7581,6 +7592,96 @@
 							"item": "reflection#R111",
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#R111"
+							]
+						}
+					]
+				},
+				"E68": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "inbox#R91",
+							"resolved": [
+								".agents/spec/reflect/inbox/spec.md#R91"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "inbox#R91",
+							"resolved": [
+								".agents/spec/reflect/inbox/spec.md#R91"
+							]
+						}
+					]
+				},
+				"E69": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "inbox#R92",
+							"resolved": [
+								".agents/spec/reflect/inbox/spec.md#R92"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "inbox#R92",
+							"resolved": [
+								".agents/spec/reflect/inbox/spec.md#R92"
+							]
+						}
+					]
+				},
+				"E70": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflection#R113",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R113"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "reflection#R113",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R113"
+							]
+						}
+					]
+				},
+				"E71": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflection#R121",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R121"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "reflection#R121",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R121"
+							]
+						}
+					]
+				},
+				"E72": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "prune#R99",
+							"resolved": [
+								".agents/spec/reflect/prune/spec.md#R99"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "prune#R99",
+							"resolved": [
+								".agents/spec/reflect/prune/spec.md#R99"
 							]
 						}
 					]

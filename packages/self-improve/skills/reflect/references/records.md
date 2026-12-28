@@ -13,11 +13,10 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | `pulls` | the merged pull requests a run that reached its report read |
 | `pullsReadAt` | how far merged pull requests were read: when the last run that read them began |
 | `pending` | by run, the drops and joins its `run save` holds back until its `run report` |
-| `lastSkip` | when an unattended run last skipped |
 | `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, replaced, wrote, sources, models, harnesses, occasions}` |
-| `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, unattended, section}` |
+| `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, contradictions, section, hold}`. `hold` is set once the owner approved it or its change was found in the files: no unattended run drops it |
 | `handovers` | `{date, friction, change, to, curator, sources}` |
-| `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}` |
+| `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}`. Also each proposal an unattended run dropped to keep its top three, whole, with `dropped`: when |
 | `failures` | `{date, operation, cause, source: harness or reflect or unknown, detail}` |
 
 A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, or failure:

@@ -141,3 +141,19 @@ Revised 2026-12-28 by an agent on the cold judge's third round: a lesson in an u
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would keep one.
 
 Revised 2026-12-28 by an agent on the cold judge's third round: the lesson's own text was not covered.
+
+## R90.1
+
+- Written 2026-12-28 with the change that added or first built R90.
+
+## R91.1
+
+- Written 2026-12-28 with the change that added or first built R91.
+
+## R92.1
+
+- Written 2026-12-28 with the change that added or first built R92.
+
+## R93.1
+
+- Written 2026-12-28 with the change that added or first built R93.

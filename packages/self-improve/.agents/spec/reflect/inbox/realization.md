@@ -36,3 +36,23 @@ The realization of the inbox project spec: for each criterion, the pieces that c
   <!-- ail sdd.from: reflect-skill -->
 - **R89.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC3](../../../../skills/reflect/script.spec.md#uc3--keep-the-inbox-a1). Tests: vitest tests `tests/reflect-script.test.ts#E17`.
   <!-- ail sdd.from: reflect-script -->
+
+## R90
+
+- **R90.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC3](../../../../skills/reflect/script.spec.md#uc3--keep-the-inbox-a1). Tests: vitest tests `tests/reflect-script.test.ts#R90`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R91
+
+- **R91.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC3](../../../../skills/reflect/script.spec.md#uc3--keep-the-inbox-a1). Tests: vitest tests `tests/reflect-script.test.ts#R91`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R92
+
+- **R92.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC3](../../../../skills/reflect/script.spec.md#uc3--keep-the-inbox-a1). Tests: vitest tests `tests/reflect-script.test.ts#R92`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R93
+
+- **R93.1** (derived) agent -> reflect: [reflect UC6](../../../../skills/reflect/reflect.spec.md#uc6--note-a-lesson-a1).
+  <!-- ail sdd.from: reflect-skill -->

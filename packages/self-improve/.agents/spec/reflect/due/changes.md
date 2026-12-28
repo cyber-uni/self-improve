@@ -451,3 +451,15 @@ Added 2026-12-25 for R115, on the cold spec judge finding that no use case path 
 ## R116
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to guarantee one or to allow both; allowed, since hearing it twice once costs little.
+
+## R114.1
+
+- Written 2026-12-28 with the change that added or first built R114.
+
+## R115.1
+
+- Written 2026-12-28 with the change that added or first built R115.
+
+## R116.1
+
+- Written 2026-12-28 with the change that added or first built R116.

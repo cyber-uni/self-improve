@@ -1233,3 +1233,51 @@ Revised 2026-12-28 by an agent on the cold judge's third round: what a later run
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The owner chose that lessons left at once are all kept; the same reason holds here.
 
 Revised 2026-12-28 by an agent on the cold judge's third round: how it meets R43 was unstated, and the owner record is shared by repositories.
+
+## R113.1
+
+- Written 2026-12-28 with the change that added or first built R113.
+
+## R113.2
+
+- Written 2026-12-28 with the change that added or first built R113.
+
+## R114.1
+
+- Written 2026-12-28 with the change that added or first built R114.
+
+## R114.2
+
+- Written 2026-12-28 with the change that added or first built R114.
+
+## R115.1
+
+- Written 2026-12-28 with the change that added or first built R115.
+
+## R116.1
+
+- Written 2026-12-28 with the change that added or first built R116.
+
+## R117.1
+
+- Written 2026-12-28 with the change that added or first built R117.
+
+## R118.1
+
+- Written 2026-12-28 with the change that added or first built R118.
+
+## R119.1
+
+- Written 2026-12-28 with the change that added or first built R119.
+
+## R120.1
+
+- Written 2026-12-28 with the change that added or first built R120.
+
+## R120.2
+
+- Written 2026-12-28 with the change that added or first built R120.
+
+## R121.1
+
+- Written 2026-12-28 with the change that added or first built R121.

@@ -80,6 +80,8 @@ Written for the eval case `unattended-leaves` from the project criteria R42.
 
 Written for the eval case `unattended-skips` from the project criteria R43.
 
+Revised 2026-12-28 with the change of reflection R43: the owner replaced the skip with a top three.
+
 ## E19
 
 Written for the eval case `prune-outgrown` from the project criteria R24, R25, R91, R92, R98.

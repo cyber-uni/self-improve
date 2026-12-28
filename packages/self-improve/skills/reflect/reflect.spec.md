@@ -77,7 +77,7 @@ The part in `references/unattended.md`.
 
 - **E17** (derived) A run with no user leaves each surviving proposal waiting, writes nothing in the setup, and records no decision.
   <!-- ail sdd.from: reflection#R42; sdd.serves: reflection#R42 -->
-- **E18** (derived) A run with no user skips when an earlier unattended run's proposals still wait, and records only the skip.
+- **E18** (derived) A run with no user never skips because proposals wait: it leaves the top three of those and its own waiting, and names in its report each one it dropped.
   <!-- ail sdd.from: reflection#R43; sdd.serves: reflection#R43 -->
 
 ### **UC3** — Prune outgrown guidance (A1)
