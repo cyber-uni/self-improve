@@ -260,6 +260,8 @@ Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the po
 
 Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". R73 stays in the feature spec: the skill-usage spec, which is out of bounds, cites it.
 
+Council 2026-12-28, prune Q61: asked whether this applies only with usage tracking on, the owner answered "If we can detect it, yes, mention it." The case with tracking off is a criterion of its own.
+
 ## R73
 
 Added by a subagent on 2026-12-24 to settle round-2 judge finding F23; assumed, with no owner words behind it.
@@ -411,3 +413,23 @@ Added by the code-controller Write of 2026-12-25 for what moved into the script.
 ## R87.2
 
 Added by the code-controller Write of 2026-12-25 for what moved into the script.
+
+## R99
+
+Council 2026-12-28, prune Q61: "If we can detect it, yes, mention it." The run reads usage tracking from the setting, so it can detect it; which sections went unused it cannot, since uses are counted only while tracking is on.
+
+Council 2026-12-28, Q62 (put as Q11 in the session): asked "When usage tracking is off, should every report include the line 'Unused sections were not checked: usage tracking is off'?", the owner answered "q11 o1", O1 being "yes, so nobody takes silence to mean every section is in use".
+
+Reworded 2026-12-28 to the line the owner chose in Q11.
+
+## R100
+
+Written 2026-12-28 by an agent on the judge's last round: R99 says every run's report, and two readers differed on a run for one lesson. The options were to include it or leave it out; included, since the owner answered yes to every report.
+
+## R99.1
+
+- Written 2026-12-28 with the change that added or first built R99.
+
+## R100.1
+
+- Written 2026-12-28 with the change that added or first built R100.

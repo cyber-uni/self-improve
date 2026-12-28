@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import {
 	chmodSync,
 	existsSync,
@@ -7,6 +7,7 @@ import {
 	readdirSync,
 	readFileSync,
 	rmSync,
+	utimesSync,
 	writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -84,6 +85,19 @@ const line = (friction: string, ids: string[], over: object = {}) => ({
 	sightings: ids.map((id) => session(id)),
 	...over,
 })
+/** Runs commands at the same moment and gives what each printed. */
+const atOnce = (runs: { args: string[]; input?: unknown }[]) =>
+	Promise.all(
+		runs.map(
+			({ args, input }) =>
+				new Promise<Record<string, unknown>>((done, fail) => {
+					const child = execFile('node', [script, ...args, '--now', NOW], { cwd: repo, env }, (error, out) =>
+						error ? fail(error) : done(JSON.parse(out)),
+					)
+					child.stdin?.end(input === undefined ? '' : JSON.stringify(input))
+				}),
+		),
+	)
 const repoSetting = (value: unknown) => put(path.join(repo, '.agents', 'reflect.json'), value)
 
 // Root ignores file modes, so a test that makes something unwritable or unreadable cannot run as root.
@@ -121,6 +135,17 @@ describe('due', () => {
 	it('E3: starts the clock with or without a user or the opt-out, and says nothing', () => {
 		expect(reflect(['due', '--no-user'], { env: { REFLECT_OFF: '1' } }).action).toBe('none')
 		expect(record()).toEqual({ version: 1, firstDueCheck: NOW })
+	})
+
+	it('E3: names waiting proposals on the first check too, and still starts the clock', () => {
+		write({ waiting: [{ id: 'a' }] })
+		expect(reflect(['due', '--no-user']).action).toBe('none')
+		expect(record()).toMatchObject({ firstDueCheck: NOW })
+		expect(record().lastRaised).toBeUndefined()
+		write({ firstDueCheck: undefined })
+		expect(reflect(['due'])).toMatchObject({ action: 'waiting', waiting: 1 })
+		expect(record()).toMatchObject({ firstDueCheck: NOW, lastRaised: NOW })
+		expect(reflect(['due']).action).toBe('none')
 	})
 
 	it('E4: with the mode off writes nothing', () => {
@@ -267,7 +292,7 @@ describe('inbox', () => {
 		})
 		const open = () => reflect(['inbox', 'list']).entries.map((e: { id: string }) => e.id)
 		expect(open()).toHaveLength(4)
-		expect(report().closed).toEqual([proposed, joining, dropping, untouched])
+		expect(report().closed.sort()).toEqual([proposed, joining, dropping, untouched].sort())
 		expect(open()).toEqual([])
 	})
 
@@ -279,10 +304,69 @@ describe('inbox', () => {
 		})
 		expect(refused).toMatchObject({ kept: false, reason: expect.stringContaining('git repository') })
 		expect(reflect(['inbox', 'add', '--lesson', 'x', '--harness', 'codex']).reason).toContain('evidence')
-		put(file('inbox'), { version: 2, entries: [] })
+		put(file('oldInbox'), { version: 2, entries: [] })
 		expect(add('--session', 's1').kept).toBe(false)
 		expect(reflect(['inbox', 'list']).notRead).toBeDefined()
-		expect(JSON.parse(readFileSync(file('inbox'), 'utf8'))).toEqual({ version: 2, entries: [] })
+		expect(JSON.parse(readFileSync(file('oldInbox'), 'utf8'))).toEqual({ version: 2, entries: [] })
+		expect(existsSync(file('inbox'))).toBe(false)
+	})
+
+	it('E17: refuses over an inbox that is no folder, and leaves it', () => {
+		put(file('inbox'), 'not a folder')
+		expect(add('--session', 's1')).toMatchObject({ kept: false, reason: expect.any(String) })
+		expect(readFileSync(file('inbox'), 'utf8')).toBe('not a folder')
+	})
+
+	it.skipIf(asRoot)('E17: refuses over an inbox that cannot be written', () => {
+		add('--session', 's1')
+		chmodSync(file('inbox'), 0o555)
+		expect(add('--session', 's2')).toMatchObject({ kept: false, reason: expect.stringContaining('not writable') })
+		chmodSync(file('inbox'), 0o755)
+		expect(readdirSync(file('inbox'))).toHaveLength(1)
+	})
+
+	it('E17: leaves nothing behind when the write of a lesson fails', () => {
+		mkdirSync(file('inbox'), { recursive: true })
+		// A file size limit of zero lets the file be made and refuses what is written to it, as a full disk does.
+		const command = `trap '' XFSZ; ulimit -f 0; node "${script}" inbox add --lesson l --evidence e --harness codex | cat`
+		const out = execFileSync('bash', ['-c', command], { cwd: repo, env, encoding: 'utf8' })
+		expect(JSON.parse(out).kept).toBe(false)
+		expect(readdirSync(file('inbox'))).toEqual([])
+	})
+
+	it('R90: keeps every lesson left at the same moment', async () => {
+		const runs = Array.from({ length: 8 }, (_, i) => ({
+			args: ['inbox', 'add', '--lesson', `l${i}`, '--evidence', 'e', '--session', `s${i}`],
+		}))
+		expect((await atOnce(runs)).every((r) => r.kept)).toBe(true)
+		const lessons = reflect(['inbox', 'list']).entries.map((e: { lesson: string }) => e.lesson)
+		expect(lessons.sort()).toEqual(runs.map((_, i) => `l${i}`))
+	})
+
+	it('R91: reads and closes a lesson an earlier version kept in one file', () => {
+		const old = { lesson: 'l', evidence: 'e', session: 's', date: '2026-06-01' }
+		const closed = { ...old, id: 'bbbbbbbb', status: 'proposed' }
+		put(file('oldInbox'), { version: 1, entries: [{ ...old, id: 'aaaaaaaa', status: 'open' }, closed] })
+		const added = add('--session', 's1').entry.id
+		start()
+		save({ droppedEntries: ['aaaaaaaa', added] })
+		expect(report().closed.sort()).toEqual(['aaaaaaaa', added].sort())
+		expect(reflect(['inbox', 'list']).entries).toEqual([])
+		const left = JSON.parse(readFileSync(file('oldInbox'), 'utf8')).entries
+		expect(left).toEqual([{ ...old, id: 'aaaaaaaa', status: 'dropped' }, closed])
+	})
+
+	it('R92: one lesson that cannot be read, or is not recognized, stops no other and is left', () => {
+		put(path.join(file('inbox'), 'broken.json'), 'not json')
+		put(path.join(file('inbox'), 'newer.json'), { version: 2 })
+		const { id } = add('--session', 's1').entry
+		const listed = reflect(['inbox', 'list'])
+		expect(listed.entries.map((e: { id: string }) => e.id)).toEqual([id])
+		expect(listed.entriesNotRead).toHaveLength(2)
+		start()
+		expect(save({ droppedEntries: [id] }).saved).toBe(true)
+		expect(report().closed).toEqual([id])
+		expect(readFileSync(path.join(file('inbox'), 'broken.json'), 'utf8')).toBe('not json')
 	})
 })
 
@@ -343,7 +427,6 @@ describe('a run', () => {
 		expect(result.saved).toBe(true)
 		expect(result.put).toHaveLength(2)
 		expect(record().waiting.map((w: { id: string }) => w.id)).toEqual(result.put.map((p: { id: string }) => p.id))
-		expect(record().waiting.every((w: { unattended: boolean }) => w.unattended === false)).toBe(true)
 	})
 
 	it('E31: records the run and marks what it read only at the report', () => {
@@ -665,19 +748,6 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(start().pullsSince).toBe(daysAgo(9))
 	})
 
-	it('E54: marks only what an unattended run itself leaves', () => {
-		const [a] = both()
-		start('--unattended')
-		save({ candidates: [{ joins: a, sightings: [session('5')] }] })
-		report()
-		expect(waiting().map((w) => w.unattended)).toEqual([false, false])
-		expect(start('--unattended').stop).toBeUndefined()
-		save({ candidates: [line('c', ['6', '7'])] })
-		report()
-		expect(waiting().map((w) => w.unattended)).toEqual([false, false, true])
-		expect(start('--unattended')).toMatchObject({ skip: true })
-	})
-
 	it('E55: drops and joins nothing until the report', () => {
 		write({ singles: [{ id: 's', friction: 'a', date: daysAgo(9), source: [session('0')] }] })
 		const [a, b] = both()
@@ -699,18 +769,6 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(record().singles).toEqual([])
 		// What the abandoned run held back stays its own, and no other run's report applies it.
 		expect(record().pending?.[runId]).toBeUndefined()
-	})
-
-	it('R20: a proposal dropped by a run the owner leaves does not make an unattended run skip', () => {
-		start('--unattended')
-		const [left] = save({ candidates: [line('a', ['1', '2'])] }).put
-		report()
-		expect(waiting().map((w) => w.unattended)).toEqual([true])
-		start()
-		save({ drop: [left.id] })
-		// The owner leaves here.
-		expect(waiting()).toMatchObject([{ id: left.id, unattended: false }])
-		expect(start('--unattended').stop).toBeUndefined()
 	})
 
 	it('E55: answers a joined proposal with the evidence joined to it, and keeps a one-lesson join for its report', () => {
@@ -857,14 +915,130 @@ describe('what needs no judgment', () => {
 		expect(readFileSync(file('record'), 'utf8')).toBe('broken')
 	})
 
-	it('R43: skips an unattended run while unattended proposals wait, recording only the skip', () => {
-		start('--unattended')
-		save({ candidates: [line('a', ['1', '2'])] })
-		report()
-		const before = record()
-		expect(start('--unattended')).toMatchObject({ stop: true, skip: true, say: expect.any(String) })
-		expect(record()).toEqual({ ...before, lastSkip: NOW })
-		expect(start().stop).toBeUndefined()
+	describe('R43: the top three of an unattended run', () => {
+		const names = (list: { friction: string }[]) => list.map((w) => w.friction).sort()
+		const waiting = () => record().waiting as { id: string; friction: string; recurrence: number }[]
+		/** One unattended run to its report. */
+		function overnight(...candidates: object[]) {
+			start('--unattended')
+			save({ candidates })
+			return report()
+		}
+		const high = { highImpact: true, impact: 'lost work' }
+
+		it('R43: never skips, ranks what waited with what it found, and names what it dropped', () => {
+			overnight(line('two', ['1', '2']), line('three', ['1', '2', '3']))
+			const done = overnight(line('rated', ['4'], high), line('four', ['5', '6', '7', '8']))
+			expect(done).toMatchObject({ recorded: true, waiting: 3, dropped: [{ friction: 'two', recurrence: 2 }] })
+			expect(names(waiting())).toEqual(['four', 'rated', 'three'])
+			expect(record().decisions ?? []).toEqual([])
+		})
+
+		it('R43: sets no limit on an attended run', () => {
+			start()
+			save({ candidates: ['a', 'b', 'c', 'd'].map((f) => line(f, ['1', '2'])) })
+			expect(report().dropped).toBeUndefined()
+			expect(waiting()).toHaveLength(4)
+		})
+
+		it('R20: drops nothing where the unattended run never reached its report', () => {
+			start('--unattended')
+			save({ candidates: ['a', 'b', 'c', 'd'].map((f) => line(f, ['1', '2'])) })
+			expect(waiting()).toHaveLength(4)
+			expect(overnight().dropped).toHaveLength(1)
+		})
+
+		it('R113: a dropped one comes back with its evidence and rating', () => {
+			overnight(...['a', 'b', 'c'].map((f) => line(f, ['1', '2', '3'], high)), line('d', ['1', '2'], high))
+			const { singles } = start()
+			expect(singles).toMatchObject([{ friction: 'd', dropped: NOW }])
+			const again = { ...line('d', ['9']), earlier: [singles[0].id] }
+			const back = save({ candidates: [again] }).put.find((p: { friction: string }) => p.friction === 'd')
+			expect(back).toMatchObject({ recurrence: 3, highImpact: true, impact: 'lost work' })
+			expect(record().singles).toEqual([])
+		})
+
+		it('R114: ranks a deletion last, a revert by what contradicted it, and equals by how long they waited', () => {
+			const occasions = ['1', '2', '3', '4'].map((id) => ({ session: id, date: NOW, recurred: id !== '4' }))
+			write({ decisions: [{ id: 'd1', outcome: 'accepted', friction: 'x', sources: [], occasions }] })
+			write({ waiting: [{ ...line('old', []), id: 'old', date: daysAgo(9), evidence: [session('1'), session('2')] }] })
+			const done = overnight(
+				line('new', ['1', '2']),
+				line('three', ['1', '2', '3']),
+				{ friction: 'undo', form: 'revert', earlier: ['d1'], sightings: [session('1')] },
+				{ friction: 'outgrown', form: 'delete', ...high, sightings: ['1', '2', '3', '4'].map((id) => session(id)) },
+			)
+			expect(names(done.dropped)).toEqual(['new', 'outgrown'])
+			expect(names(waiting())).toEqual(['old', 'three', 'undo'])
+		})
+
+		it('R114: neither drops nor counts one held because it was approved or is already in the files', () => {
+			start()
+			const [held] = save({ candidates: [line('held', ['1', '2'])] }).put
+			expect(answer({ hold: ['nope'] }).written).toBe(false)
+			expect(answer({ hold: [held.id] }).written).toBe(true)
+			report()
+			overnight(...['a', 'b', 'c', 'd'].map((f) => line(f, ['1', '2', '3'])))
+			expect(waiting()).toHaveLength(4)
+			expect(names(waiting())).toContain('held')
+		})
+
+		it('R121: ranks over what two runs at once left, and still takes the answer to one it dropped', () => {
+			const night = start('--unattended').run
+			save({ candidates: ['a', 'b', 'c'].map((f) => line(f, ['1', '2', '3'])) }, night)
+			const day = start().run
+			const put = save({ candidates: [line('mine', ['1', '2'])] }, day).put
+			const mine = put.find((p: { friction: string }) => p.friction === 'mine').id
+			expect(report({}, night).dropped).toMatchObject([{ id: mine }])
+			answer({ decisions: [{ waiting: mine, outcome: 'accepted' }], answered: [mine] })
+			expect(record().decisions).toMatchObject([{ id: mine, friction: 'mine', outcome: 'accepted' }])
+			expect(record().singles).toEqual([])
+			expect(waiting()).toHaveLength(3)
+		})
+
+		it('R121: loses nothing of runs that write at the same moment', async () => {
+			const runs = Array.from({ length: 6 }, () => start().run as string)
+			const said = await atOnce(
+				runs.map((id, i) => ({
+					args: ['run', 'save', '--run', id],
+					input: { candidates: [line(`f${i}`, ['1', '2'])] },
+				})),
+			)
+			expect(said.every((r) => r.saved)).toBe(true)
+			const all = runs.map((_, i) => `f${i}`)
+			expect(names(waiting())).toEqual(all)
+			expect(names(owner().lessons)).toEqual(all)
+		})
+
+		it('R121: takes over the lock of a command that was killed', () => {
+			const lock = path.join(env.XDG_STATE_HOME as string, 'self-improve', 'lock')
+			mkdirSync(lock, { recursive: true })
+			utimesSync(lock, new Date(0), new Date(0))
+			expect(write({ a: 1 }).written).toBe(true)
+			expect(existsSync(lock)).toBe(false)
+		})
+
+		it('R121: loses nothing when several take over a lock at once', async () => {
+			const lock = path.join(env.XDG_STATE_HOME as string, 'self-improve', 'lock')
+			mkdirSync(lock, { recursive: true })
+			utimesSync(lock, new Date(0), new Date(0))
+			const keys = ['a', 'b', 'c', 'd', 'e', 'f']
+			await atOnce(keys.map((key) => ({ args: ['owner', 'write'], input: { [key]: 1 } })))
+			expect(owner()).toMatchObject(Object.fromEntries(keys.map((key) => [key, 1])))
+			expect(readdirSync(path.dirname(lock))).toEqual(['reflect'])
+		})
+	})
+
+	it('R99: says unused sections were not checked, only with usage tracking off', () => {
+		expect(finish().notices).toEqual(['Unused sections were not checked: usage tracking is off.'])
+		start('--one')
+		save()
+		expect(report().notices).toHaveLength(1)
+		repoSetting({ usageTracking: 'on' })
+		expect(finish().notices).toEqual([])
+		start()
+		const instruction = { friction: 'uses are not named', form: 'usage-instruction', sightings: [] }
+		expect(save({ candidates: [instruction] }).put).toMatchObject([{ mayAlwaysLoaded: true }])
 	})
 
 	it('R3: saves nothing until every open inbox entry is cited or dropped', () => {
@@ -1016,7 +1190,6 @@ describe('one lesson', () => {
 		const result = save({ candidates: [lesson] })
 		expect(result.put).toMatchObject([{ friction: 'new' }])
 		expect(result.put).toHaveLength(1)
-		expect(record().waiting.map((w: { unattended: boolean }) => w.unattended)).toEqual([true, false])
 		expect(owner().lessons).toEqual([{ friction: 'new', repository: repo }])
 		const listed = reflect(['sessions']).sessions
 		expect(report({ sessions: listed, pulls: [3] })).toMatchObject({ reflection: false, closed: [mine] })
@@ -1370,12 +1543,6 @@ describe('what 0.1.0 wrote as retro', () => {
 		reflect(['setting', 'set', '--layer', 'repo', '--frequency', '30'])
 		expect(reflect(['setting']).value).toMatchObject({ mode: 'offer', frequencyDays: 30 })
 		expect(JSON.parse(text(old))).toEqual({ mode: 'offer' })
-	})
-
-	it('E66: still opts out on RETRO_OFF', () => {
-		write({ firstDueCheck: daysAgo(30) })
-		expect(reflect(['due'], { env: { RETRO_OFF: '1' } }).action).toBe('none')
-		expect(reflect(['due'], { env: { RETRO_OFF: '0' } }).action).toBe('due')
 	})
 
 	it('E67: counts the lines between the old markers as a reflection', () => {

@@ -22,7 +22,7 @@ flowchart TD
   scan -->|E41 usage tracking on, an instruction section unused as R53 says, every harness covering the 90 days (R70), and not already waiting| del
   scan -->|E42 usage tracking on, the usage instruction missing, never declined, and not already waiting| usage[Usage instruction proposed, then kept, or stopped as in E84, then answered as in E12 to E14, E55, and E82]
   scan -->|E80 usage tracking on, an instruction section with no use counted, every harness covering the 90 days (R70), not already waiting, never declined, and not yet unused as R53 says| notyet[[Not proposed for having no use]]
-  scan -->|E52 an instruction section with no use counted and not already waiting, where uses cannot be traced for a harness or the 90 days are not fully covered| nouse[[No instruction section proposed for having no use]]
+  scan -->|E52 usage tracking on, an instruction section with no use counted and not already waiting, where uses cannot be traced for a harness or the 90 days are not fully covered| nouse[[No instruction section proposed for having no use]]
   scan -->|E63 already a waiting proposal| waitingput[[Not proposed again; it stays the one waiting proposal]]
   scan -->|E17 nothing outgrown| none[[No deletion proposed]]
 ```

@@ -41,7 +41,8 @@ customize `reflect.direction`; without it the skill uses its bundled default.
 ## Upgrading from 0.1.0
 
 The skill was named `retro`. Your settings and records move to the new names on first use. A checked-in
-`.agents/retro.json` is still read; rename it to `.agents/reflect.json` when you like. `RETRO_OFF` still opts out.
+`.agents/retro.json` is still read; rename it to `.agents/reflect.json` when you like. `RETRO_OFF` no
+longer opts out: set `REFLECT_OFF` instead.
 
 ## Limits
 

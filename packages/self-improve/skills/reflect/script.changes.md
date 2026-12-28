@@ -14,6 +14,8 @@ Written for the tests titled `E2` from the project criteria R72.
 
 Written for the tests titled `E3` from the project criteria R30.
 
+Revised 2026-12-28 with the change of due R30, R31: the owner wants an unanswered proposal named again at the first check.
+
 ## E4
 
 Written for the tests titled `E4` from the project criteria R28, R36.
@@ -64,6 +66,8 @@ Written for the tests titled `E14` from the project criteria R74.
 
 Written for the tests titled `E15` from the project criteria R40.
 
+Revised 2026-12-28 with the change of inbox R90: one shared file lost a lesson when two were left at once.
+
 ## E16
 
 Written for the tests titled `E16` from the project criteria R3.
@@ -73,6 +77,8 @@ Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the po
 ## E17
 
 Written for the tests titled `E17` from the project criteria R69, R89.
+
+Revised 2026-12-28 with the change of inbox R69: an inbox that cannot be written was not stated.
 
 ## E18
 
@@ -216,6 +222,8 @@ Derived from the script and its test, at commit 8d37715, when the Council asked 
 
 Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
 
+Revised 2026-12-28 with the change of reflection R43: the owner replaced the skip with a top three.
+
 ## E44
 
 Derived from the script and its test, at commit 8d37715, when the Council asked for mechanics to be extracted "into scripts" and "captured in test" (Council 2026-12-25). No behavior change.
@@ -259,6 +267,8 @@ Derived from the script and its tests at commit 49c0996, fixes from a cold revie
 ## E54
 
 Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
+
+Revised 2026-12-28 with the change of reflection R114: it replaces the mark that made the next run skip, which nothing reads now.
 
 ## E55
 
@@ -306,10 +316,26 @@ Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
 
 Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
 
-## E66
-
-Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
-
 ## E67
 
 Placed 2026-12-25, derived from the script and its test of this ID at ebf1dcd.
+
+## E68
+
+Written 2026-12-28 with the change of inbox#R91.
+
+## E69
+
+Written 2026-12-28 with the change of inbox#R92.
+
+## E70
+
+Written 2026-12-28 with the change of reflection#R113.
+
+## E71
+
+Written 2026-12-28 with the change of reflection#R121.
+
+## E72
+
+Written 2026-12-28 with the change of prune#R99.

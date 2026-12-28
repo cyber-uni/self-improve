@@ -4,7 +4,7 @@ The decisions the [due spec](./README.md) makes, as an observer sees them. Doubl
 
 ## The due check
 
-UC3. Only E40, E23, E27, and E28 write, and only to the decision record: the clock's start and the raise.
+UC3. Only E40, E94, E23, E27, and E28 write, and only to the decision record: the clock's start and the raise.
 
 ```mermaid
 flowchart TD
@@ -17,7 +17,8 @@ flowchart TD
   setting -->|E36 readable: the owner's value for this repository, then for all repositories, then the repository default| mode{Mode}
   mode -->|E21 off| quiet
   mode -->|E37 remind or offer| clock{Last reflection, or the first due check, recorded?}
-  clock -->|E40 neither recorded: the clock starts, with or without a user and the opt-out| quiet
+  clock -->|E40 neither recorded, and no proposals wait, no user, or the opt-out set: the clock starts| quiet
+  clock -->|E94 neither recorded, proposals waiting, a user, not opted out: the clock starts| named
   clock -->|E58 recorded| user{A user, and the opt-out not set?}
   user -->|E20 no user in the run, or the opt-out set| quiet
   user -->|E59 a user, not opted out| wait{Are proposals waiting?}

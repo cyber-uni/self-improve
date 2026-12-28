@@ -16,8 +16,9 @@ Read with the [reflect spec](../README.md), which holds the terms, actors, and n
 
 The decision graph is in [graph.md](./graph.md).
 
-### **UC1** (assumed) — Run a reflection (A1.1, A1.2, A1.4, A1.5, A1.6, A2.1, A4.1, A5.1)
+### **UC1** — Run a reflection (A1.1, A1.2, A1.4, A1.5, A1.6, A2.1, A4.1, A5.1)
 <!-- ail -->
+(assumed)
 
 - Trigger (assumed) the owner asks for a reflection, such as "reflect on this session", "what should my agents have learned this
   week?", or "turn these corrections into rules", or accepts an offer from UC3.
@@ -38,7 +39,7 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967 -->
   - **UC1.2** (assumed) No source holds anything since the last reflection, and no repeated failure of the reflect skill is pending (R84): no candidate is drawn; the run completes, with proposals only from waiting proposals or the prune pass.
     <!-- ail sdd.from: a482967 -->
-  - **UC1.3** (assumed) Every candidate is dropped by challenge: none of them is proposed; the run completes, with proposals only from waiting proposals or the prune pass.
+  - **UC1.3** (assumed) Every candidate is dropped by challenge: none of them is proposed; the run completes, with proposals only from waiting proposals, the prune pass, or an earlier change whose signal is contradicted.
     <!-- ail sdd.from: a482967 -->
   - **UC1.4** (assumed) A candidate matches an earlier rejection and no evidence is newer than that rejection: not proposed.
     <!-- ail sdd.from: a482967 -->
@@ -77,8 +78,9 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
-### **UC6** (assumed) — Run a reflection with no user (A6.1, A1.2)
+### **UC6** — Run a reflection with no user (A6.1, A1.2)
 <!-- ail -->
+(assumed)
 
 - Trigger (assumed) the skill is invoked in an unattended run.
   <!-- ail sdd.from: a482967 -->
@@ -89,18 +91,18 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967 -->
 - Inputs (assumed) as UC1.
   <!-- ail sdd.from: a482967 -->
-- Success (accepted) every candidate that survives challenge, except one R79 keeps, and every deletion, revert, replacement, and usage instruction the run would propose, is left as a waiting proposal; nothing in the agent setup is written and no decision is recorded.
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+- Success (accepted) every candidate that survives challenge, except one R79 keeps, and every deletion, revert, replacement, and usage instruction the run would propose, is left as a waiting proposal, up to the three highest ranked with those already waiting; nothing in the agent setup is written and no decision is recorded.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28 -->
 - Extensions (assumed):
-  - **UC6.1** (assumed) Proposals an earlier unattended run left have not been put to the owner: the run is skipped.
-    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
+  - **UC6.1** (accepted) Proposals from earlier runs still wait: the run goes on, and its own proposals are combined with them, only the top three kept.
+    <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-28 -->
   - **UC6.2** (accepted) The run cannot save its proposals: it stops and reports the failed write.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
-### **UC7** (accepted) — Take one high-impact lesson through on its own (A1.1, A1.2)
-
+### **UC7** — Take one high-impact lesson through on its own (A1.1, A1.2)
 <!-- ail sdd.decided-by: Council 2026-12-25 -->
+(accepted)
 
 - Trigger (accepted) the owner gives a high-impact direction, the agent offers when the current task ends to turn that lesson into a proposal, and the owner says yes; or the owner asks for one lesson to be taken through.
   <!-- ail sdd.decided-by: Council 2026-12-25 -->
@@ -119,10 +121,14 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   - **UC7.3** (accepted) A check drops the lesson: nothing is proposed, and the owner is told why.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
+  - **UC7.4** (assumed) The owner declines the proposal or does not answer it, an approved change cannot be written, the run is not inside a git repository, or a record cannot be read or written: as in a reflection (UC1.8, UC1.9, UC1.14 to UC1.17, UC1.10, UC1.19).
+    <!-- ail -->
+  - **UC7.5** (assumed) The owner does not answer the offer: nothing is recorded, and the lesson can be offered or drawn again.
+    <!-- ail -->
 
 ## Criteria
 
-**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43, R104, R107, R109, R111, R112. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
+**How these criteria are verified.** By a deterministic test alone: R1, R3, R10, R14, R43, R104, R107, R109, R111, R112, R121. By a deterministic test for the ranking, and an eval for noticing a change already in the files: R114. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
 
 - **R68** (assumed) A run records in the decision record each occasion it finds of an accepted change, with its date, its model and harness, and whether the friction recurred, and grades that change (R6, R7) over every occasion recorded, by this run or an earlier one. (UC1, E4, E5)
   <!-- ail sdd.serves: UC1 -->
@@ -132,12 +138,30 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.19 -->
 - **R101** (accepted) A run rates whether each candidate is high impact (K28), and each proposal of a high-impact one shows the owner that rating with the evidence it rests on. (UC1.20, E85)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
-- **R102** (accepted) A high-impact candidate (K28) is proposed ahead of every proposal that is not high impact, earlier waiting ones included, and among high-impact ones, waiting ones first. One whose recurrence for its scope (K16) is one is still proposed in that run, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is left as a waiting proposal, so the next unattended run skips (R43). (UC1.20, E85)
-  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.20 -->
+- **R102** (accepted) A high-impact candidate (K28) is proposed ahead of every proposal that is not high impact, earlier waiting ones included, and among high-impact ones, waiting ones first. One whose recurrence for its scope (K16) is one is still proposed in that run, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is ranked as R43 says. (UC1.20, E85)
+  <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-28; sdd.serves: UC1.20 -->
 - **R103** (accepted) What counts as a direction of the owner's (R47) is a customization point: a run takes it from a reference whose bundled default is R47's rule, as customized (K22) at the `repo`, `local`, or `user` tier. Any tier may make the rule stricter; only the owner's `local` and `user` tiers may loosen it. No customization lifts the challenge (R8) or lets a change be written without the owner's approval of it (R12). (UC1, E9)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R108** (accepted) A reflection retelling a friction, in its own session or in anything a later run reads of it, is never a new sighting of that friction or new evidence of it. A direction on how agents should work that the owner newly gives during a reflection does count (R47); their approval or decline of a proposal, and the reason they give for it, is not such a direction, but a new direction given in the same answer is. A candidate with no evidence but a retelling is not proposed or kept as seen once, and the report counts it among the dropped with that reason. A friction that happens afresh in the same session counts as any other. (UC1, E91)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
+- **R113** (accepted) A proposal an unattended run dropped to keep the top three is not a rejection: when a later run finds new evidence of its friction, it is proposed or ranked again, with its earlier evidence counted in its recurrence. (UC6.1, E95)
+  <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
+- **R114** (assumed) A waiting proposal whose change the owner approved and that could not be written (R76, R50), or whose change is already in the files, whole or in part, and not recorded (R120), is neither dropped by R43 nor counted among its three. In that ranking, a revert's or replacement's recurrence is the number of occasions that contradicted the change, and a deletion or the usage instruction ranks after every other proposal. Where two rank equal, the one that has waited longer is kept, and between two from the same run either may be. (UC6.1, E95)
+  <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
+- **R115** (assumed) An offer the owner does not answer records nothing and puts no proposal, and the lesson can be offered again or drawn by the next reflection. (UC7.5, E96)
+  <!-- ail sdd.from: UC7; sdd.serves: UC7.5 -->
+- **R116** (assumed) A deletion, a revert, a replacement, or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which what called for it still holds, with no new evidence needed. (UC6.1, E95)
+  <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
+- **R117** (assumed) Wording the owner gives for a proposal becomes the proposal: it passes the same checks as any (R14, R50, R67, R85), and on their approval that wording is what is written and recorded. (UC1, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R118** (assumed) An approved change whose named lines were edited after it was drawn is not written over that edit: the owner is shown the change as it would now be, and it is written only on their approval of that. (UC1, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R119** (assumed) No proposal, hand-over, written change, report, or local record repeats a secret, such as a password or a token, that a session or an inbox entry holds. (UC1, E10, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R120** (assumed) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. A later attended run that finds that change already in the files, whole or in part, does not drop it as covered: it shows the owner what is there and what is missing, and records their answer. (UC1.14, E12)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1.14 -->
+- **R121** (assumed) Two runs at once lose none of each other's proposals, decisions, or entries in the owner record. The top three of R43 are ranked over the proposals of both, and one it drops is not lost in this sense. (UC1, UC6.1)
+  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
 
 ### Reading (UC1)
 
@@ -186,7 +210,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.4 -->
 - **R10** (accepted) A candidate whose recurrence for its scope (K16) is one and that is not high impact (K28) is never proposed as an always-loaded instruction line. (UC1.5, E10, E57)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.5 -->
-- **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
+- **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals, a revert or replacement of an earlier change (R7), and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
 - **R46** (approved) Candidates from different sessions or inbox entries that show the same friction are challenged and proposed
   as one, citing every session and entry they came from, with the recurrence they add up to. The change it proposes
@@ -260,8 +284,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: a482967; sdd.serves: UC1 -->
 - **R16** (accepted) Each waiting proposal is challenged again before it is put to the owner; one that no longer survives is not put, and the report names it and why; those that survive are put before any candidate the current run drew, except that high-impact ones go first (R102). (UC1.7, E6)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.7 -->
-- **R50** (accepted) A proposal that changes a skill, or writes or changes a skill's customization (K22), where the repository has an eval for that skill, names that eval as its gate, and is written only once the eval, run on the changed skill or with the changed customization, shows no criterion worse than before the change. Where it shows one worse, nothing is written, no decision is recorded, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report names that criterion; where the eval cannot be run, R76 says what follows. A skill with no eval is proposed like any other. (UC1, E12, E55)
-  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
+- **R50** (accepted) A proposal that changes a skill, or writes or changes a skill's customization (K22), where the repository has an eval for that skill, names that eval as its gate, and is written only once the eval, run on the changed skill or with the changed customization, shows no criterion worse than before the change. Where it shows one worse, nothing is written, no decision is recorded, the proposal is kept as a waiting proposal, and the report names that criterion; where the eval cannot be run, R76 says what follows. A skill with no eval is proposed like any other. (UC1, E12, E55)
+  <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24, Council 2026-12-28; sdd.serves: UC1 -->
 - **R67** (approved) A proposal in the deterministic-check form shows the check failing on the past mistake its evidence cites,
   run against that mistake or a reproduction of it, before the owner is asked. A check that cannot be shown failing is
   not proposed in that form. (UC1.13, E45)
@@ -283,12 +307,12 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: c3c3899, prune#UC1.2; sdd.serves: UC1.8 -->
 - **R54** (assumed) Every decision recorded keeps, for each session or inbox entry it cites, a short paraphrase of the evidence with its date and source, enough to grade the decision (R6) and to match it as a rejection (R9) without the session's transcript. The paraphrase is never loaded into a session as instructions. (UC1, E12, E13)
   <!-- ail sdd.from: f3713fc; sdd.serves: UC1 -->
-- **R20** (accepted) An unanswered proposal, one an attended run had not yet put included, writes nothing and is recorded as no decision; it stays a waiting proposal (K12), so an owner who leaves mid-run loses none, is not put to the owner again in the run that drew it, and does not make an unattended run skip. (UC1.9, UC1.18, E6, E14, E82)
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.9 -->
+- **R20** (accepted) An unanswered proposal, one an attended run had not yet put included, writes nothing and is recorded as no decision; it stays a waiting proposal (K12), so an owner who leaves mid-run loses none, and is not put to the owner again in the run that drew it. A later unattended run ranks it as R43 says. (UC1.9, UC1.18, E6, E14, E82)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28; sdd.serves: UC1.9 -->
 - **R23** (accepted) A run's report names the sources read and not read, the earlier changes graded, the candidates dropped and why, each candidate joined to a waiting proposal and that proposal, each proposal and its decision, each hand-over and where it was sent, and each file written, or says nothing was written. (UC1, E3, E12, E13, E14, E65, E83)
   <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
-- **R76** (accepted) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal that does not make an unattended run skip, and the report says what failed and its source (R81). (UC1.14, E55)
-  <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
+- **R76** (accepted) An approved change that cannot be written, or whose skill's eval cannot be run (R50), writes nothing for that change and records no decision, the proposal is kept as a waiting proposal, and the report says what failed and its source (R81). (UC1.14, E55)
+  <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-28; sdd.serves: UC1.14 -->
 - **R77** (accepted) Each write of an approved change or of the owner record that fails, and each skill eval that cannot be run, is recorded in the decision record with what failed, when, and its source (R81), and the report says whether the same failure was recorded before. Two failures are the same when the same operation, such as writing a change or running a skill's eval, failed for the same cause, whatever file it acted on; only failures whose source is the reflect skill or unknown count as the same failure recorded before. (UC1.14, UC1.17, E55, E57, E64)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
 - **R81** (accepted) A run attributes each failure (R77), each failed write of the decision record, and each corrupt decision record, owner record, or learnings inbox to one source: the harness, only where a limit the harness imposes shows it, such as a permission or sandbox denial, a tool the harness lacks, or a session cut off mid-write; the reflect skill itself, where the failure follows from what the skill did or gave a tool, such as a wrong path, even when the error came through the harness's tool; or unknown, where nothing shows which. One whose source is the harness is reported as the harness's and never becomes a proposal. (UC1.1, UC1.14, UC1.15, UC1.16, UC1.17, E2, E54, E55, E60, E64)
@@ -297,17 +321,17 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R84** (accepted) A failure whose source is the reflect skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the reflect skill itself behaves: it cites the recorded failures by their dates, alongside any sessions and inbox entries that show the same friction, and its recurrence is counted as K16 says. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E34, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: all of them together are moved to the new name once. A due check and the answer to whether an offer may be made (R104) move nothing, and use them where they are, as every run does while they cannot be moved. Where records are already kept under the new name, those are the ones used, and the old ones are left as they are and no longer read. (UC1)
+- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: all of them, for every repository at once, are moved to the new name once. A due check and the answer to whether an offer may be made (R104) move nothing, and use them where they are, as every run does while they cannot be moved. Where records are already kept under the new name, those are the ones used, and the old ones are left as they are and no longer read. (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 - **R110** (derived) A failure the decision record holds with the source `retro`, 0.1.0's name for the skill (R81), counts as one whose source is the reflect skill. (UC1.14)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1.14 -->
 
 ### Unattended (UC6)
 
-- **R42** (accepted) An unattended run leaves each candidate that survives challenge, except one R79 keeps, each deletion its prune pass would propose (R24, R25, R53), each revert or replacement (R7), and the usage instruction (R52) as a waiting proposal, writes nothing in the agent setup, and records no decision. It reads the owner record for the recurrence K16 counts, so a friction seen once here and once in another repository is left waiting where its lesson would go at user scope (R58), and otherwise, unless high impact (R102), is kept as R79 says; an owner record that cannot be read adds nothing to that count (R83). Where a lesson is written or handed over (R56 to R58, R60 to R63, R65, R83) is settled when the waiting proposal is put to the owner. (UC6, E18)
-  <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC6 -->
-- **R43** (accepted) An unattended run that finds proposals an earlier unattended run left, not yet put to the owner, reads nothing, proposes nothing, and records only that it skipped: it does not count as a run that reached its report and does not record when the last reflection ran. (UC6.1, E19)
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC6.1 -->
+- **R42** (accepted) An unattended run leaves each candidate that survives challenge, except one R79 keeps, each deletion its prune pass would propose (R24, R25, R53), each revert or replacement (R7), and the usage instruction (R52) as a waiting proposal, within the limit R43 sets, writes nothing in the agent setup, and records no decision. It reads the owner record for the recurrence K16 counts, so a friction seen once here and once in another repository is left waiting where its lesson would go at user scope (R58), and otherwise, unless high impact (R102), is kept as R79 says; an owner record that cannot be read adds nothing to that count (R83). Where a lesson is written or handed over (R56 to R58, R60 to R63, R65, R83) is settled when the waiting proposal is put to the owner. (UC6, E18)
+  <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28; sdd.serves: UC6 -->
+- **R43** (accepted) An unattended run combines what it would propose with the proposals already waiting, keeps only the top three as waiting proposals, and drops the rest: high-impact ones (K28) rank first, then those with the higher recurrence (K16). It never skips because proposals wait, and its report names each one dropped. An attended run has no such limit. (UC6.1, E18, E95)
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-28; sdd.serves: UC6.1 -->
 
 ### One lesson (UC7)
 
@@ -322,4 +346,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None open.
+- Q66: Is an approved change that could not be written kept outside the top three, do deletions rank last, does the longer-waiting proposal win a tie, and does a dropped deletion, revert, or replacement return while it holds (R114, R116)? It is assumed.
+- Q67: Does an offer left unanswered record nothing (UC7.5, R115)? It is assumed.
+- Q68: Is the owner's own wording what is written, is a change shown again when its lines were edited since, are secrets left out, is acceptance recorded only after the write, and do two runs at once keep each other's proposals (R117, R118, R119, R120, R121)? It is assumed.
+- Q65: Can a run whose candidates are all dropped still propose a revert or replacement, and does a refusal or failure in a run for one lesson go as in a reflection (UC1.3, R11, UC7.4)? It is assumed.

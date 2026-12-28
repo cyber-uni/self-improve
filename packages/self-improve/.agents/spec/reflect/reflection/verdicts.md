@@ -69,12 +69,18 @@
 
 ## Readiness
 
-| Spec | Sections | Judge | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- | --- |
-| README.md | all | claude-opus-5-6 | 2026-12-25 | 0c38de9 | statements:README.md@502c5bc90c97 |
+| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| README.md | all |  | claude-opus-5-6 | 2026-12-25 | 0c38de9 | statements:README.md@502c5bc90c97 |
 
 ## Review rounds
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 6 | C6/C5 R109: unstated what happens when records exist under both names, and the unit moved; C5/C6 R112: the reference is not tied to R103 and precedence between two customizations is unstated; C7 R20 contradicts R43 and UC6.1 on an attended run that leaves proposals unput (predates the rename); C7 R11 and UC1.3 contradict R7 on reverts when every candidate is dropped (predates the rename); C6 UC7: refusal and failure paths of the offer unstated (predates the rename); C5 R3: still open is undefined (predates the rename) | claude-opus-5-6 |  |  |  | 864d9c621d6c | 2026-12-25 | 9eec77c |
+| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| README.md | 6, 9, 5, 1 | [outcome] C6 R120, R114: an unattended run can drop a proposal whose change is already in the files and not recorded | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | C5/C6 R43, R114: rank of a proposal not drawn from a lesson, and of equals from one run, undefined; C7/C5 R113: when a dropped prune proposal returns is unstated; C5 R109: together does not say whether for every repository; C6 UC7: an offer never answered is unstated; Reader: the owner's own wording on approval; Reader: the named lines changed since the proposal; Reader: a secret in a session; Reader: a run cut off while writing; Reader: two runs at once on one repository; [outcome] C7 R117 against R18: written as proposed or as the owner words it, and which checks apply; [outcome] C6/C7 R113, R116 against R7: when a dropped revert or replacement returns; [outcome] C6 R120: a change written and not recorded when the run was cut off; [outcome] C7 R121 against R43: the top three across two runs at once, and the owner record; [outcome] C6 R119: the report and a hand-over are left out; [outcome] C6 R120, R114: an unattended run can drop a proposal whose change is already in the files and not recorded | outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome |  | 166e66ecf910 | 2026-12-28 | 6ca398b |
+
+## Reader runs
+
+| Spec | Reader | Intent | Date | Commit |
+| --- | --- | --- | --- | --- |
+| README.md | claude-haiku-5-5 | 8ae3fb21cf80 | 2026-12-28 | 898756d |

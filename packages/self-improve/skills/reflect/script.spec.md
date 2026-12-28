@@ -20,10 +20,11 @@ repository.
 
 ## Use cases
 
-**How these statements are verified.** Each by a deterministic test in `tests/reflect-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. E57 to E61 are verified by the tests named E56.
+**How these statements are verified.** Each by a deterministic test in `tests/reflect-script.test.ts`, named by its ID; E40 to E42 and E44 to E47 by the test named for the criterion each serves: R1, R3, R14, R68, R70, R73, and R78. E57 to E61 are verified by the tests named E56. E43 and E54 by the tests named R43 and R114, E68 by R91, E69 by R92, E70 by R113, E71 by R121, and E72 by R99.
 
-### **UC1** (assumed) — Answer a due check (A1)
+### **UC1** — Answer a due check (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -31,7 +32,7 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: due#R71; sdd.serves: due#R71 -->
 - **E2** (derived) A due check whose decision record cannot be read or written says nothing and writes nothing.
   <!-- ail sdd.from: due#R72; sdd.serves: due#R72 -->
-- **E3** (derived) The first due check where no run is recorded, with the mode not off, records when it ran and raises nothing, with or without a user or the opt-out.
+- **E3** (derived) The first due check where no run is recorded, with the mode not off, records when it ran and raises no reflection, with or without a user or the opt-out; with a user and no opt-out it still names waiting proposals, as E9 says.
   <!-- ail sdd.from: due#R30; sdd.serves: due#R30 -->
 - **E4** (derived) A due check with the mode off says nothing and writes nothing.
   <!-- ail sdd.from: due#{R28, R36}; sdd.serves: due#{R28, R36} -->
@@ -47,11 +48,10 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: due#R31; sdd.serves: due#R31 -->
 - **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
   <!-- ail sdd.from: due#R35, prune#R87; sdd.serves: due#R35, prune#R87 -->
-- **E66** (derived) The opt-out `RETRO_OFF`, which 0.1.0 read, still silences a due check, as `REFLECT_OFF` does (extends E5).
-  <!-- ail sdd.from: due#R113; sdd.serves: due#R113 -->
 
-### **UC2** (assumed) — Read and store the setting (A1)
+### **UC2** — Read and store the setting (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -70,24 +70,30 @@ The `reflect.mjs` commands for this.
 - **E65** (derived) The checked-in `.agents/retro.json` is read as the repository layer while there is no `.agents/reflect.json`, is never moved or changed, and a first write to the repository layer carries its values over.
   <!-- ail sdd.from: due#R115; sdd.serves: due#R115 -->
 
-### **UC3** (assumed) — Keep the inbox (A1)
+### **UC3** — Keep the inbox (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
-- **E15** (derived) A lesson is kept with its evidence and its session, or its date and harness, and nothing else is written.
+- **E15** (derived) A lesson is kept in a file of its own, under a name no other has, with its evidence and its session, or its date and harness, and nothing else is written, so lessons left at the same moment are all kept.
   <!-- ail sdd.from: inbox#R40; sdd.serves: inbox#R40 -->
 - **E16** (accepted) An entry the run proposed, dropped, or joined to a waiting proposal is closed once the run reaches its report, and is not listed again.
   <!-- ail sdd.from: reflection#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R3 -->
-- **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read is refused with the reason, and the inbox is left as it is.
+- **E17** (derived) A lesson outside git, with no evidence, or over an inbox that cannot be read or written is refused with the reason, and the inbox is left as it is.
   <!-- ail sdd.from: inbox#{R69, R89}; sdd.serves: inbox#{R69, R89} -->
 - **E41** (accepted) In a reflection, nothing is saved until every open inbox entry is cited by a candidate or dropped.
   <!-- ail sdd.from: reflection#R3; sdd.decided-by: Council 2026-12-25; sdd.serves: reflection#R3 -->
 - **E61** (derived) An inbox entry that only retold, and supports nothing else, is dropped, and closed at the report.
   <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
+- **E68** (derived) An open lesson an earlier version kept in the one shared file is listed and closed like any other.
+  <!-- ail sdd.from: inbox#R91; sdd.serves: inbox#R91 -->
+- **E69** (derived) One lesson that cannot be read or is not recognized is named and left as it is, and stops neither the others from being listed nor a new one from being kept.
+  <!-- ail sdd.from: inbox#R92; sdd.serves: inbox#R92 -->
 
-### **UC4** (assumed) — Keep the records (A1)
+### **UC4** — Keep the records (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -121,7 +127,7 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#R1; sdd.serves: reflection#R1 -->
 - **E42** (derived) A proposal in the always-loaded form that does not carry its reason is refused.
   <!-- ail sdd.from: reflection#R14; sdd.serves: reflection#R14 -->
-- **E43** (derived) While proposals an unattended run left wait, an unattended run is skipped and only the skip is recorded.
+- **E43** (derived) An unattended run never skips. At its report it ranks every waiting proposal, those of other runs included, keeps the top three, names the ones it dropped, and keeps each of those with its evidence and rating outside the waiting ones; an attended run drops none for a limit.
   <!-- ail sdd.from: reflection#R43; sdd.serves: reflection#R43 -->
 - **E44** (derived) Each accepted change is graded over every occasion recorded, by this run or an earlier one.
   <!-- ail sdd.from: reflection#R68; sdd.serves: reflection#R68 -->
@@ -139,7 +145,7 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#{R18, R54}; sdd.serves: reflection#{R18, R54} -->
 - **E53** (derived) The mark for merged pull requests moves only when the run says their read succeeded.
   <!-- ail sdd.from: reflection#R2; sdd.serves: reflection#R2 -->
-- **E54** (derived) An unattended run marks as left by an unattended run only the proposals it adds, so one it only joins does not make the next one skip.
+- **E54** (derived) That ranking puts high-impact proposals first, then the higher recurrence, for a revert or replacement the occasions that contradicted the change, then the one that waited longer; a deletion and the usage instruction come last. One marked as held, because the owner approved it or its change is already in the files, is neither dropped nor counted.
   <!-- ail sdd.from: reflection#{R43, R50, R76}; sdd.serves: reflection#{R43, R50, R76} -->
 - **E55** (derived) A run's drops and joins take effect only at its report, so one that ends before leaves every waiting proposal and kept candidate as it was; an answer to a joined proposal counts the evidence joined to it.
   <!-- ail sdd.from: reflection#R20; sdd.serves: reflection#R20 -->
@@ -153,9 +159,14 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
 - **E62** (derived) Drops and joins are held per run, so one run's save never erases another's, and two runs' joins on one proposal add up (extends E55).
   <!-- ail sdd.from: reflection#R20; sdd.serves: reflection#R20 -->
+- **E70** (derived) A candidate that names a proposal an unattended run dropped takes its evidence into its recurrence, and its high-impact rating.
+  <!-- ail sdd.from: reflection#R113; sdd.serves: reflection#R113 -->
+- **E71** (derived) Commands that write the decision or owner record at the same moment run one after the other, so neither loses what the other wrote, and an answer to a proposal another run dropped meanwhile is recorded.
+  <!-- ail sdd.from: reflection#R121; sdd.serves: reflection#R121 -->
 
-### **UC5** (assumed) — List unread sessions (A1)
+### **UC5** — List unread sessions (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -168,8 +179,9 @@ The `reflect.mjs` commands for this.
 - **E67** (derived) The session markers `self-improve:retro-run` and `self-improve:retro-end` still mark the lines in which a reflection ran (extends E57).
   <!-- ail sdd.from: reflection#R111; sdd.serves: reflection#R111 -->
 
-### **UC6** (assumed) — Count uses (A1)
+### **UC6** — Count uses (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -191,6 +203,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: prune#R70; sdd.serves: prune#R70 -->
 - **E46** (derived) Whether a harness's record would show a use follows from whether it keeps what the agent said.
   <!-- ail sdd.from: prune#R73; sdd.serves: prune#R73 -->
+- **E72** (derived) The report of every run with usage tracking off gives the line that says unused sections were not checked.
+  <!-- ail sdd.from: prune#R99; sdd.serves: prune#R99 -->
 
 ## Decision graph
 
@@ -261,6 +275,10 @@ flowchart TD
   s1([UC2]) -->|E63| t63[Test 63]
   s1([UC2]) -->|E64| t64[Test 64]
   s1([UC2]) -->|E65| t65[Test 65]
-  s0([UC1]) -->|E66| t66[Test 66]
   s4([UC5]) -->|E67| t67[Test 67]
+  s2([UC3]) -->|E68| t68[Test 68]
+  s2([UC3]) -->|E69| t69[Test 69]
+  s3([UC4]) -->|E70| t70[Test 70]
+  s3([UC4]) -->|E71| t71[Test 71]
+  s5([UC6]) -->|E72| t72[Test 72]
 ```

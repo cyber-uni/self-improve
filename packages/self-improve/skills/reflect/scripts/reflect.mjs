@@ -23,6 +23,8 @@ import { parseArgs } from 'node:util'
 
 const DAY = 86_400_000
 const HOUR = 3_600_000
+// How many proposals an unattended run leaves waiting: see `topOf`.
+const TOP = 3
 const MODES = ['off', 'remind', 'offer']
 // The one place the recurrence threshold is held: see `decide`.
 const RECURRENCE_THRESHOLD = 2
@@ -119,7 +121,9 @@ function repository() {
 		worktrees: worktrees.length ? worktrees : [root],
 		dir,
 		record: path.join(dir, 'record.json'),
-		inbox: path.join(dir, 'inbox.json'),
+		inbox: path.join(dir, 'inbox'),
+		// Where every lesson was kept in one file, before each had its own.
+		oldInbox: path.join(dir, 'inbox.json'),
 		runs: path.join(dir, 'runs'),
 		settings: {
 			repo: path.join(root, '.agents', 'reflect.json'),
@@ -173,14 +177,97 @@ function save(file, data) {
 	if (!writable(file)) throw new Error(`${file}: not writable`)
 	mkdirSync(path.dirname(file), { recursive: true })
 	const temp = `${file}.${process.pid}.tmp`
-	writeFileSync(temp, `${JSON.stringify(data, null, '\t')}\n`)
-	renameSync(temp, file)
+	try {
+		writeFileSync(temp, `${JSON.stringify(data, null, '\t')}\n`)
+		renameSync(temp, file)
+	} catch (error) {
+		rmSync(temp, { force: true })
+		throw error
+	}
+}
+
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+
+const abandoned = (lock) => {
+	try {
+		return Date.now() - statSync(lock).mtimeMs > 10_000
+	} catch {
+		return false
+	}
+}
+
+/** Removes a lock its command left. Only the command that holds the guard looks again and removes, never two at once. */
+function clearAbandoned(lock) {
+	if (!abandoned(lock)) return
+	const guard = `${lock}.clearing`
+	try {
+		mkdirSync(guard)
+	} catch {
+		if (abandoned(guard)) rmSync(guard, { recursive: true, force: true })
+		return
+	}
+	try {
+		if (abandoned(lock)) rmSync(lock, { recursive: true, force: true })
+	} finally {
+		rmSync(guard, { recursive: true, force: true })
+	}
+}
+
+/**
+ * Runs a read and the write that rests on it with no other command between them, so two at once lose nothing. A lock
+ * left by a command that was killed is taken over. Where no lock can be made, the write itself fails and says why.
+ */
+function locked(work) {
+	const lock = path.join(STATES, 'lock')
+	const deadline = Date.now() + 30_000
+	for (;;) {
+		try {
+			mkdirSync(STATES, { recursive: true })
+			mkdirSync(lock)
+			break
+		} catch (error) {
+			if (error.code !== 'EEXIST' || !existsSync(STATES)) return work()
+		}
+		clearAbandoned(lock)
+		if (Date.now() > deadline) throw new Error(`${lock}: held by another command`)
+		pause(20)
+	}
+	try {
+		return work()
+	} finally {
+		rmSync(lock, { recursive: true, force: true })
+	}
 }
 
 const emptyRecord = { version: 1 }
 const emptyInbox = { version: 1, entries: [] }
 const loadRecord = (repo) => load(repo.record, emptyRecord)
-const loadInbox = (repo) => load(repo.inbox, emptyInbox, (d) => Array.isArray(d.entries))
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+const isEntry = (e) => isObject(e) && ['id', 'lesson', 'evidence', 'status'].every((key) => typeof e[key] === 'string')
+
+/**
+ * Every lesson: one file each, and those an earlier version kept in one file. `unread` names each lesson that cannot
+ * be read or is not recognized; `error` is for an inbox that cannot be read at all.
+ */
+function loadInbox(repo) {
+	const old = load(repo.oldInbox, emptyInbox, (d) => Array.isArray(d.entries))
+	if (old.error) return { error: old.error }
+	let names
+	try {
+		names = readdirSync(repo.inbox).filter((name) => name.endsWith('.json'))
+	} catch (error) {
+		if (error.code !== 'ENOENT') return { error: `${repo.inbox}: ${error.code ?? error.message}` }
+		names = []
+	}
+	const entries = old.data.entries.filter(isEntry)
+	const unread = old.data.entries.filter((e) => !isEntry(e)).map(() => `${repo.oldInbox}: a lesson is not recognized`)
+	for (const name of names) {
+		const one = load(path.join(repo.inbox, name), {}, (e) => isEntry(e) && `${e.id}.json` === name)
+		if (one.error) unread.push(one.error)
+		else if (!one.absent) entries.push(one.data)
+	}
+	return { data: { entries }, unread }
+}
 
 // The repository's setting is a checked-in file, so the script never moves it: it reads 0.1.0's while there is no new one.
 function repoSetting(repo) {
@@ -224,9 +311,7 @@ function setting(repo) {
 	return { value, from, notices }
 }
 
-// `RETRO_OFF` is what 0.1.0 read, so an environment that still sets it stays opted out.
-const optedOut = () =>
-	[process.env.REFLECT_OFF, process.env.RETRO_OFF].some((value) => !['', '0', 'false'].includes(value ?? ''))
+const optedOut = () => !['', '0', 'false'].includes(process.env.REFLECT_OFF ?? '')
 
 function due() {
 	const silent = { action: 'none', notices: [] }
@@ -236,9 +321,18 @@ function due() {
 	if (record.error || !writable(repo.record)) return silent
 	const { value, notices } = setting(repo)
 	if (value.mode === 'off') return silent
-	const data = record.data
 	const speak = !opt['no-user'] && !optedOut()
 	const quiet = { action: 'none', notices: speak ? notices : [] }
+	try {
+		return locked(() => dueNow(repo, value, notices, { speak, quiet, silent }))
+	} catch {
+		return silent
+	}
+}
+
+function dueNow(repo, value, notices, { speak, quiet, silent }) {
+	const { data, error } = loadRecord(repo)
+	if (error) return silent
 	const write = (change) => {
 		try {
 			save(repo.record, { ...data, ...change })
@@ -247,13 +341,14 @@ function due() {
 			return false
 		}
 	}
-	if (!data.lastRun && !data.firstDueCheck) return write({ firstDueCheck: now.toISOString() }) ? quiet : silent
-	if (!speak) return quiet
+	const first = !data.lastRun && !data.firstDueCheck
+	const clock = first ? { firstDueCheck: now.toISOString() } : {}
 	const passed = (time) => !time || now - new Date(time) >= value.frequencyDays * DAY
 	const waiting = data.waiting?.length ?? 0
-	const dueNow = waiting > 0 || passed(data.lastRun ?? data.firstDueCheck)
-	if (!dueNow || !passed(data.lastRaised)) return quiet
-	if (!write({ lastRaised: now.toISOString() })) return silent
+	// The first check only starts the clock for a reflection, but still names proposals that wait.
+	const raise = waiting > 0 || (!first && passed(data.lastRun ?? data.firstDueCheck))
+	if (!speak || !raise || !passed(data.lastRaised)) return !first || write(clock) ? quiet : silent
+	if (!write({ ...clock, lastRaised: now.toISOString() })) return silent
 	return {
 		action: waiting ? 'waiting' : 'due',
 		offer: value.mode === 'offer',
@@ -301,7 +396,7 @@ function inboxAdd() {
 	const inbox = loadInbox(repo)
 	if (inbox.error) return refuse(`the learnings inbox is left untouched (${inbox.error})`)
 	const entry = {
-		id: randomUUID().slice(0, 8),
+		version: 1,
 		lesson: opt.lesson,
 		evidence: opt.evidence,
 		...(opt.session ? { session: opt.session } : {}),
@@ -309,12 +404,16 @@ function inboxAdd() {
 		date: opt.date ?? now.toISOString().slice(0, 10),
 		status: 'open',
 	}
+	// Each lesson is a file of its own, under a name no other has, so lessons left at the same moment are all kept.
+	const taken = (id) => inbox.data.entries.some((e) => e.id === id) || existsSync(path.join(repo.inbox, `${id}.json`))
+	let id = randomUUID().slice(0, 8)
+	while (taken(id)) id = randomUUID().slice(0, 8)
 	try {
-		save(repo.inbox, { version: 1, entries: [...inbox.data.entries, entry] })
+		save(path.join(repo.inbox, `${id}.json`), { ...entry, id })
 	} catch (error) {
 		return refuse(error.message)
 	}
-	return { kept: true, entry }
+	return { kept: true, entry: { ...entry, id } }
 }
 
 function inboxList() {
@@ -322,7 +421,10 @@ function inboxList() {
 	if (!repo) return { error: 'not inside a git repository' }
 	const current = loadInbox(repo)
 	if (current.error) return { notRead: current.error }
-	return { entries: current.data.entries.filter((e) => e.status === 'open') }
+	return {
+		entries: current.data.entries.filter((e) => e.status === 'open'),
+		...(current.unread.length ? { entriesNotRead: current.unread } : {}),
+	}
 }
 
 /** Closes entries, once a run has reached its report. */
@@ -331,22 +433,35 @@ function closeEntries(repo, closing) {
 	const current = loadInbox(repo)
 	if (current.error) return { closed: [], inboxNotRead: current.error }
 	const closed = []
-	const entries = current.data.entries.map((e) => {
-		if (e.status !== 'open' || !closing.has(e.id)) return e
-		closed.push(e.id)
-		return { ...e, status: closing.get(e.id) }
-	})
+	const close = (e) => ({ ...e, status: closing.get(e.id) })
+	const due = current.data.entries.filter((e) => e.status === 'open' && closing.has(e.id))
+	const old = load(repo.oldInbox, emptyInbox).data?.entries ?? []
+	const inOld = (e) => old.some((o) => o?.id === e.id)
 	try {
-		save(repo.inbox, { version: 1, entries })
+		if (due.some(inOld)) {
+			const ids = due.filter(inOld).map((e) => e.id)
+			save(repo.oldInbox, { version: 1, entries: old.map((o) => (ids.includes(o?.id) ? close(o) : o)) })
+			closed.push(...ids)
+		}
+		for (const entry of due) {
+			if (inOld(entry)) continue
+			save(path.join(repo.inbox, `${entry.id}.json`), close(entry))
+			closed.push(entry.id)
+		}
 	} catch (error) {
-		return { closed: [], inboxNotWritten: error.message }
+		return { closed, inboxNotWritten: error.message }
 	}
 	return { closed }
 }
 
-const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+let given
+/** What was passed on stdin, read once. A command that takes a lock reads it before, so no other waits on its caller. */
+const input = () => {
+	given ??= readInput()
+	return given
+}
 
-function input() {
+function readInput() {
 	let value
 	try {
 		value = JSON.parse(readFileSync(0, 'utf8'))
@@ -359,6 +474,14 @@ function input() {
 /** Reads or shallow-merges one local store. A store that cannot be read is never written over. */
 function store(file, command) {
 	if (command !== 'read' && command !== 'write') return { error: 'this takes read or write' }
+	if (command === 'write') {
+		input()
+		return locked(() => storeNow(file, command))
+	}
+	return storeNow(file, command)
+}
+
+function storeNow(file, command) {
 	const current = load(file, emptyRecord)
 	if (current.error) return { corrupt: true, reason: current.error }
 	if (command === 'read') return { data: current.data, absent: current.absent ?? false, file }
@@ -710,8 +833,30 @@ function mergeUsage(recorded, staged) {
  */
 function decide({ form, recurrence, highImpact }) {
 	const below = recurrence < RECURRENCE_THRESHOLD
-	const mayAlwaysLoaded = !below || highImpact
+	// The usage instruction rests on the setting, not on how often a friction was seen.
+	const mayAlwaysLoaded = !below || highImpact || form === 'usage-instruction'
 	return { mayAlwaysLoaded, keep: form === 'line' && !mayAlwaysLoaded, first: Boolean(highImpact) }
+}
+
+/**
+ * What an unattended run leaves waiting, and what it drops. High impact first, then the higher recurrence, then the one
+ * that waited longer; a deletion and the usage instruction come after the rest. One the owner approved, or whose change
+ * is already in the files, is held: neither dropped nor counted.
+ */
+function topOf(waiting) {
+	const last = (w) => (w.form === 'delete' || w.form === 'usage-instruction' ? 1 : 0)
+	const seen = (w) => w.contradictions ?? w.recurrence ?? held(w).length
+	const ranked = waiting
+		.filter((w) => !w.hold)
+		.sort(
+			(a, b) =>
+				last(a) - last(b) ||
+				Number(Boolean(b.highImpact)) - Number(Boolean(a.highImpact)) ||
+				seen(b) - seen(a) ||
+				String(a.date ?? '').localeCompare(String(b.date ?? '')),
+		)
+	const drop = ranked.slice(TOP)
+	return { keep: waiting.filter((w) => !drop.includes(w)), drop }
 }
 
 const day = (date) => String(date ?? '').slice(0, 10)
@@ -830,6 +975,11 @@ function offerDecline() {
 	const refuse = (reason) => ({ written: false, reason })
 	const repo = repository()
 	if (!repo) return refuse('not inside a git repository')
+	input()
+	return locked(() => offerDeclineNow(repo, refuse))
+}
+
+function offerDeclineNow(repo, refuse) {
 	const record = loadRecord(repo)
 	if (record.error) return refuse(`the decision record is left as it is (${record.error})`)
 	const { value, error } = input()
@@ -889,18 +1039,6 @@ const unplaced = (session) =>
 function runStart(repo, record) {
 	const one = opt.one === true
 	if (one && opt.unattended) return { started: false, reason: 'one lesson is taken through only with a user' }
-	const unput = (record.waiting ?? []).filter((w) => w.unattended)
-	if (opt.unattended && unput.length) {
-		try {
-			save(repo.record, { ...record, version: 1, lastSkip: now.toISOString() })
-		} catch (error) {
-			return stop(`The run was skipped, and recording the skip failed: ${error.message}`, { skip: true })
-		}
-		return stop(
-			`The run was skipped: ${unput.length} proposals an earlier unattended run left still wait for an answer.`,
-			{ skip: true },
-		)
-	}
 	const stage = {
 		version: 1,
 		id: randomUUID().slice(0, 8),
@@ -971,7 +1109,11 @@ function runSave(repo, record, stage) {
 	for (const candidate of candidates) {
 		const name = JSON.stringify(candidate.friction ?? candidate.joins)
 		const joined = candidate.joins ? waiting.find((w) => w.id === candidate.joins) : undefined
-		if (candidate.joins && !joined) return refuse(`${name}: no waiting proposal ${candidate.joins}`)
+		if (candidate.joins && !joined) {
+			const gone = singles.some((s) => s.dropped && s.id === candidate.joins)
+			const hint = gone ? ': an unattended run dropped it, so name it in `earlier` instead' : ''
+			return refuse(`${name}: no waiting proposal ${candidate.joins}${hint}`)
+		}
 		if (!joined && (!candidate.friction || !candidate.form))
 			return refuse(`${name}: a candidate needs a friction and a form`)
 		if (candidate.highImpact && !candidate.impact) return refuse(`${name}: a high-impact rating needs its evidence`)
@@ -1022,10 +1164,16 @@ function runSave(repo, record, stage) {
 			.filter((name) => name !== here)
 		const elsewhere = [...new Set([...(joined?.elsewhere ?? []), ...others])]
 		const recurrence = evidence.length + (scope === 'user' ? elsewhere.length : 0)
-		const highImpact = Boolean(joined?.highImpact || candidate.highImpact)
-		const impact = [...new Set([joined?.impact, candidate.highImpact ? candidate.impact : undefined])]
+		// One an unattended run dropped comes back with the rating it had.
+		const rated = [joined, ...consumed].filter((item) => item?.highImpact)
+		const highImpact = Boolean(rated.length || candidate.highImpact)
+		const impact = [...new Set([...rated.map((i) => i.impact), candidate.highImpact ? candidate.impact : undefined])]
 			.filter(Boolean)
 			.join('; ')
+		// A revert or replacement ranks by the occasions that contradicted the change it names in `earlier`.
+		const undoing = ['revert', 'replace'].includes(joined?.form ?? candidate.form)
+		const against = undoing ? (record.decisions ?? []).filter(refers).flatMap((d) => d.occasions ?? []) : []
+		const contradictions = against.filter((o) => o.recurred).length
 		const { sightings: _s, earlier: _e, joins: _j, elsewhere: _w, lifts: _l, ...given } = candidate
 		const item = {
 			...given,
@@ -1037,6 +1185,7 @@ function runSave(repo, record, stage) {
 			highImpact,
 			...(highImpact ? { impact } : {}),
 			recurrence,
+			...(contradictions ? { contradictions } : {}),
 			evidence,
 		}
 		own = item.id
@@ -1071,9 +1220,6 @@ function runSave(repo, record, stage) {
 
 	// A run for one lesson puts that lesson's proposal alone, and leaves every other waiting one as it was.
 	const mine = (w) => !stage.one || w.id === own
-	// An unattended run marks only what it leaves itself, so a proposal left some other way never makes a later run skip.
-	const flag = (w) => (mine(w) && (!stage.unattended || fresh.has(w.id)) ? { ...w, unattended: stage.unattended } : w)
-	waiting = waiting.map(flag)
 	// An attended run puts every waiting proposal, one an unattended run left included; an unattended run puts none.
 	for (const w of stage.unattended ? [] : waiting.filter(mine)) {
 		if (w.scope === 'repository') lessons.push({ friction: w.friction, repository: here })
@@ -1081,7 +1227,7 @@ function runSave(repo, record, stage) {
 	try {
 		const decisions = record.decisions?.map((d) => (d.offer && lifted.has(d.id) ? { ...d, outcome: 'lifted' } : d))
 		const before = record.waiting ?? []
-		const saved = [...before.map(flag), ...waiting.filter((w) => fresh.has(w.id))]
+		const saved = [...before, ...waiting.filter((w) => fresh.has(w.id))]
 		// Held by run, so another run's save leaves it, until this run's report.
 		const pending = {
 			drop: [...dropped],
@@ -1125,13 +1271,19 @@ function runRecord(repo, record) {
 	const stage = openRun(repo, opt.run)
 	if (opt.run && !stage) return { written: false, reason: noRun().error }
 	const all = record.waiting ?? []
+	// An unattended run that reported since may have dropped a proposal this run is putting; the answer still counts.
+	const set = (record.singles ?? []).filter((s) => s.dropped)
+	const holding = new Set(value.hold ?? [])
+	for (const id of holding) {
+		if (![...all, ...set].some((w) => w.id === id)) return { written: false, reason: `no waiting proposal ${id}` }
+	}
 	const decisions = [...(record.decisions ?? [])]
 	for (const { waiting: from, occasions, id: given, ...decision } of value.decisions ?? []) {
 		// The script gives a decision its id, that of the proposal it answers, which no other proposal ever has.
 		const id = from || given
 		const at = decisions.findIndex((d) => d.id === id)
 		const old = decisions[at]
-		const current = all.find((w) => w.id === from)
+		const current = [...all, ...set].find((w) => w.id === from)
 		const proposal = current && (record.pending?.[opt.run]?.join[from] ?? current)
 		if (!id || (!old && !proposal)) {
 			const reason = from
@@ -1179,7 +1331,12 @@ function runRecord(repo, record) {
 			...record,
 			version: 1,
 			decisions,
-			waiting: all.filter((w) => !answered.has(w.id)),
+			waiting: [...all, ...set.filter((s) => holding.has(s.id)).map(({ dropped: _d, ...w }) => w)]
+				.filter((w) => !answered.has(w.id))
+				.map((w) => (holding.has(w.id) ? { ...w, hold: now.toISOString() } : w)),
+			...(set.length
+				? { singles: record.singles.filter((s) => !(s.dropped && (answered.has(s.id) || holding.has(s.id)))) }
+				: {}),
 			handovers: [...(record.handovers ?? []), ...(value.handovers ?? [])],
 			failures: [...(record.failures ?? []), ...(value.failures ?? [])],
 			...(value.declined?.length ? { usage: { ...usage, sections } } : {}),
@@ -1214,14 +1371,28 @@ function runReport(repo, record, stage) {
 		const highImpact = Boolean(w.highImpact || join.highImpact)
 		return { ...w, ...join, evidence, recurrence, highImpact, ...(elsewhere.length ? { elsewhere } : {}) }
 	}
-	const applied = mine
+	let applied = mine
 		? {
 				...rest,
 				...(Object.keys(others).length ? { pending: others } : {}),
 				waiting: (record.waiting ?? []).filter((w) => !mine.drop.includes(w.id)).map(joinOnto),
-				singles: (record.singles ?? []).filter((s) => !mine.singles.includes(s.id)),
+				singles: (record.singles ?? [])
+					.filter((s) => !mine.singles.includes(s.id) && !(s.dropped && mine.drop.includes(s.id)))
+					.map((s) => (s.dropped ? joinOnto(s) : s)),
 			}
 		: record
+	// Ranked here, over what every run has left by now, so the top three hold across two runs at once.
+	const top = stage.unattended ? topOf(applied.waiting ?? []) : undefined
+	if (top?.drop.length) {
+		const set = top.drop.map((w) => ({ ...w, dropped: now.toISOString() }))
+		applied = { ...applied, waiting: top.keep, singles: [...(applied.singles ?? []), ...set] }
+	}
+	const left = top && {
+		waiting: top.keep.length,
+		dropped: top.drop.map(({ id, friction, change, recurrence }) => ({ id, friction, change, recurrence })),
+	}
+	const notices =
+		setting(repo).value.usageTracking === 'on' ? [] : ['Unused sections were not checked: usage tracking is off.']
 	const finish = () => {
 		const closed = closeEntries(repo, closing)
 		try {
@@ -1237,7 +1408,7 @@ function runReport(repo, record, stage) {
 		} catch (failed) {
 			return refuse(failed.message)
 		}
-		return { recorded: true, reflection: false, marker, ...finish() }
+		return { recorded: true, reflection: false, marker, notices, ...finish() }
 	}
 	const marks = Object.fromEntries((value.sessions ?? []).map((s) => [s.key, s.to]))
 	const usage = stage.usage && mergeUsage(record.usage, stage.usage)
@@ -1256,7 +1427,7 @@ function runReport(repo, record, stage) {
 	} catch (failed) {
 		return refuse(failed.message)
 	}
-	return { recorded: true, marked: Object.keys(marks).length, marker, ...finish() }
+	return { recorded: true, marked: Object.keys(marks).length, marker, ...left, notices, ...finish() }
 }
 
 function runCommand(command) {
@@ -1264,6 +1435,11 @@ function runCommand(command) {
 	if (!repo) return stop('Not inside a git repository, so there is no reflection: nothing was proposed or written.')
 	if (!['start', 'save', 'record', 'report'].includes(command))
 		return { error: 'run takes start, save, record, or report' }
+	if (command !== 'start') input()
+	return locked(() => runNow(repo, command))
+}
+
+function runNow(repo, command) {
 	const record = loadRecord(repo)
 	if (record.error) {
 		return stop(

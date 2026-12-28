@@ -9,7 +9,6 @@ The decisions the [reflection spec](./README.md) makes, as an observer sees them
 ```mermaid
 flowchart TD
   start([A run starts]) -->|E1 not inside a git repository| stopped[[Stopped, nothing written]]
-  start -->|E19 no user, and an unattended run's proposals are not yet put to the owner| skipped[[Skipped, the skip recorded]]
   start -->|E54 the decision record exists and cannot be read| corrupt[[Stopped before proposing, the file kept]]
   start -->|E2 otherwise: read what no earlier run read| grade{Earlier accepted changes: signal seen?}
   start -->|E60 the owner record exists and cannot be read: the run reads as E2 does and goes on at repository scopes only, knowledge lessons handed over, the file kept and reported| grade
@@ -30,7 +29,8 @@ flowchart TD
   form -->|E85 high impact: proposed ahead of the others, whatever its recurrence| who
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
-  who -->|E18 no| waiting[[Left as a waiting proposal]]
+  who -->|E18 no, and among the top three with those already waiting| waiting[[Left as a waiting proposal]]
+  who -->|E95 no, and below the top three| ranked[[Dropped, its evidence kept, named in the report]]
   who -->|E6 yes, all of the run's proposals kept as waiting first, earlier waiting proposals put first, high-impact ones ahead of all| route{Does the skill write at this lesson's scope and owner?}
   route -->|E43 no| handed[[Handed over, recorded with where it was sent]]
   route -->|E44 a knowledge lesson, and no knowledge store named| where{Does the owner name the knowledge store?}
@@ -51,10 +51,12 @@ flowchart TD
   dropped --> report
   joined --> report
   waiting --> report
+  ranked --> report
   handed --> report
   offered([The owner gives a high-impact direction]) -->|E86 reminders off| quiet[[No offer]]
   offered -->|E87 declined before, and no newer evidence| quiet
   offered -->|E88 offered, and the owner says no| refused[[Recorded as declined]]
+  offered -->|E96 offered, and not answered| unheard[[Nothing recorded; can be offered again]]
   offered -->|E89 the owner says yes, or asks for one lesson| one[Take only that lesson]
   one -->|E1 not inside a git repository| stopped
   one -->|E54 the decision record exists and cannot be read| corrupt

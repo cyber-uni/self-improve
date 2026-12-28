@@ -22,6 +22,8 @@ Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Moved through the command from .agents/spec/retro/retrospective/README.md#UC5 to .agents/spec/retro/inbox/spec.md#UC1.
 
+Updated through the command: text.
+
 ## UC1.1
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it. Replaced the line of UC5: "- Extensions (assumed):".
@@ -119,3 +121,39 @@ Derived from how the retro skill was split into the skill and its script, by the
 ## R89.2
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+## R90
+
+Council 2026-12-28, inbox Q1. The owner was asked "Two agents leave a lesson at the same moment: should both be kept?", with yes recommended, and answered with how: "Maybe we can randomize it like how change set does, or name it in some way so that conflicts are unlikely", and then "we allow getting multiple files or creating multiple files". That both are kept is the outcome asked about; one file for each lesson is the method, for the code spec.
+
+## R91
+
+Written 2026-12-28 by an agent: keeping each lesson apart changes how the inbox is stored. The options were to carry open lessons over or to lose them; carried over, since the agent that left one was told it was kept.
+
+## R92
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to stop at it or to go on; go on, since lessons are kept apart.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: a lesson in an unrecognized format fell between this and R89.
+
+## R93
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would keep one.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: the lesson's own text was not covered.
+
+## R90.1
+
+- Written 2026-12-28 with the change that added or first built R90.
+
+## R91.1
+
+- Written 2026-12-28 with the change that added or first built R91.
+
+## R92.1
+
+- Written 2026-12-28 with the change that added or first built R92.
+
+## R93.1
+
+- Written 2026-12-28 with the change that added or first built R93.

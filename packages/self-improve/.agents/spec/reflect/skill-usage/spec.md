@@ -21,9 +21,9 @@ It is part of the prune pass of the [prune spec](../prune/spec.md), whose R73 an
 
 The decision graph is in [graph.md](./graph.md).
 
-### **UC1** (assumed) — Propose removing a skill no session uses (A1.4, A4.1)
-
+### **UC1** — Propose removing a skill no session uses (A1.4, A4.1)
 <!-- ail -->
+(assumed)
 
 - Trigger (assumed) a reflection runs its prune pass with usage tracking on.
   <!-- ail -->

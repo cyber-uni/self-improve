@@ -43,7 +43,7 @@ evidence newer than the decline.
 
 Run `reflect.mjs setting`. Take `usageTracking`; say any `notices` in the report. With it `off`, count nothing, propose
 neither the usage instruction nor a no-use deletion, and still run `usage cover --run <id>` for each harness read, so the span is
-known as not counted.
+known as not counted. `run report` then gives the line that says so: put it in the report.
 
 With it `on`:
 

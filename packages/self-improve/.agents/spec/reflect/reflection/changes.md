@@ -24,6 +24,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
 
+Revised 2026-12-27 by an agent: R7 (approved) still proposes a revert or replacement in such a run (review finding C7).
+
 ## UC1.4
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -81,6 +83,8 @@ Council 2026-12-24, round-2 card F43 O1: a check that fails on the repository no
 Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's answer to Q22 (O2: keep an unanswered proposal as a waiting proposal, without making unattended runs skip; the question also covers what is left when an eval gate fails): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
 
 ## R1
 
@@ -189,6 +193,8 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 Record before 2026-12-24: (assumed, from a482967, serves UC1.3)
 
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+Revised 2026-12-27 by an agent: R7 (approved) still proposes a revert or replacement in such a run (review finding C7).
 
 ## R46
 
@@ -378,6 +384,8 @@ Council 2026-12-24, P26 ("yes"): apply the round-6 judge's wording fixes to sett
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
+
 ## R67
 
 Record before 2026-12-24: (assumed, from f853138, serves UC1.13)
@@ -428,6 +436,8 @@ From a482967. Council 2026-12-24: an unanswered proposal is kept waiting and doe
 
 Council 2026-12-25: asked "Do you accept O1 for Q58, Q59 and Q60, and may the pod settle further edge cases itself within the D2 limits?", answered "yes, accept all, and let the pod settle edge cases." and "start splitting up between feature spec versus implementation spec", with mechanics extracted "into scripts" and "captured in test". Saving every proposal before the first is put moved to the script spec (E30).
 
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
+
 ## R23
 
 Record before 2026-12-24: (assumed, from a482967, from 4da2a95, serves UC1)
@@ -442,6 +452,8 @@ From a482967 and 4da2a95; Council 2026-12-24 set what an unattended run leaves w
 
 Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision.
 
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
+
 ## R43
 
 Record before 2026-12-24: (assumed, from a482967, serves UC6.1)
@@ -451,6 +463,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q26 (O1: a skip
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
 
 ## UC1
 
@@ -487,6 +501,8 @@ Record before 2026-12-24: Extensions (assumed, from a482967)
 Revised by a subagent on 2026-12-24 from the Council's answer to Q19 (O1: leave each as a waiting proposal): the Council said "ok with others", accepting the recommended option. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 Council 2026-12-25: asked "Do you accept S3, O2 for Q54, and O1 for Q52, Q53, Q55, Q56 and Q57?", answered "yes, accept all your recommendations". S3: a one-off friction does not wait.
+
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
 
 ## R68
 
@@ -535,6 +551,8 @@ Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of th
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F104: part of it rests only on non-objection and an option pick confirmed by a bare yes, so it is accepted.
+
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
 
 ## R77
 
@@ -916,6 +934,8 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 
 Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S5. "Ahead of the others" is read as every other proposal, earlier waiting ones included. Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limits the Council gave ("let the pod settle edge cases"), since it follows from that decision. Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." Q62 O1: every high-impact proposal goes first, whatever its recurrence.
 
+Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
+
 ## R10.2
 
 Added by the code-controller Write of 2026-12-25 for the run commands the script gained.
@@ -1140,6 +1160,8 @@ Revised 2026-12-25 on the cold spec judge's finding that records existing under 
 
 Revised 2026-12-25 from the code at 13e23e3: a due check and an offer check move nothing 0.1.0 wrote, so R36, R71, and R72 hold unchanged.
 
+Revised 2026-12-28 by an agent on the cold judge's finding: the unit moved was unstated. The script moves the one folder that holds them all (ebf1dcd).
+
 ## R110
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
@@ -1153,3 +1175,109 @@ Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. sel
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
 
 Revised 2026-12-25 on the cold spec judge's finding that the reference was not tied to R103 and precedence was unstated; precedence is the reference system's, which the skill reaches through the reference's aliases (ebf1dcd).
+
+## UC7.4
+
+Added 2026-12-27 by an agent: R106 takes one lesson through the same approval and recording as any candidate, and no path said what a refusal or a failure does (review finding C6). The options were to repeat each path or to point at UC1's; pointing keeps one home for each.
+
+## R113
+
+Council 2026-12-28, reflection Q9 of the session: whether a dropped proposal can return, "it competes again with its earlier sightings counted" recommended; the owner answered "ok".
+
+## R114
+
+Written 2026-12-28 by an agent. For an approved change the options were to rank it like any other or to keep it apart; kept apart, since dropping it would undo the owner's answer. For a tie the options were the older or the newer; the older, so that waiting loses nothing.
+
+Revised 2026-12-28 by an agent on the cold judge's finding: a proposal not drawn from a lesson had no rank. The options for a deletion were its own place or after the rest; after the rest, since a recurring friction costs more and a deletion that still holds is drawn again (R116).
+
+Revised 2026-12-28 by an agent on the cold judge's fourth round: an unattended run could drop a proposal a cut-off run had begun to write, so the owner would never be shown it.
+
+## UC7.5
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to take silence as a no or as no answer; no answer, as UC1.9 does for a proposal.
+
+## R115
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. It follows UC7.5.
+
+## R116
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. R113 speaks of a friction, which these have none of; the prune spec proposes them whenever they hold, so a drop leaves that as it is.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: a revert or replacement had two readings; a contradicted change stays contradicted (R7), as a deletion still holds.
+
+## R117
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write the proposal as it stood or the wording the owner approved; only the second is what they approved.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: it read against R18 (approved), which writes a proposal as proposed, and did not say which checks apply.
+
+## R118
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write anyway, to drop it, or to show it again; shown again, since the approval was for other text.
+
+## R119
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would repeat one: a written change can be published.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: the report and the hand-over were left out.
+
+## R120
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The other order would record a change that was never made.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: what a later run does with a change written and not recorded was unstated. The options were to drop it as covered, to finish it, or to ask; ask, since no approval was recorded.
+
+## R121
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The owner chose that lessons left at once are all kept; the same reason holds here.
+
+Revised 2026-12-28 by an agent on the cold judge's third round: how it meets R43 was unstated, and the owner record is shared by repositories.
+
+## R113.1
+
+- Written 2026-12-28 with the change that added or first built R113.
+
+## R113.2
+
+- Written 2026-12-28 with the change that added or first built R113.
+
+## R114.1
+
+- Written 2026-12-28 with the change that added or first built R114.
+
+## R114.2
+
+- Written 2026-12-28 with the change that added or first built R114.
+
+## R115.1
+
+- Written 2026-12-28 with the change that added or first built R115.
+
+## R116.1
+
+- Written 2026-12-28 with the change that added or first built R116.
+
+## R117.1
+
+- Written 2026-12-28 with the change that added or first built R117.
+
+## R118.1
+
+- Written 2026-12-28 with the change that added or first built R118.
+
+## R119.1
+
+- Written 2026-12-28 with the change that added or first built R119.
+
+## R120.1
+
+- Written 2026-12-28 with the change that added or first built R120.
+
+## R120.2
+
+- Written 2026-12-28 with the change that added or first built R120.
+
+## R121.1
+
+- Written 2026-12-28 with the change that added or first built R121.

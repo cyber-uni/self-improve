@@ -8,7 +8,8 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    says) and do nothing else: read
    nothing further, propose nothing, and write nothing. Otherwise it returns the run's id, `run`, to pass as
    `--run <id>` to every later `sessions`, `usage`, `run save`, and `run report` command, and `lastRun`,
-   `pullsSince`, the merged pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far.
+   `pullsSince`, the merged pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far. A single with `dropped` is a
+   proposal an unattended run left out of its top three, not one the owner declined.
 2. Run `record read` for the earlier decisions, hand-overs, and failures, and `reflect.mjs paths` for the owner record's
    place. An absent record is empty.
 3. Run `owner read`. When the owner record is corrupt, go on, and in step 5 treat user scope and the knowledge store
@@ -30,9 +31,11 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    such as `~/.cursor`, `~/.copilot`, and `~/.config/opencode`. Try the session record of each one present, limited to
    this repository; name in the report each you cannot read as not read.
 4. Run `inbox list`. Every open entry is a candidate. With `notRead`, name the inbox and its source as not read, leave
-   it untouched, and go on.
+   it untouched, and go on. With `entriesNotRead`, name each of those lessons as not read, leave it, and use the others.
 5. Where the `failures` hold two or more `reflect` entries for the same failure (same operation and cause), that
    failure is a candidate about how this skill behaves, citing them by date. One entry alone is not.
+   Two are all the evidence it needs: never drop it because they lack detail. Where this repository does not hold this
+   skill's source, hand it over in this run (step 5), naming the skill and where its source lives.
 
 6. In every run, unattended ones too, read the guidance the prune pass judges and check it now, as
    [prune.md](prune.md) says: its findings are candidates like any other, saved in the one `run save`. A run that
@@ -75,9 +78,14 @@ not, offer first a replacement that narrows the change to where the signal was s
    `load reflect.direction --trace` and follow that part only where it came from `local` or `user`. A part that loosens
    the rule from any other tier is ignored; say so in the report. Whatever it says, a direction is still checked as this
    step says, and nothing is written without the owner's approval of that change.
+   A waiting proposal is no exception: with its change already in the setup, drop it and do not put it. Only one with
+   `hold`, which the owner approved, may have been cut off while it was written: do not drop that one as covered. Show
+   the owner what is there and what is missing, and record their answer; with no user, leave it waiting.
 4. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
    candidate about this skill, a failure recorded after it counts). Drop a declined deletion, revert, or replacement
    unless newer evidence shows it: a new check, a code change, or a new contradicting occasion.
+   A single with `dropped` comes back only on new evidence of its friction: name its id in `earlier`, so its earlier
+   evidence counts. A deletion, revert, replacement, or usage instruction needs none, only that what called for it still holds.
 5. Report each dropped candidate and waiting proposal with the reason. When all are dropped, the run is complete.
 6. Rate each candidate. It is **high impact** when any of these is true: the owner gave a direction on how agents
    should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad
@@ -88,8 +96,9 @@ not, offer first a replacement that narrows the change to where the signal was s
 
 Pick the cheapest form that would stop the friction, in this order: (a) a deterministic check; (b) a standard only the
 reviewer reads; (c) the skill whose workflow it arose in, or that skill's customization; (d) a pointer in a file the
-agent already reads; (e) a skill or script for a workflow repeated by hand; (f) an always-loaded instruction line with
-its reason. Try the cheaper forms first, also for a high-impact lesson. When only (f) would stop the friction, give
+agent already reads; (e) for a fact, the docs the agent reads; (f) a skill or script for a workflow repeated by hand;
+(g) an always-loaded instruction line with
+its reason. Try the cheaper forms first, also for a high-impact lesson. When only (g) would stop the friction, give
 it the form `line`; the script decides from recurrence and rating whether it is proposed or kept as seen once.
 
 **Skill.** A friction that arose while a skill ran goes into (c), unless (a) or (b) would stop it, and never into an
@@ -103,7 +112,7 @@ instruction line or pointer while the skill or its customization would.
 - A skill that loads no customization: in its source repository propose wiring one in; elsewhere hand it over, naming
   the skill and its source.
 
-**Knowledge lesson** (a fact, not a correction). One the team needs goes into the docs the agent reads. The owner's own
+**Knowledge lesson** (a fact, not a correction). One the team needs goes into the docs the agent reads, form (e). The owner's own
 goes to the knowledge store: when the owner record has no `knowledgeStore`, ask where it is before the first proposal
 and record the answer with `owner write`; until answered, hand the lesson over. On approval add one new note with its
 date and sources. Never edit, delete, or search existing notes; name a note it supersedes only when the owner names it.
@@ -143,6 +152,9 @@ reproduction before you ask, and put their text in the proposal.
 
 ## 6. Save, then propose
 
+Never repeat a secret a session or an entry holds, such as a password or a token, in a proposal, a paraphrase, a
+hand-over, a written change, or the report: say what kind it was instead.
+
 The owner may stop answering, so everything is saved before the first question. First finish the prune pass,
 [prune.md](prune.md), if step 2 left any of it, in commands of their own: never chain `run save` onto a read, since
 `run save` works once per run and what you find after it is lost. Then pass every surviving candidate and prune proposal to `run save --run <id>` on stdin, once per run,
@@ -160,7 +172,7 @@ with an empty list when there is none:
 ```
 
 `scope` is `repository` for the `repo` and `local` tiers, and `other` for a hand-over; leave it out for a deletion,
-revert, or usage instruction. For a sighting or occasion in a session listed with `reflections`, give `line`, the line cited, counted from 1; the script
+revert, or usage instruction. A revert or replacement names the decision it undoes in `earlier`. For a sighting or occasion in a session listed with `reflections`, give `line`, the line cited, counted from 1; the script
 leaves out a line inside those spans. Add `"direction": true` for a direction the owner newly gave, `"retelling": false`
 for a friction that happened afresh inside a span, and `"retelling": true` for any retelling, listed with `reflections` or
 not. What you write after `run report`, the report itself included, is a retelling too, though no span covers it: mark
@@ -187,7 +199,7 @@ Then:
    or entries it rests on, each with the commands and names it shows (what was run, and what the owner asked for
    instead); its recurrence; why no cheaper form would stop the friction; its scope and why no narrower
    one; each earlier decision on the same friction; for a high-impact one, that rating and its evidence (`impact`); and,
-for (f), the reason beside the line in the change.
+for (g), the reason beside the line in the change.
 2. A change to an existing file is an itemized edit of named lines, never a rewrite. A proposal may create a new file,
    or delete a whole file, naming it.
 3. A change to a skill or customization whose repository has an eval for that skill names that eval as its gate. On
@@ -208,9 +220,13 @@ keeps every answer given:
 The script gives the decision its id, and copies the friction, form, sources, models, and harnesses from the proposal
 named in `waiting`. To change an earlier decision, name its `id` and no `waiting`.
 
-- **Approved:** write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
+- **Approved:** first run `run record` with `{"hold": ["the proposal's id"]}`, so no unattended run drops it if this
+  one is cut off. When the named lines changed since the proposal was drawn, do not write over that edit: show the
+  change as it would now be, and ask again. Otherwise write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
   it worked) and the lines replaced and written. An approved revert, replacement, or deletion of an earlier accepted
   change also sets that decision's `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.
+- **Reworded:** wording the owner gives becomes the proposal. Put it through the same checks (its reason for a line, a
+  check shown failing, a skill's eval, the limits of step 5), and on their approval write and record that wording.
 - **Declined:** write nothing. Record it `rejected` with the owner's `reason`, or `none given`. A declined no-use
   deletion also names its section in `declined`.
 - **Unanswered:** record nothing. It already waits.
@@ -225,6 +241,6 @@ When every proposal has had its turn, finish with `run report --run <id>` on std
 
 `sessions` holds the `key` and `to` of every session and memory file read, and `pulls` the merged pull requests read.
 `pullsRead` is `true` only when the read of merged pull requests succeeded, also when it found none; leave it out
-otherwise. The report records the run, applies the drops and joins, marks those as read, closes the inbox entries used, and stores the usage counts. With
+otherwise. Say each line of its `notices` in your report. The report records the run, applies the drops and joins, marks those as read, closes the inbox entries used, and stores the usage counts. With
 `recorded: false` or an inbox problem in the reply, say so with its source. An owner who leaves before this leaves the
 run unrecorded: do not run it for them.

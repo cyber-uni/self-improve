@@ -12,6 +12,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Round-7 cold judge (claude-sonnet-5-6), finding F105 (C5): waiting proposals are named first (UC3.3).
 
+Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
+
 ## UC3.3
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -26,11 +28,17 @@ Record before 2026-12-24: (assumed, from b1d3461)
 
 Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1): the Council said "ok with others", accepting that naming waiting proposals counts as a raise paced by the frequency. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
+
 ## UC3.7
 
 Record before 2026-12-24: (assumed, from b1d3461)
 
 Council 2026-12-24, round-2 card F52 O1: the clock starts in a run with no user or with the opt-out set too. Updated through the command: text. Updated through the command: text.
+
+Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
+
+Council 2026-12-28, due Q2: asked whether the first due check in a repository stays quiet while a proposal waits, the owner answered "should bring the unanswered one up again." So R31 holds over R30 there; the clock still starts.
 
 ## UC3.5
 
@@ -86,6 +94,8 @@ Council 2026-12-24, round-2 card F52 O1 (the owner answered "ok" to the recommen
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
+Council 2026-12-28, due Q2: asked whether the first due check in a repository stays quiet while a proposal waits, the owner answered "should bring the unanswered one up again." So R31 holds over R30 there; the clock still starts.
+
 ## R31
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3.3)
@@ -101,6 +111,10 @@ Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended opti
 Council 2026-12-25, P27 ("yes"): close the holes between the decision graph and the criteria; the criterion now cites E59. No behavior changes.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Council 2026-12-28, due Q2: asked whether the first due check in a repository stays quiet while a proposal waits, the owner answered "should bring the unanswered one up again." So R31 holds over R30 there; the clock still starts.
+
+Updated through the command: text.
 
 ## R32
 
@@ -153,6 +167,8 @@ Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1: the op
 Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
+
+Updated through the command: text.
 
 ## R37
 
@@ -213,6 +229,8 @@ Record before 2026-12-24: Success (assumed, from a482967)
 Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council first asked "what do you mean?" and then answered "o3": both a per-repository user-local value and an all-repositories user-local value exist, the one for this repository winning, then the one for all repositories, then the repository default, then R39's default. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Updated through the command: text.
 
 ## UC4
 
@@ -406,10 +424,6 @@ Derived from how the retro skill was split into the skill and its script, by the
 
 Added for the eval cases that exercise this criterion, by the code-controller Write of 2026-12-25.
 
-## R113
-
-Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
-
 ## R114
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
@@ -424,6 +438,8 @@ Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. sel
 
 Revised 2026-12-25 on the cold spec judge's findings: it also decides what a due check reads, and cited no edge.
 
+Revised 2026-12-27 by an agent: the file names are how it is stored, which the script spec holds (V7).
+
 ## UC3.10
 
 Added 2026-12-25 for R114 and R115, on the cold spec judge finding that no use case path covered them.
@@ -431,3 +447,19 @@ Added 2026-12-25 for R114 and R115, on the cold spec judge finding that no use c
 ## UC4.3
 
 Added 2026-12-25 for R115, on the cold spec judge finding that no use case path covered it.
+
+## R116
+
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to guarantee one or to allow both; allowed, since hearing it twice once costs little.
+
+## R114.1
+
+- Written 2026-12-28 with the change that added or first built R114.
+
+## R115.1
+
+- Written 2026-12-28 with the change that added or first built R115.
+
+## R116.1
+
+- Written 2026-12-28 with the change that added or first built R116.

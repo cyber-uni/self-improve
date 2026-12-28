@@ -33,4 +33,5 @@ Say it was recorded and will not be offered again without new evidence. With `wr
    in the candidate's `lifts`. A rejection of a proposal is not lifted this way.
 6. Run `run save --run <id>` as run.md step 6 says, with that one candidate, or an empty list. Put only what `put`
    holds. Record the answer as run.md step 7 says.
-7. Finish with `run report --run <id>` with `{}` on stdin. It records no reflection and marks nothing else read.
+7. Finish with `run report --run <id>` with `{}` on stdin. It records no reflection and marks nothing else read. Say each line of its
+   `notices` in your report.
