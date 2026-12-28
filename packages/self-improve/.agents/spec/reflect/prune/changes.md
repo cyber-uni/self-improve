@@ -426,6 +426,8 @@ Reworded 2026-12-28 to the line the owner chose in Q11.
 
 Written 2026-12-28 by an agent on the judge's last round: R99 says every run's report, and two readers differed on a run for one lesson. The options were to include it or leave it out; included, since the owner answered yes to every report.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S10 (Q63), confirming all recommended; the owner saw a one-line summary of each.
+
 ## R99.1
 
 - Written 2026-12-28 with the change that added or first built R99.

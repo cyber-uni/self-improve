@@ -230,6 +230,8 @@ Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F18 (ver
 
 Revised 2026-12-27 by an agent: buddy-agent-harness#348 merged, so the addition is named Reflections and its spec is on main.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S2 (Q18), confirming all recommended; the owner saw a one-line summary of each.
+
 ## N4
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -362,25 +364,37 @@ Council 2026-12-25: asked "Do you accept all six recommendations, including fili
 
 Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.1; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+
 ## G2
 
 Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.2; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
 
 ## G3
 
 Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.3; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+
 ## G4
 
 Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.4; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
 
 ## G5
 
 Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A4.1; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+
 ## G6
 
 Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A3.2; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
 
 ## K29
 
@@ -390,14 +404,22 @@ Added 2026-12-27 by an agent from skills/reflect/scripts/reflect.mjs, which clos
 
 Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+
 ## G8
 
 Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
 
 ## G9
 
 Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+
 ## R54
 
 Written 2026-12-28 by an agent: the independent reader asked how a shared change is reviewed, and nothing said. The options were to commit it, on a branch or not, or to leave it; left, since the skill commits nothing today and the owner reviews a diff the usual way.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S1 (Q19), confirming all recommended; the owner saw a one-line summary of each.

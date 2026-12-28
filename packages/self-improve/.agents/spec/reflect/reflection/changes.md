@@ -1180,6 +1180,8 @@ Revised 2026-12-25 on the cold spec judge's finding that the reference was not t
 
 Added 2026-12-27 by an agent: R106 takes one lesson through the same approval and recording as any candidate, and no path said what a refusal or a failure does (review finding C6). The options were to repeat each path or to point at UC1's; pointing keeps one home for each.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S7 (Q65), confirming all recommended; the owner saw a one-line summary of each.
+
 ## R113
 
 Council 2026-12-28, reflection Q9 of the session: whether a dropped proposal can return, "it competes again with its earlier sightings counted" recommended; the owner answered "ok".
@@ -1196,9 +1198,13 @@ Revised 2026-12-28 by an agent on the cold judge's fourth round: an unattended r
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to take silence as a no or as no answer; no answer, as UC1.9 does for a proposal.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S5 (Q67), confirming all recommended; the owner saw a one-line summary of each.
+
 ## R115
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. It follows UC7.5.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S5 (Q67), confirming all recommended; the owner saw a one-line summary of each.
 
 ## R116
 
@@ -1216,11 +1222,15 @@ Revised 2026-12-28 by an agent on the cold judge's third round: it read against 
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write anyway, to drop it, or to show it again; shown again, since the approval was for other text.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S6 (Q68), confirming all recommended; the owner saw a one-line summary of each.
+
 ## R119
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would repeat one: a written change can be published.
 
 Revised 2026-12-28 by an agent on the cold judge's third round: the report and the hand-over were left out.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S6 (Q68), confirming all recommended; the owner saw a one-line summary of each.
 
 ## R120
 
@@ -1285,6 +1295,8 @@ Revised 2026-12-28 by an agent on the cold judge's third round: how it meets R43
 ## R122
 
 Written 2026-12-28 by an agent on the cold judge's whole-text round: R16 challenges a waiting proposal only before it is put, and an unattended run puts none. The options were to rank them as they stand or to challenge them first; challenge, since a resolved one would hold a place in the top three, and the skill already does so.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S3 (Q69), confirming all recommended; the owner saw a one-line summary of each.
 
 ## R122.1
 

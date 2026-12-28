@@ -18,8 +18,8 @@ The decision graph is in [graph.md](./graph.md).
 <!-- ail -->
 (assumed)
 
-- Trigger (assumed) an agent notices, during a session, a lesson about the agent setup, as the Reflections addition directs it to leave one rather than write it into the setup.
-  <!-- ail sdd.from: a482967 -->
+- Trigger (accepted) an agent notices, during a session, a lesson about the agent setup, as the Reflections addition directs it to leave one rather than write it into the setup.
+  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
 - Entry node (assumed) `inbox`.
   <!-- ail sdd.from: a482967 -->
 - Entry points (assumed):
@@ -51,15 +51,13 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.3 -->
 - **R90** (decided) Lessons that agents leave in one repository at the same moment are all kept. (UC1, E33)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
-- **R91** (assumed) A lesson left with an earlier version of the skill and still open is read by the next reflection as any other. (UC1, E33)
-  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R91** (accepted) A lesson left with an earlier version of the skill and still open is read by the next reflection as any other. (UC1, E33)
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R92** (assumed) One lesson in the learnings inbox that cannot be read, or is in a format the skill does not recognize, stops neither the others from being read nor a new one from being left; the reflection's report names it, and it is left untouched. (UC1, E33)
   <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
-- **R93** (assumed) A lesson is left without any secret, such as a password or a token, in its text or its evidence. (UC1, E33)
-  <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R93** (accepted) A lesson is left without any secret, such as a password or a token, in its text or its evidence. (UC1, E33)
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 
 ## Open questions
 
-- Q2: Is it the Reflections addition that directs an agent to leave a lesson (UC1)? It is assumed.
-- Q4: Does one unreadable lesson leave the rest working, and is a lesson left without secrets (R92, R93)? It is assumed.
-- Q3: Is a lesson still open when the way lessons are kept changes carried over (R91)? It is assumed.
+- Q4: Does one unreadable lesson leave the rest working, named in the report and left untouched (R92)? It is assumed.

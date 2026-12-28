@@ -24,6 +24,8 @@ Moved through the command from .agents/spec/retro/retrospective/README.md#UC5 to
 
 Updated through the command: text.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S11 (Q2), confirming all recommended; the owner saw a one-line summary of each.
+
 ## UC1.1
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it. Replaced the line of UC5: "- Extensions (assumed):".
@@ -130,6 +132,8 @@ Council 2026-12-28, inbox Q1. The owner was asked "Two agents leave a lesson at 
 
 Written 2026-12-28 by an agent: keeping each lesson apart changes how the inbox is stored. The options were to carry open lessons over or to lose them; carried over, since the agent that left one was told it was kept.
 
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S13 (Q3), confirming all recommended; the owner saw a one-line summary of each.
+
 ## R92
 
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to stop at it or to go on; go on, since lessons are kept apart.
@@ -141,6 +145,8 @@ Revised 2026-12-28 by an agent on the cold judge's third round: a lesson in an u
 Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would keep one.
 
 Revised 2026-12-28 by an agent on the cold judge's third round: the lesson's own text was not covered.
+
+Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S12 (Q4), confirming all recommended; the owner saw a one-line summary of each.
 
 ## R90.1
 
