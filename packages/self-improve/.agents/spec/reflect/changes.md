@@ -397,3 +397,7 @@ Written 2026-12-28 by an agent on the cold judge's finding that the goals left i
 ## G9
 
 Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
+
+## R54
+
+Written 2026-12-28 by an agent: the independent reader asked how a shared change is reviewed, and nothing said. The options were to commit it, on a branch or not, or to leave it; left, since the skill commits nothing today and the owner reviews a diff the usual way.

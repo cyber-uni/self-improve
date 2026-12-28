@@ -200,9 +200,13 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 **How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested, except [skill-usage](./skill-usage/spec.md), which names them once its open questions are answered. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
 
+- **R54** (assumed) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it. (UC*)
+  <!-- ail sdd.serves: G9 -->
+
 ## Open questions
 
 - Q16: Do the goals state what the skill is for (G1, G2, G3, G4, G5, G6, G7, G8, G9)? It is assumed.
+- Q19: Is a written change left uncommitted for the owner to review (R54)? It is assumed.
 - Q18: Is a script kept for agents part of the agent setup, is a proposal one before it is put to the owner, and is the due check instruction the Reflections addition (K2, K9, N3)? It is assumed.
 
 Each child holds its own questions.
