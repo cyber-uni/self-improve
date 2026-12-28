@@ -31,7 +31,7 @@
 
 | Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 9, 1 | Reader: two due checks at the same moment, whether both may raise is unstated | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | Reader: two due checks at the same moment, whether both may raise is unstated | outcome, outcome, mechanics, mechanics, mechanics, outcome, mechanics, outcome, outcome, outcome |  | e245323c0e73 | 2026-12-28 | 898756d |
+| README.md | 9, 1, 1 | [mechanics] C5/C7 line 83, R116: not listed as verified by a script test alone | claude-sonnet-5-6 | What is wrong is the wording of single statements, so fixing each finding where it stands converges. | Round 2 returned none of round 1's findings on the text that was fixed, so those fixes held; what it added were cases no statement covered, most found by the reader. The new approach is to cover each unstated case with a statement of its own, and not only to reword. | Reader: two due checks at the same moment, whether both may raise is unstated; [mechanics] C5/C7 line 83, R116: not listed as verified by a script test alone | outcome, outcome, mechanics, mechanics, mechanics, outcome, mechanics, outcome, outcome, outcome |  | 370af9ec5f63 | 2026-12-28 | 4a6a6a9 |
 
 ## Reader runs
 
