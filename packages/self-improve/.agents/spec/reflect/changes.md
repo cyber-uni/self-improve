@@ -10,6 +10,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Record before 2026-12-24: (assumed, from a482967, from 4da2a95)
 
+Revised 2026-12-27 by an agent: K7 allows a script as a durable form, so it is part of the agent setup (review finding C7, K2 against K7).
+
 ## K3
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -49,6 +51,8 @@ Record before 2026-12-24: (assumed, from a482967)
 ## K9
 
 Record before 2026-12-24: (assumed, from a482967)
+
+Revised 2026-12-27 by an agent: K12 calls an unput one a waiting proposal, and K5 limits a candidate to a lesson while a revert or a deletion is proposed too (review finding C7/C5, K9 against K5 and K12).
 
 ## K10
 
@@ -218,6 +222,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F18 (verdicts.md); the wording is the agent's, not the owner's. At buddy-agent-harness PR #348 head 45d55ee, the Retrospectives criteria are R95, R98, and R100; R91 is now about task prompts. Updated through the command: text.
 
+Revised 2026-12-27 by an agent: buddy-agent-harness#348 merged, so the addition is named Reflections and its spec is on main.
+
 ## N4
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -345,3 +351,31 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 ## N10
 
 Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". S7: the instruction lives outside this package.
+
+## G1
+
+Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.1; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+## G2
+
+Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.2; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+## G3
+
+Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.3; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+## G4
+
+Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.4; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+## G5
+
+Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A4.1; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+## G6
+
+Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A3.2; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
+
+## K29
+
+Added 2026-12-27 by an agent from skills/reflect/scripts/reflect.mjs, which closes an entry only when a run reports: reflection R3 reads every entry still open and nothing defined open (review finding C5).

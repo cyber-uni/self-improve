@@ -22,8 +22,9 @@ repository.
 
 **How these statements are verified.** Each by a deterministic test in `tests/reflect-script.test.ts`, named by its ID; E40 to E47 by the test named for the criterion each serves: R1, R3, R14, R43, R68, R70, R73, and R78. E57 to E61 are verified by the tests named E56.
 
-### **UC1** (assumed) — Answer a due check (A1)
+### **UC1** — Answer a due check (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -50,8 +51,9 @@ The `reflect.mjs` commands for this.
 - **E66** (derived) The opt-out `RETRO_OFF`, which 0.1.0 read, still silences a due check, as `REFLECT_OFF` does (extends E5).
   <!-- ail sdd.from: due#R113; sdd.serves: due#R113 -->
 
-### **UC2** (assumed) — Read and store the setting (A1)
+### **UC2** — Read and store the setting (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -70,8 +72,9 @@ The `reflect.mjs` commands for this.
 - **E65** (derived) The checked-in `.agents/retro.json` is read as the repository layer while there is no `.agents/reflect.json`, is never moved or changed, and a first write to the repository layer carries its values over.
   <!-- ail sdd.from: due#R115; sdd.serves: due#R115 -->
 
-### **UC3** (assumed) — Keep the inbox (A1)
+### **UC3** — Keep the inbox (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -86,8 +89,9 @@ The `reflect.mjs` commands for this.
 - **E61** (derived) An inbox entry that only retold, and supports nothing else, is dropped, and closed at the report.
   <!-- ail sdd.from: reflection#R108; sdd.serves: reflection#R108 -->
 
-### **UC4** (assumed) — Keep the records (A1)
+### **UC4** — Keep the records (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -154,8 +158,9 @@ The `reflect.mjs` commands for this.
 - **E62** (derived) Drops and joins are held per run, so one run's save never erases another's, and two runs' joins on one proposal add up (extends E55).
   <!-- ail sdd.from: reflection#R20; sdd.serves: reflection#R20 -->
 
-### **UC5** (assumed) — List unread sessions (A1)
+### **UC5** — List unread sessions (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 
@@ -168,8 +173,9 @@ The `reflect.mjs` commands for this.
 - **E67** (derived) The session markers `self-improve:retro-run` and `self-improve:retro-end` still mark the lines in which a reflection ran (extends E57).
   <!-- ail sdd.from: reflection#R111; sdd.serves: reflection#R111 -->
 
-### **UC6** (assumed) — Count uses (A1)
+### **UC6** — Count uses (A1)
 <!-- ail -->
+(assumed)
 
 The `reflect.mjs` commands for this.
 

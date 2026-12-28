@@ -24,6 +24,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
 
+Revised 2026-12-27 by an agent: R7 (approved) still proposes a revert or replacement in such a run (review finding C7).
+
 ## UC1.4
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -189,6 +191,8 @@ Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and shoul
 Record before 2026-12-24: (assumed, from a482967, serves UC1.3)
 
 Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F3 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
+
+Revised 2026-12-27 by an agent: R7 (approved) still proposes a revert or replacement in such a run (review finding C7).
 
 ## R46
 
@@ -1153,3 +1157,7 @@ Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. sel
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
 
 Revised 2026-12-25 on the cold spec judge's finding that the reference was not tied to R103 and precedence was unstated; precedence is the reference system's, which the skill reaches through the reference's aliases (ebf1dcd).
+
+## UC7.4
+
+Added 2026-12-27 by an agent: R106 takes one lesson through the same approval and recording as any candidate, and no path said what a refusal or a failure does (review finding C6). The options were to repeat each path or to point at UC1's; pointing keeps one home for each.

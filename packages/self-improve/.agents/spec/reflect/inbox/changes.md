@@ -22,6 +22,8 @@ Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Moved through the command from .agents/spec/retro/retrospective/README.md#UC5 to .agents/spec/retro/inbox/spec.md#UC1.
 
+Updated through the command: text.
+
 ## UC1.1
 
 Added by a subagent on 2026-12-24 to settle round-1 readiness finding F15 (verdicts.md); assumed, with no owner words behind it. Replaced the line of UC5: "- Extensions (assumed):".

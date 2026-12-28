@@ -12,6 +12,8 @@ Record before 2026-12-24: (assumed, from a482967)
 
 Round-7 cold judge (claude-sonnet-5-6), finding F105 (C5): waiting proposals are named first (UC3.3).
 
+Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
+
 ## UC3.3
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -26,11 +28,15 @@ Record before 2026-12-24: (assumed, from b1d3461)
 
 Revised by a subagent on 2026-12-24 from the Council's answer to Q28 (O1): the Council said "ok with others", accepting that naming waiting proposals counts as a raise paced by the frequency. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
+
 ## UC3.7
 
 Record before 2026-12-24: (assumed, from b1d3461)
 
 Council 2026-12-24, round-2 card F52 O1: the clock starts in a run with no user or with the opt-out set too. Updated through the command: text. Updated through the command: text.
+
+Revised 2026-12-27 by an agent: R35 has a due check report an invalid or unreadable setting whether or not a reflection is due, so only the reflection goes unsaid (review finding C5).
 
 ## UC3.5
 
@@ -213,6 +219,8 @@ Record before 2026-12-24: Success (assumed, from a482967)
 Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council first asked "what do you mean?" and then answered "o3": both a per-repository user-local value and an all-repositories user-local value exist, the one for this repository winning, then the one for all repositories, then the repository default, then R39's default. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Updated through the command: text.
 
 ## UC4
 
@@ -410,6 +418,8 @@ Added for the eval cases that exercise this criterion, by the code-controller Wr
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
 
+Marked to be removed through the command (sdd.removing: The owner chose to drop RETRO_OFF: only REFLECT_OFF opts out); cited by skills/reflect/script.spec.md:51 (sdd.from of E66); skills/reflect/script.spec.md:51 (sdd.serves of E66).
+
 ## R114
 
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
@@ -423,6 +433,8 @@ Revised 2026-12-25 from the code at 13e23e3: a due check and an offer check move
 Placed 2026-12-25 by an agent, derived from the script and skill at ebf1dcd. self-improve#12 Q1 asks what happens to what 0.1.0 already wrote, with "Suggested: move the settings and state once, and keep recognizing the old markers when reading past sessions." The suggestion was taken as built; no separate answer to Q1 is recorded.
 
 Revised 2026-12-25 on the cold spec judge's findings: it also decides what a due check reads, and cited no edge.
+
+Revised 2026-12-27 by an agent: the file names are how it is stored, which the script spec holds (V7).
 
 ## UC3.10
 

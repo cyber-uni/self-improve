@@ -14,11 +14,11 @@ Read with the [reflect spec](../README.md), which holds the terms, actors, and n
 
 The decision graph is in [graph.md](./graph.md).
 
-### **UC3** (assumed) — Decide whether a reflection is due (A1.3, A3.1)
+### **UC3** — Decide whether a reflection is due (A1.3, A3.1)
 <!-- ail -->
+(assumed)
 
-- Trigger (assumed) an agent finishing a task for the user checks, as the Retrospectives addition directs, whether a
-  reflection is due.
+- Trigger (assumed) an agent finishing a task for the user checks, as the Reflections addition directs, whether a reflection is due.
   <!-- ail sdd.from: a482967 -->
 - Entry node (assumed) `due`.
   <!-- ail sdd.from: a482967 -->
@@ -33,13 +33,13 @@ The decision graph is in [graph.md](./graph.md).
 - Extensions (assumed):
   - **UC3.1** (assumed) Mode off, or the opt-out set: nothing said.
     <!-- ail sdd.from: a482967 -->
-  - **UC3.2** (assumed) Not due, and no proposals wait: nothing said.
+  - **UC3.2** (assumed) Not due, and no proposals wait: nothing said about a reflection.
     <!-- ail sdd.from: a482967 -->
   - **UC3.3** (assumed) Waiting proposals exist, and nothing has been raised within the frequency: the agent names them instead of a new reflection; in offer mode, a yes starts a reflection that puts them first.
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
-  - **UC3.4** (assumed) A reflection or the waiting proposals were raised, in this session or another, and the frequency has not passed since: nothing said again, whether the user declined it or ignored it.
+  - **UC3.4** (assumed) A reflection or the waiting proposals were raised, in this session or another, and the frequency has not passed since: nothing said about either again, whether the user declined it or ignored it.
     <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
-  - **UC3.7** (assumed) No reflection and no due check has run in the repository, and the mode is not off: the clock starts, with or without a user and whether or not the opt-out is set; nothing said.
+  - **UC3.7** (assumed) No reflection and no due check has run in the repository, and the mode is not off: the clock starts, with or without a user and whether or not the opt-out is set; nothing said about a reflection.
     <!-- ail sdd.from: b1d3461 -->
   - **UC3.5** (assumed) No user in the run: nothing said.
     <!-- ail sdd.from: a482967 -->
@@ -53,8 +53,9 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: ebf1dcd -->
   <!-- ail sdd.from: a482967 -->
 
-### **UC4** (assumed) — Change the reflection setting (A1.3)
+### **UC4** — Change the reflection setting (A1.3)
 <!-- ail -->
+(assumed)
 
 - Trigger (assumed) the owner asks to change how often, or whether, a reflection is raised, such as "stop reminding me
   about reflections" or "offer a reflection every two weeks".
@@ -79,7 +80,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** By the [script spec](../../../../skills/reflect/script.spec.md)'s deterministic tests alone: R27, R28, R29, R30, R34, R36, R38, R39, R44, R49, R71, R72, R75, R76, R77. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
+**How these criteria are verified.** By the [script spec](../../../../skills/reflect/script.spec.md)'s deterministic tests alone: R27, R28, R29, R30, R34, R36, R38, R39, R44, R49, R71, R72, R114, R115. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested there.
 
 - **R71** (assumed) A due check outside a git repository says nothing and writes nothing. (UC3.8, E50)
   <!-- ail sdd.serves: UC3.8 -->
@@ -111,7 +112,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R36** (accepted) A due check writes nothing but, in the decision record, when the first due check ran (R30) and when it raised (R34). (UC3, E20, E40, E23, E27, E28)
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
 - **R113** (derived) `RETRO_OFF`, the name 0.1.0 read for the opt-out, set as K27 says, counts as the environment opt-out set. (UC3.1)
-  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC3.1 -->
+  <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC3.1; sdd.removing: The owner chose to drop RETRO_OFF: only REFLECT_OFF opts out -->
 
 ### Reflection setting (UC4)
 
@@ -127,9 +128,10 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
 - **R114** (derived) Either of the owner's two user-local values that 0.1.0 stored still applies while none has been stored under the new name: it is moved to the new name once, never over one already there, which then applies instead. A due check moves nothing, and reads it where it is, and while it cannot be moved it goes on being read and written where it is. (UC3, UC4, E92)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4, UC3 -->
-- **R115** (derived) The repository default 0.1.0 wrote in `.agents/retro.json` is the repository default while no `.agents/reflect.json` exists. The skill never moves or changes it, and the first change to the repository default carries its values over to the new one. (UC3, UC4, E92, E93)
+- **R115** (derived) The repository default 0.1.0 stored is the repository default while none is stored under the new name. The skill never moves or changes it, and the first change to the repository default carries its values over to the new one. (UC3.10, UC4.3, E92, E93)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4, UC3 -->
 
 ## Open questions
 
-None open.
+- Q2: On the first due check in a repository, R30 (accepted) starts the clock and says nothing, while R31 (accepted) names the waiting proposals, which a run for one lesson can have left before any due check. Which holds? Recommend: R30, as the script does; the proposals are named at the next check. Unsure: two settled statements disagree.
+- Q3: Does the Reflections addition direct the check, and does a quiet check leave only the reflection unsaid, so that an invalid setting is still reported (UC3, UC3.2, UC3.4, UC3.7)? It is assumed.

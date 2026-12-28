@@ -16,8 +16,9 @@ Read with the [reflect spec](../README.md), which holds the terms, actors, and n
 
 The decision graph is in [graph.md](./graph.md).
 
-### **UC1** (assumed) — Run a reflection (A1.1, A1.2, A1.4, A1.5, A1.6, A2.1, A4.1, A5.1)
+### **UC1** — Run a reflection (A1.1, A1.2, A1.4, A1.5, A1.6, A2.1, A4.1, A5.1)
 <!-- ail -->
+(assumed)
 
 - Trigger (assumed) the owner asks for a reflection, such as "reflect on this session", "what should my agents have learned this
   week?", or "turn these corrections into rules", or accepts an offer from UC3.
@@ -38,7 +39,7 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967 -->
   - **UC1.2** (assumed) No source holds anything since the last reflection, and no repeated failure of the reflect skill is pending (R84): no candidate is drawn; the run completes, with proposals only from waiting proposals or the prune pass.
     <!-- ail sdd.from: a482967 -->
-  - **UC1.3** (assumed) Every candidate is dropped by challenge: none of them is proposed; the run completes, with proposals only from waiting proposals or the prune pass.
+  - **UC1.3** (assumed) Every candidate is dropped by challenge: none of them is proposed; the run completes, with proposals only from waiting proposals, the prune pass, or an earlier change whose signal is contradicted.
     <!-- ail sdd.from: a482967 -->
   - **UC1.4** (assumed) A candidate matches an earlier rejection and no evidence is newer than that rejection: not proposed.
     <!-- ail sdd.from: a482967 -->
@@ -77,8 +78,9 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
-### **UC6** (assumed) — Run a reflection with no user (A6.1, A1.2)
+### **UC6** — Run a reflection with no user (A6.1, A1.2)
 <!-- ail -->
+(assumed)
 
 - Trigger (assumed) the skill is invoked in an unattended run.
   <!-- ail sdd.from: a482967 -->
@@ -98,9 +100,9 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   <!-- ail sdd.from: a482967 -->
 
-### **UC7** (accepted) — Take one high-impact lesson through on its own (A1.1, A1.2)
-
+### **UC7** — Take one high-impact lesson through on its own (A1.1, A1.2)
 <!-- ail sdd.decided-by: Council 2026-12-25 -->
+(accepted)
 
 - Trigger (accepted) the owner gives a high-impact direction, the agent offers when the current task ends to turn that lesson into a proposal, and the owner says yes; or the owner asks for one lesson to be taken through.
   <!-- ail sdd.decided-by: Council 2026-12-25 -->
@@ -119,6 +121,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   - **UC7.3** (accepted) A check drops the lesson: nothing is proposed, and the owner is told why.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
+  - **UC7.4** (assumed) The owner declines the proposal or does not answer it, an approved change cannot be written, the run is not inside a git repository, or a record cannot be read or written: as in a reflection (UC1.8, UC1.9, UC1.14 to UC1.17, UC1.10, UC1.19).
+    <!-- ail -->
 
 ## Criteria
 
@@ -186,7 +190,7 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: c3c3899; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.4 -->
 - **R10** (accepted) A candidate whose recurrence for its scope (K16) is one and that is not high impact (K28) is never proposed as an always-loaded instruction line. (UC1.5, E10, E57)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1.5 -->
-- **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
+- **R11** (assumed) A run in which every candidate is dropped proposes none of them, records the run, and reports it as complete; the only proposals it can still put are waiting proposals, a revert or replacement of an earlier change (R7), and those of its prune pass (R16, R24, R25, R52, R53). (UC1.3, E7)
   <!-- ail sdd.from: a482967; sdd.serves: UC1.3 -->
 - **R46** (approved) Candidates from different sessions or inbox entries that show the same friction are challenged and proposed
   as one, citing every session and entry they came from, with the recurrence they add up to. The change it proposes
@@ -322,4 +326,5 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None open.
+- Q64: An unattended run leaves proposals, and the owner starts a reflection but leaves before all of them are put. R20 (accepted) says the ones not put do not make the next unattended run skip, while R43 (accepted) says it skips. Which holds? Recommend: R20, as the script does. Unsure: two settled statements disagree.
+- Q65: Can a run whose candidates are all dropped still propose a revert or replacement, and does a refusal or failure in a run for one lesson go as in a reflection (UC1.3, R11, UC7.4)? It is assumed.

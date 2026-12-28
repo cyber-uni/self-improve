@@ -349,7 +349,8 @@
 								".agents/spec/reflect/due/README.md#UC3.1"
 							]
 						}
-					]
+					],
+					"removing": "The owner chose to drop RETRO_OFF: only REFLECT_OFF opts out"
 				},
 				"R114": {
 					"references": [
@@ -1718,6 +1719,72 @@
 						}
 					]
 				},
+				"G1": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A1.1",
+							"resolved": [
+								".agents/spec/reflect/README.md#A1.1"
+							]
+						}
+					]
+				},
+				"G2": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A1.2",
+							"resolved": [
+								".agents/spec/reflect/README.md#A1.2"
+							]
+						}
+					]
+				},
+				"G3": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A1.3",
+							"resolved": [
+								".agents/spec/reflect/README.md#A1.3"
+							]
+						}
+					]
+				},
+				"G4": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A1.4",
+							"resolved": [
+								".agents/spec/reflect/README.md#A1.4"
+							]
+						}
+					]
+				},
+				"G5": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A4.1",
+							"resolved": [
+								".agents/spec/reflect/README.md#A4.1"
+							]
+						}
+					]
+				},
+				"G6": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A3.2",
+							"resolved": [
+								".agents/spec/reflect/README.md#A3.2"
+							]
+						}
+					]
+				},
 				"K1": {
 					"references": [
 						{
@@ -2066,6 +2133,15 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
+				"K29": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ebf1dcd",
 							"resolved": []
 						}
 					]
@@ -3846,6 +3922,9 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC7.4": {
+					"references": []
 				}
 			},
 			"retired": [

@@ -14,11 +14,11 @@ The terms of the parent project spec, [reflect](../README.md), hold here.
 
 The decision graph is in [graph.md](./graph.md).
 
-### **UC1** (assumed) — Leave a lesson for the next reflection (A3.2)
+### **UC1** — Leave a lesson for the next reflection (A3.2)
 <!-- ail -->
+(assumed)
 
-- Trigger (assumed) an agent notices, during a session, a lesson about the agent setup, as the Retrospectives addition
-  directs it to leave one rather than write it into the setup.
+- Trigger (assumed) an agent notices, during a session, a lesson about the agent setup, as the Reflections addition directs it to leave one rather than write it into the setup.
   <!-- ail sdd.from: a482967 -->
 - Entry node (assumed) `inbox`.
   <!-- ail sdd.from: a482967 -->
@@ -52,4 +52,5 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None yet.
+- Q1: Two agents leave a lesson in one repository at the same moment. Are both kept? Recommend: yes, both are kept; today the later write can drop the earlier lesson, though both agents are told theirs was kept. Unsure: no statement covers it, and it changes what the script does.
+- Q2: Is it the Reflections addition that directs an agent to leave a lesson (UC1)? It is assumed.

@@ -12,14 +12,15 @@ The terms of the parent project spec, [reflect](../README.md), hold here.
 
 Removing a skill, or an install of skills, for having no use belongs to the [skill-usage spec](../skill-usage/spec.md).
 
-How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [reflection spec](../reflection/README.md): R12, R16, R18 to R20, R42, R76, R80, and R100. What a run stores, and when, is the [script spec](../../../../skills/reflect/script.spec.md)'s.
+How a proposal is put, answered, written, and recorded, a write that fails, and a run with no user follow the [reflection spec](../reflection/README.md): R12, R16, R18 to R20, R42, R50, R56, R76, R80, and R100. What a run stores, and when, is the [script spec](../../../../skills/reflect/script.spec.md)'s.
 
 ## Use cases
 
 The decision graph is in [graph.md](./graph.md).
 
-### **UC1** (assumed) — Prune outgrown guidance (A1.4, A4.1)
+### **UC1** — Prune outgrown guidance (A1.4, A4.1)
 <!-- ail -->
+(assumed)
 
 - Trigger (assumed) a reflection runs.
   <!-- ail sdd.from: a482967 -->
@@ -47,7 +48,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
-**How these criteria are verified.** By a deterministic test alone: R53, R70. By a deterministic test and an eval case for the report relaying the notice: R87. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
+**How these criteria are verified.** By a deterministic test, and an eval for what the run tells the owner: R53, R70, R87. Every other criterion is checked by an eval, since the agent's judgment or wording is under test. What a script decides on the way is tested in the [script spec](../../../../skills/reflect/script.spec.md).
 
 - **R24** (accepted) An instruction line, in an instruction file, a standard a reviewer reads, a doc the agent reads, a skill whose source is in this repository, or a skill's customization (K22) at the `repo` or `local` tier, whose rule a check in the repository now enforces is proposed for deletion, with that check named; in a skill installed from elsewhere, the deletion is handed over as R56 says. (UC1, E16, E69)
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
@@ -78,4 +79,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-None open.
+- Q61: R70 (accepted) has the report name why no section is proposed for having no use, and does not say it applies only with usage tracking on. Should it say so? Recommend: yes, so a run with tracking off reports nothing about it. Unsure: the words are settled, and either reading gives a different report.

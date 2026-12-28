@@ -18,8 +18,9 @@ what is said.
 
 ## Use cases
 
-### **UC1** (assumed) — Run a reflection (A1)
+### **UC1** — Run a reflection (A1)
 <!-- ail -->
+(assumed)
 
 The part in `references/run.md, with references/records.md`.
 
@@ -68,8 +69,9 @@ The part in `references/run.md, with references/records.md`.
 - **E35** (derived) Asked about one lesson, the skill answers whether it may be offered, takes only that lesson through the usual checks and approval, and records no reflection.
   <!-- ail sdd.from: reflection#{R104, R106, R107}; sdd.serves: reflection#{R104, R106, R107} -->
 
-### **UC2** (assumed) — Run a reflection with no user (A1)
+### **UC2** — Run a reflection with no user (A1)
 <!-- ail -->
+(assumed)
 
 The part in `references/unattended.md`.
 
@@ -78,8 +80,9 @@ The part in `references/unattended.md`.
 - **E18** (derived) A run with no user skips when an earlier unattended run's proposals still wait, and records only the skip.
   <!-- ail sdd.from: reflection#R43; sdd.serves: reflection#R43 -->
 
-### **UC3** (assumed) — Prune outgrown guidance (A1)
+### **UC3** — Prune outgrown guidance (A1)
 <!-- ail -->
+(assumed)
 
 The part in `references/prune.md`.
 
@@ -90,8 +93,9 @@ The part in `references/prune.md`.
 - **E21** (derived) With usage tracking on, the usage instruction is proposed where missing, uses are counted, and no section is proposed for no use while a harness span is uncovered.
   <!-- ail sdd.from: prune#{R51, R52, R53, R70, R73, R87}; sdd.serves: prune#{R51, R52, R53, R70, R73, R87} -->
 
-### **UC4** (assumed) — Answer a due check (A1)
+### **UC4** — Answer a due check (A1)
 <!-- ail -->
+(assumed)
 
 The part in `references/due.md`.
 
@@ -104,8 +108,9 @@ The part in `references/due.md`.
 - **E25** (derived) A due check says which invalid setting it fell back from.
   <!-- ail sdd.from: due#R35; sdd.serves: due#R35 -->
 
-### **UC5** (assumed) — Change the setting (A1)
+### **UC5** — Change the setting (A1)
 <!-- ail -->
+(assumed)
 
 The part in `references/setting.md`.
 
@@ -114,8 +119,9 @@ The part in `references/setting.md`.
 - **E27** (derived) An invalid value or an unstorable change leaves the setting unchanged and says why.
   <!-- ail sdd.from: due#{R38, R74}; sdd.serves: due#{R38, R74} -->
 
-### **UC6** (assumed) — Note a lesson (A1)
+### **UC6** — Note a lesson (A1)
 <!-- ail -->
+(assumed)
 
 The part in `references/inbox.md`.
 
