@@ -1,5 +1,18 @@
 # @cyber-uni/self-improve
 
+## 0.3.0
+
+### Minor Changes
+
+- 226e582: `RETRO_OFF`, the name 0.1.0 read, no longer turns reflection reminders off. Set `REFLECT_OFF` instead.
+- 3f3283a: Each noted lesson is kept in a file of its own, so lessons left at the same moment are all kept. Lessons noted with an earlier version are still read. Runs at the same time no longer lose each other's proposals or decisions.
+- 3f3283a: An unattended reflection no longer skips while earlier proposals wait. It ranks its proposals with the waiting ones, keeps the top three, and names those it dropped. A dropped proposal can come back when its friction is seen again. The first due check now names proposals that wait.
+
+### Patch Changes
+
+- 3f3283a: A reflection keeps passwords and tokens out of what it writes, never writes over lines edited since a proposal was made, and leaves its changes uncommitted for you to review. With usage tracking off, its report says unused sections were not checked.
+- 020b1ee: The `reflect` skill now ships its README, which says what the skill does and its limits. An ignore rule had kept it out of the repository and the package.
+
 ## 0.2.0
 
 ### Minor Changes
