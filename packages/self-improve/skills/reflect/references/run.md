@@ -232,7 +232,8 @@ named in `waiting`. To change an earlier decision, name its `id` and no `waiting
   record no decision: say which check, offer their wording changed only so far as to pass it, and ask them to approve
   that; with no answer it stays waiting. So a line that gives no reason is never written as is, and a reason kept only
   in the proposal or the record does not count: say it cannot go into the always-loaded file as it stands because no
-  reason is beside it. When it passes, and they approve it, write and record that wording.
+  reason is beside it. When it passes, and they approve it, write and record that wording, and no line they did not
+  give: add no heading, bullet text, or blank section around it.
 - **Declined:** write nothing. Record it `rejected` with the owner's `reason`, or `none given`. A declined no-use
   deletion also names its section in `declined`.
 - **Unanswered:** record nothing. It already waits.
