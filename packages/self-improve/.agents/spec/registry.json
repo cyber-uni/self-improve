@@ -882,6 +882,33 @@
 							"resolved": []
 						}
 					]
+				},
+				"R114.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R115.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R116.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -955,6 +982,42 @@
 						{
 							"list": "sdd.from",
 							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R90.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R91.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R92.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R93.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
 							"resolved": []
 						}
 					]
@@ -1329,6 +1392,24 @@
 						{
 							"list": "sdd.from",
 							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R99.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R100.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
 							"resolved": []
 						}
 					]
@@ -4042,6 +4123,24 @@
 						}
 					]
 				},
+				"R122": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC6",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC6"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC6.1",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC6.1"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -5296,6 +5395,114 @@
 					]
 				},
 				"R108.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R113.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R113.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R114.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R114.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R115.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R116.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R117.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R118.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R119.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R120.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R120.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R121.1": {
 					"references": [
 						{
 							"list": "sdd.from",

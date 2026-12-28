@@ -463,3 +463,8 @@ The realization of the reflection project spec: for each criterion, the pieces t
 
 - **R121.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#R121`.
   <!-- ail sdd.from: reflect-script -->
+
+## R122
+
+- **R122.1** (derived) scheduler -> reflect: [reflect UC2](../../../../skills/reflect/reflect.spec.md#uc2--run-a-reflection-with-no-user-a1).
+  <!-- ail sdd.from: reflect-skill -->

@@ -1281,3 +1281,11 @@ Revised 2026-12-28 by an agent on the cold judge's third round: how it meets R43
 ## R121.1
 
 - Written 2026-12-28 with the change that added or first built R121.
+
+## R122
+
+Written 2026-12-28 by an agent on the cold judge's whole-text round: R16 challenges a waiting proposal only before it is put, and an unattended run puts none. The options were to rank them as they stand or to challenge them first; challenge, since a resolved one would hold a place in the top three, and the skill already does so.
+
+## R122.1
+
+- Written 2026-12-28 with R122.

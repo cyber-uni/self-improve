@@ -162,6 +162,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: UC1; sdd.serves: UC1.14 -->
 - **R121** (assumed) Two runs at once lose none of each other's proposals, decisions, or entries in the owner record. The top three of R43 are ranked over the proposals of both, and one it drops is not lost in this sense. (UC1, UC6.1)
   <!-- ail sdd.from: UC1; sdd.serves: UC1 -->
+- **R122** (assumed) Before it ranks them (R43), an unattended run challenges each waiting proposal as R16 says and drops one that no longer survives, naming it and the reason in its report; one R114 protects is kept. (UC6.1, E95)
+  <!-- ail sdd.from: UC6; sdd.serves: UC6.1 -->
 
 ### Reading (UC1)
 
@@ -346,6 +348,7 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
+- Q69: Does an unattended run challenge the waiting proposals before it ranks them (R122)? It is assumed.
 - Q66: Is an approved change that could not be written kept outside the top three, do deletions rank last, does the longer-waiting proposal win a tie, and does a dropped deletion, revert, or replacement return while it holds (R114, R116)? It is assumed.
 - Q67: Does an offer left unanswered record nothing (UC7.5, R115)? It is assumed.
 - Q68: Is the owner's own wording what is written, is a change shown again when its lines were edited since, are secrets left out, is acceptance recorded only after the write, and do two runs at once keep each other's proposals (R117, R118, R119, R120, R121)? It is assumed.
