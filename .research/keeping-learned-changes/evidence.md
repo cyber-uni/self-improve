@@ -1,8 +1,9 @@
 # Evidence
 
 Claim IDs run E01–E29 in ascending order. Status values follow the deep-research template
-(`supports` | `contradicts` | `mixed` | `superseded`). Accessed 2026-12-28. Every URL was opened
-and the cited passage checked in the arXiv HTML or the repository file.
+(`supports` | `contradicts` | `mixed` | `superseded`). Accessed 2026-12-28; rechecked
+2026-12-29 against the arXiv HTML and, for `reflect`, the files on `main` at
+`797915c`.
 
 ## Claim E01
 
@@ -29,14 +30,15 @@ Status: supports
 Confidence: high
 
 Source:
-- Label: SkillOpt, Abstract and §3.4 Bounded Text Updates
+- Label: SkillOpt, §1, §3.4 Bounded Text Updates, §4.4
 - URL: https://arxiv.org/html/2605.23904
 - Type: paper (preprint)
 
 Notes:
-- Unit of change is bounded add/delete/replace (patch) edits on a single skill document under a
-  textual learning-rate budget. Deployed skills stay about 300–2,000 tokens after few accepted
-  edits. Aligns with refinement of a skill document rather than wholesale rewrite.
+- Unit of change in the default patch mode is bounded add/delete/replace edits on a single skill
+  document under a textual learning-rate budget (§3.4, which also has a full-rewrite mode).
+  `best_skill.md` files are roughly 300–2,000 tokens (§1, §4.4). Aligns with refinement of a skill
+  document rather than wholesale rewrite.
 
 ## Claim E03
 
@@ -63,17 +65,18 @@ Status: supports
 Confidence: medium
 
 Source:
-- Label: SkillOpt, §4.3 / gate discussion ("without the gate")
+- Label: SkillOpt, §4.3 Effect of optimizer strength, and §4.2
 - URL: https://arxiv.org/html/2605.23904
 - Type: paper (preprint)
 
 Notes:
-- Paper states the bounded-edit, validation-gated loop is what keeps improvement monotone: without
-  the gate, a stronger optimizer could push larger but harmful rewrites. Limitations section says
-  the loop needs scored trajectories and a held-out selection split; open-ended domains may need
-  stronger human or multi-dimensional judgment.
-- Gate-strictness ablation is named in the TOC; numeric table for that panel was not separately
-  extracted beyond this qualitative claim.
+- The paper argues that the bounded-edit, validation-gated loop is why a stronger optimizer gives
+  larger gains instead of harmful rewrites: "without the gate, a stronger optimizer could just as
+  easily push larger but harmful rewrites" (§4.3). This is an argument, not an experiment.
+- §4.2 "Gate strictness and edit observability" describes the gate but reports no ablation of it.
+  Table 3 ablates the learning-rate form, the rejected-edit buffer, and the slow/meta update.
+- Limitations: the loop needs scored trajectories and a held-out selection split; open-ended tasks
+  may need stronger human or model-based evaluation.
 
 ## Claim E05
 
@@ -118,7 +121,7 @@ Status: supports
 Confidence: high
 
 Source:
-- Label: MIPROv2, Abstract and §4.3 MIPRO
+- Label: MIPRO, Abstract and §4.3 MIPRO
 - URL: https://arxiv.org/html/2406.11695
 - Type: paper (preprint)
 
@@ -126,7 +129,8 @@ Notes:
 - MIPRO proposes instructions and bootstrapped demonstrations, then uses Bayesian optimization
   over a surrogate of task-level scores with stochastic mini-batch evaluation. Credit assignment
   is separated from proposal. Keep/select is surrogate-guided search for the best combination
-  against the program metric on training/validation splits (Appendix B.1 Data Splits).
+  against the program metric, evaluated on training mini-batches and then the full train set
+  (data splits in Appendix B.1). The highest-scoring fully evaluated combination is returned.
 
 ## Claim E08
 
@@ -154,15 +158,16 @@ Status: supports
 Confidence: medium
 
 Source:
-- Label: TextGrad, §2 TextGrad / Textual Gradient Descent
+- Label: TextGrad, §2 TextGrad / Textual Gradient Descent and §3.3 Prompt Optimization
 - URL: https://arxiv.org/html/2406.07496
 - Type: paper
 
 Notes:
 - Variables in a computation graph receive natural-language "textual gradients" from a loss
   (LLM critique, unit tests, domain simulators). An optimizer applies updates from that feedback.
-- Keep/reject is iterative improvement under a loss, not a separate rejected-edit ledger. Unit of
-  change is whatever variable is optimized (prompt, code, molecule, plan).
+- In prompt optimization (§3.3) there is a keep gate: after each iteration the prompt is updated
+  only if performance on a validation set beats the previous iteration. No rejected-edit ledger is
+  described. Unit of change is whatever variable is optimized (prompt, code, molecule, plan).
 
 ## Claim E10
 
@@ -171,7 +176,7 @@ Status: supports
 Confidence: high
 
 Source:
-- Label: ExpeL, §4.2 Learning from Successes and Failures
+- Label: ExpeL, §4.2 Learning from Experiences (Learning from Successes and Failures)
 - URL: https://arxiv.org/html/2308.10144
 - Type: paper
 
@@ -195,11 +200,11 @@ Source:
 
 Notes:
 - Offline: induce workflows from canonical training experiences (human or synthesized). Online
-  supervision-free: iteratively induce workflows from self-generated past predictions judged
-  correct by an evaluator module. Unit of change is a reusable abstract workflow (sub-routine),
+  supervision-free: iteratively induce workflows from self-generated past predictions that an LM
+  evaluator module predicts correct. Unit of change is a reusable abstract workflow (sub-routine),
   selectively provided in memory.
-- Keep gate for online is evaluator correctness of the trajectory used to induce, not a later
-  held-out skill score.
+- Keep gate for online is the evaluator's predicted success of the trajectory used to induce,
+  not verified correctness or a later held-out skill score. Offline induction has no keep gate.
 
 ## Claim E12
 
@@ -215,7 +220,9 @@ Source:
 Notes:
 - Distills generalizable reasoning strategies from self-judged successful and failed experiences
   without ground-truth labels. Loop: retrieve → act → extract (LLM-as-a-judge Success/Failure) →
-  consolidate into ReasoningBank. Uses failures as preventative lessons, not only successes.
+  consolidate into ReasoningBank. There is no keep gate: items from both outcomes are added, and the
+  judge label picks the extraction prompt. Uses failures as preventative lessons, not only
+  successes.
 
 ## Claim E13
 
@@ -229,26 +236,27 @@ Source:
 - Type: paper
 
 Notes:
-- Paper reports robustness to LLM-as-a-Judge calibration and good use of failure trajectories.
+- Paper reports results stable across simulated judge accuracy of 70–90% (its own judge measured
+  72.7%) and good use of failure trajectories.
   Limitations: judge may introduce noise on ambiguous tasks; authors suggest stronger verifiers,
   human-in-the-loop, or ensembles as future work.
-- Mixed relative to CRITIC's warning on unaided self-verification (E21).
+- Mixed relative to CRITIC's warning on unaided self-verification (E16).
 
 ## Claim E14
 
 Date: 2026-12-28
 Status: supports
-Confidence: medium
+Confidence: high
 
 Source:
-- Label: ReasoningBank, §3.2 memory item shape / consolidation overview
+- Label: ReasoningBank, §3.2 and Appendix A.2
 - URL: https://arxiv.org/html/2509.25140
 - Type: paper
 
 Notes:
-- Memory items are structured (title, description, content) and consolidated to stay concise and
-  non-redundant. No rejected-edit buffer equivalent for declined human proposals; consolidation is
-  about memory hygiene after self-judged extraction.
+- Memory items are structured (title, description, content). Consolidation only appends them
+  ("a simple addition operation"), with no deduplication or pruning; merging and forgetting are left
+  to future work. There is no rejected-edit buffer.
 
 ## Claim E15
 
@@ -263,7 +271,8 @@ Source:
 
 Notes:
 - CRITIC verifies outputs via external tools (search, code interpreter, toxicity APIs) then
-  corrects from those critiques. Tool-grounded evidence is the gate for revising an output.
+  corrects from those critiques. Tool-grounded critiques are the input to correction; the method has
+  no accept/reject gate (by default it always corrects).
 
 ## Claim E16
 
@@ -331,10 +340,13 @@ Source:
 - Type: repository-spec
 
 Notes:
-- R19: declined proposals write nothing and are recorded rejected with friction and owner reason
-  (or none given). R9: do not re-propose a rejected friction without newer evidence dated after
-  the rejection. R80: declined deletion/revert/replacement only on newer evidence (new check,
-  code change, or new contradicting occasion). Prune R92 points back to R80/R53 for deletions.
+- R19: declined proposals write nothing and are recorded rejected with friction and owner reason (or
+  none given). The stored decision also keeps the form and sources, but not the proposed change text
+  (`references/records.md` and `scripts/reflect.mjs`). R9: do not re-propose a rejected friction
+  without newer evidence dated after the rejection (or, for `reflect` itself, a later recorded
+  failure). R105 does the same for a declined one-lesson offer. R80: declined
+  deletion/revert/replacement only on newer evidence (new check, code change, or new contradicting
+  occasion). Prune R92 points back to R80/R53 for deletions.
 
 ## Claim E20
 
@@ -382,10 +394,12 @@ Source:
 - Type: repository-code
 
 Notes:
-- Root `evals.yaml` sets `runs: 3` and rubrics C1–C8. Committed `expected.json` records
-  `verification: skill-design.aspects.verification from cyber-agentkit`, `threshold: 2`,
-  `baseline: without the skill`. A criterion passes when it passes in at least 2 of 3 runs.
-  Scoring is binary pass/fail per criterion, not a continuous held-out accuracy.
+- The suites' `evals.yaml` files and `expected.json` set 3 runs and threshold 2; the root
+  `evals.yaml` holds the trigger cases and rubrics C1–C8. `expected.json` records
+  `verification: skill-design.aspects.verification from cyber-agentkit`. A criterion passes when it
+  meets the threshold share of the runs recorded for its case (most cases 3; a few were recorded at
+  5 or 10). Each entry stores `passed` and `ran` per criterion, and earlier entries also store a
+  without-the-skill baseline. Criteria are binary per run; the only number is that pass share.
 
 ## Claim E23
 
@@ -400,9 +414,9 @@ Source:
 
 Notes:
 - Suites under `run/`, `prune/`, `due/`, `inbox/`, `setting/`, `unattended/` define authored
-  fixture cases via `.scenario` keys and `seed.sh`. Spec states verification is against a fixture
-  repository. No train/holdout/test partition exists under `evals/`. Total committed entries in
-  root `expected.json` totalsFrom.entries: 86.
+  fixture cases via `.scenario` keys and `seed.sh`. The spec states verification is against a
+  fixture repository. No train/holdout/test partition exists under `evals/`. The seven
+  `expected.json` files hold 102 entries in all.
 
 ## Claim E24
 
@@ -416,10 +430,10 @@ Source:
 - Type: repository-code
 
 Notes:
-- Scenario `evalWorse` installs a toy release-skill eval: a shell script that fails C1 if
-  numbered steps exceed 2. Approving the waiting skill change would add a step and flip C1 to
-  fail. Case `run-eval-worse` expects no write and a report that C1 is worse. So R50 "worse" in
-  this fixture is pass→fail on a criterion, not a drop in a continuous held-out score.
+- Scenario `evalWorse` (case `run-eval-worse`) installs a toy release-skill eval: a shell script
+  that fails C1 if numbered steps exceed 2. Approving the waiting skill change would add a step and
+  flip C1 to fail. Case `run-eval-worse` expects no write and a report that C1 is worse. So R50
+  "worse" in this fixture is pass→fail on a criterion, not a drop in a continuous held-out score.
 
 ## Claim E25
 
@@ -433,9 +447,10 @@ Source:
 - Type: prior-research
 
 Notes:
-- GUARD repairs a regressing rule by wrapping it in `[iff <trigger>]` before reverting, and keeps
-  a rejected-edit ledger. Supports R7's narrow-first pattern and R9-style rejection memory by
-  analogy. Preprint evidence; mapped to retro/reflect by prior topic, not re-run here.
+- GUARD (arXiv 2611.23476) handles a candidate edit that causes isolated regressions by wrapping
+  the offending rule in `[iff <trigger>]` and re-gating it, rather than rejecting it, and logs
+  rejected edits. This is repair inside one automatic gate round, not the revert of an accepted
+  change, so it supports R7's narrow-first pattern and R9-style rejection memory by analogy only.
 
 ## Claim E26
 
@@ -450,7 +465,8 @@ Source:
 
 Notes:
 - Form order: (a) deterministic check, (b) reviewer standard, (c) skill/customization, (d)
-  pointer, (e) workflow skill/script, (f) always-loaded line last. Unit of change is the cheapest
+  pointer, (e) for a fact, the docs the agent reads, (f) workflow skill/script, (g) always-loaded
+  line last. Unit of change is the cheapest
   durable form that stops the friction, then owner-approved. Differs from AWM (workflow objects),
   ExpeL (insight list), and SkillOpt (bounded skill-file edits) in that the form is chosen per
   friction and gated by a human.
@@ -500,8 +516,8 @@ Source:
 - Type: repository-code
 
 Notes:
-- R50's "no criterion worse" aligns with non-regression. Cyber-agentkit expected updates commonly
-  treat a drop in a criterion's pass share as worse even when the case still meets threshold
-  (documented in cyber-agentkit skill-testing results guidance; reflected in how expected entries
-  store passed/ran). Owner could tighten R50 for `reflect` self-edits to require non-decreasing
-  pass shares, still short of SkillOpt's strict held-out continuous improvement.
+- R50's "no criterion worse" aligns with non-regression. cyber-agentkit's `skill test` does not
+  overwrite a case's expected entry on its own when a criterion dropped, even one still over the
+  threshold (its `references/test.md`, version 2.29.0). Owner could tighten R50 for `reflect`
+  self-edits to require non-decreasing pass shares, still short of SkillOpt's strict held-out
+  continuous improvement.
