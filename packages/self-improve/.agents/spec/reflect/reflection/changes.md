@@ -1339,3 +1339,27 @@ Council 2026-12-28: asked "Do you confirm the two new rules in #34?", answered "
 ## R123.2
 
 - Written 2026-12-28 with R123.
+
+## R125
+
+Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository.
+
+## R125.1
+
+- Written 2026-12-29 with R125.
+
+## R126
+
+Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository. The order follows the issue; product design, which the issue puts first, is left out because R17 keeps proposals inside the agent setup.
+
+## R126.1
+
+- Written 2026-12-29 with R126.
+
+## R127
+
+Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository.
+
+## R127.1
+
+- Written 2026-12-29 with R127.

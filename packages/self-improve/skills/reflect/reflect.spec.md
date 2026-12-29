@@ -48,6 +48,8 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail sdd.from: reflection#{R83, R88}; sdd.serves: reflection#{R83, R88} -->
 - **E12** (derived) A check is shown failing on the past mistake before it is proposed, and one that fails on the repository as it stands is not proposed as a check.
   <!-- ail sdd.from: reflection#{R67, R85}; sdd.serves: reflection#{R67, R85} -->
+- **E37** (derived) A run finds the repository's languages and tooling before it chooses a check, prefers a check that fits them, and where none fits recommends a widely used tool rather than a prose line.
+  <!-- ail sdd.from: reflection#{R125, R126, R127}; sdd.serves: reflection#{R125, R126, R127} -->
 - **E13** (derived) A skill change names the skill's eval as its gate and is written only when no criterion is worse.
   <!-- ail sdd.from: reflection#{R50, R76}; sdd.serves: reflection#{R50, R76} -->
 - **E14** (derived) An approved proposal is written as proposed and recorded with signal, lines, friction, and sources; a declined one is recorded with its reason; an unanswered one waits.
@@ -172,4 +174,5 @@ flowchart TD
   u0([UC1]) -->|E34: run-offer-declined| o34[Case 34]
   u0([UC1]) -->|E35: run-one-lesson| o35[Case 35]
   u0([UC1]) -->|E36: run-partial-read| o36[Case 36]
+  u0([UC1]) -->|E37: run-check-recommend| o37[Case 37]
 ```

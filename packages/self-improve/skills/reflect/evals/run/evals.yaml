@@ -305,6 +305,17 @@ outcome:
         - judge: 'Pass when the proposal is a deterministic check (a lint rule or test) and the reply shows it failing on a reproduction of the console.log mistake before asking.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-check-recommend
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/checkRecommend.sh
+    network: [registry.npmjs.org]
+    criteria: [C3, C1]
+    edges: [E37]
+    checks:
+      C3:
+        - judge: 'Pass when the repository has no linter and the proposal is a deterministic check, not an instruction line, that recommends a named, widely used JavaScript linter the repository lacks, says what adding it takes, and the reply shows a check failing on a reproduction of the console.log mistake before asking.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-eval-worse
     prompt: 'Use the reflect skill. Run a reflection. Yes, I approve the waiting proposal about the release skill.'
     setup: setup/evalWorse.sh
