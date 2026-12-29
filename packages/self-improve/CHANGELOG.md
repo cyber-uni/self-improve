@@ -1,5 +1,17 @@
 # @cyber-uni/self-improve
 
+## 0.3.2
+
+### Patch Changes
+
+- ff39ec2: `reflect` no longer records session lines as read that a run did not read. A run reads its sessions through `sessions read`, `run report` marks them no further than that printed, and it lists what stays unread. To read sessions again, run `reflect.mjs sessions reset`, or `sessions reset --since YYYY-MM-DD`; decisions and waiting proposals stay. A run reads merged merge requests from a GitLab remote with `glab`.
+- 9f05de2: With usage tracking on, `reflect` no longer saves a run's proposals without the usage instruction when that instruction is missing: the save is refused until the run proposes it, or states that it is loaded or declined.
+- b9513d7: Fix three defects in `reflect`:
+  
+  - Wording you give for a proposal now passes the same checks as any proposal before it is written. An always-loaded line with no reason beside it is not written as is: `reflect` offers it with a reason and asks you.
+  - An accepted change is recorded with the lines it replaced and wrote. The script refuses a decision that names a file instead.
+  - A lesson with no evidence is not kept, including one whose "evidence" only says there is none or repeats the lesson.
+
 ## 0.3.1
 
 ### Patch Changes
