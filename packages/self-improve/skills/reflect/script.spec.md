@@ -163,12 +163,12 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#R113; sdd.serves: reflection#R113 -->
 - **E71** (derived) Commands that write the decision or owner record at the same moment run one after the other, so neither loses what the other wrote, and an answer to a proposal another run dropped meanwhile is recorded.
   <!-- ail sdd.from: reflection#R121; sdd.serves: reflection#R121 -->
-- **E84** (assumed) With usage tracking on, a save that neither proposes the usage instruction nor has it waiting, attended or not, is refused with what to do, saves nothing, and does not use up the run's one save.
-  <!-- ail sdd.from: prune#R52; sdd.serves: prune#R52 -->
-- **E85** (assumed) The save is taken where the usage instruction waits and this save does not drop it, the input states it is loaded or declined, or the decision record holds a rejection of it.
-  <!-- ail sdd.from: prune#R52; sdd.serves: prune#R52 -->
-- **E86** (assumed) Neither usage tracking off nor a run for one lesson is refused for the usage instruction.
-  <!-- ail sdd.from: prune#{R52, R99}, reflection#R106; sdd.serves: prune#R52 -->
+- **E84** (accepted) With usage tracking on, a save that neither proposes the usage instruction nor has it waiting, attended or not, is refused with what to do, saves nothing, and does not use up the run's one save.
+  <!-- ail sdd.from: prune#R52; sdd.decided-by: Council 2026-12-29; sdd.serves: prune#R52 -->
+- **E85** (accepted) The save is taken where the usage instruction waits and this save does not drop it, the input states it is loaded or declined, or the decision record holds a rejection of it.
+  <!-- ail sdd.from: prune#R52; sdd.decided-by: Council 2026-12-29; sdd.serves: prune#R52 -->
+- **E86** (accepted) Neither usage tracking off nor a run for one lesson is refused for the usage instruction.
+  <!-- ail sdd.from: prune#{R52, R99}, reflection#R106; sdd.decided-by: Council 2026-12-29; sdd.serves: prune#R52 -->
 
 ### **UC5** — List unread sessions (A1)
 <!-- ail -->
