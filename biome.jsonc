@@ -5,6 +5,8 @@
 		"includes": [
 			"!!**/node_modules",
 			"!!.turbo",
+			"!!**/.astro",
+			"!!**/dist",
 			"!!**/.agents/*.json",
 			// Written by sdd's `rules.mjs`, which disagrees with the formatter on array wrapping.
 			"!!**/.agents/spec/registry.json",

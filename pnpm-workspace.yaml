@@ -1,5 +1,11 @@
 packages:
   - 'packages/*'
+  - 'apps/*'
+
+# Native build steps the docs site needs.
+allowBuilds:
+  esbuild: true
+  sharp: true
 
 # Supply-chain soak: no dependency may be installed until it has been on the registry
 # for 24h. This is the control that stops a compromised release from being pulled into

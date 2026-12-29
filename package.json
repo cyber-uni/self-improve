@@ -4,6 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "turbo run build",
+		"docs:build": "pnpm --filter @cyber-uni/self-improve-web build",
 		"check": "biome check",
 		"cs": "changeset",
 		"fix": "biome check --write",
@@ -14,7 +15,7 @@
 		"plugin:build": "universal-plugin plugin build --root packages/self-improve && biome format --write packages/self-improve/plugin.json",
 		"plugin:check": "node scripts/check-plugin-build.mjs",
 		"plugin:validate": "universal-plugin plugin validate --root packages/self-improve",
-		"verify": "pnpm check && pnpm plugin:check && pnpm plugin:validate && turbo run typecheck test",
+		"verify": "pnpm check && pnpm plugin:check && pnpm plugin:validate && turbo run typecheck test build",
 		"version": "changeset version && universal-plugin plugin version --from-package --root packages/self-improve && pnpm plugin:build"
 	},
 	"devDependencies": {
