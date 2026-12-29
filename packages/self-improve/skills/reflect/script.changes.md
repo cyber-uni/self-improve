@@ -401,3 +401,15 @@ Council 2026-12-29: asked "Do you confirm the three new rules?", of which this o
 Written 2026-12-28 by an agent for self-improve#35: unattended runs sometimes saved without the usage instruction, and `run save` works once.
 
 Council 2026-12-29: asked "Do you confirm the three new rules?", of which this one was put as "E86 (nothing is refused when tracking is off, or in a run for one lesson)", answered "yes" (asked by operator session 7726b9 and relayed).
+
+## E87
+
+Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes. Not confirmed by the Council.
+
+## E88
+
+Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes. Not confirmed by the Council.
+
+## E89
+
+Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes. Not confirmed by the Council.

@@ -1283,6 +1283,27 @@ function grade(decision) {
 
 const grades = (decisions = []) => decisions.filter((d) => d.outcome === 'accepted').map(grade)
 
+const UNDOING = ['revert', 'replace']
+
+/**
+ * The contradicted changes that neither a waiting proposal nor a decision reverts or replaces. A decision counts when
+ * the owner declined it or approved it. One an earlier version saved names no change in `undoes`: waiting or declined,
+ * it counts for the change whose friction it has.
+ */
+function unanswered(decisions = [], waiting = []) {
+	const answers = (change, item, open) =>
+		item.id !== change.id &&
+		UNDOING.includes(item.form) &&
+		(item.undoes ? item.undoes.includes(change.id) : open && item.friction === change.friction)
+	return decisions.filter(
+		(change) =>
+			change.outcome === 'accepted' &&
+			grade(change).grade === SIGNALS.recurred &&
+			!waiting.some((w) => answers(change, w, true)) &&
+			!decisions.some((d) => answers(change, d, d.outcome === 'rejected')),
+	)
+}
+
 /**
  * Whether what is cited is a reflection retelling a friction, which is no sighting of it. The owner's new direction
  * counts, and so does what is marked `retelling: false`, a friction that happened afresh. With no mark, the line says:
@@ -1444,11 +1465,14 @@ function runSave(repo, record, stage) {
 		const impact = [...new Set([...rated.map((i) => i.impact), candidate.highImpact ? candidate.impact : undefined])]
 			.filter(Boolean)
 			.join('; ')
-		// A revert or replacement ranks by the occasions that contradicted the change it names in `earlier`.
-		const undoing = ['revert', 'replace'].includes(joined?.form ?? candidate.form)
-		const against = undoing ? (record.decisions ?? []).filter(refers).flatMap((d) => d.occasions ?? []) : []
+		// A revert or replacement keeps the changes it names in `earlier`, and ranks by what contradicted them.
+		const undoing = UNDOING.includes(joined?.form ?? candidate.form)
+		const named = (record.decisions ?? []).filter(refers).map((d) => d.id)
+		const carried = [joined, ...consumed].flatMap((item) => item?.undoes ?? [])
+		const undoes = undoing ? [...new Set([...carried, ...named])] : []
+		const against = (record.decisions ?? []).filter((d) => undoes.includes(d.id)).flatMap((d) => d.occasions ?? [])
 		const contradictions = against.filter((o) => o.recurred).length
-		const { sightings: _s, earlier: _e, joins: _j, elsewhere: _w, lifts: _l, ...given } = candidate
+		const { sightings: _s, earlier: _e, joins: _j, elsewhere: _w, lifts: _l, undoes: _u, ...given } = candidate
 		const item = {
 			...given,
 			...joined,
@@ -1460,6 +1484,7 @@ function runSave(repo, record, stage) {
 			...(highImpact ? { impact } : {}),
 			recurrence,
 			...(contradictions ? { contradictions } : {}),
+			...(undoes.length ? { undoes } : {}),
 			evidence,
 		}
 		own = item.id
@@ -1479,6 +1504,15 @@ function runSave(repo, record, stage) {
 			waiting.push(item)
 			fresh.add(item.id)
 		}
+	}
+
+	// Checked here for the same reason: a contradicted change left out now would wait for another run.
+	const left = stage.one ? [] : unanswered(record.decisions, waiting)
+	if (left.length) {
+		const changes = left.map((d) => `${d.id} (${JSON.stringify(d.friction)})`).join(', ')
+		return refuse(
+			`contradicted, and not proposed for revert or replacement: ${changes}; for each, give a candidate with form \`revert\` or \`replace\` that names its id in \`earlier\`, or join the waiting one and name it there; another form does not count; then save again with every candidate`,
+		)
 	}
 
 	const set = new Map((value.droppedEntries ?? []).map((id) => [id, 'dropped']))
@@ -1597,6 +1631,7 @@ function runRecord(repo, record) {
 						date: now.toISOString(),
 						friction: proposal.friction,
 						form: proposal.form,
+						...(proposal.undoes ? { undoes: proposal.undoes } : {}),
 						sources,
 						models: list('model'),
 						harnesses: list('harness'),
@@ -1667,7 +1702,16 @@ function runReport(repo, record, stage) {
 		const elsewhere = [...new Set([...(w.elsewhere ?? []), ...(join.elsewhere ?? [])])]
 		const recurrence = evidence.length + (join.scope === 'user' ? elsewhere.length : 0)
 		const highImpact = Boolean(w.highImpact || join.highImpact)
-		return { ...w, ...join, evidence, recurrence, highImpact, ...(elsewhere.length ? { elsewhere } : {}) }
+		const undoes = [...new Set([...(w.undoes ?? []), ...(join.undoes ?? [])])]
+		return {
+			...w,
+			...join,
+			evidence,
+			recurrence,
+			highImpact,
+			...(elsewhere.length ? { elsewhere } : {}),
+			...(undoes.length ? { undoes } : {}),
+		}
 	}
 	let applied = mine
 		? {

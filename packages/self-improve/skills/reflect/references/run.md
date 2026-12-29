@@ -239,7 +239,7 @@ named in `waiting`. To change an earlier decision, name its `id` and no `waiting
   change as it would now be, and ask again. Otherwise write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
   it worked) and the lines replaced and written: `replaced` and `wrote` hold the text of those lines, one string per
   line, never a file name; `[]` where there were none. An approved revert, replacement, or deletion of an earlier accepted
-  change also sets that decision's `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.
+  change also sets that decision's (the proposal's `undoes`) `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.
 - **Reworded:** wording the owner gives becomes the proposal, not yet an approved change, also when they say to use it
   exactly and write it. Before writing, put it through the same checks as any proposal: its reason beside an
   always-loaded line, a check shown failing, a skill's eval, the limits of step 5. When it fails one, write nothing and
