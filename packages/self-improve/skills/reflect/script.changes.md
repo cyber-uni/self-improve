@@ -383,3 +383,21 @@ Written 2026-12-28 by an agent for self-improve#31: an eval run paged through it
 ## E83
 
 Written 2026-12-28 by an agent for self-improve#31: a session's first lines held about 50,000 characters of the harness's own lists, which every session repeats.
+
+## E84
+
+Written 2026-12-28 by an agent for self-improve#35: unattended runs sometimes saved without the usage instruction, and `run save` works once. The refusal covers attended runs too, since prune#R52 asks it of every run.
+
+Council 2026-12-29: asked "Do you confirm the three new rules?", of which this one was put as "E84 (with tracking on, a save without the usage instruction is refused, whether or not the owner is present; the run can correct it and save again)", answered "yes" (asked by operator session 7726b9 and relayed).
+
+## E85
+
+Written 2026-12-28 by an agent for self-improve#35: unattended runs sometimes saved without the usage instruction, and `run save` works once. A rejection in the decision record is read by the script, so a run need not state it.
+
+Council 2026-12-29: asked "Do you confirm the three new rules?", of which this one was put as "E85 (the save goes through if the instruction already waits, is stated as loaded or declined, or was rejected before)", answered "yes" (asked by operator session 7726b9 and relayed).
+
+## E86
+
+Written 2026-12-28 by an agent for self-improve#35: unattended runs sometimes saved without the usage instruction, and `run save` works once.
+
+Council 2026-12-29: asked "Do you confirm the three new rules?", of which this one was put as "E86 (nothing is refused when tracking is off, or in a run for one lesson)", answered "yes" (asked by operator session 7726b9 and relayed).
