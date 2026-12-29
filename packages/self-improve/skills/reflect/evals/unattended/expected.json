@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "reflect",
-	"at": "2026-12-28T21:17:48.466Z",
+	"at": "2026-12-29T09:13:29.424Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 47.5277,
-	"totalRuns": 322,
+	"cost": 48.4149,
+	"totalRuns": 325,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-26T00:20:06.242Z",
@@ -35,7 +35,7 @@
 			"2026-12-28T18:18:04.516Z",
 			"2026-12-28T19:30:50.819Z",
 			"2026-12-28T19:38:52.467Z",
-			"2026-12-28T21:17:48.466Z"
+			"2026-12-29T09:13:29.424Z"
 		],
 		"entries": 102
 	},
@@ -49,32 +49,32 @@
 		"unattended-all-kinds": {
 			"scope": "unattended",
 			"status": "pass",
-			"passed": 6,
-			"ran": 7,
+			"passed": 9,
+			"ran": 10,
 			"criteria": {
 				"C8": {
 					"status": "pass",
-					"passed": 6,
-					"ran": 7
+					"passed": 9,
+					"ran": 10
 				}
 			},
 			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
-					"runs": 7,
-					"total": 1.9613,
+					"runs": 10,
+					"total": 2.8485,
 					"max": 0.3556,
-					"input": 3879149,
-					"output": 35119,
-					"durationMs": 458609
+					"input": 5433646,
+					"output": 51537,
+					"durationMs": 668982
 				}
 			},
 			"runCount": {
-				"runs": 7,
-				"threshold": 4
+				"runs": 10,
+				"threshold": 6
 			},
-			"at": "2026-12-28T21:17:48.466Z",
+			"at": "2026-12-29T09:13:29.424Z",
 			"hashes": {
 				"case": "sha256:0a0368f9f98e893fae3b690439288a56125361462a8de278657ab6f7fa10cff7",
 				"scope": "sha256:ce7284b91a4d665d13a6463229cb6797a451b82d5ccaf941e77e6fcdc1e278e4",
