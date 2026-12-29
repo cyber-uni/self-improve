@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "reflect",
-	"at": "2026-12-29T21:58:44.947Z",
+	"at": "2026-12-29T23:16:13.825Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
-	"baseline": "not run: the test ran with --no-baseline",
+	"baseline": "without the skill",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 50.6754,
-	"totalRuns": 325,
+	"cost": 51.1706,
+	"totalRuns": 337,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-26T00:20:06.242Z",
@@ -36,7 +36,8 @@
 			"2026-12-28T19:30:50.819Z",
 			"2026-12-28T19:38:52.467Z",
 			"2026-12-29T09:13:29.424Z",
-			"2026-12-29T21:58:44.947Z"
+			"2026-12-29T21:58:44.947Z",
+			"2026-12-29T23:16:13.825Z"
 		],
 		"entries": 102
 	},
