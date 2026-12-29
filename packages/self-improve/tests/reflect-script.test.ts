@@ -1987,3 +1987,129 @@ describe('the usage instruction at run save', () => {
 		expect(save({ candidates: [other] }).saved).toBe(true)
 	})
 })
+
+describe('a contradicted change at run save', () => {
+	const contradict = (over: object = {}) =>
+		write({
+			decisions: [
+				{
+					id: 'd1',
+					outcome: 'accepted',
+					form: 'line',
+					friction: 'npm test fails here',
+					sources: [session('0')],
+					occasions: [{ session: '1', date: daysAgo(2), recurred: true }],
+					...over,
+				},
+			],
+		})
+	const check = { friction: 'npm test fails here', form: 'check', earlier: ['d1'], sightings: [session('1')] }
+	const revert = { ...check, form: 'revert' }
+	const refused = { saved: false, reason: expect.stringContaining('d1') }
+
+	it.each([
+		['a check', [check]],
+		['a check that names no earlier decision', [{ ...check, earlier: undefined }]],
+		['nothing', []],
+	])('E87 refuses a save that proposes %s, and takes the corrected one with nothing lost', (_, candidates) => {
+		contradict()
+		start('--unattended')
+		const result = save({ candidates })
+		expect(result).toMatchObject(refused)
+		expect(result.stop).toBeUndefined()
+		expect(record().waiting ?? []).toEqual([])
+		expect(save({ candidates: [revert] }).saved).toBe(true)
+	})
+
+	it.each(['revert', 'replace'])('E87 ties a %s to the change, through to its decision', (form) => {
+		contradict()
+		start()
+		const [put] = save({ candidates: [{ ...check, form }] }).put
+		expect(put).toMatchObject({ undoes: ['d1'], contradictions: 1 })
+		answer({ decisions: [{ waiting: put.id, outcome: 'rejected', reason: 'none given' }], answered: [put.id] })
+		expect(record().decisions[1]).toMatchObject({ outcome: 'rejected', undoes: ['d1'] })
+	})
+
+	it('E87 refuses a revert that names no decision', () => {
+		contradict()
+		start('--unattended')
+		expect(save({ candidates: [{ ...revert, friction: 'other', earlier: [] }] })).toMatchObject(refused)
+	})
+
+	it('E88 takes a save while the revert waits, or once it was declined', () => {
+		contradict()
+		start('--unattended')
+		save({ candidates: [{ ...revert, friction: 'undo it' }] })
+		report()
+		start('--unattended')
+		expect(save().saved).toBe(true)
+		const { id } = record().waiting[0]
+		answer({ decisions: [{ waiting: id, outcome: 'rejected', reason: 'none given' }], answered: [id] })
+		start('--unattended')
+		expect(save().saved).toBe(true)
+	})
+
+	it('E88 refuses when the same save drops the waiting revert', () => {
+		contradict()
+		start('--unattended')
+		save({ candidates: [revert] })
+		report()
+		start('--unattended')
+		expect(save({ drop: [record().waiting[0].id] })).toMatchObject(refused)
+	})
+
+	it('E88 asks again for a revert an unattended run dropped, and takes it back by naming it', () => {
+		contradict()
+		write({
+			singles: [{ id: 's', friction: 'undo it', form: 'revert', undoes: ['d1'], dropped: NOW, source: [] }],
+		})
+		start('--unattended')
+		expect(save()).toMatchObject(refused)
+		const back = save({ candidates: [{ ...revert, friction: 'undo it', earlier: ['s'] }] })
+		expect(back.put[0]).toMatchObject({ undoes: ['d1'], contradictions: 1 })
+	})
+
+	it('E88 takes a waiting or declined revert an earlier version saved untied, under the same friction', () => {
+		contradict()
+		write({ waiting: [{ id: 'w', friction: 'npm test fails here', form: 'revert', evidence: [] }] })
+		start('--unattended')
+		expect(save().saved).toBe(true)
+		write({ waiting: [] })
+		const declined = { id: 'w', outcome: 'rejected', form: 'replace', friction: 'npm test fails here' }
+		write({ decisions: [...record().decisions, declined] })
+		start('--unattended')
+		expect(save().saved).toBe(true)
+	})
+
+	it('E88 ties an untied waiting revert when a candidate joins it', () => {
+		contradict()
+		write({ waiting: [{ id: 'w', friction: 'undo it', form: 'revert', evidence: [session('1')] }] })
+		start('--unattended')
+		expect(save()).toMatchObject(refused)
+		expect(save({ candidates: [{ joins: 'w', earlier: ['d1'] }] }).saved).toBe(true)
+		report()
+		expect(record().waiting[0].undoes).toEqual(['d1'])
+	})
+
+	it('E88 is not satisfied by a contradicted replacement itself', () => {
+		contradict({ form: 'replace' })
+		start('--unattended')
+		expect(save()).toMatchObject(refused)
+	})
+
+	it.each([
+		['seen', { occasions: [{ session: '1', date: NOW, recurred: false }] }],
+		['not told yet', { occasions: [] }],
+		['already replaced', { outcome: 'replaced' }],
+	])('E89 asks nothing for a change whose signal is %s', (_, over) => {
+		contradict(over)
+		start('--unattended')
+		expect(save().saved).toBe(true)
+	})
+
+	it('E89 asks nothing of a run for one lesson', () => {
+		contradict()
+		start('--one')
+		expect(save({ candidates: [line('flaky tests', ['s1', 's2'])] }).saved).toBe(true)
+	})
+})
