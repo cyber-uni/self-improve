@@ -7,6 +7,7 @@
 		"docs:build": "pnpm --filter @cyber-uni/self-improve-web build",
 		"check": "biome check",
 		"cs": "changeset",
+		"evals:build": "node packages/self-improve/scripts/build-eval-setups.mjs",
 		"fix": "biome check --write",
 		"prepare": "node -e \"if(!(process.env.CI||process.env.GITHUB_ACTIONS))require('child_process').execSync('husky',{stdio:'inherit'})\"",
 		"release": "changeset publish",

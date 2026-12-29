@@ -13,6 +13,8 @@
 			// Written by `cyber-agentkit skill test`, in its own JSON layout.
 			"!!**/evals/expected.json",
 			"!!**/evals/accepted",
+			// Fragments `pnpm evals:build` joins into setup scripts; a fragment names what another defines.
+			"!!**/evals/setup",
 			// Local results of `skill test`, not tracked.
 			"!!**/.agents/skill-design",
 			// Derived by `universal-plugin plugin build`. Its writer and the formatter disagree on
