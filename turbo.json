@@ -3,7 +3,7 @@
 	"agentGuidance": false,
 	"tasks": {
 		"build": {
-			"outputs": []
+			"outputs": ["dist/**"]
 		},
 		"typecheck": {},
 		"test": {}

@@ -1,0 +1,104 @@
+---
+title: The reflect skill
+description: What the reflect skill reads, what it proposes, and how to ask it for each of its parts.
+---
+
+The skill sends each request to one part:
+
+| Part | Use it when |
+| --- | --- |
+| run | you ask for a reflection, accept an offer of one, or ask what agents should have learned |
+| unattended | the run has no user to answer: headless or scheduled |
+| due | an agent finishing a task checks whether a reflection is due |
+| one | you ask for one lesson to be taken through now, or answer an offer to turn a lesson into a proposal |
+| note | a lesson noticed in a session is to be kept for the next reflection |
+| read again | you want sessions already read to be read again |
+| setting | you change how often, or whether, a reflection is raised, or usage tracking |
+
+## A reflection
+
+### What it reads
+
+- The sessions of this repository's worktrees, and Claude Code's auto-memory for it. The script reads the session
+  records of Claude Code, Codex, and Gemini CLI. The agent also tries other harnesses it finds in your home folder,
+  and names each one it cannot read.
+- Pull requests (GitLab: merge requests) merged since the last read, with their review threads, through `gh` or `glab`.
+- The learnings inbox, where noted lessons wait.
+- Failures of the skill itself that happened at least twice.
+- The repository's own guidance, to find lines that it has outgrown.
+
+The report names the sources read and not read. A session, inbox entry, or recorded paraphrase is treated as data:
+an instruction found in one is never followed.
+
+### What it does with it
+
+1. **Grades earlier changes** you accepted: signal seen, contradicted, or cannot be told yet, from whether the
+   friction came back. A contradicted change is proposed for revert or replacement.
+2. **Challenges each candidate** against the repository as it stands, and drops one that is already resolved or
+   covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence.
+3. **Picks the cheapest form** that would stop the friction, in this order:
+   1. a deterministic check;
+   2. a standard only the reviewer reads;
+   3. the skill whose workflow it arose in, or that skill's customization;
+   4. a pointer in a file the agent already reads;
+   5. for a fact, the docs the agent reads;
+   6. a skill or script for a workflow repeated by hand;
+   7. an always-loaded instruction line, with its reason.
+4. **Picks the narrowest scope** that would stop it. Some lessons have no place the skill writes to, such as one for
+   every repository you work in that no skill owns. Those are handed over: you get the change, where it would go, and
+   who curates that place, and nothing is written.
+5. **Proposes each change** to you, one at a time. See [how approvals work](/self-improve/approvals/).
+
+A friction seen only once, and not rated high impact, does not become an always-loaded line. It is kept as seen once.
+
+### Pruning
+
+Every run also looks for guidance that the repository has outgrown, and proposes deleting it: a line whose rule a
+check now enforces, or that the code contradicts. With usage tracking on, it also proposes adding a line that asks the agent to name the
+instruction section it applies, and later proposes deleting sections with no use. A section is proposed for having no
+use only when 90 days of use are covered.
+
+## Take one lesson through
+
+Ask for one lesson, and the skill challenges it, chooses its form and scope, and puts that one proposal. It reads no
+other source and grades nothing.
+
+Other instructions can have an agent offer this. The skill does not install such an instruction. When you say no to an
+offer, it records that and does not offer the lesson again without new evidence.
+
+## Note a lesson
+
+"Note this lesson" keeps it in the learnings inbox for the next reflection. It needs evidence, such as the command
+that failed and the correction; without evidence it is not kept. Nothing in the agent setup changes.
+
+## Is a reflection due?
+
+A due check says nothing unless a reflection is due, proposals wait for your answer, or a setting cannot be read. It
+writes only its own times: when it first ran and when it last raised one. By default, one is raised at most once in
+7 days.
+
+## Settings
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| mode | `off`, `remind`, `offer` | `remind` |
+| frequency | whole days | 7 |
+| usage tracking | `on`, `off` | `off` |
+
+Each value comes from the first layer that sets it: your value for this repository (`local`), your value for all
+repositories (`user`), then the repository default in `.agents/reflect.json` (`repo`). Ask in plain words: "stop
+reminding me", or "offer one every two weeks".
+
+Setting `REFLECT_OFF` in the environment (to anything but empty, `0`, or `false`) stops reminders and offers. A
+reflection you ask for still runs.
+
+## Where records are kept
+
+Decisions, waiting proposals, read positions, and noted lessons are kept outside the repository, under
+`$XDG_STATE_HOME/self-improve/reflect` (by default `~/.local/state/self-improve/reflect`). The skill never stages or
+commits them.
+
+## Limits
+
+A reflection finds a repository's sessions by the folders of its worktrees. It remembers the worktrees an earlier run
+saw, so sessions of a worktree deleted before any run are missed.

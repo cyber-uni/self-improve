@@ -5,6 +5,8 @@ use, challenges each candidate lesson against the repository as it stands, propo
 its cheapest durable form, and writes only what the owner approves. Published to npm as
 `@cyber-uni/self-improve`.
 
+Docs: <https://cyber-uni.github.io/self-improve/>
+
 The plugin ships one skill, `/self-improve:reflect`: it runs a reflection over the repository's agent sessions, and
 you approve each change to the agent setup on its own. It is specified in
 [`packages/self-improve/.agents/spec/reflect`](./packages/self-improve/.agents/spec/reflect/README.md). The rationale is the research topic
@@ -58,7 +60,7 @@ per-vendor manifests:
 pnpm plugin:build
 ```
 
-`pnpm verify` runs everything CI runs.
+The docs site is in `apps/web`; `pnpm docs:build` builds it. `pnpm verify` runs everything CI runs.
 
 ## License
 

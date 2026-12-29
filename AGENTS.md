@@ -16,6 +16,7 @@ Do not build it until they are answered, and do not answer them yourself.
 | --- | --- |
 | `packages/self-improve` | The plugin, and the npm package `@cyber-uni/self-improve` that ships it |
 | `packages/self-improve/.agents/spec/` | Design specs for the plugin, one folder per capability |
+| `apps/web` | The docs site, at https://cyber-uni.github.io/self-improve/. Keep it matching the skill |
 
 ## Plugin layout
 

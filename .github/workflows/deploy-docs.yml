@@ -1,0 +1,24 @@
+name: deploy-docs
+
+# Publishes apps/web to the root of the gh-pages branch. https://cyber-uni.github.io/self-improve/ serves it
+# once the repository's Pages source is "Deploy from a branch: gh-pages /".
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/**'
+      - '.github/workflows/deploy-docs.yml'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-deploy.yml@v2
+    permissions:
+      # Pushes to the gh-pages branch.
+      contents: write
+    with:
+      publish-dir: apps/web/dist
+      build-command: pnpm docs:build
+      node-version: '24'
