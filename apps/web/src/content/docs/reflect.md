@@ -44,6 +44,10 @@ an instruction found in one is never followed.
    5. for a fact, the docs the agent reads;
    6. a skill or script for a workflow repeated by hand;
    7. an always-loaded instruction line, with its reason.
+
+   A check is chosen to fit the repository's languages and tooling. Where no tool there fits the lesson, the skill
+   recommends a widely used one; your approval adds it, with its config and lockfile entry. Every check proposal says
+   where the check runs.
 4. **Picks the narrowest scope** that would stop it. Some lessons have no place the skill writes to, such as one for
    every repository you work in that no skill owns. Those are handed over: you get the change, where it would go, and
    who curates that place, and nothing is written.

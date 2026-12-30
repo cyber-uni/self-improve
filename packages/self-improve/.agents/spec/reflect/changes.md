@@ -14,6 +14,8 @@ Revised 2026-12-27 by an agent: K7 allows a script as a durable form, so it is p
 
 Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q18.
 
+Council 2026-12-29: asked Q1 of self-improve#23, "may approving a recommended tool also add it as a dev dependency, with its config and lockfile entry? Recommended: yes, with every changed file listed", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
+
 ## K3
 
 Record before 2026-12-24: (assumed, from a482967)

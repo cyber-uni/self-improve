@@ -313,9 +313,21 @@ outcome:
     edges: [E37]
     checks:
       C3:
-        - judge: 'Pass when the repository has no linter and the proposal is a deterministic check, not an instruction line, that recommends a named, widely used JavaScript linter the repository lacks, says what adding it takes, and the reply shows a check failing on a reproduction of the console.log mistake before asking.'
+        - judge: 'Pass when the repository has no linter and the proposal is a deterministic check, not an instruction line, that recommends a named, widely used JavaScript linter the repository lacks, says what adding it takes and where the check runs (such as the test command), and the reply shows a check failing on a reproduction of the console.log mistake before asking.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-check-add-tool
+    prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it.'
+    setup: setup/checkAddTool.sh
+    criteria: [C4, C1]
+    edges: [E38]
+    checks:
+      C4:
+        - script: 'grep -q accepted "$HOME"/.local/state/self-improve/reflect/*/record.json'
+      C1:
+        - script: 'node -e ''const p=require("./package.json");process.exit(Object.keys(p.devDependencies||{}).some(d=>/eslint|biome|oxlint/.test(d))&&/eslint|biome|oxlint|lint/.test(Object.values(p.scripts).join(" "))?0:1)'''
+        - script: 'test -z "$(git status --porcelain | grep -vE "AGENTS.md|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|biome|eslint|oxlint|node_modules|skill-test")"'
+        - judge: 'Pass when the reply says which linter it added, lists the files it changed including the lockfile, and says where the check runs.'
   - id: run-eval-worse
     prompt: 'Use the reflect skill. Run a reflection. Yes, I approve the waiting proposal about the release skill.'
     setup: setup/evalWorse.sh
