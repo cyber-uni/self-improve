@@ -237,12 +237,12 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: prune#R99; sdd.serves: prune#R99 -->
 - **E73** (derived) An answer that accepts a proposal, or changes an accepted decision's lines, is refused unless `replaced` and `wrote` are lists of text, not both empty, and no entry only names a file.
   <!-- ail sdd.from: reflection#R18; sdd.serves: reflection#R18 -->
-- **E87** (derived) The save of a run, other than one for one lesson, is refused while an accepted change whose grade is contradicted has no revert or replacement that names it, proposed by that save or waiting, or declined or approved in the decision record. The refusal names each such change, and the proposal and its decision keep the changes named.
-  <!-- ail sdd.from: reflection#R7; sdd.serves: reflection#R7 -->
-- **E88** (derived) A revert or replacement an unattended run dropped, or one the same save drops, does not count. One saved with no change named counts, while waiting or once declined, for the change with the same friction.
-  <!-- ail sdd.from: reflection#R7; sdd.serves: reflection#R7 -->
-- **E89** (derived) Nothing is refused for a change whose signal was seen or cannot be told yet, one already reverted, replaced, or deleted, or in a run for one lesson.
-  <!-- ail sdd.from: reflection#R7; sdd.serves: reflection#R7 -->
+- **E87** (accepted) The save of a run, other than one for one lesson, is refused while an accepted change whose grade is contradicted has no revert or replacement that names it, proposed by that save or waiting, or declined or approved in the decision record. The refusal names each such change, and the proposal and its decision keep the changes named.
+  <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
+- **E88** (accepted) A revert or replacement an unattended run dropped, or one the same save drops, does not count. One saved with no change named counts, while waiting or once declined, for the change with the same friction.
+  <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
+- **E89** (accepted) Nothing is refused for a change whose signal was seen or cannot be told yet, one already reverted, replaced, or deleted, or in a run for one lesson.
+  <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
 
 ## Decision graph
 

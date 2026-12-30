@@ -30,8 +30,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 - **K1** (assumed) harness: a coding-agent runtime with its own skill discovery location.
   <!-- ail sdd.from: a482967 -->
-- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier.
-  <!-- ail sdd.from: a482967, 4da2a95; sdd.decided-by: Council 2026-12-28 -->
+- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier, and, for a check's tool the owner approves adding (R127), its dev dependency, config, and lockfile entry.
+  <!-- ail sdd.from: a482967, 4da2a95, self-improve#23; sdd.decided-by: Council 2026-12-28, Council 2026-12-29 -->
 - **K3** (assumed) session record: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.

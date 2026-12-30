@@ -404,12 +404,18 @@ Council 2026-12-29: asked "Do you confirm the three new rules?", of which this o
 
 ## E87
 
-Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes. Not confirmed by the Council.
+Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes.
+
+Council 2026-12-29: asked whether the three rules of #42 match what the owner wants, of which this one was put as "E87: the save is refused until a revert or replacement names the contradicted rule; one already waiting, or declined, also counts; reflect can correct the save and try again", answered "yes to both", where the other question was an unrelated one about a research study (asked in operator session 7726b9, and relayed).
 
 ## E88
 
-Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes. Not confirmed by the Council.
+Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes.
+
+Council 2026-12-29: asked whether the three rules of #42 match what the owner wants, of which this one was put as "E88: a revert an unattended run dropped to stay within its three-proposal limit does not count, so the next run must raise it again; older records that name no rule count if they are about the same friction and are waiting or declined", answered "yes to both", where the other question was an unrelated one about a research study (asked in operator session 7726b9, and relayed).
 
 ## E89
 
-Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes. Not confirmed by the Council.
+Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes.
+
+Council 2026-12-29: asked whether the three rules of #42 match what the owner wants, of which this one was put as "E89: nothing is refused if the rule is working, cannot be judged yet, or was already undone, or in a run for one lesson", answered "yes to both", where the other question was an unrelated one about a research study (asked in operator session 7726b9, and relayed). Also put with these: after a declined revert, a new failure lets reflect raise it again, but the script does not force it.

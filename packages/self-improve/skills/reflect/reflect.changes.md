@@ -181,3 +181,11 @@ Added by the code-controller Write of 2026-12-25 for R106 of the retrospective s
 ## E36
 
 Written 2026-12-28 by an agent for self-improve#31, for R123.
+
+## E37
+
+Written 2026-12-29 by an agent for self-improve#23, for R125 to R127.
+
+## E38
+
+Written 2026-12-29 by an agent for self-improve#23, for R127 and R128.

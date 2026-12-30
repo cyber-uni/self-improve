@@ -147,15 +147,42 @@ owns it, hand it over, naming the global instruction file by its path (such as `
 A write of the owner record that fails changes nothing about the lesson: record the failure, report it with its
 source, and ask for a location that was not kept again before the next knowledge-store proposal.
 
-**Limits.** No proposal changes a file outside the agent setup, except a new note in the knowledge store, and none
+**Limits.** No proposal changes a file outside the agent setup, except a new note in the knowledge store (a check's tool,
+above, counts as agent setup), and none
 outside the repository except a `user` or `local` customization and that note. A proposal wider than the repository
 carries no path, command, or name particular to it unless the lesson cannot be stated without one. Nothing written to
 the setup or the knowledge store paraphrases a session; cite a session by date and harness.
 
+**Choosing a check.** Before choosing (a), find the repository's languages and the tooling that enforces rules in it,
+from what it holds: source files, package and build manifests, the settings of its linters, formatters, and type
+checkers, its test runner, its hook settings, and its CI workflows, and which of these run which tool. A tool the
+repository does not declare or configure is not there, even where this machine has it. Take the first of these that
+would stop the friction: the type checker's or compiler's settings; a linter's rule, or a CI job; a test in its test
+runner. Keep prose for a lesson that needs judgment.
+
+**A tool the repository lacks.** A tool fits when it can enforce the lesson as its own rule or setting. A test you
+write that searches source text is only a stand-in: an existing test runner does not make it fit, nor cheaper. When no
+tool there fits, do not settle for a prose line or a stand-in. Propose a check with one widely used tool for that stack,
+picked from what the repository shows and what you know. No web lookup is needed; when you make one, search only for the
+stack and the rule, never a name or line from the repository or a session. Say in the proposal:
+
+- the tool and its rule, and why it fits;
+- what adding it takes: each file that would change, its lockfile included, and each command that would run.
+
+On approval, add it with the repository's own package manager, as a dev dependency where it has them. That one approval
+covers the dependency, its config, and the lockfile entry. Leave the lockfile out of `replaced` and `wrote`.
+
+Show it failing as below, running it without adding it to the repository, such as from a temporary folder. When it
+cannot be run, propose the stand-in you can show failing, and still give both points above.
+
+**Where it runs.** Every check proposal says where the check runs: the test command, a hook, or CI. Adding it to one the
+repository already has is part of the change. Create no new hook system or CI workflow; when nothing there would run the
+check, say so in the proposal.
+
 **A check** (a) is shown failing on the past mistake, run on it or a reproduction, before you ask. Run it also on the
 repository as it stands. When it cannot be shown failing, or fails on the repository now, do not propose it as a
 check: take the next form, and name each place that already breaks it. When one kind of check cannot run here (a
-linter that is not installed), write and run another, such as a test the repository's test command picks up, before
+tool you cannot run), write and run another, such as a test the repository's test command picks up, before
 you give up on a check. Until it is approved, none of it stays in the repository: remove the check and the
 reproduction before you ask, and put their text in the proposal.
 

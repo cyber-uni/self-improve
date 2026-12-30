@@ -24,6 +24,9 @@ flowchart TD
   cand -->|E83 matches a waiting proposal| joined[[Joined to that waiting proposal, not proposed beside it]]
   cand -->|E91 no evidence but a reflection retelling the friction: not counted, not kept| dropped
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line unless high impact]
+  form -->|E98 the lesson can be checked: a check that fits the languages and tooling the repository has, before prose| form
+  form -->|E99 no tool there fits: a check with a widely used tool for the stack, named as a recommendation| form
+  form -->|E100 a check: the proposal says where it runs, joined to a command, hook, or workflow already there| form
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
   form -->|E57 not high impact, recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
   form -->|E85 high impact: proposed ahead of the others, whatever its recurrence| who

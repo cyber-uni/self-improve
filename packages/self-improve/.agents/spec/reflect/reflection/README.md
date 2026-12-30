@@ -296,12 +296,20 @@ The decision graph is in [graph.md](./graph.md).
   run against that mistake or a reproduction of it, before the owner is asked. A check that cannot be shown failing is
   not proposed in that form. (UC1.13, E45)
   <!-- ail sdd.from: f853138; sdd.serves: UC1.13 -->
-- **R17** (accepted) No proposal changes a file outside the agent setup, except a note added to the knowledge store (R64), and none changes a file outside the repository except a customization at the `user` or `local` tier (R56) and that note. (UC1, E10)
-  <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
+- **R17** (accepted) No proposal changes a file outside the agent setup, except a note added to the knowledge store (R64), and none changes a file outside the repository except a customization at the `user` or `local` tier (R56) and that note. A check's tool that the owner approves adding (R127) is part of the agent setup (K2): that one approval covers its dev dependency, config, and lockfile entry. (UC1, E10)
+  <!-- ail sdd.from: 4da2a95, self-improve#23; sdd.decided-by: Council 2026-12-24, Council 2026-12-29; sdd.serves: UC1 -->
 - **R80** (accepted) A deletion, revert, or replacement the owner declined is proposed again only on evidence dated after the decline, such as a new check, a code change, or a new contradicting occasion. (UC1.8, E13)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.8, prune#UC1.2 -->
 - **R85** (accepted) A proposal in the deterministic-check form is not made when the check, run on the repository as it stands, fails: the lesson goes to the next durable form that would stop its friction, and the report names each place in the repository that already breaks the check. (UC1.13, E45)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.13 -->
+- **R125** (assumed) Before it chooses a form for a candidate, a run finds the repository's languages and its enforcement tooling from what the repository holds: its source files and package or build manifests, the settings of its linters, formatters, and type checkers, its test runner, its hook settings, and its CI workflows, and which of these run which tool. A tool the repository does not declare or configure is not counted as there, even where the machine has it. (UC1, E98)
+  <!-- ail sdd.from: self-improve#23; sdd.serves: UC1 -->
+- **R126** (assumed) A check is chosen to fit that tooling, the earliest of these that would stop the friction: the type checker's or compiler's settings; a rule of a linter, or a CI job; a test in the repository's test runner. Prose is for a lesson that needs judgment. (UC1, E98)
+  <!-- ail sdd.from: self-improve#23; sdd.serves: UC1 -->
+- **R127** (accepted) Where no tool in the repository fits the lesson, because none can enforce it or only a hand-written stand-in could, such as a test that searches source text for a pattern a linter has a rule for, the proposal is still a check: it recommends one widely used tool for that stack, naming it, why it fits, every file that adding it changes, and every command that runs, and shows the check failing with that tool (R67) without adding the tool to the repository first. On approval the tool is added with the repository's own package manager, as a dev dependency where it has them. The tool is chosen from what the repository shows and what the model knows; no web lookup is required, and a lookup's query holds only the stack and the rule. Where the tool cannot be run, the run shows another kind of check failing, or takes the next form, and the proposal still names the tool and what adding it takes. (UC1, E99)
+  <!-- ail sdd.from: self-improve#23; sdd.decided-by: Council 2026-12-29; sdd.serves: UC1 -->
+- **R128** (accepted) Every check proposal says where the check runs: the test command, a hook, or CI. Adding it to a command, hook setup, or CI workflow the repository already has is part of the change; a proposal creates no new hook system or CI workflow, and says so where nothing there would run the check. (UC1, E100)
+  <!-- ail sdd.from: self-improve#23; sdd.decided-by: Council 2026-12-29; sdd.serves: UC1 -->
 
 ### Writing and recording (UC1)
 

@@ -410,6 +410,8 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record shows only the Council's bare ok to a proposal is accepted. Part of this statement's behavior rests only on an "ok", "yes", or "approve" to a recommended option (see the paragraphs above), so its state goes from decided to accepted.
 
+Council 2026-12-29: asked Q1 of self-improve#23, "may approving a recommended tool also add it as a dev dependency, with its config and lockfile entry? Recommended: yes, with every changed file listed", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
+
 ## R18
 
 Record before 2026-12-24: (assumed, from a482967, from c3c3899, serves UC1)
@@ -1339,3 +1341,41 @@ Council 2026-12-28: asked "Do you confirm the two new rules in #34?", answered "
 ## R123.2
 
 - Written 2026-12-28 with R123.
+
+## R125
+
+Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository.
+
+## R125.1
+
+- Written 2026-12-29 with R125.
+
+## R126
+
+Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository. The order follows the issue; product design, which the issue puts first, is left out because R17 keeps proposals inside the agent setup.
+
+## R126.1
+
+- Written 2026-12-29 with R126.
+
+## R127
+
+Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository.
+
+Council 2026-12-29: asked Q1 of self-improve#23, "may approving a recommended tool also add it as a dev dependency, with its config and lockfile entry? Recommended: yes, with every changed file listed", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
+
+Council 2026-12-29: asked Q2 of self-improve#23, "how far should a run go to pick a tool? Recommended: what the repository shows plus the model's own knowledge, with no required web lookup", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
+
+## R127.1
+
+- Written 2026-12-29 with R127.
+
+## R128
+
+Written 2026-12-29 by an agent for self-improve#23.
+
+Council 2026-12-29: asked Q3 of self-improve#23, "should every check proposal say where the check runs? Recommended: yes; it may add the check to an existing test command, hook, or CI workflow, not create a new one", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
+
+## R128.1
+
+- Written 2026-12-29 with R128.
