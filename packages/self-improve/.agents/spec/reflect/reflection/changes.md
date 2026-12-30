@@ -1346,6 +1346,8 @@ Council 2026-12-28: asked "Do you confirm the two new rules in #34?", answered "
 
 Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository.
 
+Council 2026-12-29: asked Q8, "do you confirm R125 (work out the repository's languages and tooling before choosing a form) and R126 (try type-checker settings, then a lint rule or CI job, then a test)? I recommend yes." Answered "yes", which also answered two unrelated questions about filing issues (asked in operator session 7726b9, and relayed). Put with it earlier: a tool installed on the machine but not declared by the repository counts as missing.
+
 ## R125.1
 
 - Written 2026-12-29 with R125.
@@ -1353,6 +1355,8 @@ Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check bu
 ## R126
 
 Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository. The order follows the issue; product design, which the issue puts first, is left out because R17 keeps proposals inside the agent setup.
+
+Council 2026-12-29: asked Q8, "do you confirm R125 (work out the repository's languages and tooling before choosing a form) and R126 (try type-checker settings, then a lint rule or CI job, then a test)? I recommend yes." Answered "yes", which also answered two unrelated questions about filing issues (asked in operator session 7726b9, and relayed). Put with it earlier: prose is only for lessons that need judgment, and changing the architecture is left out because reflect may not edit product code.
 
 ## R126.1
 
