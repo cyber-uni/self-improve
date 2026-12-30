@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "reflect",
-	"at": "2026-12-29T23:16:13.825Z",
+	"at": "2026-12-30T01:08:08.411Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
-	"baseline": "without the skill",
+	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 51.1706,
+	"cost": 51.6236,
 	"totalRuns": 337,
 	"totalsFrom": {
 		"runs": [
@@ -37,13 +37,14 @@
 			"2026-12-28T19:38:52.467Z",
 			"2026-12-29T09:13:29.424Z",
 			"2026-12-29T21:58:44.947Z",
-			"2026-12-29T23:16:13.825Z"
+			"2026-12-29T23:16:13.825Z",
+			"2026-12-30T01:08:08.411Z"
 		],
 		"entries": 102
 	},
 	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
 	"reported": {
-		"scripts": "sha256:58ed6c5faab66ca40a62448e503308a974e9d7a52328b0e55a37b29a8d9a509f",
+		"scripts": "sha256:0a9b1de145fa3f51d54829c9ba65b2154364828b31e1d09c50b714c9d158b8f1",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -65,20 +66,20 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1965,
-					"max": 0.0659,
-					"input": 246775,
-					"output": 1488,
-					"durationMs": 59910
+					"total": 0.1977,
+					"max": 0.0662,
+					"input": 246792,
+					"output": 1574,
+					"durationMs": 36816
 				}
 			},
-			"at": "2026-12-28T18:07:58.862Z",
+			"at": "2026-12-30T01:08:08.411Z",
 			"hashes": {
-				"case": "sha256:a73491ddd9fa79ffb5ea83b00ff94e798441ae83a551f01ce85ed56288b9bacb",
+				"case": "sha256:85ae1cf777be2862e8815dab36f2107350ab92a19f1bab45df1295aa2917a0b0",
 				"scope": "sha256:5f1920814e66e293e2ab0b6eca6e1cf28fce77e9e6e74abcdeb578f27a42ac31",
 				"run": {
-					"case": "8cb9875c678f568f",
-					"skill": "1b1b4391956d4a95",
+					"case": "e8b6ddd0195522e0",
+					"skill": "c91e7107896ae2dc",
 					"checks": "1c148dd3b6ab19c4",
 					"timeout": "983bd614bb5afece",
 					"harness": "d84da32b9aa10a02",
@@ -86,7 +87,7 @@
 					"sandbox": "05c211c6480a50fa",
 					"model": "4667d7dec2710bfc",
 					"judge": "64cf7274ef5e9d5b",
-					"plugin": "e704436bcca566c4"
+					"plugin": "4ab6589eb6662a60"
 				}
 			}
 		},
