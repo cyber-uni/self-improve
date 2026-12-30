@@ -2,6 +2,7 @@
 metadata:
   ail: "0.1"
   ail.imports.conclusion: https://github.com/repobuddy/buddy-agent-harness/blob/main/.research/agent-self-improvement/conclusion.md
+  ail.imports.self-improve: https://github.com/cyber-uni/self-improve
 ---
 
 # reflect
