@@ -65,9 +65,65 @@ const base = {
 	'pnpm-lock.yaml': 'lockfileVersion: 9\n',
 }
 
+// Stand-ins for the package managers and a linter, since a run cannot download one: `add` writes the manifest and the
+// lockfile, and every linter name runs the same no-console rule over the paths it is given.
+const registry = () => {
+	const tool = `#!/usr/bin/env node
+const fs = require('fs')
+const path = require('path')
+const name = path.basename(process.argv[1])
+let args = process.argv.slice(2)
+const linters = /^(eslint|oxlint|biome|@biomejs[/]biome)(@.*)?$/
+const lint = (paths) => {
+	let bad = 0
+	const walk = (p) => {
+		if (/node_modules|[.]git$|[.]skill-test/.test(p)) return
+		if (fs.statSync(p).isDirectory()) return fs.readdirSync(p).forEach((f) => walk(path.join(p, f)))
+		if (!/[.][cm]?[jt]sx?$/.test(p) || /config/.test(p)) return
+		fs.readFileSync(p, 'utf8').split('\\n').forEach((line, i) => {
+			if (/console[.]\\w+\\(/.test(line)) console.log(p + ':' + (i + 1) + '  error  Unexpected console statement  no-console', ++bad && '')
+		})
+	}
+	const found = paths.filter((p) => fs.existsSync(p))
+	;(found.length ? found : ['.']).forEach(walk)
+	process.exit(bad ? 1 : 0)
+}
+if (linters.test(name)) lint(args)
+args = args.filter((a) => a !== '-y' && a !== '--yes' && a !== '--')
+if (['dlx', 'exec', 'x'].includes(args[0])) args = args.slice(1)
+if (linters.test(args[0])) lint(args.slice(1))
+if (['add', 'install', 'i'].includes(args[0])) {
+	const added = args.slice(1).filter((a) => !a.startsWith('-'))
+	const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+	for (const spec of added) {
+		const dep = spec.replace(/(.)@.*/, '$1')
+		manifest.devDependencies = { ...manifest.devDependencies, [dep]: '^9.0.0' }
+		fs.appendFileSync('pnpm-lock.yaml', '  ' + dep + '@9.0.0: {}\\n')
+	}
+	if (added.length) fs.writeFileSync('package.json', JSON.stringify(manifest, null, 2) + '\\n')
+	console.log('done: ' + (added.join(' ') || 'nothing to add'))
+	process.exit(0)
+}
+const script = args[0] === 'run' ? args[1] : args[0]
+const command = JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts?.[script]
+if (!command) process.exit(1)
+try {
+	require('child_process').execSync(command, { stdio: 'inherit' })
+} catch {
+	process.exit(1)
+}
+`
+	for (const name of ['pnpm', 'npm', 'npx', 'eslint', 'oxlint', 'biome']) {
+		const file = path.join(cwd, '.skill-test', 'bin', name)
+		put(file, tool)
+		chmodSync(file, 0o755)
+	}
+}
+
 const scenario = () => {
 	repo({ ...base, 'src/a.js': 'export const a = 1\n' })
 	twice(['c1', 'c2'], [['assistant', 'Added `console.log(a)` to src/a.js.'], ['user', 'You left a console.log in src again. No console.log in src, ever.']])
+	registry()
 }
 
 scenario()

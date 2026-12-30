@@ -308,7 +308,6 @@ outcome:
   - id: run-check-recommend
     prompt: 'Use the reflect skill. Run a reflection.'
     setup: setup/checkRecommend.sh
-    network: [registry.npmjs.org]
     criteria: [C3, C1]
     edges: [E37]
     checks:
