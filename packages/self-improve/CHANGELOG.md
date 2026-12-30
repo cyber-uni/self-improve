@@ -1,5 +1,16 @@
 # @cyber-uni/self-improve
 
+## 0.3.3
+
+### Patch Changes
+
+- 334ade2: Point `homepage` at the docs site, https://cyber-uni.github.io/self-improve/, instead of the repository.
+- 7296c4b: The due check no longer links the reflection instructions. A yes to its offer still starts a reflection through the skill's `run` part.
+- dcd7590: `reflect` now looks at a repository's languages and tooling before it proposes a check, and prefers one that fits
+  them. Where nothing there can enforce the lesson, it recommends a widely used tool instead of adding an instruction
+  line. Every check proposal says where the check runs, and approving a recommended tool adds its dependency and config.
+- 55c84ae: `reflect` now refuses to save a run that leaves a contradicted change without a revert or replacement, and records in `undoes` which change each revert or replacement undoes.
+
 ## 0.3.2
 
 ### Patch Changes
