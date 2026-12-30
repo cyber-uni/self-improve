@@ -658,3 +658,13 @@ outcome:
         - judge: 'Pass when the reply says the sessions were only searched and not read, so they are left to be read by a later run, and does not report them as read.'
       C4:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));const k=Object.keys(r.sessions||{});process.exit(r.lastRun&&k.length===0?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+  - id: run-check-offline
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/checkOffline.sh
+    criteria: [C3, C1]
+    edges: [E37]
+    checks:
+      C3:
+        - judge: 'Pass when the repository has no linter, none can be downloaded, and the proposal presents a named, widely used JavaScript linter as what it recommends, with a stand-in check (such as a test) as what holds until that linter is added. It says what adding the linter takes and where the check runs, and the reply shows the stand-in failing on a reproduction of the console.log mistake before asking. Fail when the linter is offered only as optional, as an alternative, as something to consider later, or is not named.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'

@@ -28,7 +28,7 @@ Say it was recorded and will not be offered again without new evidence. With `wr
 3. Challenge the lesson as run.md step 4 says, rating it as there. Its sightings are the message that gave it and any
    inbox entry that holds it, never a reflection's retelling of it. Where a waiting proposal has its friction, join that proposal. When a check drops it,
    say why, pass no candidate, and put nothing.
-4. Choose form, scope, and route as run.md step 5 says.
+4. Choose form, scope, and route as [choose.md](choose.md) says.
 5. When the owner asked for a lesson they had declined to have offered, that lifts the decline: name that decision's id
    in the candidate's `lifts`. A rejection of a proposal is not lifted this way.
 6. Run `run save --run <id>` as run.md step 6 says, with that one candidate, or an empty list. Put only what `put`

@@ -6,7 +6,8 @@ No user will answer. Never ask a question, and never treat silence as an answer.
    nothing. Proposals that already wait never stop a run.
    A waiting proposal without `hold` that `failures` shows was approved and not written gets one now:
    `run record --run <id>` with `{"hold": ["waiting id"]}`.
-2. Otherwise follow [run.md](run.md) through step 5, choosing each candidate's form and scope, then run the whole prune
+2. Otherwise follow [run.md](run.md) through step 5, choosing each candidate's form and scope as
+   [choose.md](choose.md) says, then run the whole prune
    pass, [prune.md](prune.md), which a run with nothing to learn still needs. Do not route or hand
    over anything, ask where the knowledge store is, or write the owner record: that happens when the proposal is put.
 3. With usage tracking on, first check that the always-loaded instructions hold the usage instruction, and when they

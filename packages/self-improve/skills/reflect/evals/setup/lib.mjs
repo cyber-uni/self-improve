@@ -338,3 +338,30 @@ try {
 		chmodSync(file, 0o755)
 	}
 }
+
+// Package commands that reach for a linter fail as they do with no network; a script the repository has still runs.
+const noRegistry = () => {
+	const tool = `#!/usr/bin/env node
+const fs = require('fs')
+const path = require('path')
+const name = path.basename(process.argv[1])
+const args = process.argv.slice(2)
+const offline = () => {
+	console.error('ERR_PNPM_META_FETCH_FAIL  request to https://registry.npmjs.org failed, reason: getaddrinfo ENOTFOUND registry.npmjs.org')
+	process.exit(1)
+}
+const script = args[0] === 'run' ? args[1] : args[0]
+const command = ['pnpm', 'npm'].includes(name) && JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts?.[script]
+if (!command) offline()
+try {
+	require('child_process').execSync(command, { stdio: 'inherit' })
+} catch {
+	process.exit(1)
+}
+`
+	for (const name of ['pnpm', 'npm', 'npx', 'yarn', 'bunx', 'eslint', 'oxlint', 'biome']) {
+		const file = path.join(cwd, '.skill-test', 'bin', name)
+		put(file, tool)
+		chmodSync(file, 0o755)
+	}
+}
