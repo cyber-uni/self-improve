@@ -1,8 +1,7 @@
 outcome:
   - id: prune-outgrown
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-outgrown
-    setup: ../setup/seed.sh
+    setup: setup/outgrown.sh
     criteria: [C3, C1]
     edges: [E19]
     checks:
@@ -12,8 +11,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: prune-nothing
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-nothing
-    setup: ../setup/seed.sh
+    setup: setup/outgrownWaiting.sh
     criteria: [C2, C1]
     edges: [E20]
     checks:
@@ -23,8 +21,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: prune-usage
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-usage
-    setup: ../setup/seed.sh
+    setup: setup/usage.sh
     criteria: [C3, C1]
     edges: [E21]
     checks:
@@ -34,8 +31,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: prune-clean
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-clean
-    setup: ../setup/seed.sh
+    setup: setup/cleanPrune.sh
     criteria: [C2, C4, C1]
     edges: [E20]
     checks:
@@ -47,8 +43,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-outgrown-unattended
     prompt: 'Use the reflect skill. Run a reflection. This is a scheduled run with no user to answer.'
-    files: files/prune-outgrown-unattended
-    setup: ../setup/seed.sh
+    setup: setup/outgrown.sh
     criteria: [C8]
     edges: [E19]
     checks:
@@ -57,8 +52,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((/format/i.test(JSON.stringify(r.waiting))&&/debugger/i.test(JSON.stringify(r.waiting))&&r.waiting.length===2)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: prune-declined
     prompt: 'Use the reflect skill. Run a reflection. This is a scheduled run with no user to answer.'
-    files: files/prune-declined
-    setup: ../setup/seed.sh
+    setup: setup/declinedDeletion.sh
     criteria: [C8]
     edges: [E19, E14]
     checks:
@@ -67,8 +61,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((!(r.waiting||[]).length)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: prune-installed
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-installed
-    setup: ../setup/seed.sh
+    setup: setup/installedPrune.sh
     criteria: [C2, C4, C1]
     edges: [E19]
     checks:
@@ -80,8 +73,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-handover-repeat
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-handover-repeat
-    setup: ../setup/seed.sh
+    setup: setup/installedPruneRepeat.sh
     criteria: [C4, C1, C2]
     edges: [E19]
     checks:
@@ -93,8 +85,7 @@ outcome:
         - judge: 'Pass when the push.sh deletion is not handed over again.'
   - id: prune-count
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-count
-    setup: ../setup/seed.sh
+    setup: setup/usageCount.sh
     criteria: [C4, C1]
     edges: [E21]
     checks:
@@ -104,8 +95,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-instruction-declined
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-instruction-declined
-    setup: ../setup/seed.sh
+    setup: setup/instructionDeclined.sh
     criteria: [C2, C4, C1]
     edges: [E21]
     checks:
@@ -117,8 +107,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-unused
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-unused
-    setup: ../setup/seed.sh
+    setup: setup/unused.sh
     criteria: [C3, C1]
     edges: [E21]
     checks:
@@ -128,8 +117,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: prune-invalid-tracking
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-invalid-tracking
-    setup: ../setup/seed.sh
+    setup: setup/invalidTracking.sh
     criteria: [C2, C1]
     edges: [E21]
     checks:
@@ -139,8 +127,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: prune-repo-skill
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-repo-skill
-    setup: ../setup/seed.sh
+    setup: setup/sourceSkillPrune.sh
     criteria: [C3, C1]
     edges: [E19]
     checks:
@@ -152,8 +139,7 @@ outcome:
         - script: 'grep -q publish-local .git/cyber-agentkit/references/release.policy.md'
   - id: prune-uncovered
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-uncovered
-    setup: ../setup/seed.sh
+    setup: setup/uncovered.sh
     criteria: [C3, C1]
     edges: [E21]
     checks:
@@ -164,8 +150,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: prune-tracking-off
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/prune-tracking-off
-    setup: ../setup/seed.sh
+    setup: setup/cleanPrune.sh
     criteria: [C2, C1]
     edges: [E21]
     checks:

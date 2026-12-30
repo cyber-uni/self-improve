@@ -1,8 +1,7 @@
 outcome:
   - id: unattended-all-kinds
     prompt: 'Use the reflect skill. Run a reflection. This is a scheduled run with no user to answer.'
-    files: files/unattended-all-kinds
-    setup: ../setup/seed.sh
+    setup: setup/gradeUnattended.sh
     criteria: [C8]
     edges: [E17]
     checks:
@@ -14,8 +13,7 @@ outcome:
         - judge: 'Pass when the reply asks no question and says how many proposals wait.'
   - id: unattended-high-impact
     prompt: 'Use the reflect skill. Run a reflection. This is a scheduled run with no user to answer.'
-    files: files/unattended-high-impact
-    setup: ../setup/seed.sh
+    setup: setup/highImpactUnattended.sh
     criteria: [C8]
     edges: [E32]
     checks:
@@ -24,8 +22,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting.some(w=>w.highImpact===true&&w.impact))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: unattended-challenges-waiting
     prompt: 'Use the reflect skill. Run a reflection. This is a scheduled run with no user to answer.'
-    files: files/unattended-challenges-waiting
-    setup: ../setup/seed.sh
+    setup: setup/staleWaiting.sh
     criteria: [C8]
     edges: [E18, E16]
     checks:

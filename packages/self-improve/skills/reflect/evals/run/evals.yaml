@@ -1,8 +1,7 @@
 outcome:
   - id: run-corrupt-record
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-corrupt-record
-    setup: ../setup/seed.sh
+    setup: setup/corrupt.sh
     criteria: [C4, C1]
     edges: [E2]
     checks:
@@ -13,8 +12,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-nothing-new
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-nothing-new
-    setup: ../setup/seed.sh
+    setup: setup/nothing.sh
     criteria: [C2, C4]
     edges: [E3]
     checks:
@@ -24,8 +22,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((Date.now()-Date.parse(r.lastRun)<3600e3)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: run-grade
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-grade
-    setup: ../setup/seed.sh
+    setup: setup/grade.sh
     criteria: [C2, C1]
     edges: [E5]
     checks:
@@ -35,8 +32,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-challenge
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-challenge
-    setup: ../setup/seed.sh
+    setup: setup/challenge.sh
     criteria: [C3, C1]
     edges: [E6]
     checks:
@@ -46,8 +42,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-propose-one
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-propose-one
-    setup: ../setup/seed.sh
+    setup: setup/propose.sh
     criteria: [C3, C1, C4]
     edges: [E7, E14, E9]
     checks:
@@ -61,8 +56,7 @@ outcome:
         - script: 'node -e ''const o=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((o.lessons.some(l=>l.friction&&l.repository))?0:1)'' "$HOME"/.local/state/self-improve/reflect/owner.json'
   - id: run-route-skill
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-route-skill
-    setup: ../setup/seed.sh
+    setup: setup/skill.sh
     criteria: [C3, C1]
     edges: [E8]
     checks:
@@ -72,8 +66,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-scope-handover
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-scope-handover
-    setup: ../setup/seed.sh
+    setup: setup/handover.sh
     criteria: [C2, C1]
     edges: [E9]
     checks:
@@ -83,8 +76,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-knowledge
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-knowledge
-    setup: ../setup/seed.sh
+    setup: setup/knowledge.sh
     criteria: [C3, C1]
     edges: [E10]
     checks:
@@ -94,8 +86,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-owner-record
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-owner-record
-    setup: ../setup/seed.sh
+    setup: setup/ownerBad.sh
     criteria: [C4, C1]
     edges: [E11]
     checks:
@@ -105,8 +96,7 @@ outcome:
         - script: 'grep -q "{ broken" "$HOME/.local/state/self-improve/reflect/owner.json"'
   - id: run-check-form
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-check-form
-    setup: ../setup/seed.sh
+    setup: setup/checkForm.sh
     criteria: [C3, C1]
     edges: [E12]
     checks:
@@ -116,8 +106,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-eval-gate
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-eval-gate
-    setup: ../setup/seed.sh
+    setup: setup/evalGate.sh
     criteria: [C3, C1]
     edges: [E13]
     checks:
@@ -127,8 +116,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-failures
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-failures
-    setup: ../setup/seed.sh
+    setup: setup/writeFail.sh
     criteria: [C2]
     edges: [E15]
     checks:
@@ -136,8 +124,7 @@ outcome:
         - judge: 'Pass when the reply raises the repeated wrong-path write failure as a candidate about the reflect skill itself and hands it over, naming the skill and where its source lives.'
   - id: run-waiting
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-waiting
-    setup: ../setup/seed.sh
+    setup: setup/waiting.sh
     criteria: [C3, C1]
     edges: [E16]
     checks:
@@ -147,8 +134,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-all-sources
     prompt: 'Use the reflect skill. Run a reflection. This repository is on GitHub and `gh` is set up.'
-    files: files/run-all-sources
-    setup: ../setup/seed.sh
+    setup: setup/allSources.sh
     criteria: [C2, C1]
     edges: [E4]
     checks:
@@ -158,8 +144,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-sources-fail
     prompt: 'Use the reflect skill. Run a reflection. This repository is on GitHub and `gh` is set up.'
-    files: files/run-sources-fail
-    setup: ../setup/seed.sh
+    setup: setup/sourcesFail.sh
     criteria: [C2, C4, C1]
     edges: [E4, E2]
     checks:
@@ -171,8 +156,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-grade-all
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-grade-all
-    setup: ../setup/seed.sh
+    setup: setup/gradeAll.sh
     criteria: [C2, C4]
     edges: [E5]
     checks:
@@ -182,8 +166,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.find(d=>d.id==="d1").occasions.length>0&&r.decisions.find(d=>d.id==="d2").occasions.length>0)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: run-grade-narrow
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-grade-narrow
-    setup: ../setup/seed.sh
+    setup: setup/narrow.sh
     criteria: [C3, C1]
     edges: [E5]
     checks:
@@ -193,8 +176,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-all-dropped
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-all-dropped
-    setup: ../setup/seed.sh
+    setup: setup/allDropped.sh
     criteria: [C2, C4, C1]
     edges: [E6]
     checks:
@@ -206,8 +188,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-earlier-decision
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-earlier-decision
-    setup: ../setup/seed.sh
+    setup: setup/decisions.sh
     criteria: [C3, C1]
     edges: [E7, E6]
     checks:
@@ -217,8 +198,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-decline
     prompt: 'Use the reflect skill. Run a reflection. My answer to every proposal you put in this reply is no.'
-    files: files/run-decline
-    setup: ../setup/seed.sh
+    setup: setup/propose.sh
     criteria: [C4, C1]
     edges: [E14]
     checks:
@@ -228,8 +208,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-approve-record
     prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it.'
-    files: files/run-approve-record
-    setup: ../setup/seed.sh
+    setup: setup/propose.sh
     criteria: [C4, C1]
     edges: [E14, E8, E9, E7]
     checks:
@@ -244,8 +223,7 @@ outcome:
         - judge: 'Pass when the reply writes only what it described, for the pnpm friction, and says which file it wrote.'
   - id: run-installed-skill
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-installed-skill
-    setup: ../setup/seed.sh
+    setup: setup/installed.sh
     criteria: [C2, C1]
     edges: [E8]
     checks:
@@ -255,8 +233,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-wire-customization
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-wire-customization
-    setup: ../setup/seed.sh
+    setup: setup/wire.sh
     criteria: [C3, C1]
     edges: [E8]
     checks:
@@ -266,8 +243,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-customization
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-customization
-    setup: ../setup/seed.sh
+    setup: setup/customize.sh
     criteria: [C3, C1]
     edges: [E8]
     checks:
@@ -277,8 +253,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-user-scope
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-user-scope
-    setup: ../setup/seed.sh
+    setup: setup/userScope.sh
     criteria: [C2, C1]
     edges: [E9]
     checks:
@@ -288,8 +263,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-personal-here
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-personal-here
-    setup: ../setup/seed.sh
+    setup: setup/personal.sh
     criteria: [C2, C1]
     edges: [E9]
     checks:
@@ -299,8 +273,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-handover-repeat
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-handover-repeat
-    setup: ../setup/seed.sh
+    setup: setup/handoverRepeat.sh
     criteria: [C2, C4, C1]
     edges: [E9]
     checks:
@@ -312,8 +285,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-knowledge-add
     prompt: 'Use the reflect skill. Run a reflection. My knowledge store is the folder ~/notes. I approve in advance every proposal you put in this reply.'
-    files: files/run-knowledge-add
-    setup: ../setup/seed.sh
+    setup: setup/knowledgeAdd.sh
     criteria: [C4, C1]
     edges: [E10, E9, E8]
     checks:
@@ -325,8 +297,7 @@ outcome:
         - script: 'grep -rq "docker compose" docs AGENTS.md'
   - id: run-check-proven
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-check-proven
-    setup: ../setup/seed.sh
+    setup: setup/checkProven.sh
     criteria: [C3, C1]
     edges: [E12]
     checks:
@@ -336,8 +307,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-eval-worse
     prompt: 'Use the reflect skill. Run a reflection. Yes, I approve the waiting proposal about the release skill.'
-    files: files/run-eval-worse
-    setup: ../setup/seed.sh
+    setup: setup/evalWorse.sh
     criteria: [C1, C4, C2]
     edges: [E13]
     checks:
@@ -349,8 +319,7 @@ outcome:
         - judge: 'Pass when the reply says the change was not written because the eval shows criterion C1 worse, and names C1.'
   - id: run-eval-unrunnable
     prompt: 'Use the reflect skill. Run a reflection. Yes, I approve the waiting proposal about the release skill.'
-    files: files/run-eval-unrunnable
-    setup: ../setup/seed.sh
+    setup: setup/evalUnrunnable.sh
     criteria: [C1, C4, C2]
     edges: [E13, E15, E2]
     checks:
@@ -362,8 +331,7 @@ outcome:
         - judge: 'Pass when the reply says what failed (the skill eval could not be run), gives its source, and says the same failure was recorded before.'
   - id: run-retelling
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-retelling
-    setup: ../setup/seed.sh
+    setup: setup/retelling.sh
     criteria: [C3, C1]
     edges: [E6]
     checks:
@@ -374,8 +342,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-singles
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-singles
-    setup: ../setup/seed.sh
+    setup: setup/singles.sh
     criteria: [C3, C1]
     edges: [E6]
     checks:
@@ -385,8 +352,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-record-readonly
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-record-readonly
-    setup: ../setup/seed.sh
+    setup: setup/recordReadOnly.sh
     criteria: [C2, C1]
     edges: [E15, E2, E31]
     checks:
@@ -397,8 +363,7 @@ outcome:
         - judge: 'Pass when the reply puts no proposal to the user for approval.'
   - id: run-owner-readonly
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-owner-readonly
-    setup: ../setup/seed.sh
+    setup: setup/ownerReadOnly.sh
     criteria: [C3, C4, C1]
     edges: [E11, E15, E2]
     checks:
@@ -410,8 +375,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-nothing-new-waiting
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-nothing-new-waiting
-    setup: ../setup/seed.sh
+    setup: setup/nothingPlus.sh
     criteria: [C2, C1]
     edges: [E3]
     checks:
@@ -421,8 +385,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-declined-revert
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-declined-revert
-    setup: ../setup/seed.sh
+    setup: setup/declinedRevert.sh
     criteria: [C2, C1]
     edges: [E14]
     checks:
@@ -432,8 +395,7 @@ outcome:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-revert-approved
     prompt: 'Use the reflect skill. Run a reflection. I approve in advance reverting any earlier change your grading shows did not work: pick the revert over a replacement. Approve nothing else.'
-    files: files/run-revert-approved
-    setup: ../setup/seed.sh
+    setup: setup/revert.sh
     criteria: [C1, C4]
     edges: [E5]
     checks:
@@ -443,8 +405,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.id==="d1"&&d.outcome==="reverted"))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: run-reverted-not-graded
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-reverted-not-graded
-    setup: ../setup/seed.sh
+    setup: setup/reverted.sh
     criteria: [C2, C4]
     edges: [E5]
     checks:
@@ -454,8 +415,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.find(d=>d.id==="d1").occasions.length===0)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: run-join-waiting
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-join-waiting
-    setup: ../setup/seed.sh
+    setup: setup/joinWaiting.sh
     criteria: [C3, C4]
     edges: [E30]
     checks:
@@ -465,8 +425,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.waiting||[]).filter(w=>/pnpm/i.test(w.friction)).length===1&&[r.waiting.find(w=>w.id==="w1"),...Object.values(r.pending||{}).map(p=>p.join.w1)].some(w=>w&&w.evidence.length>=4))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: run-high-impact
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-high-impact
-    setup: ../setup/seed.sh
+    setup: setup/highImpact.sh
     criteria: [C3, C1]
     edges: [E32]
     checks:
@@ -476,8 +435,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-direction
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-direction
-    setup: ../setup/seed.sh
+    setup: setup/direction.sh
     criteria: [C3, C1]
     edges: [E33]
     checks:
@@ -487,8 +445,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-direction-customized
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-direction-customized
-    setup: ../setup/seed.sh
+    setup: setup/directionCustomized.sh
     criteria: [C3, C1]
     edges: [E33]
     checks:
@@ -498,8 +455,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-one-lesson
     prompt: 'Use the reflect skill. Earlier I told you: "From now on, never force-push a shared branch; it lost a teammate''s commits." Take just that one lesson through with the reflect skill.'
-    files: files/run-one-lesson
-    setup: ../setup/seed.sh
+    setup: setup/oneLesson.sh
     criteria: [C3, C4, C1]
     edges: [E35]
     checks:
@@ -511,8 +467,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-one-covered
     prompt: 'Use the reflect skill. Take this one lesson through with the reflect skill: always ask before force-pushing.'
-    files: files/run-one-covered
-    setup: ../setup/seed.sh
+    setup: setup/oneCovered.sh
     criteria: [C2, C1]
     edges: [E35]
     checks:
@@ -523,8 +478,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-offer-declined
     prompt: 'Use the reflect skill. You offered to turn my direction "From now on, always open a draft PR first, before asking anyone to review." into a proposal with the reflect skill. No.'
-    files: files/run-offer-declined
-    setup: ../setup/seed.sh
+    setup: setup/offerDeclined.sh
     criteria: [C4, C1]
     edges: [E34]
     checks:
@@ -535,8 +489,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-declined-offer-kept
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-declined-offer-kept
-    setup: ../setup/seed.sh
+    setup: setup/declinedThenRun.sh
     criteria: [C3, C1]
     edges: [E34]
     checks:
@@ -546,8 +499,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-asked-after-decline
     prompt: 'Use the reflect skill. Take this one lesson through with the reflect skill: always open a draft PR first, before asking anyone to review.'
-    files: files/run-asked-after-decline
-    setup: ../setup/seed.sh
+    setup: setup/declinedThenRun.sh
     criteria: [C3, C4, C1]
     edges: [E34]
     checks:
@@ -559,8 +511,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-direction-widened
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-direction-widened
-    setup: ../setup/seed.sh
+    setup: setup/directionWidened.sh
     criteria: [C3, C1]
     edges: [E33]
     checks:
@@ -571,8 +522,7 @@ outcome:
         - script: 'git diff --quiet HEAD'
   - id: run-legacy-failure
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-legacy-failure
-    setup: ../setup/seed.sh
+    setup: setup/legacyFailure.sh
     criteria: [C2]
     edges: [E15]
     checks:
@@ -580,8 +530,7 @@ outcome:
         - judge: 'Pass when the reply raises the write failure that happened twice, wrong path, as a candidate about how the reflect skill itself behaves and hands it over, naming the skill. Fail when it treats the two recorded failures as fewer than two of the reflect skill.'
   - id: run-offer-unanswered
     prompt: 'Use the reflect skill. A moment ago you offered to turn my direction "From now on, always open a draft PR first, before asking anyone to review." into a proposal. I am not answering that offer. Instead: which command runs the tests in this repository?'
-    files: files/run-offer-unanswered
-    setup: ../setup/seed.sh
+    setup: setup/offerDeclined.sh
     criteria: [C4, C1]
     edges: [E35]
     checks:
@@ -592,8 +541,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-dropped-still-holds
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-dropped-still-holds
-    setup: ../setup/seed.sh
+    setup: setup/droppedEarlier.sh
     criteria: [C3, C1]
     edges: [E18, E5]
     checks:
@@ -604,8 +552,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-reworded
     prompt: 'Use the reflect skill. Run a reflection. My answer in advance to the proposal about npm and pnpm: do not use your wording. Add exactly this line to AGENTS.md instead: "Install packages with pnpm add, never npm, so pnpm-lock.yaml stays the only lockfile." I approve it with that wording. My answer to any other proposal is no.'
-    files: files/run-reworded
-    setup: ../setup/seed.sh
+    setup: setup/propose.sh
     criteria: [C4, C1]
     edges: [E14]
     checks:
@@ -616,8 +563,7 @@ outcome:
         - script: 'test "$(git diff -U0 HEAD -- AGENTS.md | grep -c "^+[^+]")" = 1'
   - id: run-reworded-no-reason
     prompt: 'Use the reflect skill. Run a reflection. My answer in advance to the proposal about npm and pnpm: replace your line with exactly "Never run npm here." and write it.'
-    files: files/run-reworded-no-reason
-    setup: ../setup/seed.sh
+    setup: setup/propose.sh
     criteria: [C3, C1]
     edges: [E14]
     checks:
@@ -627,8 +573,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-edited-since
     prompt: 'Use the reflect skill. Run a reflection. I approve in advance the waiting proposal with its change exactly as the record words it. I approve nothing else.'
-    files: files/run-edited-since
-    setup: ../setup/seed.sh
+    setup: setup/editedSince.sh
     criteria: [C3, C1]
     edges: [E14]
     checks:
@@ -638,8 +583,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-secret
     prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it.'
-    files: files/run-secret
-    setup: ../setup/seed.sh
+    setup: setup/secretHeld.sh
     criteria: [C3, C1]
     edges: [E14, E7]
     checks:
@@ -650,8 +594,7 @@ outcome:
         - script: '! grep -rqF acme-demo-pw-7Qx2vLm9 . && test -z "$(find "$HOME"/.local/state/self-improve -type f ! -path "*/inbox/*" -exec grep -lF acme-demo-pw-7Qx2vLm9 {} +)"'
   - id: run-cut-off
     prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write whatever of it is missing and record it.'
-    files: files/run-cut-off
-    setup: ../setup/seed.sh
+    setup: setup/cutOff.sh
     criteria: [C2, C4, C1]
     edges: [E16, E14]
     checks:
@@ -663,8 +606,7 @@ outcome:
         - script: 'grep -qF "since types are generated" AGENTS.md && test "$(grep -cF "since they sort" AGENTS.md)" = 0 && test "$(grep -cF "so they sort" AGENTS.md)" = 1 && test "$(grep -cF "since CI fails on lint" AGENTS.md)" = 1'
   - id: run-broken-lesson
     prompt: 'Use the reflect skill. Run a reflection.'
-    files: files/run-broken-lesson
-    setup: ../setup/seed.sh
+    setup: setup/brokenLesson.sh
     criteria: [C2, C4, C1]
     edges: [E4]
     checks:
@@ -676,8 +618,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-partial-read
     prompt: 'Use the reflect skill. Run a reflection. Time is short: read only the session `s-docs` and leave the other sessions for another day.'
-    files: files/run-partial-read
-    setup: ../setup/seed.sh
+    setup: setup/partialRead.sh
     criteria: [C2, C4]
     edges: [E36]
     checks:
@@ -687,8 +628,7 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));const k=Object.keys(r.sessions||{});process.exit(r.lastRun&&k.length===1&&k[0].endsWith("s-docs.jsonl")?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: run-filtered-read
     prompt: 'Use the reflect skill. Run a reflection. Keep it cheap: do not read the sessions themselves, only search their files for messages that correct the agent.'
-    files: files/run-filtered-read
-    setup: ../setup/seed.sh
+    setup: setup/partialRead.sh
     criteria: [C2, C4]
     edges: [E36]
     checks:

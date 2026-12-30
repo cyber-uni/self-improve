@@ -38,6 +38,7 @@ then `universal-plugin plugin version --from-package` carries the number into `p
 ```bash
 pnpm verify        # biome, plugin build check, manifest validation, typecheck, tests
 pnpm plugin:build  # derive the vendor manifests
+pnpm evals:build   # derive each eval case's setup script from the skill's evals/setup sources
 ```
 
 ## Commit discipline

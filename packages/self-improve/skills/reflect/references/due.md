@@ -11,6 +11,6 @@
 | `waiting` | Say how many proposals (`waiting`) wait for an answer, instead of saying a new reflection is due. |
 
 With `offer: true`, also offer to start one (with `waiting`, to put the waiting proposals first), and start only on
-a yes, following [run.md](run.md). With `offer: false`, start nothing.
+a yes, taking the `run` part of this skill. With `offer: false`, start nothing.
 
 The script records the raise itself. Write nothing else, and do not ask again if the offer is declined or ignored.

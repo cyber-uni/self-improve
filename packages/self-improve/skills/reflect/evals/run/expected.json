@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "reflect",
-	"at": "2026-12-29T21:58:44.947Z",
+	"at": "2026-12-30T01:08:08.411Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 50.6754,
-	"totalRuns": 325,
+	"cost": 51.6236,
+	"totalRuns": 337,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-26T00:20:06.242Z",
@@ -36,13 +36,15 @@
 			"2026-12-28T19:30:50.819Z",
 			"2026-12-28T19:38:52.467Z",
 			"2026-12-29T09:13:29.424Z",
-			"2026-12-29T21:58:44.947Z"
+			"2026-12-29T21:58:44.947Z",
+			"2026-12-29T23:16:13.825Z",
+			"2026-12-30T01:08:08.411Z"
 		],
 		"entries": 102
 	},
 	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
 	"reported": {
-		"scripts": "sha256:58ed6c5faab66ca40a62448e503308a974e9d7a52328b0e55a37b29a8d9a509f",
+		"scripts": "sha256:0a9b1de145fa3f51d54829c9ba65b2154364828b31e1d09c50b714c9d158b8f1",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -145,20 +147,20 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.9555,
-					"max": 0.3327,
-					"input": 2076752,
-					"output": 8854,
-					"durationMs": 167838
+					"total": 0.8666,
+					"max": 0.302,
+					"input": 1595504,
+					"output": 7513,
+					"durationMs": 123570
 				}
 			},
-			"at": "2026-12-28T19:30:50.819Z",
+			"at": "2026-12-30T01:08:08.411Z",
 			"hashes": {
-				"case": "sha256:0bcd77d40c70a3a486ab877f341952eb06e451cbaf3872b7060c47e41208166c",
-				"scope": "sha256:33f3a29b3c216cfe250768169535544e6b4e682f108414b06133c2872cc7ba8b",
+				"case": "sha256:209bd58cf97f6870992bd700596379f76cc62629df720b465607e1e6b89af7fb",
+				"scope": "sha256:b4e5071eaf257a9b7fde99e9cb9988efb2d32575e92907cd4bc9562abc0c585b",
 				"run": {
-					"case": "c6a63bafe613a096",
-					"skill": "8a8f4805b71d4875",
+					"case": "2f4a1fd1277dc5d2",
+					"skill": "3e94635dec722f3f",
 					"checks": "284c5602d6ed12e3",
 					"timeout": "983bd614bb5afece",
 					"harness": "d84da32b9aa10a02",
@@ -166,7 +168,7 @@
 					"sandbox": "05c211c6480a50fa",
 					"model": "4667d7dec2710bfc",
 					"judge": "64cf7274ef5e9d5b",
-					"plugin": "31593723ed6ff739"
+					"plugin": "4ab6589eb6662a60"
 				}
 			}
 		},
@@ -2795,6 +2797,19 @@
 			"references/records.md": "sha256:644c50e7c1d0935eda1d6f672a9ef0dc6e670098318967e5c1abc91d5368ff9e",
 			"references/run.md": "sha256:ff513533d6a3d6b112cc4e1548ccb56c601e42a0f015f851eb38778ef584a608",
 			"references/unattended.md": "sha256:892146310e903c200e19265606c3e5d19362ec719ea7e76ab5cb9aaf7b81f080",
+			"reference reflect.direction": "sha256:da098d58560d6a8defd90b9ba5c53138a33b3090438532db97b8b32cf7f1c093",
+			"reference reflect.direction ## What counts": "sha256:4468beaffeaf57a0d4f3a1029ba8df418c2380281a92cff28c2e944f578ca528",
+			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"
+		},
+		"sha256:b4e5071eaf257a9b7fde99e9cb9988efb2d32575e92907cd4bc9562abc0c585b": {
+			"SKILL.md front matter": "sha256:fe95b2d0218a4f74a91b65c02db83d4ad0174315f96102b6b07907d02fbd8ad2",
+			"SKILL.md shared text": "sha256:c91021d89ea5b269c0e6fbb34328dbe957ba88eee89c7211f027b800e0476f7c",
+			"SKILL.md ## Script": "sha256:3002e07a228d8a3177010f90df912ac8eaee5e9b1668e2a33506b5d9c5c53b6d",
+			"SKILL.md router row for references/run.md": "sha256:561ee67618bac511e3ddc6a5786691cfbc2217d50af2c5c03ec6e326835b2b80",
+			"references/prune.md": "sha256:f0938f29eaaab38a94a53ba1affaa52a329d1c12eb67bb3b53bd23487fd5a7ca",
+			"references/records.md": "sha256:143e6737c8cfd1e328568a3fa60f017e070a08e38cfd56f9e95c2d0eed624a5d",
+			"references/run.md": "sha256:2dc5a6606dd05cd403a6ff5f8b307f92b84290c94a19f6dce8b1553bad13218c",
+			"references/unattended.md": "sha256:0b34af439a10fb3d1b3a53e947de341e78acf2e89b34ab59018750ac53ccec2c",
 			"reference reflect.direction": "sha256:da098d58560d6a8defd90b9ba5c53138a33b3090438532db97b8b32cf7f1c093",
 			"reference reflect.direction ## What counts": "sha256:4468beaffeaf57a0d4f3a1029ba8df418c2380281a92cff28c2e944f578ca528",
 			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"

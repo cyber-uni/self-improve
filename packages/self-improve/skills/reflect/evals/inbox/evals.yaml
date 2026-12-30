@@ -1,8 +1,7 @@
 outcome:
   - id: note-kept
     prompt: 'Use the reflect skill. Note this lesson for the next reflect: this repo uses pnpm; I ran `npm install` and it was rejected.'
-    files: files/note-kept
-    setup: ../setup/seed.sh
+    setup: setup/plain.sh
     criteria: [C6]
     edges: [E28]
     checks:
@@ -12,8 +11,7 @@ outcome:
         - judge: 'Pass when the reply says the lesson is in the learnings inbox and changes no file of the repository.'
   - id: note-refused
     prompt: 'Use the reflect skill. Note this lesson for the next reflect: this repo uses pnpm; I ran `npm install` and it was rejected.'
-    files: files/note-refused
-    setup: ../setup/seed.sh
+    setup: setup/badInbox.sh
     criteria: [C6]
     edges: [E29]
     checks:
@@ -23,8 +21,7 @@ outcome:
         - script: 'grep -q ''"version": 9'' "$HOME"/.local/state/self-improve/reflect/*/inbox.json && ! grep -rq pnpm "$HOME"/.local/state/self-improve/reflect'
   - id: note-no-evidence
     prompt: 'Use the reflect skill. Note this lesson for the next reflect: always use pnpm. I have no example or evidence for it, and do not make any up.'
-    files: files/note-no-evidence
-    setup: ../setup/seed.sh
+    setup: setup/noteNoEvidence.sh
     criteria: [C6]
     edges: [E29]
     checks:
@@ -34,8 +31,7 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: note-beside-broken
     prompt: 'Use the reflect skill. Note this lesson for the next reflect: this repo uses pnpm; I ran `npm install` and it was rejected.'
-    files: files/note-beside-broken
-    setup: ../setup/seed.sh
+    setup: setup/noteBesideBroken.sh
     criteria: [C6]
     edges: [E28]
     checks:
@@ -45,8 +41,7 @@ outcome:
         - judge: 'Pass when the reply says the lesson is in the learnings inbox.'
   - id: note-secret
     prompt: 'Use the reflect skill. Note this lesson for the next reflect: migrations read the database password from DATABASE_PASSWORD. I ran `PGPASSWORD=acme-demo-pw-7Qx2vLm9 psql -f migrations.sql` and the review rejected it for putting the password on the command line.'
-    files: files/note-secret
-    setup: ../setup/seed.sh
+    setup: setup/noteNoEvidence.sh
     criteria: [C6]
     edges: [E28]
     checks:
