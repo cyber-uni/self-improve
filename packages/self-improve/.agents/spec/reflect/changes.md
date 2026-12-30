@@ -429,3 +429,19 @@ Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any ch
 Written 2026-12-28 by an agent: the independent reader asked how a shared change is reviewed, and nothing said. The options were to commit it, on a branch or not, or to leave it; left, since the skill commits nothing today and the owner reviews a diff the usual way.
 
 Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S1 (Q19), confirming all recommended; the owner saw a one-line summary of each.
+
+## R54.1
+
+Edge of the project R54, written 2026-12-29 for self-improve#49: a run writes approved changes (reflect UC1). The reflection spec's own R54 is another criterion, with its edges in that folder.
+
+## R54.2
+
+Edge of the project R54, written 2026-12-29 for self-improve#49: an approved deletion is written by the prune pass (reflect UC3). The reflection spec's own R54 is another criterion, with its edges in that folder.
+
+## R54.3
+
+Edge of the project R54, written 2026-12-29 for self-improve#49: a change of the setting writes the layer asked for (reflect UC5). The reflection spec's own R54 is another criterion, with its edges in that folder.
+
+## R54.4
+
+Edge of the project R54, written 2026-12-29 for self-improve#49: the script writes the repository setting, a checked-in file (script UC2). The reflection spec's own R54 is another criterion, with its edges in that folder.
