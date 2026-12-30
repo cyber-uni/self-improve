@@ -15,8 +15,9 @@
 		"typecheck": "turbo run typecheck",
 		"plugin:build": "universal-plugin plugin build --root packages/self-improve && biome format --write packages/self-improve/plugin.json",
 		"plugin:check": "node scripts/check-plugin-build.mjs",
+		"spec:check": "cd packages/self-improve && node ../../node_modules/cyber-sdd/skills/sdd/scripts/rules.mjs sdd-check",
 		"plugin:validate": "universal-plugin plugin validate --root packages/self-improve",
-		"verify": "pnpm check && pnpm plugin:check && pnpm plugin:validate && turbo run typecheck test build",
+		"verify": "pnpm check && pnpm plugin:check && pnpm plugin:validate && pnpm spec:check && turbo run typecheck test build",
 		"version": "changeset version && universal-plugin plugin version --from-package --root packages/self-improve && pnpm plugin:build"
 	},
 	"devDependencies": {
@@ -25,6 +26,7 @@
 		"@commitlint/cli": "^21.2.3",
 		"@commitlint/config-conventional": "^21.2.3",
 		"@repobuddy/biome": "^2.7.0",
+		"cyber-sdd": "0.15.0",
 		"husky": "^9.1.7",
 		"turbo": "^2.11.7",
 		"universal-plugin": "^0.26.0"
