@@ -44,7 +44,7 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 5. Where the `failures` hold two or more `reflect` entries for the same failure (same operation and cause), that
    failure is a candidate about how this skill behaves, citing them by date. One entry alone is not.
    Two are all the evidence it needs: never drop it because they lack detail. Where this repository does not hold this
-   skill's source, hand it over in this run (step 5), naming the skill and where its source lives.
+   skill's source, hand it over in this run ([choose.md](choose.md)), naming the skill and where its source lives.
 
 6. In every run, unattended ones too, read the guidance the prune pass judges and check it now, as
    [prune.md](prune.md) says: its findings are candidates like any other, saved in the one `run save`. A run that
@@ -103,88 +103,7 @@ not, offer first a replacement that narrows the change to where the signal was s
 
 ## 5. Choose form, scope, and route
 
-Pick the cheapest form that would stop the friction, in this order: (a) a deterministic check; (b) a standard only the
-reviewer reads; (c) the skill whose workflow it arose in, or that skill's customization; (d) a pointer in a file the
-agent already reads; (e) for a fact, the docs the agent reads; (f) a skill or script for a workflow repeated by hand;
-(g) an always-loaded instruction line with
-its reason. Try the cheaper forms first, also for a high-impact lesson. When only (g) would stop the friction, give
-it the form `line`; the script decides from recurrence and rating whether it is proposed or kept as seen once.
-
-**Skill.** A friction that arose while a skill ran goes into (c), unless (a) or (b) would stop it, and never into an
-instruction line or pointer while the skill or its customization would.
-
-- How the skill itself behaves, helping anyone who uses it: write into the skill only in the repository holding its
-  source; elsewhere hand it over, naming the skill and where its source lives. Never edit an installed copy.
-- Specific to this repository, team, or situation, while the skill is generic: the skill's customization, at `repo`
-  tier for the team, `local` for the owner alone here, `user` for the owner's own work everywhere. Use the skill's
-  reference system (`cyber-agentkit`'s `reference` skill) to find and write it.
-- A skill that loads no customization: in its source repository propose wiring one in; elsewhere hand it over, naming
-  the skill and its source.
-
-**Knowledge lesson** (a fact, not a correction). One the team needs goes into the docs the agent reads, form (e). The owner's own
-goes to the knowledge store: when the owner record has no `knowledgeStore`, ask where it is before the first proposal
-and record the answer with `owner write`; until answered, hand the lesson over. On approval add one new note with its
-date and sources. Never edit, delete, or search existing notes; name a note it supersedes only when the owner names it.
-With the owner record corrupt, hand it over, naming the knowledge store.
-
-**Scope.** Every proposal names its scope and why no narrower scope would stop the friction. Before choosing, compare
-each candidate with every `lessons` entry of the owner record. Propose user scope only when the record shows the same
-friction from another repository, or the owner says it applies everywhere (never with a corrupt owner record: then use
-a repository scope). When it does, the friction is the owner's everywhere and a repository instruction line would not
-reach the other repository: take user scope, unless a check, a skill, or a team's need puts the lesson in this
-repository. For user scope, name in `elsewhere` the owner record's `lessons` that show this friction; when no skill
-owns it, hand it over, naming the global instruction file by its path (such as `~/.claude/CLAUDE.md`).
-
-**Hand over** (write nothing; give the change, where it would go, and who curates that place; record it in
-`handovers`):
-
-- the owner alone, this repository, no skill owns it: name the repository team and user scopes as the places it could
-  go, and say neither is personal to this repository;
-- the owner's work in every repository, no skill owns it: name the harness's global instruction file;
-- a team across repositories, or a company: name the curator the repository (such as a code-owners entry) or the owner
-  names (look for a `CODEOWNERS` file and read it first), else say the curator is unknown.
-
-A write of the owner record that fails changes nothing about the lesson: record the failure, report it with its
-source, and ask for a location that was not kept again before the next knowledge-store proposal.
-
-**Limits.** No proposal changes a file outside the agent setup, except a new note in the knowledge store (a check's tool,
-above, counts as agent setup), and none
-outside the repository except a `user` or `local` customization and that note. A proposal wider than the repository
-carries no path, command, or name particular to it unless the lesson cannot be stated without one. Nothing written to
-the setup or the knowledge store paraphrases a session; cite a session by date and harness.
-
-**Choosing a check.** Before choosing (a), find the repository's languages and the tooling that enforces rules in it,
-from what it holds: source files, package and build manifests, the settings of its linters, formatters, and type
-checkers, its test runner, its hook settings, and its CI workflows, and which of these run which tool. A tool the
-repository does not declare or configure is not there, even where this machine has it. Take the first of these that
-would stop the friction: the type checker's or compiler's settings; a linter's rule, or a CI job; a test in its test
-runner. Keep prose for a lesson that needs judgment.
-
-**A tool the repository lacks.** A tool fits when it can enforce the lesson as its own rule or setting. A test you
-write that searches source text is only a stand-in: an existing test runner does not make it fit, nor cheaper. When no
-tool there fits, do not settle for a prose line or a stand-in. Propose a check with one widely used tool for that stack,
-picked from what the repository shows and what you know. No web lookup is needed; when you make one, search only for the
-stack and the rule, never a name or line from the repository or a session. Say in the proposal:
-
-- the tool and its rule, and why it fits;
-- what adding it takes: each file that would change, its lockfile included, and each command that would run.
-
-On approval, add it with the repository's own package manager, as a dev dependency where it has them. That one approval
-covers the dependency, its config, and the lockfile entry. Leave the lockfile out of `replaced` and `wrote`.
-
-Show it failing as below, running it without adding it to the repository, such as from a temporary folder. When it
-cannot be run, propose the stand-in you can show failing, and still give both points above.
-
-**Where it runs.** Every check proposal says where the check runs: the test command, a hook, or CI. Adding it to one the
-repository already has is part of the change. Create no new hook system or CI workflow; when nothing there would run the
-check, say so in the proposal.
-
-**A check** (a) is shown failing on the past mistake, run on it or a reproduction, before you ask. Run it also on the
-repository as it stands. When it cannot be shown failing, or fails on the repository now, do not propose it as a
-check: take the next form, and name each place that already breaks it. When one kind of check cannot run here (a
-tool you cannot run), write and run another, such as a test the repository's test command picks up, before
-you give up on a check. Until it is approved, none of it stays in the repository: remove the check and the
-reproduction before you ask, and put their text in the proposal.
+Read [choose.md](choose.md) and follow it for each surviving candidate.
 
 ## 6. Save, then propose
 
@@ -229,7 +148,8 @@ one.
   seen once, which you do not propose; and `owner`. With `owner.written: false`, record that failure and report it.
   With `owner.corrupt`, report it with its source.
 - A proposal with `mayAlwaysLoaded: false` is never an always-loaded line.
-- Routing and hand-over (step 5) of an earlier waiting proposal happen now. Record each hand-over with `run record --run <id>`:
+- Routing and hand-over ([choose.md](choose.md)) of an earlier waiting proposal happen now. Record each hand-over
+  with `run record --run <id>`:
   `{"handovers": [{"date", "friction", "change", "to", "curator", "sources"}], "answered": ["waiting id"]}`.
 
 Then:
@@ -269,8 +189,8 @@ named in `waiting`. To change an earlier decision, name its `id` and no `waiting
   change also sets that decision's (the proposal's `undoes`) `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.
 - **Reworded:** wording the owner gives becomes the proposal, not yet an approved change, also when they say to use it
   exactly and write it. Before writing, put it through the same checks as any proposal: its reason beside an
-  always-loaded line, a check shown failing, a skill's eval, the limits of step 5. When it fails one, write nothing and
-  record no decision: say which check, offer their wording changed only so far as to pass it, and ask them to approve
+  always-loaded line, a check shown failing, a skill's eval, the limits in [choose.md](choose.md). When it fails one, write
+  nothing and record no decision: say which check, offer their wording changed only so far as to pass it, and ask them to approve
   that; with no answer it stays waiting. So a line that gives no reason is never written as is, and a reason kept only
   in the proposal or the record does not count: say it cannot go into the always-loaded file as it stands because no
   reason is beside it. When it passes, and they approve it, write and record that wording, and no line they did not
