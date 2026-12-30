@@ -13,7 +13,7 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | `pulls` | the merged pull requests a run that reached its report read |
 | `pullsReadAt` | how far merged pull requests were read: when the last run that read them began |
 | `pending` | by run, the drops and joins its `run save` holds back until its `run report` |
-| `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, undoes, replaced, wrote, sources, models, harnesses, occasions}` |
+| `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, undoes, replaced, wrote, sources, models, harnesses, occasions, discarded}`. `discarded` is set on an accepted one whose lines are gone from the files: it is not graded |
 | `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, contradictions, undoes, section, hold}`. `hold` is set once the owner approved it or its change was found in the files: no unattended run drops it |
 | `handovers` | `{date, friction, change, to, curator, sources}` |
 | `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}`. Also each proposal an unattended run dropped to keep its top three, whole, with `dropped`: when |
@@ -35,8 +35,8 @@ It forgets read positions only: decisions, waiting proposals, and every other re
 `reset`; with `reset: false`, say why. Then the next run lists them; offer to run one. A session read again is the same
 session: it counts once, and what it holds is no newer than a rejection, hand-over, or decline made since.
 
-A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, or failure:
-`{session or entry or failure, date, harness, model, paraphrase}`. A paraphrase is short, is enough to grade the
+A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, failure, merged pull request, or
+memory file: `{session or entry or failure or pull or memory, date, harness, model, paraphrase}`. A paraphrase is short, is enough to grade the
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
 `{date, session, model, harness, recurred}`. `replaced` and `wrote` are the text of the lines, one string each, never a file name. `reason` of a rejection is the owner's, or `none given`. A deletion for
 having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,

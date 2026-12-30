@@ -2113,3 +2113,88 @@ describe('a contradicted change at run save', () => {
 		expect(save({ candidates: [line('flaky tests', ['s1', 's2'])] }).saved).toBe(true)
 	})
 })
+
+describe('pull requests, memories, and discarded changes', () => {
+	const recurrenceOf = (sightings: object[]) => {
+		start()
+		save({ candidates: [{ friction: 'npm installs', form: 'check', change: 'add a lint rule', sightings }] })
+		return (record().waiting[0] ?? record().singles[0]).recurrence as number
+	}
+	const pull = (over: object = {}) => ({ pull: 7, harness: 'github', date: daysAgo(3), paraphrase: 'review', ...over })
+	const memory = (key: string, over: object = {}) => ({
+		memory: key,
+		harness: 'claude-code',
+		date: daysAgo(3),
+		paraphrase: 'noted',
+		...over,
+	})
+
+	it('E90: counts a merged pull request and the session that did its work once', () => {
+		expect(recurrenceOf([session('s1'), pull({ session: 's1' }), session('s2')])).toBe(2)
+	})
+
+	it('E90: counts a merged pull request with no known session on its own', () => {
+		expect(recurrenceOf([session('s1'), pull(), pull()])).toBe(2)
+	})
+
+	it('E91: adds nothing for a memory beside a counted session', () => {
+		expect(recurrenceOf([session('s1'), memory('memory:a.md'), session('memory:b.md')])).toBe(1)
+	})
+
+	it('E91: counts the memories of one harness once where no session shows the friction', () => {
+		expect(recurrenceOf([memory('memory:a.md'), memory('memory:b.md')])).toBe(1)
+	})
+
+	it('E92: neither grades a discarded change nor asks for its revert', () => {
+		write({
+			decisions: [
+				{
+					id: 'd1',
+					outcome: 'accepted',
+					friction: 'npm installs',
+					occasions: [{ session: 's1', date: daysAgo(3), recurred: true }],
+				},
+			],
+		})
+		start('--unattended')
+		expect(save()).toMatchObject({ saved: false })
+		answer({ decisions: [{ id: 'd1', discarded: true }] })
+		expect(save().saved).toBe(true)
+		expect(start().grades).toEqual([])
+	})
+})
+
+describe('what a session still on 0.1.0 writes after the move', () => {
+	const retro = () => path.join(env.XDG_STATE_HOME as string, 'self-improve', 'retro')
+	const entry = { id: 'old1', lesson: 'use pnpm', evidence: 'ran npm install', status: 'open', date: '2026-06-29' }
+
+	/** Records kept under the new name, and a session still on 0.1.0 writing under the old one. */
+	function writtenAfter() {
+		write({ lastRun: daysAgo(2) })
+		const key = path.basename(path.dirname(file('record')))
+		put(path.join(retro(), key, 'record.json'), { version: 1, lastRun: daysAgo(1) })
+		put(path.join(retro(), key, 'inbox', 'old1.json'), entry)
+		put(path.join(retro(), key, 'inbox.json'), { version: 1, entries: [{ ...entry, id: 'old2', status: 'proposed' }] })
+		return key
+	}
+
+	it('E93: reads only its open lessons, and names the records it did not read', () => {
+		const key = writtenAfter()
+		expect(reflect(['inbox', 'list']).entries.map((e: { id: string }) => e.id)).toEqual(['old1'])
+		expect(record().lastRun).toBe(daysAgo(2))
+		expect(start().oldRecords).toEqual([path.join(retro(), key, 'record.json')])
+		expect(save({ droppedEntries: ['old1'] }).saved).toBe(true)
+		expect(report().notices.join(' ')).toContain(path.join(retro(), key, 'record.json'))
+	})
+
+	it('E93: closes a lesson under the new name and leaves the old one as it is', () => {
+		const key = writtenAfter()
+		const old = path.join(retro(), key, 'inbox', 'old1.json')
+		const before = readFileSync(old, 'utf8')
+		start()
+		save({ droppedEntries: ['old1'] })
+		expect(report().closed).toEqual(['old1'])
+		expect(reflect(['inbox', 'list']).entries).toEqual([])
+		expect(readFileSync(old, 'utf8')).toBe(before)
+	})
+})

@@ -90,6 +90,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: inbox#R91; sdd.serves: inbox#R91 -->
 - **E69** (derived) One lesson that cannot be read or is not recognized is named and left as it is, and stops neither the others from being listed nor a new one from being kept.
   <!-- ail sdd.from: inbox#R92; sdd.serves: inbox#R92 -->
+- **E93** (derived) Once records are kept under the new name, only the open lessons written under `retro` are read, a lesson closed there is closed under the new name, nothing old is changed, and the run start and the report name the other old records as not read.
+  <!-- ail from: reflection#R131; sdd.serves: reflection#R131 -->
 
 ### **UC4** — Keep the records (A1)
 <!-- ail -->
@@ -169,6 +171,12 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: prune#R52; sdd.decided-by: Council 2026-12-29; sdd.serves: prune#R52 -->
 - **E86** (accepted) Neither usage tracking off nor a run for one lesson is refused for the usage instruction.
   <!-- ail sdd.from: prune#{R52, R99}, reflection#R106; sdd.decided-by: Council 2026-12-29; sdd.serves: prune#R52 -->
+- **E90** (derived) A sighting of a merged pull request counts once with the session named as doing its work, also in recurrence, and on its own where none is named.
+  <!-- ail from: reflection#R10; sdd.serves: reflection#R10 -->
+- **E91** (derived) A memory file adds nothing to recurrence beside a counted session, and the memory files of one harness count once where no session shows the friction.
+  <!-- ail from: reflection#R10; sdd.serves: reflection#R10 -->
+- **E92** (derived) An accepted decision marked `discarded` is not graded, and no revert or replacement is asked for it.
+  <!-- ail from: reflection#R133; sdd.serves: reflection#R133 -->
 
 ### **UC5** — List unread sessions (A1)
 <!-- ail -->
@@ -336,4 +344,8 @@ flowchart TD
   s3([UC4]) -->|E87| t87[Test 87]
   s3([UC4]) -->|E88| t88[Test 88]
   s3([UC4]) -->|E89| t89[Test 89]
+  s3([UC4]) -->|E90| t90[Test 90]
+  s3([UC4]) -->|E91| t91[Test 91]
+  s3([UC4]) -->|E92| t92[Test 92]
+  s2([UC3]) -->|E93| t93[Test 93]
 ```

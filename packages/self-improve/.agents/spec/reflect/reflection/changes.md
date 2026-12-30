@@ -996,7 +996,7 @@ Added by the code-controller Write of 2026-12-25 for the run commands the script
 
 ## R103
 
-Council 2026-12-25: asked "Do you accept O1 for Q61 (including my addition) and O1 for Q62, one more review round (D3), and leaving S6 out of this version?", answered "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree." The Q61 behavior is the customization point. Reference name settled by the pod: retro.direction. Council 2026-12-25: asked "Do you accept all six recommendations, including filing the two D4 issues in repobuddy/buddy-agent-harness and cyber-uni/cyber-agentkit?", answered "yes, accept all and file the two issues". Q63.
+Council 2026-12-25, "q61 agree, Also make it a customization point so that user can customize this behavior. q62 agree.", then "yes, accept all and file the two issues" (Q63). Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q73, "ok with others": "only the owner's own settings, not the team's, can loosen what counts as a direction", read with its Recommend line, "yes, keep R103 as it is".
 
 ## R103.1
 
@@ -1260,6 +1260,30 @@ Revised 2026-12-28 by an agent on the cold judge's third round: how it meets R43
 
 Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q68.
 
+## R109.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R109.2
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R110.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R111.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R112.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R112.2
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
 ## R113.1
 
 - Written 2026-12-28 with the change that added or first built R113.
@@ -1364,11 +1388,7 @@ Council 2026-12-29: asked Q8, "do you confirm R125 (work out the repository's la
 
 ## R127
 
-Written 2026-12-29 by an agent for self-improve#23: reflect preferred a check but did not say how to find one that fits the repository.
-
-Council 2026-12-29: asked Q1 of self-improve#23, "may approving a recommended tool also add it as a dev dependency, with its config and lockfile entry? Recommended: yes, with every changed file listed", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
-
-Council 2026-12-29: asked Q2 of self-improve#23, "how far should a run go to pick a tool? Recommended: what the repository shows plus the model's own knowledge, with no required web lookup", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
+Written for self-improve#23. Council 2026-12-29, Q1 and Q2 ("yes to 1,2,3."): approval covers the tool's dev dependency, config, and lockfile entry, and the tool is picked from what the repository shows and the model knows. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). "q71: no, try to see if the user repo has one, and suggest setting up one if none found" answers "May a run fetch and run a recommended tool the repository does not have, to show the check failing, before the owner has approved it (R127)?"; the sentence that showed the check failing with that tool is removed and R130 holds the rule.
 
 ## R127.1
 
@@ -1383,3 +1403,107 @@ Council 2026-12-29: asked Q3 of self-improve#23, "should every check proposal sa
 ## R128.1
 
 - Written 2026-12-29 with R128.
+
+## R129
+
+Council 2026-12-30, one message in the pod's session: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others". Questions as put by unit 7726b9 (mail 1798633449510-d5f98c). Q70: "q70: agree" to "show the teammate's edit, and remove it only if the owner approves that specifically", read with its Recommend line, "no. It is drawn against the lines as they stand, shows the owner the edit made since the change was written, and removes that edit only when the owner approves removing it by name".
+
+## R130
+
+Council 2026-12-30, one message in the pod's session: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others". Questions as put by unit 7726b9 (mail 1798633449510-d5f98c). Q71, the Council's own words: "q71: no, try to see if the user repo has one, and suggest setting up one if none found", answering "May a run fetch and run a recommended tool the repository does not have, to show the check failing, before the owner has approved it (R127)?".
+
+## R131
+
+Council 2026-12-30, one message in the pod's session: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others". Questions as put by unit 7726b9 (mail 1798633449510-d5f98c). Q72 was answered by "ok with others": "from sessions still on 0.1.0, only open lessons are read, and the report names what was skipped", read with its Recommend line, "an open lesson is read, as inbox R91 says; nothing else there is merged, the old files are left as they are, and the report names the records it did not read".
+
+## R132
+
+Derived from R64 (no run edits or deletes a note already there; a new note supersedes), against R7, which offers revert or replacement. Added on a review finding: a revert would edit or delete the note.
+
+## R133
+
+Options: grade it as if it were there; leave it ungraded and say so. Chose ungraded, since a signal cannot show whether a change that is not there worked; nothing is written or lost either way.
+
+## R134
+
+Derived from R105 (not proposed again without new evidence) and R16 (a waiting proposal that does not survive is not put, and the report names it).
+
+## R135
+
+Derived from R8 and R16, with R120, which is about a change the owner approved and a run cut off before recording it. The script marks an approved one apart.
+
+## R136
+
+Derived from R126, which makes a check out of the type checker's or compiler's settings, R17, and the parent spec's K2. A test command, hook setup, or CI workflow is covered by R128 and K2.
+
+## R137
+
+Options: the root instruction file; the folder's own instruction file. Chose the folder, since the parent spec's K7 puts a lesson in the part of the setup responsible for the behavior and G4 keeps always-loaded lines lean; a wrong choice costs one declined or moved proposal, and the owner approves each.
+
+## UC1.21
+
+Derived from R117, added on a review finding: no extension named the case.
+
+## UC1.22
+
+Derived from R118, added on a review finding.
+
+## UC1.23
+
+Derived from R119, added on a review finding.
+
+## UC1.24
+
+Derived from R123, added on a review finding.
+
+## UC1.25
+
+Derived from R124, added on a review finding.
+
+## UC6.3
+
+Derived from R1, R4, R78, R83, and R90, which hold for any run; added on a review finding.
+
+## R129.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R130.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R131.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R131.2
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R132.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R133.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R133.2
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R134.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R135.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R136.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R137.1
+
+Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.

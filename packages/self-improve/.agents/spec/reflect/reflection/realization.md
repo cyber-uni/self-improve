@@ -70,9 +70,9 @@ The realization of the reflection project spec: for each criterion, the pieces t
 
 ## R10
 
-- **R10.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-challenge`.
+- **R10.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-challenge`, `run-counted-once`.
   <!-- ail sdd.from: reflect-skill -->
-- **R10.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#E37`.
+- **R10.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#E37`, `tests/reflect-script.test.ts#E90`, `tests/reflect-script.test.ts#E91`.
   <!-- ail sdd.from: reflect-script -->
 
 ## R11
@@ -184,7 +184,7 @@ The realization of the reflection project spec: for each criterion, the pieces t
 
 ## R54
 
-- **R54.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-decline`, `run-approve-record`.
+- **R54.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-decline`, `run-approve-record`, `run-commit-asked`.
   <!-- ail sdd.from: reflect-skill -->
 - **R54.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#E52`.
   <!-- ail sdd.from: reflect-script -->
@@ -413,9 +413,33 @@ The realization of the reflection project spec: for each criterion, the pieces t
 - **R108.4** (derived) reflect -> script `skills/reflect/scripts`: [script UC3](../../../../skills/reflect/script.spec.md#uc3--keep-the-inbox-a1). Tests: vitest tests `tests/reflect-script.test.ts#E56`.
   <!-- ail sdd.from: reflect-script -->
 
+## R109
+
+- **R109.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1).
+  <!-- ail sdd.from: reflect-skill -->
+- **R109.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC2](../../../../skills/reflect/script.spec.md#uc2--read-and-store-the-setting-a1). Tests: vitest tests `tests/reflect-script.test.ts#E63`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R110
+
+- **R110.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-legacy-failure`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R111
+
+- **R111.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC5](../../../../skills/reflect/script.spec.md#uc5--list-unread-sessions-a1). Tests: vitest tests `tests/reflect-script.test.ts#E67`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R112
+
+- **R112.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1).
+  <!-- ail sdd.from: reflect-skill -->
+- **R112.2** (derived) owner -> reflect: integration test `tests/plugin.test.ts` `keeps customizations of the reference 0.1.0 named retro.direction`.
+  <!-- ail sdd.from: reflect-skill -->
+
 ## R113
 
-- **R113.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1).
+- **R113.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-dropped-returns`.
   <!-- ail sdd.from: reflect-skill -->
 - **R113.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#R113`.
   <!-- ail sdd.from: reflect-script -->
@@ -499,4 +523,53 @@ The realization of the reflection project spec: for each criterion, the pieces t
 ## R128
 
 - **R128.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-check-recommend`, `run-check-add-tool`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R129
+
+- **R129.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-revert-edited`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R130
+
+- **R130.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-check-recommend`, `run-check-offline`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R131
+
+- **R131.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1).
+  <!-- ail sdd.from: reflect-skill -->
+- **R131.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC3](../../../../skills/reflect/script.spec.md#uc3--keep-the-inbox-a1). Tests: vitest tests `tests/reflect-script.test.ts#E93`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R132
+
+- **R132.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-note-superseded`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R133
+
+- **R133.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-discarded`.
+  <!-- ail sdd.from: reflect-skill -->
+- **R133.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#E92`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R134
+
+- **R134.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-declined-waiting`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R135
+
+- **R135.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-waiting-made`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R136
+
+- **R136.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-check-typecheck`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R137
+
+- **R137.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-folder-lesson`.
   <!-- ail sdd.from: reflect-skill -->

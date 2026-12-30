@@ -76,6 +76,16 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   - **UC1.20** (accepted) A high-impact lesson: proposed ahead of the others, and right away even when seen only once.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
+  - **UC1.21** (derived) The owner gives their own wording for a proposal: it becomes the proposal, is checked like any, and is written on their approval (R117).
+    <!-- ail from: R117 -->
+  - **UC1.22** (derived) Lines an approved change names were edited after it was drawn: it is not written over the edit, and is shown again (R118).
+    <!-- ail from: R118 -->
+  - **UC1.23** (derived) A session or inbox entry read holds a secret: nothing the run proposes, writes, reports, or records repeats it (R119).
+    <!-- ail from: R119 -->
+  - **UC1.24** (derived) Only part of what was listed to read was received: only that is marked read, the report says what was not, and a later run lists it again (R123).
+    <!-- ail from: R123 -->
+  - **UC1.25** (derived) The owner asked for sessions to be read again: the run reads them from their start, and they add nothing to recurrence (R124).
+    <!-- ail from: R124 -->
   <!-- ail sdd.from: a482967 -->
 
 ### **UC6** — Run a reflection with no user (A6.1, A1.2)
@@ -98,6 +108,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-28 -->
   - **UC6.2** (accepted) The run cannot save its proposals: it stops and reports the failed write.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
+  - **UC6.3** (derived) The run is not inside a git repository, or a source or a record cannot be read: as in a reflection (UC1.1, UC1.10, UC1.15, UC1.16).
+    <!-- ail from: R1 -->
   <!-- ail sdd.from: a482967 -->
 
 ### **UC7** — Take one high-impact lesson through on its own (A1.1, A1.2)
@@ -141,7 +153,7 @@ The decision graph is in [graph.md](./graph.md).
 - **R102** (accepted) A high-impact candidate (K28) is proposed ahead of every proposal that is not high impact, earlier waiting ones included, and among high-impact ones, waiting ones first. One whose recurrence for its scope (K16) is one is still proposed in that run, in an always-loaded line where no cheaper durable form would stop it; a deterministic check, a script, and the other cheaper forms are still tried first, and nothing is written without the owner's yes. In an unattended run it is ranked as R43 says. (UC1.20, E85)
   <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-28; sdd.serves: UC1.20 -->
 - **R103** (accepted) What counts as a direction of the owner's (R47) is a customization point: a run takes it from a reference whose bundled default is R47's rule, as customized (K22) at the `repo`, `local`, or `user` tier. Any tier may make the rule stricter; only the owner's `local` and `user` tiers may loosen it. No customization lifts the challenge (R8) or lets a change be written without the owner's approval of it (R12). (UC1, E9)
-  <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30; sdd.serves: UC1 -->
 - **R108** (accepted) A reflection retelling a friction, in its own session or in anything a later run reads of it, is never a new sighting of that friction or new evidence of it. A direction on how agents should work that the owner newly gives during a reflection does count (R47); their approval or decline of a proposal, and the reason they give for it, is not such a direction, but a new direction given in the same answer is. A candidate with no evidence but a retelling is not proposed or kept as seen once, and the report counts it among the dropped with that reason. A friction that happens afresh in the same session counts as any other. (UC1, E91)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC1 -->
 - **R113** (accepted) A proposal an unattended run dropped to keep the top three is not a rejection: when a later run finds new evidence of its friction, it is proposed or ranked again, with its earlier evidence counted in its recurrence. (UC6.1, E95)
@@ -194,6 +206,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.1 -->
 - **R112** (derived) A customization written for `retro.direction`, 0.1.0's name for the reference R103 describes, what counts as a direction of the owner's, applies to `reflect.direction`, as the reference system applies one written under a reference's earlier name. (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
+- **R131** (accepted) What a session still on 0.1.0 writes under the old name, after records are kept under the new one (R109), is not merged, except that an open lesson is read (inbox R91); the old files are left as they are, and the report names the records it did not read. (UC1, E2)
+  <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 
 ### Grading earlier changes (UC1)
 
@@ -205,6 +219,12 @@ The decision graph is in [graph.md](./graph.md).
   did not share, the replacement offered first narrows the change to the situations in which its signal was seen.
   (UC1.6, E5)
   <!-- ail sdd.from: a482967, 258835e, c3c3899; sdd.serves: UC1.6 -->
+- **R129** (accepted) A revert or replacement of a change whose lines were edited after it was written (R7) is drawn against the lines as they stand, shows the owner that edit, and removes it only when the owner approves removing that edit by name. (UC1, E5)
+  <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1.6 -->
+- **R132** (derived) A contradicted change that added a note to the knowledge store is never reverted: the note stays as it is (R64), and the only change proposed for it is a new note that supersedes it. (UC1, E5)
+  <!-- ail from: R64, R7; sdd.serves: UC1.6 -->
+- **R133** (assumed) An accepted change none of whose written lines, nor any edit of them, is still in the files is not graded, and the report says it was discarded. (UC1, E4)
+  <!-- ail sdd.serves: UC1 -->
 
 ### Challenge (UC1)
 
@@ -235,6 +255,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.5 -->
 - **R111** (derived) A reflection 0.1.0 ran is still recognized as a reflection in the session record, so R108 holds for what it retold. (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
+- **R135** (derived) A waiting proposal the owner has not approved, whose whole change someone else has since made, is covered (R8): it is not put, and the report names it (R16). One the owner approved is handled as R120 says. (UC1, E7)
+  <!-- ail from: R8, R16, R120; sdd.serves: UC1 -->
 
 ### Routing and scope (UC1)
 
@@ -274,6 +296,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.16 -->
 - **R88** (accepted) A run whose write of the owner record fails, adding a friction (R58, R79) or the knowledge store's location (R65), goes on: the lesson it was proposing is proposed, handed over, or kept as it would have been, the failure is recorded as R77 says and reported with its source (R81), and a location not kept is asked for again before the next proposal into the knowledge store. (UC1.17, E57, E64, E68)
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.17 -->
+- **R137** (assumed) A lesson about one package or folder of the repository is proposed into what guides work there only, such as that folder's instruction file where the harness reads one, rather than the repository-wide instructions, unless a cheaper durable form would stop its friction. (UC1, E10)
+  <!-- ail sdd.serves: UC1 -->
 
 ### Proposing (UC1)
 
@@ -306,10 +330,14 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: self-improve#23; sdd.decided-by: Council 2026-12-29; sdd.serves: UC1 -->
 - **R126** (accepted) A check is chosen to fit that tooling, the earliest of these that would stop the friction: the type checker's or compiler's settings; a rule of a linter, or a CI job; a test in the repository's test runner. Prose is for a lesson that needs judgment. (UC1, E98)
   <!-- ail sdd.from: self-improve#23; sdd.decided-by: Council 2026-12-29; sdd.serves: UC1 -->
-- **R127** (accepted) Where no tool in the repository fits the lesson, because none can enforce it or only a hand-written stand-in could, such as a test that searches source text for a pattern a linter has a rule for, the proposal is still a check: it recommends one widely used tool for that stack, naming it, why it fits, every file that adding it changes, and every command that runs, and shows the check failing with that tool (R67) without adding the tool to the repository first. On approval the tool is added with the repository's own package manager, as a dev dependency where it has them. The tool is chosen from what the repository shows and what the model knows; no web lookup is required, and a lookup's query holds only the stack and the rule. Where the tool cannot be run, the run shows another kind of check failing, or takes the next form, and the proposal still names the tool and what adding it takes. (UC1, E99)
-  <!-- ail sdd.from: self-improve#23; sdd.decided-by: Council 2026-12-29; sdd.serves: UC1 -->
+- **R127** (accepted) Where no tool in the repository fits the lesson, because none can enforce it or only a hand-written stand-in could, such as a test that searches source text for a pattern a linter has a rule for, the proposal is still a check: it suggests setting up one widely used tool for that stack, naming it, why it fits, every file that adding it changes, and every command that runs. On approval the tool is added with the repository's own package manager, as a dev dependency where it has them. The tool is chosen from what the repository shows and what the model knows; no web lookup is required, and a lookup's query holds only the stack and the rule. Until the owner approves it (R130), the run shows another kind of check failing, or takes the next form, and the proposal still names the tool and what adding it takes. (UC1, E99)
+  <!-- ail from: self-improve#23; sdd.decided-by: Council 2026-12-29, Council 2026-12-30; sdd.serves: UC1 -->
 - **R128** (accepted) Every check proposal says where the check runs: the test command, a hook, or CI. Adding it to a command, hook setup, or CI workflow the repository already has is part of the change; a proposal creates no new hook system or CI workflow, and says so where nothing there would run the check. (UC1, E100)
   <!-- ail sdd.from: self-improve#23; sdd.decided-by: Council 2026-12-29; sdd.serves: UC1 -->
+- **R130** (decided) Before the owner approves a recommended tool (R127), a run fetches and runs no tool the repository lacks: it looks for a tool the repository already has, and, where none is found, suggests setting one up. (UC1, E99)
+  <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
+- **R136** (derived) A type checker's or compiler's settings that an approved check is made in (R126) are part of the agent setup, so editing them changes no file outside it (R17). (UC1, E98)
+  <!-- ail from: R126, R17; sdd.serves: UC1 -->
 
 ### Writing and recording (UC1)
 
@@ -357,10 +385,12 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7 -->
 - **R107** (accepted) A run for one lesson is not a reflection: it does not move when the next one is due, and the next reflection still reads what it has not read. An offer is not limited by the reflection setting's frequency and is not a raise (K18). (UC7, E90)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7 -->
+- **R134** (derived) A waiting proposal whose friction the owner declined to turn into a proposal (R105), with no evidence of it dated after the decline, is not put, and is dropped and named in the report. (UC1, UC7.2, E88)
+  <!-- ail from: R105, R16; sdd.serves: UC7.2 -->
 
 ## Open questions
 
-- Q70: An accepted change wrote some lines, a team member then edited them by hand, and the signal is later contradicted: does the revert or replacement overwrite that edit (R7)? Recommend: no. It is drawn against the lines as they stand, shows the owner the edit made since the change was written, and removes that edit only when the owner approves removing it by name. Unsure: the hand edit, possibly uncommitted, can be lost, and neither the Council's words nor a settled statement says what happens to it.
-- Q71: May a run fetch and run a recommended tool the repository does not have, to show the check failing, before the owner has approved it (R127)? Recommend: no. It fetches and runs nothing before approval; it shows another kind of check failing, or else takes the next form, and the proposal still names the tool and what adding it takes. Unsure: a misnamed or malicious package would run against the owner's code without approval, and the words quoted for R127 cover adding the tool on approval, not running it before.
-- Q72: After 0.1.0's records are moved (R109), a session still on 0.1.0 writes a rejection, another decision, or a waiting proposal under the old name: what happens to it? Recommend: an open lesson is read, as inbox R91 says; nothing else there is merged, the old files are left as they are, and the report names the records it did not read. Unsure: a rejection silently not read can be raised again, R109 is derived, and no settled statement covers records other than lessons.
-- Q73: May only the owner's `local` and `user` tiers loosen the rule of what counts as a direction (R103)? Recommend: yes, keep R103 as it is. It is option O1 of Q63 as the spec held it in commit 0dddc19, which the record shows accepted with "yes, accept all". Unsure: the spec judge found that R103's record entry does not quote that limit, so I ask before disputing it.
+- Q74: You confirmed UC7.4, R115, R118, R119, and R122 from a one-line summary of each, which the record does not hold. Do the texts as written say what you confirmed? Recommend: confirm them as written. Unsure: a statement recorded as settled may add to your words, and R119 is about secrets.
+- Q75: Does a lesson about one package or folder go to that folder's own setup (R137)? It is assumed.
+- Q76: Is an accepted change that was discarded by hand left ungraded (R133)? It is assumed.
+- Q77: R127 recommends a new tool also where only a hand-written stand-in could enforce the lesson, such as a source-text test in a test runner the repository already has, and limits a lookup's query to the stack and the rule. Do you want both? Recommend: yes, keep R127 as written. Unsure: R127 is settled, its record quotes no words of yours for either, and "suggest setting up one if none found" can also mean the source-text test is proposed.

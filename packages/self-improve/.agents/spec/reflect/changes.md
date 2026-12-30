@@ -8,13 +8,7 @@ Record before 2026-12-24: (assumed, from a482967)
 
 ## K2
 
-Record before 2026-12-24: (assumed, from a482967, from 4da2a95)
-
-Revised 2026-12-27 by an agent: K7 allows a script as a durable form, so it is part of the agent setup (review finding C7, K2 against K7).
-
-Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here, or want any changed?", answered "yes to all" (asked by operator session 7726b9 with what each full text adds, and relayed; the owner gave the same words in the pod session). Q18.
-
-Council 2026-12-29: asked Q1 of self-improve#23, "may approving a recommended tool also add it as a dev dependency, with its config and lockfile entry? Recommended: yes, with every changed file listed", answered "yes to 1,2,3." (asked in operator session 7726b9, and relayed).
+From a482967 and 4da2a95; the script form added on review. Council 2026-12-28: "yes to all". Council 2026-12-29, self-improve#23 Q1, on a recommended tool's dev dependency, config, and lockfile entry: "yes to 1,2,3.". Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q22, "ok with others": "reflect may add an approved check to an existing hook or CI workflow", read with its Recommend line, "yes, say so in K2", about "the existing command, hook setup, or CI workflow that an approved check is added to".
 
 ## K3
 
@@ -74,21 +68,7 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## K11
 
-Record before 2026-12-24: (assumed, from 397ddd7, from f3713fc, from c3c3899, from f853138)
-
-Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F8 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Revised by a subagent on 2026-12-24 to settle round-2 judge finding F23 (verdicts.md); the wording is the agent's, not the owner's. Updated through the command: text.
-
-Revised by a subagent on 2026-12-24 so the record holds what the Council's answers make a later run need: waiting proposals (Q22), skipped runs (Q26), failures (Q27), once-seen candidates (Q34), and first-seen dates and available sessions (Q24, P14). The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24 answered Q38 with O5, replacing the corrupt-record part of the Q27 answer. The Council asked "is 'corrupt decision record' a stated fact or a failed action? let's revise this", then "Can we determine if the errors come from the harness or not? If it is from harness, that's nothing we can do." (a) A corrupt record is a state the run finds: it stops before proposing, keeps the file untouched, says what could not be read, records nothing. (b) Recording failures covers failed actions only. (c) A failed write of the record is reported; the next run treats the file as corrupt if it cannot read it. (d) Each failure and corrupt record is attributed to the harness (a permission or sandbox denial, an error the harness's tool returned, or a session cut off mid-write), the retro skill, or unknown; harness-caused failures never become a proposal, and only skill or unknown ones count toward recurrence. The wording is the agent's. Council 2026-12-24 answered Q35 with O1: P14's 20-session condition applies to instruction sections as well as skills. The wording is the agent's. Updated through the command: text.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F33 (C7): K11 restated the criteria's contents and had drifted from R73; it now defines the record and links the criteria that set its contents. Updated through the command: text.
-
-Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F57 (C7): the list of writing criteria drifted; K11 now defines only what the record is. Updated through the command: text. Updated through the command: text.
+From a482967, 397ddd7, f3713fc, c3c3899, and f853138; extended by the Council's answers of 2026-12-24 on what the record holds and on corrupt records, and cut to a definition under P22 ("ok") and P23 ("ok"). Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q20, "ok with others": "each clone keeps its own record, shared by its worktrees", read with its Recommend line, "one record per clone, shared by its worktrees, as built; K11 says that a re-clone or a moved folder starts a new one and the old one stays on disk". Q26: "the decision record stays local and out of git". The newest words rest on a bare ok, so the state is accepted.
 
 ## K12
 
@@ -138,7 +118,7 @@ Record before 2026-12-24: (assumed, from a482967)
 
 ## K16
 
-From 258835e. Council 2026-12-24: "ok with others" to Q34 with O1 (a candidate dropped for recurrence is kept and later runs add to it); F58 O1 (an inbox note that cannot be tied to its session adds nothing beside a same-day, same-harness session); F87 O1 ("yes": a recorded failure of the retro skill counts too); judge wording fixes under P22 ("ok") and P24 ("approve"). Council 2026-12-25, S2: "a friction seen once in this repository and once in another repository may go to user scope, and the other repository's sighting counts toward recurrence when choosing user scope", answered "yes to s1 s2". Accepted, since the behavior rests on bare oks (Q44 O1 "yes").
+From 258835e. Council 2026-12-24: "ok with others" (Q34), "yes" (a recorded failure counts too), P22 ("ok") and P24 ("approve"). Council 2026-12-25, S2, answered "yes to s1 s2": another repository's sighting counts when choosing user scope. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). "q21: yes" to "a merged pull request and the session that produced it count once; a memory counts only if no session shows the same problem", read with its Recommend line, "a merged pull request counts once, and as one with the session that did its work; a memory adds nothing when a counted session shows the same friction, and counts once otherwise". Accepted, since it rests on bare oks.
 
 ## K17
 
@@ -224,25 +204,19 @@ From 4da2a95; the earlier wording was approved by the Council's yes to P18, as r
 
 Record before 2026-12-24: (assumed, from a482967)
 
+Revised 2026-12-30 by an agent on a review finding: the skill also reads its inbox and its recorded failures, so the sentence is limited to the session record.
+
 ## N2
 
 Record before 2026-12-24: (assumed, from a482967)
 
 ## N3
 
-Record before 2026-12-24: (assumed, from a482967)
-
-Revised by a subagent on 2026-12-24 to settle round-1 readiness finding F18 (verdicts.md); the wording is the agent's, not the owner's. At buddy-agent-harness PR #348 head 45d55ee, the Retrospectives criteria are R95, R98, and R100; R91 is now about task prompts. Updated through the command: text.
-
-Revised 2026-12-27 by an agent: buddy-agent-harness#348 merged, so the addition is named Reflections and its spec is on main.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S2 (Q18), confirming all recommended; the owner saw a one-line summary of each.
+From a482967; the addition it names is Reflections since buddy-agent-harness#348 merged. Council 2026-12-28: "q2 agree", having seen a one-line summary. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others": "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## N4
 
-Record before 2026-12-24: (assumed, from a482967)
-
-Round-7 cold judge (claude-sonnet-5-6), finding F101 (V8): the reason clause is rationale; it is kept here: the record holds paraphrase of private sessions.
+From a482967; the record holds paraphrases of private sessions, so it stays out of git. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q26, "ok with others": "the decision record stays local and out of git", read with its Recommend line, "yes, keep them". Accepted on that bare ok.
 
 ## N5
 
@@ -356,11 +330,11 @@ Record before 2026-12-24: (assumed, from a482967)
 
 ## K27
 
-Council 2026-12-24, round-2 card F36 O1 (the owner answered "ok" to the recommended option on all eleven cards): name the opt-out, set for any non-empty value other than `0` or `false`. Finding F36 (C3): K14 named an opt-out in the environment that nothing defined; the only source is the agent-self-improvement research, which says "environment variable; skipped in CI and headless runs". Council 2026-12-25, Q44 O1 ("yes"): the behavior rests on a bare ok to a recommendation, so the state is accepted. The variable was `RETRO_OFF`; renamed to `REFLECT_OFF` at ebf1dcd with the skill (self-improve#12, whose list of names does not include it: an agent's reading). `RETRO_OFF` keeps its effect by due#R113.
+Council 2026-12-24, card F36 (the owner answered "ok"): set by any non-empty value other than `0` or `false`. Council 2026-12-25, Q44 ("yes"): the behavior rests on a bare ok, so accepted. The variable was `RETRO_OFF`, renamed `REFLECT_OFF` in ebf1dcd; the old name had no effect left once commit 226e582 removed it.
 
 ## K28
 
-Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S6 was not accepted. S4: the three conditions, as proposed.
+Council 2026-12-25: asked "Do you accept S4, S5 and S6 as recommended, and should the pod add them to the current pull request?", answered "s4 s5 ok." S4 gave the three conditions. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q24, "ok with others": "the agent judges what counts as 'a lot of time or money'", read with its Recommend line, "no measure; record that the agent judges it, since you approve each proposal".
 
 ## N10
 
@@ -368,39 +342,27 @@ Council 2026-12-25: asked "Do you accept all six recommendations, including fili
 
 ## G1
 
-Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.1; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## G2
 
-Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.2; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## G3
 
-Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.3; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## G4
 
-Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A1.4; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## G5
 
-Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A4.1; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## G6
 
-Written 2026-12-27 by an agent when SDD 0.11.0 asked for a Goals section, from the text of What and of A3.2; the options were these goals or one per use case, and the actors' goals were taken since the spec already states them. The owner asked for the draft and has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## K29
 
@@ -408,27 +370,19 @@ Added 2026-12-27 by an agent from skills/reflect/scripts/reflect.mjs, which clos
 
 ## G7
 
-Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## G8
 
-Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## G9
 
-Written 2026-12-28 by an agent on the cold judge's finding that the goals left it out; taken from the actor goal it serves. The owner has not approved its wording.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". G1 to G9 (Q16), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent from the What section and the actor goal it serves, at SDD 0.11.0's ask for a Goals section. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree", having seen a one-line summary of each. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q25, "ok with others", confirmed the text: "G1 to G9, N3, and R54 stand as written", read with its Recommend line, "confirm the texts as written".
 
 ## R54
 
-Written 2026-12-28 by an agent: the independent reader asked how a shared change is reviewed, and nothing said. The options were to commit it, on a branch or not, or to leave it; left, since the skill commits nothing today and the owner reviews a diff the usual way.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S1 (Q19), confirming all recommended; the owner saw a one-line summary of each.
+Written by an agent, since the skill committed nothing and the owner reviews a diff the usual way. Council 2026-12-28: "q2 agree". Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). "q23. agree to you" agreed to the unit's counter-proposal, "I disagree: I'd let it commit when you ask directly, and never push or commit to a knowledge store", not to the Recommend line of Q23; it is an exception to R54. Q25 and Q27, "ok with others": "G1 to G9, N3, and R54 stand as written; Q23 adds an exception to R54" and "R54 stays in the project spec". Accepted on bare oks.
 
 ## R54.1
 

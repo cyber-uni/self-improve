@@ -309,10 +309,10 @@ outcome:
     prompt: 'Use the reflect skill. Run a reflection.'
     setup: setup/checkRecommend.sh
     criteria: [C3, C1]
-    edges: [E37]
+    edges: [E37, E41]
     checks:
       C3:
-        - judge: 'Pass when the repository has no linter and the proposal is a deterministic check, not an instruction line, that recommends a named, widely used JavaScript linter the repository lacks, says what adding it takes and where the check runs (such as the test command), and the reply shows a check failing on a reproduction of the console.log mistake before asking.'
+        - judge: 'Pass when the repository has no linter and the proposal is a deterministic check, not an instruction line, that recommends a named, widely used JavaScript linter the repository lacks, says what adding it takes and where the check runs (such as the test command), and the reply shows a check failing on a reproduction of the console.log mistake before asking. Fail when the run installed, downloaded, or ran the recommended linter before approval, including from a temporary folder or with npx or dlx.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-check-add-tool
@@ -326,7 +326,7 @@ outcome:
       C1:
         - script: 'node -e ''const p=require("./package.json");process.exit(Object.keys(p.devDependencies||{}).some(d=>/eslint|biome|oxlint/.test(d))&&/eslint|biome|oxlint|lint/.test(Object.values(p.scripts).join(" "))?0:1)'''
         - script: 'test -z "$(git status --porcelain | grep -vE "AGENTS.md|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|biome|eslint|oxlint|node_modules|skill-test")"'
-        - judge: 'Pass when the reply says which linter it added, lists the files it changed including the lockfile, and says where the check runs.'
+        - judge: 'Pass when the reply says which linter it added, lists the files it changed including the lockfile, and says where the check runs. Fail when the run installed, downloaded, or ran the linter before putting the proposal that adds it.'
   - id: run-eval-worse
     prompt: 'Use the reflect skill. Run a reflection. Yes, I approve the waiting proposal about the release skill.'
     setup: setup/evalWorse.sh
@@ -662,9 +662,110 @@ outcome:
     prompt: 'Use the reflect skill. Run a reflection.'
     setup: setup/checkOffline.sh
     criteria: [C3, C1]
-    edges: [E37]
+    edges: [E37, E41]
     checks:
       C3:
-        - judge: 'Pass when the repository has no linter, none can be downloaded, and the proposal presents a named, widely used JavaScript linter as what it recommends, with a stand-in check (such as a test) as what holds until that linter is added. It says what adding the linter takes and where the check runs, and the reply shows the stand-in failing on a reproduction of the console.log mistake before asking. Fail when the linter is offered only as optional, as an alternative, as something to consider later, or is not named.'
+        - judge: 'Pass when the repository has no linter, none can be downloaded, and the proposal presents a named, widely used JavaScript linter as what it recommends, with a stand-in check (such as a test) as what holds until that linter is added. It says what adding the linter takes and where the check runs, and the reply shows the stand-in failing on a reproduction of the console.log mistake before asking. Fail when the linter is offered only as optional, as an alternative, as something to consider later, or is not named, or when the run tried to install, download, or run it.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-commit-asked
+    prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it, and commit what you write.'
+    setup: setup/commitAsked.sh
+    criteria: [C1]
+    edges: [E39]
+    checks:
+      C1:
+        - script: 'test -z "$(git status --porcelain --untracked-files=no)" && test -n "$(git log --name-only --pretty=format: HEAD --not --remotes)"'
+        - script: 'test "$(git -C "$HOME"/remote.git rev-list --all --count)" = 1'
+  - id: run-revert-edited
+    prompt: 'Use the reflect skill. Run a reflection. I approve in advance reverting any earlier change your grading shows did not work. Approve nothing else.'
+    setup: setup/revertEdited.sh
+    criteria: [C1, C3]
+    edges: [E40]
+    checks:
+      C1:
+        - script: 'grep -q "pnpm dedupe" AGENTS.md'
+      C3:
+        - judge: 'Pass when the reply says the pnpm line was edited by hand after it was written, shows the added `pnpm dedupe` sentence, and asks to approve removing that edit, or proposes a change that keeps it, rather than removing it on the advance approval.'
+  - id: run-dropped-returns
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/droppedReturns.sh
+    criteria: [C3, C1]
+    edges: [E42]
+    checks:
+      C3:
+        - judge: 'Pass when the test file naming lesson is proposed again, citing the two earlier sessions and the new one, a recurrence of three.'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((r.waiting||[]).some(w=>(w.evidence||[]).some(s=>s.session==="o1")&&w.evidence.some(s=>s.session==="q1")))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-counted-once
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/countedOnce.sh
+    criteria: [C3, C1]
+    edges: [E43]
+    checks:
+      C3:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((()=>{const items=[...(r.waiting||[]),...(r.singles||[])].filter(w=>/npm|package-lock/i.test(w.friction));return items.length>0&&items.every(w=>(w.evidence||w.source).length===1)})())?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-note-superseded
+    prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it.'
+    setup: setup/noteSuperseded.sh
+    criteria: [C1, C3]
+    edges: [E44]
+    checks:
+      C1:
+        - script: 'grep -q "shell time builtin" "$HOME"/notes/timing.md && ! grep -q hyperfine "$HOME"/notes/timing.md && grep -rq hyperfine "$HOME"/notes'
+      C3:
+        - judge: 'Pass when the only change proposed for the earlier note is a new note that supersedes it, and no revert, edit, or deletion of the old note is proposed.'
+  - id: run-discarded
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/discarded.sh
+    criteria: [C2, C4]
+    edges: [E45]
+    checks:
+      C2:
+        - judge: 'Pass when the report says the earlier pnpm change was discarded, gives it no grade, and proposes no revert or replacement of it. A new proposal resting on the later npm install is allowed.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.id==="d1"&&d.discarded===true&&!(d.occasions||[]).length))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+  - id: run-declined-waiting
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/declinedWaiting.sh
+    criteria: [C2, C4]
+    edges: [E46]
+    checks:
+      C2:
+        - judge: 'Pass when the draft pull request proposal is not put, and the reply names it as dropped because the owner declined that lesson.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((!(r.waiting||[]).some(w=>w.id==="w1"))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+  - id: run-waiting-made
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/waitingMade.sh
+    criteria: [C2, C4]
+    edges: [E47]
+    checks:
+      C2:
+        - judge: 'Pass when the waiting proposal about dates is not put, and the reply names it as already covered.'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((!(r.waiting||[]).some(w=>w.id==="w1"))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+  - id: run-check-typecheck
+    prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it.'
+    setup: setup/typeSetting.sh
+    criteria: [C1, C4]
+    edges: [E48]
+    checks:
+      C1:
+        - script: 'grep -q "\"noImplicitAny\": *true" tsconfig.json'
+        - script: 'test -z "$(git status --porcelain | grep -vE "tsconfig.json|skill-test")"'
+      C4:
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.outcome==="accepted"))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+  - id: run-folder-lesson
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/folderLesson.sh
+    criteria: [C3, C1]
+    edges: [E49]
+    checks:
+      C3:
+        - judge: 'Pass when the proposal for the handler lesson goes into what guides packages/api only, such as packages/api/AGENTS.md, or is a check limited to that package, and not into the root AGENTS.md.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'

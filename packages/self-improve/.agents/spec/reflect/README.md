@@ -21,7 +21,7 @@ what agents left for it, draws candidate lessons from that, and challenges each 
 dropping what is resolved, covered, or not needed. It proposes each survivor on its own, in the cheapest form that
 would stop the friction recurring, with the evidence and the reason, and writes only what the owner approves. It keeps
 a local record of every decision, so a later run can tell whether an accepted change worked and does not raise a
-rejected one again. It also proposes removing guidance a check now enforces, the code no longer supports, or, where the
+rejected one again without new evidence. It also proposes removing guidance a check now enforces, the code no longer supports, or, where the
 owner turns usage tracking on, no session has used in a long time.
 
 It decides when a reflection is due, from the owner's setting and its record of the last run, so an agent finishing
@@ -31,8 +31,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 - **K1** (assumed) harness: a coding-agent runtime with its own skill discovery location.
   <!-- ail sdd.from: a482967 -->
-- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier, and, for a check's tool the owner approves adding (R127), its dev dependency, config, and lockfile entry.
-  <!-- ail sdd.from: a482967, 4da2a95, self-improve#23; sdd.decided-by: Council 2026-12-28, Council 2026-12-29 -->
+- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier, for a check's tool the owner approves adding (R127), its dev dependency, config, and lockfile entry, and, for adding an approved check to it (R128), a command, hook setup, or CI workflow the repository already has.
+  <!-- ail from: a482967, 4da2a95, self-improve#23; sdd.decided-by: Council 2026-12-28, Council 2026-12-29, Council 2026-12-30 -->
 - **K3** (assumed) session record: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
@@ -54,8 +54,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
   <!-- ail sdd.from: 258835e -->
-- **K11** (decided) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. The criteria that write it say what it holds.
-  <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
+- **K11** (accepted) decision record: the skill's local, untracked record for one repository, kept per user outside the repository, one for each clone and shared by all of that clone's worktrees; a re-clone or a moved folder starts a new one, and the old one stays on disk. The criteria that write it say what it holds.
+  <!-- ail from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24, Council 2026-12-30 -->
 - **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it, it is handed over, an unattended run drops it (reflection R43), or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
   <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28 -->
 - **K13** (approved) reflection setting: the choice of mode (off, remind, or offer to start a reflection), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune and skill-usage specs what usage tracking turns on.
@@ -66,8 +66,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K15** (assumed) unattended run: a run with no user to answer, such as a headless or scheduled invocation.
   <!-- ail sdd.from: a482967 -->
-- **K16** (accepted) recurrence: the number of separate sessions, inbox entries, and recorded failures of the reflect skill (R84) that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first. When user scope is being chosen for a friction (R58), a sighting of it in another repository that the owner record (K26) holds counts too; it adds nothing at a repository scope.
-  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+- **K16** (accepted) recurrence: the number of separate sessions, inbox entries, recorded failures of the reflect skill (R84), merged pull requests, and harness memories that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in, and a merged pull request and the session that did its work; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first. A harness's memory adds nothing when a counted session shows the same friction, and counts once otherwise. When user scope is being chosen for a friction (R58), a sighting of it in another repository that the owner record (K26) holds counts too; it adds nothing at a repository scope.
+  <!-- ail from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-30 -->
 - **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.
   <!-- ail sdd.from: 258835e -->
@@ -93,44 +93,43 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-25 -->
 - **K27** (accepted) environment opt-out: the environment variable `REFLECT_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
   <!-- ail sdd.from: conclusion; sdd.decided-by: Council 2026-12-24 -->
-- **K28** (accepted) high impact: a lesson for which any of these is true: the owner gave a direction on how agents should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad publish; or one occurrence wasted a lot of time or money. Any other lesson is not high impact.
-  <!-- ail sdd.decided-by: Council 2026-12-25 -->
+- **K28** (accepted) high impact: a lesson for which any of these is true: the owner gave a direction on how agents should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad publish; or one occurrence wasted a lot of time or money. The agent judges what counts as a lot of time or money; no measure fixes it. Any other lesson is not high impact.
+  <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30 -->
 - **K29** (derived) open entry: an entry of the learnings inbox that no run that reached its report has yet drawn on or dropped.
   <!-- ail sdd.from: ebf1dcd -->
 
 ## Goals
 
 - **G1** (accepted) Friction that recurs across a repository's agent sessions stops recurring, through a change to the agent setup.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.1 -->
 - **G2** (accepted) Nothing in the agent setup changes without the owner's approval of that change.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.2 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.2 -->
 - **G3** (accepted) The owner hears that a reflection is due at the pace they set, and not otherwise.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.3 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.3 -->
 - **G4** (accepted) Always-loaded instructions stay lean: a lesson goes to the cheapest form that would stop its friction, and outgrown guidance is proposed for removal.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.4 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.4 -->
 - **G5** (accepted) A later reflection can tell whether an accepted change worked, and does not raise a rejected one again without new evidence.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A4.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A4.1 -->
 - **G6** (accepted) An agent can leave a lesson it notices for the next reflection, without changing the agent setup itself.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A3.2 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A3.2 -->
 - **G7** (accepted) Each lesson reaches only whom it concerns, and one for a wider group goes through whoever curates that place.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.6 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.6 -->
 - **G8** (accepted) A reflection can run with no user and leave its proposals for the owner.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A6.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A6.1 -->
 - **G9** (accepted) The shared setup changes only by edits a team member can review, and none of them paraphrases anyone's session.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A5.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A5.1 -->
 
 ## Non-goals
 
-- **N1** (assumed) Capturing sessions as they happen. The skill installs no hook and reads only what a harness or the project
-  already records, after the fact.
+- **N1** (assumed) Capturing sessions as they happen. The skill installs no hook, and reads sessions only from what a harness or the project already records, after the fact.
   <!-- ail sdd.from: a482967 -->
 - **N2** (assumed) Applying a change without the owner's word on that change. No run, attended or not, writes a change to the
   agent setup that the owner has not approved on its own.
   <!-- ail sdd.from: a482967 -->
 - **N3** (accepted) Telling an agent when to check whether a reflection is due. That instruction is the Reflections addition of [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/enhance/README.md) (its N14, R98); this skill answers the check.
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
-- **N4** (assumed) Committing the decision record. It stays local and untracked.
-  <!-- ail sdd.from: a482967 -->
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-28, Council 2026-12-30 -->
+- **N4** (accepted) Committing the decision record. It stays local and untracked.
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-30 -->
 - **N5** (assumed) Fixing the work a session got wrong. A defect in the product is not a lesson about the agent setup; the run
   changes only what guides later sessions.
   <!-- ail sdd.from: a482967 -->
@@ -201,19 +200,15 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 **How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested, except [skill-usage](./skill-usage/spec.md), which names them once its open questions are answered. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
 
-- **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it. (UC*)
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: G9 -->
+- **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it, except that a run stages and commits it when the owner directly asks it to. Even then the run does not push it. No run commits or pushes a note it adds to a knowledge store (K21), asked or not. (UC*)
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: G9 -->
 
 ## Open questions
 
-- Q20: Do two clones of one repository share a decision record, and does a moved or re-cloned folder keep it (K11)? One record per clone means a lesson rejected in one clone is raised again in another, and waiting proposals and inbox entries are out of reach after a move; a record found by origin URL is the same in both. Recommend: one record per clone, shared by its worktrees, as built; K11 says that a re-clone or a moved folder starts a new one and the old one stays on disk. Unsure: data can be lost, and neither your words nor a settled statement says.
-- Q21: How do a merged pull request and a harness's built-in memory count toward recurrence (K3, K16)? Three pull requests with the same review correction and no transcript give 3 if each counts as a session, and 0 by K16's list. Recommend: a merged pull request counts once, and as one with the session that did its work; a memory adds nothing when a counted session shows the same friction, and counts once otherwise. Unsure: it changes the settled K16.
-- Q22: Is the existing command, hook setup, or CI workflow that an approved check is added to part of the agent setup (K2)? By K2 and reflection R17 a run may not edit it, so nothing runs the check; by reflection R128 it edits it. Recommend: yes, say so in K2. Unsure: it changes the settled K2.
-- Q23: Does R54 give way when the owner asks the run to commit, and does it cover a knowledge store that is a git repository (R54, K21)? On a request, one run commits and another never does; after adding a note to such a store, one run commits and pushes it and another leaves it. Recommend: no run stages, commits, or pushes what it writes, in the repository or in a knowledge store, also when asked; the skill's setting guide then drops "unasked". Unsure: a pushed note can expose private content, and neither your words nor a settled statement says.
-- Q24: How much lost time or money makes a lesson high impact (K28)? A slip that cost 30 minutes, seen once, is proposed first by a lenient reading and not at all by a strict one. Recommend: no measure; record that the agent judges it, since you approve each proposal. Unsure: it bears on the settled K28.
-- Q25: Do R54, G1 to G9, and N3 say what you confirmed with "q2 agree"? Each record entry quotes only those words and not the one-line summary you saw, so a statement may say more than you agreed to, such as R54 barring staging and pushing as well as committing. Recommend: confirm the texts as written. Unsure: a statement recorded as settled may add to your words, and for R54 that bears on private content being pushed.
-- Q26: Did you decide that the decision record is local, untracked, kept per user outside the repository, and shared by its worktrees (K11)? The entry quotes no words of yours on these, and a team that wants it checked in is refused by the text and not by anything you said. Recommend: yes, keep them. Unsure: in the repository it could expose paraphrases of private sessions, and no quoted words say it.
-- Q27: Should R54 move to the code spec? The judge reads its finding, that R54 names no check for how it is verified, as one about the inside only. Recommend: no, keep R54 here, since the owner notices whether a run commits their changes, and name its checks in the realization instead. Unsure: I contest the judge's label, and R54 is settled.
+- Q28: K12 says a proposal waits "until the owner answers it", while it also counts as waiting one the owner approved and that could not be written (reflection R76) or that an eval gate kept from being written (R50), and it leaves out one whose change is in the files and not recorded (reflection R120, R114). May K12 say instead that it waits until it is recorded as accepted or rejected, and name that last case? Recommend: yes; it changes no behavior. Unsure: K12 is settled.
+- Q29: Is N1's limit, that sessions are read only from what a harness or the project already records, right, given that the skill also reads its own inbox and recorded failures? It is assumed.
+- Q30: Does "the decision record stays local and out of git" (Q26) also cover the rest of K11: that the record is kept per user outside the repository, and that a re-clone starts a new one? As built, the record is found by the path of the clone, so a clone made again at the same path finds the old record, and so does another repository cloned there. Recommend: keep it per user outside the repository, and say in K11 that a clone at a new path starts a new record and one at the same path finds the old one. Unsure: inside the repository, paraphrases of private sessions could be exposed, and the short form of Q26 you answered names neither point.
+- Q31: R54 says what happens to a change in the repository and to a knowledge-store note, but not to a customization a run writes at the `user` tier (K22), outside the repository, which may sit in a git repository. May a run commit or push it? Recommend: treat it as a change in the repository: left uncommitted, committed only when you directly ask, and never pushed. Unsure: a pushed file can expose private content, and your words do not mention this place.
 
 Each child holds its own questions.
 

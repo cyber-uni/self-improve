@@ -419,3 +419,19 @@ Council 2026-12-29: asked whether the three rules of #42 match what the owner wa
 Written 2026-12-29 by an agent for self-improve#37: an unattended run saved the replacement of a contradicted change as a `check`, and `run save` kept no tie from any proposal to the change it undoes.
 
 Council 2026-12-29: asked whether the three rules of #42 match what the owner wants, of which this one was put as "E89: nothing is refused if the rule is working, cannot be judged yet, or was already undone, or in a run for one lesson", answered "yes to both", where the other question was an unrelated one about a research study (asked in operator session 7726b9, and relayed). Also put with these: after a declined revert, a new failure lets reflect raise it again, but the script does not force it.
+
+## E90
+
+Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R10.
+
+## E91
+
+Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R10.
+
+## E92
+
+Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R133.
+
+## E93
+
+Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R131.

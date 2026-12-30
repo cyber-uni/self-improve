@@ -13,7 +13,7 @@ The realization of the reflect project spec: for each of its criteria, the piece
 
 ## R54
 
-- **R54.1** (derived) owner -> reflect: [reflect UC1](../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-reworded`.
+- **R54.1** (derived) owner -> reflect: [reflect UC1](../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-reworded`, `run-commit-asked`.
   <!-- ail sdd.from: reflect-skill -->
 - **R54.2** (derived) owner -> reflect: [reflect UC3](../../../skills/reflect/reflect.spec.md#uc3--prune-outgrown-guidance-a1).
   <!-- ail sdd.from: reflect-skill -->

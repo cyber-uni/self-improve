@@ -127,6 +127,8 @@ function repository() {
 		inbox: path.join(dir, 'inbox'),
 		// Where every lesson was kept in one file, before each had its own.
 		oldInbox: path.join(dir, 'inbox.json'),
+		// Where a session still on 0.1.0 writes once the records are kept under the new name.
+		...(STATE === path.join(STATES, 'reflect') ? { retro: path.join(STATES, 'retro', key) } : {}),
 		runs: path.join(dir, 'runs'),
 		settings: {
 			repo: path.join(root, '.agents', 'reflect.json'),
@@ -269,7 +271,52 @@ function loadInbox(repo) {
 		if (one.error) unread.push(one.error)
 		else if (!one.absent) entries.push(one.data)
 	}
+	if (repo.retro) {
+		// An entry closed here is kept under the new name, which then answers for the old one, left as it is.
+		const known = new Set(entries.map((e) => e.id))
+		for (const entry of retroLessons(repo.retro, unread)) {
+			if (!known.has(entry.id)) entries.push(entry)
+			known.add(entry.id)
+		}
+	}
 	return { data: { entries }, unread }
+}
+
+/** The open lessons a session still on 0.1.0 left under the old name. Nothing there is written or moved. */
+function retroLessons(dir, unread) {
+	const found = []
+	const file = path.join(dir, 'inbox.json')
+	const one = load(file, emptyInbox, (d) => Array.isArray(d.entries))
+	if (one.error) unread.push(one.error)
+	else found.push(...one.data.entries.filter(isEntry))
+	const folder = path.join(dir, 'inbox')
+	let names = []
+	try {
+		names = readdirSync(folder).filter((name) => name.endsWith('.json'))
+	} catch (error) {
+		if (error.code !== 'ENOENT') unread.push(`${folder}: ${error.code ?? error.message}`)
+	}
+	for (const name of names) {
+		const each = load(path.join(folder, name), {}, (e) => isEntry(e) && `${e.id}.json` === name)
+		if (each.error) unread.push(each.error)
+		else if (!each.absent) found.push(each.data)
+	}
+	return found.filter((e) => e.status === 'open')
+}
+
+/** The records under the old name that are left unread once others are kept under the new one. */
+function retroRecords(repo) {
+	if (!repo.retro) return []
+	const settings =
+		USER_SETTING === path.join(CONFIG, 'reflect.json') && existsSync(USER_SETTING)
+			? [path.join(CONFIG, 'retro.json')]
+			: []
+	return [
+		path.join(repo.retro, 'record.json'),
+		path.join(repo.retro, 'setting.json'),
+		path.join(path.dirname(repo.retro), 'owner.json'),
+		...settings,
+	].filter((file) => existsSync(file))
 }
 
 // The repository's setting is a checked-in file, so the script never moves it: it reads 0.1.0's while there is no new one.
@@ -1124,39 +1171,57 @@ function topOf(waiting) {
 }
 
 const day = (date) => String(date ?? '').slice(0, 10)
-const sightingKey = (s) =>
-	s.session
-		? `session ${s.session}`
-		: s.entry
-			? `entry ${s.entry}`
-			: s.failure
-				? `failure ${s.failure}`
-				: `${s.harness} ${day(s.date)}`
+// A harness's memory, named as `memory` or by the key `sessions` lists it under.
+const isMemory = (s) => Boolean(s.memory) || String(s.session ?? '').startsWith('memory:')
 
-/** One session, inbox entry, or failure once, however often it was read or from how many places it came. */
+const sightingKey = (s) =>
+	isMemory(s)
+		? `memory ${s.harness}`
+		: s.session
+			? `session ${s.session}`
+			: s.entry
+				? `entry ${s.entry}`
+				: s.failure
+					? `failure ${s.failure}`
+					: s.pull
+						? `pull ${s.pull}`
+						: `${s.harness} ${day(s.date)}`
+
+/**
+ * One session, inbox entry, failure, or merged pull request once, however often it was read or from how many places it
+ * came; an entry, a failure, or a pull request that names its session counts with it. A harness's memory counts once,
+ * and not at all beside a counted session.
+ */
 function distinct(sightings) {
 	const seen = new Map()
 	for (const sighting of sightings) {
 		const key = sightingKey(sighting)
 		const known = Object.fromEntries(Object.entries(sighting).filter(([, v]) => v !== undefined))
 		// The first copy wins, and a later one only fills what it lacks, such as the entry left in that session.
-		seen.set(key, { ...known, ...seen.get(key), ...(known.entry ? { entry: known.entry } : {}) })
+		seen.set(key, {
+			...known,
+			...seen.get(key),
+			...(known.entry ? { entry: known.entry } : {}),
+			...(known.pull ? { pull: known.pull } : {}),
+		})
 	}
 	// An entry whose session is unknown adds nothing beside any counted session of its date and harness.
-	const sessions = sightings.filter((s) => s.session)
-	return [...seen.values()].filter(
-		(s) =>
-			s.session ||
-			!s.entry ||
-			!sessions.some((other) => other.harness === s.harness && day(other.date) === day(s.date)),
-	)
+	const sessions = sightings.filter((s) => s.session && !isMemory(s))
+	return [...seen.values()].filter((s) => {
+		if (isMemory(s)) return !sessions.length
+		return (
+			s.session || !s.entry || !sessions.some((other) => other.harness === s.harness && day(other.date) === day(s.date))
+		)
+	})
 }
 
 /** The sightings a record item holds: a waiting proposal, a single, or a decision. */
 function held(item) {
 	const list = item.evidence ?? item.source ?? item.sources
 	if (!Array.isArray(list)) return []
-	return list.map((s) => (s.session || s.entry || s.failure || !s.id ? s : { ...s, session: s.id }))
+	return list.map((s) =>
+		s.session || s.entry || s.failure || s.pull || s.memory || !s.id ? s : { ...s, session: s.id },
+	)
 }
 
 /** Lessons added to the owner record; a record that cannot be read is left as it is. */
@@ -1281,7 +1346,10 @@ function grade(decision) {
 	return { id: decision.id, friction: decision.friction, grade: SIGNALS[key], occasions: occasions.length }
 }
 
-const grades = (decisions = []) => decisions.filter((d) => d.outcome === 'accepted').map(grade)
+// One whose written lines, and any edit of them, are gone from the files is not graded.
+const graded = (d) => d.outcome === 'accepted' && !d.discarded
+
+const grades = (decisions = []) => decisions.filter(graded).map(grade)
 
 const UNDOING = ['revert', 'replace']
 
@@ -1297,7 +1365,7 @@ function unanswered(decisions = [], waiting = []) {
 		(item.undoes ? item.undoes.includes(change.id) : open && item.friction === change.friction)
 	return decisions.filter(
 		(change) =>
-			change.outcome === 'accepted' &&
+			graded(change) &&
 			grade(change).grade === SIGNALS.recurred &&
 			!waiting.some((w) => answers(change, w, true)) &&
 			!decisions.some((d) => answers(change, d, d.outcome === 'rejected')),
@@ -1341,6 +1409,7 @@ function runStart(repo, record) {
 	return {
 		started: true,
 		run: stage.id,
+		...(retroRecords(repo).length ? { oldRecords: retroRecords(repo) } : {}),
 		marker: startMarker(stage.id),
 		lastRun: lastRun ?? null,
 		pullsSince: pullsReadAt ?? null,
@@ -1420,8 +1489,10 @@ function runSave(repo, record, stage) {
 		let told = 0
 		for (const s of candidate.sightings ?? []) {
 			if (!s.entry) {
-				if (!s.session && !s.failure) return refuse(`${name}: a sighting names a session, entry, or failure`)
-				const again = retold(stage, s)
+				if (!s.session && !s.failure && !s.pull && !s.memory)
+					return refuse(`${name}: a sighting names a session, entry, failure, pull, or memory`)
+				// A pull request's text is no line of the session that did its work.
+				const again = s.pull && s.retelling !== true ? false : retold(stage, s)
 				if (again === 'unplaced') return refuse(`${name}: ${unplaced(s.session)}`)
 				if (again) told += 1
 				else sightings.push(s)
@@ -1735,6 +1806,8 @@ function runReport(repo, record, stage) {
 	}
 	const notices =
 		setting(repo).value.usageTracking === 'on' ? [] : ['Unused sections were not checked: usage tracking is off.']
+	const old = retroRecords(repo)
+	if (old.length) notices.push(`Not read, and left as they are under the old name \`retro\`: ${old.join(', ')}.`)
 	const finish = () => {
 		const closed = closeEntries(repo, closing)
 		try {

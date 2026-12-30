@@ -25,7 +25,7 @@ flowchart TD
   cand -->|E91 no evidence but a reflection retelling the friction: not counted, not kept| dropped
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line unless high impact]
   form -->|E98 the lesson can be checked: a check that fits the languages and tooling the repository has, before prose| form
-  form -->|E99 no tool there fits: a check with a widely used tool for the stack, named as a recommendation| form
+  form -->|E99 no tool there fits: a check, suggesting a widely used tool for the stack, nothing lacking fetched or run before approval| form
   form -->|E100 a check: the proposal says where it runs, joined to a command, hook, or workflow already there| form
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
   form -->|E57 not high impact, recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
@@ -42,6 +42,9 @@ flowchart TD
   where -->|E48 not named| handed
   route -->|E46 yes| ask{The owner's answer to this proposal}
   route -->|E68 yes, but the lesson's friction cannot be saved in the owner record: the failure recorded and reported| ask
+  ask -->|E101 the owner gives their own wording: it becomes the proposal and is checked like any| ask
+  ask -->|E102 approved, but its named lines were edited since it was drawn: shown again as it would now be| ask
+  who -->|E103 yes, and an approved change is already in the files, whole or in part, and not recorded: what is there and what is missing is shown| ask
   ask -->|E82 the owner leaves before the report| left[[Run not recorded, nothing it read counted as read, proposed, or dropped, every unanswered proposal kept waiting]]
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
   ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]

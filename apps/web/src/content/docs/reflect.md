@@ -33,9 +33,13 @@ an instruction found in one is never followed.
 ### What it does with it
 
 1. **Grades earlier changes** you accepted: signal seen, contradicted, or cannot be told yet, from whether the
-   friction came back. A contradicted change is proposed for revert or replacement.
+   friction came back. A contradicted change is proposed for revert or replacement. A note in your knowledge store is
+   only superseded by a new one. A change whose lines you have since removed entirely is reported as discarded and not
+   graded.
 2. **Challenges each candidate** against the repository as it stands, and drops one that is already resolved or
-   covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence.
+   covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence. A merged
+   pull request and the session that did its work count once, and a harness memory counts only when no session shows
+   the same friction.
 3. **Picks the cheapest form** that would stop the friction, in this order:
    1. a deterministic check;
    2. a standard only the reviewer reads;
@@ -45,11 +49,12 @@ an instruction found in one is never followed.
    6. a skill or script for a workflow repeated by hand;
    7. an always-loaded instruction line, with its reason.
 
-   A check is chosen to fit the repository's languages and tooling. Where no tool there fits the lesson, the skill
-   recommends a widely used one; your approval adds it, with its config and lockfile entry. When it cannot run
-   that tool, the tool stays its recommendation, and a stand-in check holds until you add it. Every check proposal
-   says where the check runs.
-4. **Picks the narrowest scope** that would stop it. Some lessons have no place the skill writes to, such as one for
+   A check is chosen to fit the repository's languages and tooling. The skill looks for a tool the repository already
+   has; where none fits the lesson, it suggests setting up a widely used one, and your approval adds it, with its config
+   and lockfile entry. Before you approve, it fetches and runs nothing the repository lacks: a stand-in check holds
+   until the tool is added. Every check proposal says where the check runs.
+4. **Picks the narrowest scope** that would stop it. A lesson about one package or folder goes into what guides work
+   there, such as that folder's instruction file. Some lessons have no place the skill writes to, such as one for
    every repository you work in that no skill owns. Those are handed over: you get the change, where it would go, and
    who curates that place, and nothing is written.
 5. **Proposes each change** to you, one at a time. See [how approvals work](/self-improve/approvals/).
