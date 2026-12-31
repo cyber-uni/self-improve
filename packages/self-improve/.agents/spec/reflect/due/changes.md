@@ -2,6 +2,8 @@
 
 The record of the statements of `README.md` and `realization.md` (parent R292).
 
+On 2026-12-30, after the rebase onto the change that merged as pull request 54, IDs this work had added that the main branch uses with another meaning were renumbered. Words quoted from the owner or the coordinating session keep the IDs in use when they were said: R131 is now R154, and Q5 is now Q91.
+
 ## UC3.1
 
 Record before 2026-12-24: (assumed, from a482967)
@@ -66,7 +68,7 @@ Round-7 cold judge (claude-sonnet-5-6), finding F106 (C5): aligned with R38.
 
 The owner was asked on 2026-12-30, as one question with three recommendations, and answered "ok with others" (others = every question not answered by name; relayed by the coordinating session, and also recorded on https://github.com/cyber-uni/self-improve/issues/5). The recommendation accepted for Q49 of skill-usage, word for word: "Its own setting, off by default, so you can turn it on for one repository." Skill tracking takes on or off.
 
-Q5 of this spec was settled on 2026-12-30 by the coordinating session 7726b9, not by the owner, under P2, which it reports the Council accepted with "yes" in its session (mail 1798680119246-1e0b30, as relayed; this writer did not read the mail). Word for word: "I settle both under P2, which the Council accepted with "yes" in my session: they only settle wording. Record them as settled by the coordinating session under P2, not as the Council's own answer. ... Q5 in due: yes, UC4 and UC4.1 read right with skill tracking added." The state stays assumed, since a delegate's answer is not the Council's.
+Q91 of this spec was settled on 2026-12-30 by the coordinating session 7726b9, not by the owner, under P2, which it reports the Council accepted with "yes" in its session (mail 1798680119246-1e0b30, as relayed; this writer did not read the mail). Word for word: "I settle both under P2, which the Council accepted with "yes" in my session: they only settle wording. Record them as settled by the coordinating session under P2, not as the Council's own answer. ... Q5 in due: yes, UC4 and UC4.1 read right with skill tracking added." The state stays assumed, since a delegate's answer is not the Council's.
 
 ## R27
 
@@ -190,7 +192,7 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 ## R44
 
-Council 2026-12-24: to Q33 the Council asked "what do you mean?" and then answered "o3": the owner's value for this repository wins, then for all repositories, then the repository default, then R39's default. Usage tracking was added by P15: "keep it optional" and "agree with your recommendation". Q30 O2 with P17 ("yes") raised it to directed. On 2026-12-30 the owner typed "q52: yes" to the readings that include skill-usage R131, so skill tracking takes the same layers; that part rests on an ok to a proposal, so the statement is accepted.
+Council 2026-12-24: to Q33 the Council asked "what do you mean?" and then answered "o3": the owner's value for this repository wins, then for all repositories, then the repository default, then R39's default. Usage tracking was added by P15: "keep it optional" and "agree with your recommendation". Q30 O2 with P17 ("yes") raised it to directed. On 2026-12-30 the owner typed "q52: yes" to the readings that include skill-usage R154, so skill tracking takes the same layers; that part rests on an ok to a proposal, so the statement is accepted.
 
 ## R49
 
@@ -248,7 +250,7 @@ Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council
 
 The owner was asked on 2026-12-30, as one question with three recommendations, and answered "ok with others" (others = every question not answered by name; relayed by the coordinating session, and also recorded on https://github.com/cyber-uni/self-improve/issues/5). The recommendation accepted for Q49 of skill-usage, word for word: "Its own setting, off by default, so you can turn it on for one repository." Skill tracking is a value the owner can set.
 
-Q5 of this spec was settled on 2026-12-30 by the coordinating session 7726b9, not by the owner, under P2, which it reports the Council accepted with "yes" in its session (mail 1798680119246-1e0b30, as relayed; this writer did not read the mail). Word for word: "I settle both under P2, which the Council accepted with "yes" in my session: they only settle wording. Record them as settled by the coordinating session under P2, not as the Council's own answer. ... Q5 in due: yes, UC4 and UC4.1 read right with skill tracking added." The state stays assumed, since a delegate's answer is not the Council's.
+Q91 of this spec was settled on 2026-12-30 by the coordinating session 7726b9, not by the owner, under P2, which it reports the Council accepted with "yes" in its session (mail 1798680119246-1e0b30, as relayed; this writer did not read the mail). Word for word: "I settle both under P2, which the Council accepted with "yes" in my session: they only settle wording. Record them as settled by the coordinating session under P2, not as the Council's own answer. ... Q5 in due: yes, UC4 and UC4.1 read right with skill tracking added." The state stays assumed, since a delegate's answer is not the Council's.
 
 ## UC3.8
 
