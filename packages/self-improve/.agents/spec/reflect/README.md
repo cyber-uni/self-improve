@@ -209,6 +209,9 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Open questions
 
+- Q37: Records that 0.1.0 kept and that stay under the old name (reflection R109, R131) can sit in the same git repository as the new folder, and the path R55 tells does not cover them: a run tells only the new folder, so the old paraphrases can still be committed, or it tells a path that covers both. Should what it tells cover both? Recommend: yes, tell a path that covers both. Unsure: excluding only the new folder can leave private paraphrases to be committed, and neither your words nor a settled statement says whether the old records count.
+- Q38: A due check writes the decision record (R30, R34, R36). Where a git repository holds that folder, it tells the path as R55 says, or it says nothing and the path is told only when a later reflection writes the record. Which? Recommend: it says nothing; the path is told by a reflection, a run for one lesson, or a declined offer. Unsure: lessons already left beside the record could be committed before you are told, and R55 does not say whether a due check is a run that writes the record.
+
 Each child holds its own questions.
 
 ## References
