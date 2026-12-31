@@ -86,8 +86,10 @@ report adds no use and shows no skill unused.
   `install:` item, remove that plugin's line from `enabledPlugins`: the whole install, never a part of it, and nothing
   inside the skill. Once removed, give in the decision's `replaced` the text of what was removed, one string each,
   never a bare file name: the `enabledPlugins` line, or `removed <path>` for a folder or link.
-- Put `keptLine`, when the script gives one, in the report as it is. Name the `kept` items and their reasons only when
-  the user asks for the list. Never propose removing one for having no use.
+- Say what was kept only through `keptLine`, copied as it is into the report: a line of counts, and nothing else about
+  them. A kept skill or plugin is not a dropped candidate, so write no name of one anywhere in your reply, not in a
+  summary, a note, or an aside. Only when the user asks for the list, give each `kept` item and its reason. Never
+  propose removing one for having no use.
 - With `withheld` set, propose none and give that reason in the report.
 - `stale` lists waiting skill deletions that no longer qualify: `run save` drops them. Report them as dropped. One
   whose removal is already in the files, whole or in part, is not dropped, with or without a user: pass its id in
