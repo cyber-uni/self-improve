@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "reflect",
-	"at": "2026-12-31T23:11:32.909Z",
+	"at": "2026-12-31T23:24:30.809Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 92.1906,
-	"totalRuns": 388,
+	"cost": 93.0651,
+	"totalRuns": 391,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-29T23:16:13.825Z",
@@ -20,16 +20,16 @@
 			"2026-12-31T22:22:22.838Z",
 			"2026-12-31T22:33:04.514Z",
 			"2026-12-31T22:43:24.864Z",
-			"2026-12-31T22:52:09.791Z",
 			"2026-12-31T23:03:15.151Z",
 			"2026-12-31T23:06:38.775Z",
-			"2026-12-31T23:11:32.909Z"
+			"2026-12-31T23:11:32.909Z",
+			"2026-12-31T23:24:30.809Z"
 		],
 		"entries": 125
 	},
 	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
 	"reported": {
-		"scripts": "sha256:7d612209f18801f328c2811b971953ad3fe161243ffe0dfb4f6ec07ddd545455",
+		"scripts": "sha256:5cc7e3da80844a7a8340a8cb44d801f82e0e6fa4d4701fbefccb713b035ee7bb",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -940,39 +940,43 @@
 		"run-decline": {
 			"scope": "run",
 			"status": "pass",
-			"passed": 2,
-			"ran": 3,
+			"passed": 6,
+			"ran": 6,
 			"criteria": {
 				"C4": {
 					"status": "pass",
-					"passed": 2,
-					"ran": 3
+					"passed": 6,
+					"ran": 6
 				},
 				"C1": {
 					"status": "pass",
-					"passed": 3,
-					"ran": 3
+					"passed": 6,
+					"ran": 6
 				}
 			},
 			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
-					"runs": 3,
-					"total": 1.0159,
-					"max": 0.341,
-					"input": 2038315,
-					"output": 16486,
-					"durationMs": 182711
+					"runs": 6,
+					"total": 1.8904,
+					"max": 0.3634,
+					"input": 3820607,
+					"output": 31999,
+					"durationMs": 331574
 				}
 			},
-			"at": "2026-12-31T22:52:09.791Z",
+			"runCount": {
+				"runs": 6,
+				"threshold": 4
+			},
+			"at": "2026-12-31T23:24:30.809Z",
 			"hashes": {
 				"case": "sha256:a9be7b201003979de3667053c485fd9440f2e06aede71a9f50e0d4758773a857",
 				"scope": "sha256:121900f30c982863e326f2ea306db7a8742251261bba566a326a7c35104fd60c",
 				"run": {
 					"case": "56ef4e5c796f191b",
-					"skill": "266eb93a22bcd10c",
+					"skill": "f24004389c333416",
 					"checks": "e93f35fed1d2450a",
 					"timeout": "983bd614bb5afece",
 					"harness": "d84da32b9aa10a02",

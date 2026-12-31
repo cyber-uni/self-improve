@@ -257,6 +257,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: prune#R99; sdd.serves: prune#R99 -->
 - **E73** (derived) An answer that accepts a proposal, or changes an accepted decision's lines, is refused unless `replaced` and `wrote` are lists of text, not both empty, and no entry only names a file.
   <!-- ail sdd.from: reflection#R18; sdd.serves: reflection#R18 -->
+- **E167** (derived) A new rejection sent with `replaced` and `wrote` that are both absent or empty lists is recorded.
+  <!-- ail sdd.from: reflection#R175; sdd.serves: reflection#R175 -->
 - **E87** (accepted) The save of a run, other than one for one lesson, is refused while an accepted change whose grade is contradicted has no revert or replacement that names it, proposed by that save or waiting, or declined or approved in the decision record. The refusal names each such change, and the proposal and its decision keep the changes named.
   <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
 - **E88** (accepted) A revert or replacement an unattended run dropped, or one the same save drops, does not count. One saved with no change named counts, while waiting or once declined, for the change with the same friction.
@@ -386,6 +388,7 @@ flowchart TD
   s3([UC4]) -->|E71| t71[Test 71]
   s5([UC6]) -->|E72| t72[Test 72]
   s3([UC4]) -->|E73| t73[Test 73]
+  s3([UC4]) -->|E167| t167[Test 167]
   s4([UC5]) -->|E74| t74[Test 74]
   s4([UC5]) -->|E75| t75[Test 75]
   s4([UC5]) -->|E76| t76[Test 76]

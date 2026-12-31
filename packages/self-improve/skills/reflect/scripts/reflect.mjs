@@ -2671,6 +2671,9 @@ function runSave(repo, record, stage) {
 	}
 }
 
+/** Whether a `replaced` or `wrote` of a decision is left out or an empty list. */
+const noLines = (list) => list === undefined || (Array.isArray(list) && !list.length)
+
 /** Why an accepted change's `replaced` and `wrote` are not the lines it replaced and wrote, or nothing when they are. */
 function notLines(repo, { replaced, wrote }) {
 	const lists = [replaced, wrote]
@@ -2719,7 +2722,9 @@ function runRecord(repo, record) {
 		}
 		// Checked when the answer is given, and when an earlier decision's lines are changed.
 		const answers = decision.outcome === 'accepted' && proposal
-		const amends = 'replaced' in decision || 'wrote' in decision
+		// A declined proposal wrote nothing, so empty lists say nothing: refusing them would lose the owner's no.
+		const declines = !old && decision.outcome === 'rejected' && [decision.replaced, decision.wrote].every(noLines)
+		const amends = !declines && ('replaced' in decision || 'wrote' in decision)
 		const bad = (answers || amends) && notLines(repo, { ...old, ...decision })
 		if (bad) return { written: false, reason: `decision ${JSON.stringify(id)}: ${bad}` }
 		// A change that failed is kept with its harm, so a later run does not draft it again unaware.

@@ -796,6 +796,32 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(answer({ decisions: [{ id: a, outcome: 'reverted', harm: 'the test still failed' }] }).written).toBe(true)
 	})
 
+	it.each([{ replaced: [], wrote: [] }, { replaced: [] }, { wrote: [] }])(
+		'E167: records a declined proposal sent with %j',
+		(lines) => {
+			const [a, b] = both()
+			const decision = { waiting: a, outcome: 'rejected', reason: 'none given', ...lines }
+			expect(answer({ decisions: [decision], answered: [a] }).written).toBe(true)
+			expect(record()).toMatchObject({ waiting: [{ id: b }], decisions: [{ id: a, outcome: 'rejected' }] })
+		},
+	)
+
+	it('E167: still checks lines a rejection holds, and empty lists anywhere else', () => {
+		const [a, b] = both()
+		put(path.join(repo, 'AGENTS.md'), 'old line\n')
+		const none = { replaced: [], wrote: [] }
+		const to = (id: string, outcome: string, lines: object) =>
+			answer({ decisions: [{ waiting: id, outcome, ...lines }], answered: [id] })
+		expect(to(a, 'rejected', { replaced: [], wrote: ['AGENTS.md'] }).written).toBe(false)
+		expect(to(a, 'rejected', { replaced: 'old line', wrote: [] }).written).toBe(false)
+		expect(to(a, 'accepted', none).written).toBe(false)
+		expect(record().decisions ?? []).toEqual([])
+		expect(to(b, 'accepted', { replaced: [], wrote: ['say b'] }).written).toBe(true)
+		// An earlier accepted decision keeps its lines: empty lists do not wipe them.
+		expect(answer({ decisions: [{ id: b, outcome: 'rejected', ...none }] }).written).toBe(false)
+		expect(record().decisions).toMatchObject([{ id: b, outcome: 'accepted', wrote: ['say b'] }])
+	})
+
 	it('E110: keeps the text of a declined change in its decision', () => {
 		const [a] = both()
 		answer({ decisions: [{ waiting: a, outcome: 'rejected', reason: 'too broad' }], answered: [a] })
