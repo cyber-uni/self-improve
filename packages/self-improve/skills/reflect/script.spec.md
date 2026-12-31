@@ -185,6 +185,10 @@ The `reflect.mjs` commands for this.
   <!-- ail from: reflect#K30; sdd.serves: reflect#K30 -->
 - **E97** (derived) A memory or a merged pull request that adds nothing to recurrence is still kept in the evidence of its proposal and in the sources of the decision.
   <!-- ail from: reflection#R144; sdd.serves: reflection#R144 -->
+- **E110** (derived) The decision that records a proposal as rejected keeps the text of its change.
+  <!-- ail from: reflection#R175; sdd.serves: reflection#R175 -->
+- **E111** (derived) An answer that marks a change reverted or replaced is refused unless the decision holds its harm.
+  <!-- ail from: reflection#R175; sdd.serves: reflection#R175 -->
 
 ### **UC5** — List unread sessions (A1)
 <!-- ail -->
@@ -392,4 +396,6 @@ flowchart TD
   s5([UC6]) -->|E106| t106[Test 106]
   s5([UC6]) -->|E107| t107[Test 107]
   s5([UC6]) -->|E108| t108[Test 108]
+  s3([UC4]) -->|E110| t110[Test 110]
+  s3([UC4]) -->|E111| t111[Test 111]
 ```

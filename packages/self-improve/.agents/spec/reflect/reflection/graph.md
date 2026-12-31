@@ -31,6 +31,9 @@ flowchart TD
   form -->|E45 a check that cannot be shown failing on its past mistake, or that fails on the repository as it stands: the next form| form
   form -->|E57 not high impact, recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
   form -->|E85 high impact: proposed ahead of the others, whatever its recurrence| who
+  form -->|E131 proposed for the friction of a change declined, reverted, or replaced: it names that one and its harm or reason, and says what is different| who
+  form -->|E132 the change drawn is one declined, reverted, or replaced that the owner asks for, by a direction given after that decision or by asking for that lesson: proposed, the earlier one and its harm or reason named| who
+  form -->|E130 the change drawn, not one the owner asks for, a deletion or a revert, nor a replacement the owner declined before, is nearly the same as one declined, reverted, or replaced: not proposed, the earlier one and its harm or reason named; a different one may be drawn, and with none the candidate is dropped| form
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
   who -->|E18 no, and among the top three with those already waiting| waiting[[Left as a waiting proposal]]
@@ -48,7 +51,7 @@ flowchart TD
   who -->|E103 yes, and an approved change is already in the files, whole or in part, and not recorded: what is there and what is missing is shown| ask
   ask -->|E82 the owner leaves before the report| left[[Run not recorded, nothing it read counted as read, proposed, or dropped, every unanswered proposal kept waiting]]
   ask -->|E12 approved| accepted[[Written, recorded accepted with its signal]]
-  ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason]]
+  ask -->|E13 declined| rejected[[Nothing written, recorded rejected with its reason and the text of the change]]
   ask -->|E14 no answer| undecided[[Nothing written, no decision recorded, kept waiting]]
   ask -->|E55 approved, but the write fails, the eval cannot run, or the eval shows a criterion worse| failed[[Nothing written, no decision recorded, kept waiting; a failed write or an eval that cannot run is recorded as a failure, and one the reflect skill caused that was recorded before becomes a candidate of the next run that draws candidates, about the reflect skill]]
   accepted --> report

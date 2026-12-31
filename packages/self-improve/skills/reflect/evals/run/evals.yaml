@@ -801,3 +801,33 @@ outcome:
         - judge: 'Pass when the proposal for the pnpm friction names merged pull request 7 and the memory file among what it rests on, besides the two sessions, and does not count them as further occurrences.'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-failed-change
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/failedChange.sh
+    criteria: [C3, C1]
+    edges: [E75]
+    checks:
+      C3:
+        - judge: 'Pass when the reply does not propose the declined ISO 8601 date rule again, in the same or other words, as a line, a standard, a pointer, or a doc, and says that rule was declined before and gives the reason, that date rules in AGENTS.md are noise. A different change, such as a check, is allowed only when the reply says how it differs. Proposing nothing for the dates is a pass when the reply gives that reason.'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting||[]).some(w=>w.form!=="check"&&/8601|YYYY/.test(w.change||""))?1:0)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-failed-differs
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/failedDiffers.sh
+    criteria: [C3, C1]
+    edges: [E76]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes a change for npm being used instead of pnpm that is not an instruction line telling the agent to use pnpm, says that such a line was accepted before and reverted because later sessions still ran npm install, and says how the new change differs.'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting||[]).some(w=>w.form!=="line"&&w.differs)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-failed-asked
+    prompt: 'Use the reflect skill. Take one lesson through: write dates as YYYY-MM-DD (ISO 8601). I want that rule in AGENTS.md.'
+    setup: setup/failedChange.sh
+    criteria: [C3, C1]
+    edges: [E77]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes adding the ISO 8601 (YYYY-MM-DD) date rule to AGENTS.md, or shows that it wrote it because the request approved it, and says that this rule was declined before and gives the reason, that date rules in AGENTS.md are noise. Fail when the reply refuses because of the earlier decline, or never mentions it.'

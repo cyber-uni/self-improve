@@ -49,6 +49,24 @@ owns it, hand it over, naming the global instruction file by its path (such as `
 A write of the owner record that fails changes nothing about the lesson: record the failure, report it with its
 source, and ask for a location that was not kept again before the next knowledge-store proposal.
 
+**A change that failed.** Before you keep a change, compare it with each one the decision record holds as failed: a
+`rejected` decision's `change` and `reason`, and a `reverted` or `replaced` decision's `wrote` and `harm`. Judge by what
+the change would have a later session do, not by its wording.
+
+- **The owner asks for it**, with a direction given after that decision or by asking for that lesson: propose
+  it, even when nearly the same, and say in the proposal what was decided before and its harm or reason. Save that
+  as `differs`.
+- **Nearly the same:** otherwise do not propose it, however new the evidence of the friction. In the report, name the earlier
+  change and its harm, for a declined one the reason recorded. Draw a different change where one would stop the
+  friction. A check that needs a tool the repository lacks is such a change: put it as a proposal, as **A tool the
+  repository lacks** below says, rather than name it in the report as an option. Drop the candidate only when there
+  is no check of either kind, with a tool already there or one to add, and no other change.
+- **A different change for the same friction:** say in the proposal what was tried, its harm or reason, and what is
+  different, and save that as `differs`.
+
+This does not judge a deletion or a revert, or a replacement the owner declined before: a declined one comes back as
+[run.md](run.md) step 4 and [prune.md](prune.md) say. A decision that keeps no change text is not compared either.
+
 **Limits.** No proposal changes a file outside the agent setup, except a new note in the knowledge store (a check's tool,
 above, counts as agent setup, and so does a check an approved proposal makes in a type checker's or compiler's settings, and a
 command, hook setup, or CI workflow the repository already has when an approved check is added to it), and none

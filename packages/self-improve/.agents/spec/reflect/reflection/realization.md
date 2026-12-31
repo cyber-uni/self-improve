@@ -580,3 +580,25 @@ The realization of the reflection project spec: for each criterion, the pieces t
   <!-- ail sdd.from: reflect-skill -->
 - **R144.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#E97`.
   <!-- ail sdd.from: reflect-script -->
+
+## R175
+
+- **R175.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-failed-change`, `run-failed-differs`.
+  <!-- ail sdd.from: reflect-skill -->
+- **R175.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#E110`, `tests/reflect-script.test.ts#E111`.
+  <!-- ail sdd.from: reflect-script -->
+
+## R176
+
+- **R176.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-failed-change`, `run-failed-differs`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R177
+
+- **R177.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-failed-change`.
+  <!-- ail sdd.from: reflect-skill -->
+
+## R178
+
+- **R178.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-failed-asked`.
+  <!-- ail sdd.from: reflect-skill -->

@@ -793,7 +793,28 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(record().decisions ?? []).toEqual([])
 		expect(accept({ replaced: ['old line'], wrote: ['Read AGENTS.md first.'] }).written).toBe(true)
 		expect(answer({ decisions: [{ id: a, wrote: ['AGENTS.md'] }] }).written).toBe(false)
-		expect(answer({ decisions: [{ id: a, outcome: 'reverted' }] }).written).toBe(true)
+		expect(answer({ decisions: [{ id: a, outcome: 'reverted', harm: 'the test still failed' }] }).written).toBe(true)
+	})
+
+	it('E110: keeps the text of a declined change in its decision', () => {
+		const [a] = both()
+		answer({ decisions: [{ waiting: a, outcome: 'rejected', reason: 'too broad' }], answered: [a] })
+		expect(record().decisions[0]).toMatchObject({ change: 'say a, because it breaks', reason: 'too broad' })
+	})
+
+	it('E111: refuses to mark a change reverted or replaced without its harm', () => {
+		const [a, b] = both()
+		for (const id of [a, b])
+			answer({ decisions: [{ waiting: id, outcome: 'accepted', replaced: [], wrote: ['x'] }], answered: [id] })
+		for (const [id, outcome] of [
+			[a, 'reverted'],
+			[b, 'replaced'],
+		]) {
+			expect(answer({ decisions: [{ id, outcome }] })).toMatchObject({ written: false })
+			expect(answer({ decisions: [{ id, outcome, harm: ' ' }] }).written).toBe(false)
+			expect(answer({ decisions: [{ id, outcome, harm: 'the owner: it broke the build' }] }).written).toBe(true)
+		}
+		expect(record().decisions).toMatchObject([{ wrote: ['x'], harm: 'the owner: it broke the build' }, {}])
 	})
 
 	it('E52: gives each decision its own id, so a later answer never overwrites an earlier one', () => {
