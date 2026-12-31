@@ -390,6 +390,10 @@ Council 2026-12-25, Q44 O1 ("yes"): under sdd 0.10.0, a statement whose record s
 
 Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
 
+Extended with what an eval of a wholly deleted skill gates. The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded the two added sentences from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved their wording.
+
+On 2026-12-31 the owner typed, as relayed by the coordinating session, "q127 no. should exclude them. give them benefit of doubt. ok with others". For Q128 the recommendation accepted was "those of skills the same change edits and of skills that declare a dependency on the deleted one." For Q129 it was "yes, no gate, since the original is unchanged." "An eval of another skill still applies" now names which.
+
 ## R67
 
 Record before 2026-12-24: (assumed, from f853138, serves UC1.13)
@@ -783,6 +787,8 @@ Derived from how the retro skill was split into the skill and its script, by the
 ## R50.1
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
+
+Added the case `prune-skill-delete`, for the deletion of a whole skill that has an eval of its own.
 
 ## R54.1
 

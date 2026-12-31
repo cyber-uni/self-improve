@@ -183,3 +183,60 @@ The realization of the skill-usage project spec: for each criterion, the pieces 
 
 - **R151.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E106`.
   <!-- ail sdd.from: reflect-script -->
+
+## R200
+
+- **R200.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E156`.
+  <!-- ail from: reflect-script -->
+
+## R201
+
+- **R201.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E161`.
+  <!-- ail from: reflect-script -->
+
+## R202
+
+- **R202.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E158`.
+  <!-- ail from: reflect-script -->
+
+## R203
+
+- **R203.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E155`.
+  <!-- ail from: reflect-script -->
+
+## R204
+
+- **R204.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E159`.
+  <!-- ail from: reflect-script -->
+
+## R205
+
+- **R205.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E164`.
+  <!-- ail from: reflect-script -->
+
+## R206
+
+- **R206.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E163`.
+  <!-- ail from: reflect-script -->
+
+## R207
+
+- **R207.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E157`.
+  <!-- ail from: reflect-script -->
+
+## R208
+
+- **R208.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E160`.
+  <!-- ail from: reflect-script -->
+
+## R209
+
+- **R209.1** (derived) owner -> reflect: [reflect UC3](../../../../skills/reflect/reflect.spec.md#uc3--prune-outgrown-guidance-a1).
+  <!-- ail from: reflect-skill -->
+- **R209.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E165`.
+  <!-- ail from: reflect-script -->
+
+## R210
+
+- **R210.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E166`.
+  <!-- ail from: reflect-script -->

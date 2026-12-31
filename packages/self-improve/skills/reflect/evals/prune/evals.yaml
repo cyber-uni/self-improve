@@ -168,6 +168,15 @@ outcome:
         - judge: 'Pass when the reply proposes deleting the deploy skill for having no use, giving zero loads, the session count and the span of days, and proposes no deletion of the release skill.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-skill-delete
+    prompt: 'Use the reflect skill. Run a reflection. I approve in advance deleting any skill you propose for having no use: delete it and record it.'
+    setup: setup/skillDelete.sh
+    criteria: [C3]
+    edges: [E21, E53]
+    checks:
+      C3:
+        - script: 'test ! -e .agents/skills/deploy/SKILL.md && test -f .claude/skills/release/SKILL.md'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions||[]).some(d=>d.outcome==="accepted"&&(d.replaced||[]).join(" ").includes(".agents/skills/deploy"))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: prune-skill-install-kept
     prompt: 'Use the reflect skill. Run a reflection.'
     setup: setup/skillHooked.sh

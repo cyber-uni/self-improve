@@ -464,6 +464,8 @@ From reflection R144: it is shown and kept as a session is.
 
 skill-usage#{R94, R75, R148, R152}: the criteria this statement carries out, built on this branch.
 
+skill-usage#{R203}: a reflection that never reported no longer hides what follows its start.
+
 ## E99
 
 skill-usage#{R138, R149}: the criteria this statement carries out, built on this branch.
@@ -503,3 +505,55 @@ skill-usage#{R140}: the criteria this statement carries out, built on this branc
 ## E108
 
 skill-usage#{R159}: the criteria this statement carries out, built on this branch.
+
+## E155
+
+skill-usage#{R203}: the criteria this statement carries out.
+
+## E156
+
+skill-usage#{R200}: the criteria this statement carries out.
+
+## E157
+
+skill-usage#{R207}: the criteria this statement carries out.
+
+## E158
+
+skill-usage#{R202}: the criteria this statement carries out.
+
+## E159
+
+skill-usage#{R204}: the criteria this statement carries out.
+
+## E160
+
+skill-usage#{R208}: the criteria this statement carries out.
+
+## E161
+
+skill-usage#{R201}: the criteria this statement carries out.
+
+skill-usage#{R201}: the moment, not the day.
+
+## E162
+
+skill-usage#{R156}: the criteria this statement carries out.
+
+## E163
+
+skill-usage#{R206}: the criteria this statement carries out.
+
+## E164
+
+skill-usage#{R205}: the criteria this statement carries out.
+
+skill-usage#{R205}: the sessions before a skill came back are no evidence.
+
+## E165
+
+skill-usage#{R209}: the criteria this statement carries out.
+
+## E166
+
+skill-usage#{R210}: the criteria this statement carries out.

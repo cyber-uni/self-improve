@@ -54,7 +54,7 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail sdd.from: reflection#{R125, R126, R127}; sdd.serves: reflection#{R125, R126, R127} -->
 - **E38** (derived) A check proposal says where the check runs, and an approved one adds its recommended tool, config, and lockfile entry and joins it to what already runs.
   <!-- ail sdd.from: reflection#{R17, R127, R128}; sdd.serves: reflection#{R17, R127, R128} -->
-- **E13** (derived) A skill change names the skill's eval as its gate and is written only when no criterion is worse.
+- **E13** (derived) A skill change names the skill's eval as its gate and is written only when no criterion is worse; an eval of a skill the change deletes whole is no gate, while those of skills that depend on it, and of other skills the change edits, still are.
   <!-- ail sdd.from: reflection#{R50, R76}; sdd.serves: reflection#{R50, R76} -->
 - **E14** (derived) An approved proposal is written as proposed and recorded with signal, lines, friction, and sources; a declined one is recorded with its reason; an unanswered one waits.
   <!-- ail sdd.from: reflection#{R18, R19, R20, R54, R80, R59}; sdd.serves: reflection#{R18, R19, R20, R54, R80, R59} -->

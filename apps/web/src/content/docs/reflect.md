@@ -95,8 +95,11 @@ Nothing is proposed for a skill that an agent definition preloads or that someth
 that also brings hooks, agents, MCP servers, commands, or anything else besides skills, since that use cannot be
 counted. A lock file older than version 2 cannot show a skill unedited, so those are left alone too.
 
-> **Check before you approve a removal.** A use can be missed, so a skill shown as never loaded may still be used or
-> needed: by another tool, by a script or hook that runs its files, or in a session whose load was not recorded.
+A script, hook, or CI job can use a skill without loading it, so a skill or plugin that one of the repository's names
+is kept as well. The match is on the name, so a skill named with a common word, such as `test`, is likely kept.
+
+> **Check before you approve a removal.** A skill shown as never loaded may still be needed: a script or CI job outside
+> this repository may use it, and only the sessions read into this clone are counted.
 
 The report gives one line that counts what was kept and why. Ask for the list to see each one. The evidence covers only this clone's
 record, not your other clones, other users, or other machines.
