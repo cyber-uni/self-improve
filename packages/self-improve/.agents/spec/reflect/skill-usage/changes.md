@@ -94,7 +94,7 @@ The owner was asked on 2026-12-30, as one question with three recommendations, a
 
 ## R158
 
-Agent reading of when a waiting skill deletion is still put: only while it still qualifies, so a used skill is not approved for deletion on stale evidence. On 2026-12-30 the owner typed "q52: yes", an ok to the readings asked, so accepted. The Q83 and Q85 wording, never proposed, added R142 and R161 to the list. Settled on 2026-12-30 by the coordinating session 7726b9 under P2, not by the owner (mail 1798681725712-34ee72, as relayed; this writer did not read the mail). "Q92: yes. An approved skill deletion found in the files and not recorded follows reflection R120: the run shows what is there and what is missing and records the answer." It keeps the proposal, removes nothing more, and matches R120, which the Council accepted.
+Agent reading of when a waiting skill deletion is still put: only while it still qualifies, so a used skill is not approved for deletion on stale evidence. On 2026-12-30 the owner typed "q52: yes", an ok to the readings asked, so accepted. The Q83 and Q85 wording, never proposed, added R142 and R161 to the list. On 2026-12-30 the Council confirmed Q92 itself, relayed by coordinating session 7726b9 (mail 1798687727250-5ce30b, as relayed; this writer did not read the mail): "Q92: an approved deletion already in the files and not recorded is shown and its answer recorded. The Council now confirms this itself, so record it as the Council's answer, not as P2." The owner then typed "yes to all" in that session; reading that as approving the relayed wording is the agent's. It keeps the proposal, removes nothing more, and matches R120, which the Council accepted.
 
 ## R159
 
