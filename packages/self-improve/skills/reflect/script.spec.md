@@ -263,8 +263,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
 - **E89** (accepted) Nothing is refused for a change whose signal was seen or cannot be told yet, one already reverted, replaced, or deleted, or in a run for one lesson.
   <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
-- **E98** (derived) A skill use is counted from the session record alone, in each shape it shows a load, a failed attempt included; a list of the skills on offer and what a reflection reads count none, and with skill tracking off none is counted.
-  <!-- ail from: skill-usage#{R94, R75, R148, R152}; sdd.serves: skill-usage#{R94, R75, R148, R152} -->
+- **E98** (derived) A skill use is counted from the session record alone, in each shape it shows a load, a failed attempt included; a list of the skills on offer and what the running reflection or one that reported reads count none, and with skill tracking off none is counted.
+  <!-- ail from: skill-usage#{R94, R75, R148, R152, R203}; sdd.serves: skill-usage#{R94, R75, R148, R152, R203} -->
 - **E99** (derived) A name a harness shows, plugin-qualified or not, counts for every skill it fits.
   <!-- ail from: skill-usage#{R138, R149}; sdd.serves: skill-usage#{R138, R149} -->
 - **E100** (derived) A skill is eligible only after 90 days and 20 counted sessions with no use, a save that deletes any other skill is refused, and after a declined deletion only what follows the decline counts.
@@ -285,6 +285,28 @@ The `reflect.mjs` commands for this.
   <!-- ail from: skill-usage#R140; sdd.serves: skill-usage#R140 -->
 - **E108** (derived) The report of every run with skill tracking off gives the line that says unused skills were not checked.
   <!-- ail from: skill-usage#R159; sdd.serves: skill-usage#R159 -->
+- **E155** (derived) What follows the start of a reflection that never reported is counted, and what the running reflection reads stays uncounted.
+  <!-- ail from: skill-usage#R203; sdd.serves: skill-usage#R203 -->
+- **E156** (derived) A counted session makes a skill available only where its harness loads the folder the skill was found in.
+  <!-- ail from: skill-usage#R200; sdd.serves: skill-usage#R200 -->
+- **E157** (derived) A plugin that holds a skill file in a layout whose uses are not counted is kept.
+  <!-- ail from: skill-usage#R207; sdd.serves: skill-usage#R207 -->
+- **E158** (derived) A use under any name a skill's folder goes by counts for every name of that folder.
+  <!-- ail from: skill-usage#R202; sdd.serves: skill-usage#R202 -->
+- **E159** (derived) A name a session loaded is kept, so it counts once a skill of that name is here.
+  <!-- ail from: skill-usage#R204; sdd.serves: skill-usage#R204 -->
+- **E160** (derived) A dependency the user's own skill declares is read, and every part of a form such as `owner/repo@skill` is a name that may be meant.
+  <!-- ail from: skill-usage#R208; sdd.serves: skill-usage#R208 -->
+- **E161** (derived) A harness's record reaches back only to the earliest time any of its sessions still on record last went on, subagent files aside.
+  <!-- ail from: skill-usage#R201; sdd.serves: skill-usage#R201 -->
+- **E162** (derived) A plugin with `experimental` components is kept, since their use is not counted.
+  <!-- ail from: skill-usage#R156; sdd.serves: skill-usage#R156 -->
+- **E163** (derived) A read of skill files by a pattern counts as a use of every skill the pattern can name.
+  <!-- ail from: skill-usage#R206; sdd.serves: skill-usage#R206 -->
+- **E164** (derived) A skill that a run found gone is first seen anew by the run that finds it again, and no session from before it was first seen counts toward its 20.
+  <!-- ail from: skill-usage#R205; sdd.serves: skill-usage#R205 -->
+- **E165** (derived) An eligible install names each of the repository's settings files that enables it.
+  <!-- ail from: skill-usage#R209; sdd.serves: skill-usage#R209 -->
 
 ## Decision graph
 
@@ -398,4 +420,15 @@ flowchart TD
   s5([UC6]) -->|E108| t108[Test 108]
   s3([UC4]) -->|E110| t110[Test 110]
   s3([UC4]) -->|E111| t111[Test 111]
+  s5([UC6]) -->|E155| t155[Test 155]
+  s5([UC6]) -->|E156| t156[Test 156]
+  s5([UC6]) -->|E157| t157[Test 157]
+  s5([UC6]) -->|E158| t158[Test 158]
+  s5([UC6]) -->|E159| t159[Test 159]
+  s5([UC6]) -->|E160| t160[Test 160]
+  s5([UC6]) -->|E161| t161[Test 161]
+  s5([UC6]) -->|E162| t162[Test 162]
+  s5([UC6]) -->|E163| t163[Test 163]
+  s5([UC6]) -->|E164| t164[Test 164]
+  s5([UC6]) -->|E165| t165[Test 165]
 ```

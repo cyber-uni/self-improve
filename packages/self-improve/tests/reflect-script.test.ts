@@ -2548,6 +2548,170 @@ describe('skill usage', () => {
 		expect(usage()).toMatchObject({ eligible: [] })
 	})
 
+	const countedIn = (id: string) => record().usage.skills.sessions.find((s: { id: string }) => s.id === id)
+	const finish = () => {
+		save()
+		report()
+	}
+
+	it('E155: counts what follows a reflection that never reported, and hides this run reads', () => {
+		skill('deploy')
+		skill('release')
+		tracking()
+		transcript('s', 1, typed('self-improve:reflect-run:0123abcd'), call('Skill', { skill: 'deploy' }))
+		start()
+		put(
+			path.join(projects(), slug(), 'now', 'subagents', 'a.jsonl'),
+			JSON.stringify({ cwd: realpathSync(repo), timestamp: daysAgo(0), ...call('Skill', { skill: 'release' }) }),
+		)
+		transcript('now', 0, typed(`self-improve:reflect-run:${runId}`))
+		usage()
+		finish()
+		expect(countedIn('s').used).toEqual(['deploy'])
+		expect(countedIn('now').used).toEqual([])
+	})
+
+	it('E156: takes a session as evidence only for the skills its harness loads', () => {
+		skillAt('.codex/skills', 'elsewhere', 'metadata:\n  internal: true\n')
+		skill('deploy')
+		tracking()
+		history(['deploy', 'elsewhere'], { sessions: [] })
+		start()
+		usage()
+		finish()
+		expect(countedIn('recent').available).toEqual(['deploy'])
+	})
+
+	it.each([
+		['a skills folder nested a level down', 'skills/group/c/SKILL.md'],
+		['its documents folder', 'docs/c/SKILL.md'],
+	])('E157: keeps a plugin that holds a skill in %s', (_, at) => {
+		plugin('mixed', { 'skills/a/SKILL.md': '', [at]: '' })
+		tracking()
+		history(['mixed:a'])
+		start()
+		expect(usage()).toMatchObject({ eligible: [], kept: [{ install: 'install:mixed@mk' }] })
+	})
+
+	it('E158: counts a use under a differently named link for its target', () => {
+		skillAt('.agents/skills', 'real')
+		skillAt('skills', 'shipped')
+		mkdirSync(path.join(repo, '.claude', 'skills'), { recursive: true })
+		symlinkSync(path.join(repo, '.agents', 'skills', 'real'), path.join(repo, '.claude', 'skills', 'alias'))
+		symlinkSync(path.join(repo, 'skills', 'shipped'), path.join(repo, '.claude', 'skills', 'other'))
+		tracking()
+		transcript('s', 1, call('Skill', { skill: 'alias' }), call('Read', { file_path: '/x/skills/shipped/SKILL.md' }))
+		start()
+		usage()
+		finish()
+		expect(countedIn('s').used.sort()).toEqual(['alias', 'other', 'real'])
+	})
+
+	it('E159: keeps a use of a skill that was absent when it was counted', () => {
+		tracking()
+		history(['deploy'])
+		transcript('s', 1, call('Skill', { skill: 'deploy' }))
+		start()
+		usage()
+		finish()
+		rmSync(path.join(projects(), slug(), 's.jsonl'))
+		skill('deploy')
+		start()
+		expect(eligible()).toEqual([])
+	})
+
+	it.each([['acme/tools@deploy'], ['acme/tools/deploy'], ['acme/tools#deploy']])(
+		'E160: reads a dependency written as %s in a user skill',
+		(form) => {
+			skill('deploy')
+			put(path.join(env.HOME as string, '.claude', 'skills', 'mine', 'SKILL.md'), `---\ndependencies: [${form}]\n---\n`)
+			tracking()
+			history(['deploy'])
+			start()
+			expect(usage()).toMatchObject({ eligible: [], kept: [{ install: 'skill:deploy' }] })
+		},
+	)
+
+	it('E161: leaves a gap that one session started long ago does not cover', () => {
+		skill('deploy')
+		tracking()
+		history(['deploy'], {
+			coverage: { 'claude-code': [{ from: daysAgo(120), to: daysAgo(40), covered: true, loads: 'recorded' }] },
+		})
+		transcript('resumed', 100, { ...typed('again'), timestamp: daysAgo(2) })
+		start()
+		expect(usage()).toMatchObject({ eligible: [], withheld: expect.stringContaining('not fully covered') })
+	})
+
+	it('E162: keeps a plugin with experimental components', () => {
+		plugin('trial', { 'skills/a/SKILL.md': '' })
+		put(path.join(base, 'plugins', 'trial', '.claude-plugin', 'plugin.json'), {
+			name: 'trial',
+			experimental: { themes: './themes.json' },
+		})
+		tracking()
+		history(['trial:a'])
+		start()
+		expect(usage()).toMatchObject({ eligible: [], kept: [{ reason: 'it also brings experimental' }] })
+	})
+
+	it.each([
+		['cat .claude/skills/*/SKILL.md'],
+		['head .claude/skills/dep?oy/SKILL.md'],
+		['cat skills/{deploy,x}/SKILL.md'],
+		['cat .claude/skills/*/*.md'],
+	])('E163: counts the glob read `%s`', (command) => {
+		skill('deploy')
+		tracking()
+		history(['deploy'])
+		transcript('s', 1, call('Bash', { command }))
+		start()
+		expect(eligible()).toEqual([])
+	})
+
+	it('E164: starts a skill over once it was seen gone', () => {
+		tracking()
+		history(['deploy'])
+		start()
+		usage()
+		finish()
+		skill('deploy')
+		start()
+		expect(usage()).toMatchObject({ eligible: [], kept: [] })
+		finish()
+		expect(Date.parse(record().usage.skills.skills.deploy.firstSeen)).toBeGreaterThan(Date.parse(daysAgo(1)))
+		// Ninety days on, the sessions from before it came back are no evidence that it goes unused.
+		const later = record()
+		later.usage.skills.skills.deploy.firstSeen = daysAgo(91)
+		later.usage.skills.sessions = later.usage.skills.sessions.map((s: object, i: number) => ({
+			...s,
+			date: daysAgo(92 + i),
+		}))
+		write(later)
+		start()
+		expect(eligible()).toEqual([])
+		finish()
+	})
+
+	it('E165: names no settings file that turns the plugin off', () => {
+		plugin('pure', { 'skills/a/SKILL.md': '' })
+		put(path.join(repo, '.claude', 'settings.json'), { enabledPlugins: { 'pure@mk': false } })
+		put(path.join(repo, '.claude', 'settings.local.json'), { enabledPlugins: { 'pure@mk': true } })
+		tracking()
+		history(['pure:a'])
+		start()
+		expect(usage().eligible).toMatchObject([{ settings: ['.claude/settings.local.json'] }])
+	})
+
+	it('E165: names the settings files that enable a plugin it proposes', () => {
+		plugin('pure', { 'skills/a/SKILL.md': '' })
+		put(path.join(repo, '.claude', 'settings.local.json'), { enabledPlugins: { 'pure@mk': true } })
+		tracking()
+		history(['pure:a'])
+		start()
+		expect(usage().eligible).toMatchObject([{ settings: ['.claude/settings.json', '.claude/settings.local.json'] }])
+	})
+
 	it('E105: takes `internal` only directly under `metadata`', () => {
 		skillAt('.claude/skills', 'nested', 'metadata:\n  other:\n    internal: true\n')
 		skillAt('.claude/skills', 'later', 'metadata:\n  owner: me\n\n  internal: true\n')

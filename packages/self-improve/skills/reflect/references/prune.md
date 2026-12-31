@@ -83,8 +83,8 @@ report adds no use and shows no skill unused.
 - Propose each `eligible` item on its own, form `delete`, with its `section` as given and its `say` line as its
   evidence. For a `skill:` item, delete exactly the paths in its `remove` (where one is a link, the link, never what it
   points to) and, when it has a `lockEntry`, that entry of `skills-lock.json`; nothing else of that name. For an
-  `install:` item, remove that plugin's line from `enabledPlugins`: the whole install, never a part of it, and nothing
-  inside the skill. Once removed, give in the decision's `replaced` the text of what was removed, one string each,
+  `install:` item, remove that plugin's line from `enabledPlugins` in each file its `settings` names: the whole
+  install, never a part of it, and nothing inside the skill. Once removed, give in the decision's `replaced` the text of what was removed, one string each,
   never a bare file name: the `enabledPlugins` line, or `removed <path>` for a folder or link.
 - Say what was kept only through `keptLine`, copied as it is into the report: a line of counts, and nothing else about
   them. A kept skill or plugin is not a dropped candidate, so write no name of one anywhere in your reply, not in a

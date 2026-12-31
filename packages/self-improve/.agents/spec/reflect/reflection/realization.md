@@ -179,7 +179,7 @@ The realization of the reflection project spec: for each criterion, the pieces t
 
 ## R50
 
-- **R50.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-eval-gate`, `run-eval-worse`, `run-eval-unrunnable`.
+- **R50.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-eval-gate`, `run-eval-worse`, `run-eval-unrunnable`, `prune-skill-delete`.
   <!-- ail sdd.from: reflect-skill -->
 - **R50.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#R114`.
   <!-- ail sdd.from: reflect-script -->

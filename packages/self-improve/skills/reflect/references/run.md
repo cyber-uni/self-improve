@@ -195,7 +195,8 @@ for (g), the reason beside the line in the change.
 3. A change to a skill or customization whose repository has an eval for that skill names that eval as its gate. On
    approval, run the eval on the changed skill and compare: write only when no criterion is worse. A criterion worse:
    write nothing, keep the proposal waiting, record no decision, and name the criterion. An eval that cannot be run: as
-   under "Not written".
+   under "Not written". Deleting a whole skill, or a whole install, runs no eval of a skill it deletes, since none of
+   that skill is left to test, so such an eval is never one that cannot be run; other skills' evals still apply.
 
 ## 7. Write, record, report
 

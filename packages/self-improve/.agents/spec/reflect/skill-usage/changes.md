@@ -24,6 +24,8 @@ Round 2 spec judge (claude-opus-5-6), 2026-12-30, F21: names R139 too.
 
 Round 5 spec judge (claude-opus-5-6), 2026-12-30, F31: names R142 and R161 too.
 
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J14: R207 added to the list.
+
 ## UC1.1
 
 Council 2026-12-25, P31 ("yes to both"): the skill half of prune UC1.3, its state kept. Replaced the line of UC1: "- Extensions (assumed) none, added next".
@@ -48,6 +50,8 @@ Split from prune R51 on 2026-12-25, P31 ("yes to both"), the words divided and n
 
 Split from prune R53 on 2026-12-25, P31 ("yes to both"); earlier history is in the record of prune R53. For Q49 (2026-12-30, "ok with others") the recommendation accepted was "Its own setting, off by default, so you can turn it on for one repository." Q51 lets R155 withhold it, as R156 does, and Q82 R139. On 2026-12-30 the owner typed "q53: I see. of course. q54: agree. q55: ok. q52: yes"; the coordinating session relayed the wording asked (mail 1798667339008-9b388d, as it reported it). For Q83 it was "never propose deleting the source of a skill the repository makes and ships. Propose only skills installed for the agents here to use." (answered "I see. of course."), and for Q85 "never propose removing a skill that an agent definition preloads" (answered "ok"). So R142 and R161 withhold it too.
 
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J14: R207 added to the list. Wording changed by the agent; the owner has not approved it.
+
 ## R96
 
 Split from prune R70 on 2026-12-25, P31 ("yes to both"), the words divided and not changed in meaning; the earlier history is in the record of prune R70. On 2026-12-30 the owner was asked one question with three recommendations and answered "ok with others" (relayed by the coordinating session; also on https://github.com/cyber-uni/self-improve/issues/5). For Q49 the recommendation accepted was "Its own setting, off by default, so you can turn it on for one repository." So the covered span is the one kept for skill tracking (R153).
@@ -63,6 +67,8 @@ From "a lot of the harnesses already report that" and "agree with your recommend
 ## R93
 
 Council 2026-12-25: an unused installed skill is removed as a deletion of its install, F122 O1 ("ok"), and a shared install only when every skill it brings is unused, F127 O1 ("Agree."). Q51 ("ok with others", 2026-12-30) lets R155 withhold the removal, as R156 does, and Q82 R139. On 2026-12-30 the owner typed "q53: I see. of course. q54: agree. q55: ok. q52: yes"; the coordinating session relayed the wording asked (mail 1798667339008-9b388d, as it reported it). For Q83 it was "never propose deleting the source of a skill the repository makes and ships. Propose only skills installed for the agents here to use." (answered "I see. of course."), and for Q85 "never propose removing a skill that an agent definition preloads" (answered "ok"). So R142 and R161 withhold it too.
+
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J14: R207 added to the list. Wording changed by the agent; the owner has not approved it.
 
 ## R152
 
@@ -96,6 +102,8 @@ The owner was asked on 2026-12-30, as one question with three recommendations, a
 
 Agent reading of when a waiting skill deletion is still put: only while it still qualifies, so a used skill is not approved for deletion on stale evidence. On 2026-12-30 the owner typed "q52: yes", an ok to the readings asked, so accepted. The Q83 and Q85 wording, never proposed, added R142 and R161 to the list. On 2026-12-30 the Council confirmed Q92 itself, relayed by coordinating session 7726b9 (mail 1798687727250-5ce30b, as relayed; this writer did not read the mail): "Q92: an approved deletion already in the files and not recorded is shown and its answer recorded. The Council now confirms this itself, so record it as the Council's answer, not as P2." The owner then typed "yes to all" in that session; reading that as approving the relayed wording is the agent's. It keeps the proposal, removes nothing more, and matches R120, which the Council accepted.
 
+R207 added to the list of what keeps a skill, since R207 keeps a plugin too. The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent made this wording change from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved the new wording.
+
 ## R159
 
 Agent reading: the report says skills were not checked, as R99 and R100 do for sections. On 2026-12-30 the owner typed "q53: I see. of course. q54: agree. q55: ok. q52: yes"; the coordinating session relayed the wording asked (mail 1798667339008-9b388d, as it reported it). For Q82 it was that the assumed details hold as the spec lists them, answered "yes", an ok to a proposal, so accepted.
@@ -103,6 +111,8 @@ Agent reading: the report says skills were not checked, as R99 and R100 do for s
 ## R160
 
 Began as the agent's reading that the report names what was withheld and why, confirmed by "q52: yes" (2026-12-30). Q86 changed the default to counts. On 2026-12-30 the owner typed "ok" to the questions as the coordinating session relayed them (mail 1798676432735-bfb7be, as it reported it; this writer did not read the mail). Reading that "ok" as approving the relayed wording is the agent's; an ok to a proposal, so accepted. The relayed wording for Q86: "by default the report gives one line of counts by reason, for example "14 unused skills kept: 9 written here, 3 preloaded by agents, 2 in plugins that also bring hooks. Ask for the list." The user asks reflect for the details; there is no flag. This changes R137 and R144, and replaces R147: skills written here are counted, not silently left out. R146 (every agent definition counts, the user's own and plugins' included) and R148 (a failed load is a use) stand."
+
+R207 added to the list of what keeps a skill, since R207 keeps a plugin too. The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent made this wording change from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved the new wording.
 
 ## R138
 
@@ -123,6 +133,8 @@ Agent reading: an unattended run leaves a skill deletion waiting, as R42 leaves 
 ## R142
 
 Q83 (2026-12-30, "I see. of course.") first made this "never propose deleting the source of a skill the repository makes and ships. Propose only skills installed for the agents here to use." Q87 replaced that test with a closed list. On 2026-12-30 the owner typed "ok" to the questions as the coordinating session relayed them (mail 1798676432735-bfb7be, as it reported it; this writer did not read the mail). Reading that "ok" as approving the relayed wording is the agent's; an ok to a proposal, so accepted. The relayed wording for Q87: "never guess whether a skill is public. Propose removal, for having no use, only when the original can be shown to live elsewhere: installed by `npx skills` (listed in `skills-lock.json`) and not edited since: yes; a plugin that brings only skills: yes, as a whole; a link to, or exact copy of, a skill kept elsewhere in the repository: yes, but only the link or copy; written here with `metadata.internal: true` in its frontmatter: yes, unless it has uncommitted changes; anything else, in any folder: never. R132, R133, R139, and R143 still withhold. Uses are still counted by skill name; the folder only affects what can be proposed." The same mail: if "not edited since" cannot be shown, do not propose.
+
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J14: R207 added to the list. Wording changed by the agent; the owner has not approved it.
 
 ## R161
 
@@ -339,3 +351,123 @@ Derived from how this branch's build splits skill removal between the `reflect` 
 ## R151.1
 
 Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R200.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R201.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R202.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R203.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R204.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R205.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R206.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R207.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R208.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R209.1
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R209.2
+
+Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
+
+## R200
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+Round 2 spec judge (claude-opus-5-6), 2026-12-30, J13: each harness's folders linked to its documentation, read the same day. Wording changed by the agent; the owner has not approved it.
+
+## R201
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J8: the moment, not the day, and it replaces R73's oldest session. Wording changed by the agent; the owner has not approved it.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+## R202
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+## R203
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+## R204
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+## R205
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J10: only a run with skill tracking on sees a skill gone. Wording changed by the agent; the owner has not approved it.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+## R206
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J7: made to agree with R94. Wording changed by the agent; the owner has not approved it.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+## R207
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J11: which layouts are counted. Wording changed by the agent; the owner has not approved it.
+
+Round 2 spec judge (claude-opus-5-6), 2026-12-30, N1: "directly" governs both folders. Wording changed by the agent; the owner has not approved it.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+## R208
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
+
+Round 2 spec judge (claude-opus-5-6), 2026-12-30, J9: names the plugins the program already reads. Wording changed by the agent; the owner has not approved it.
+
+## R209
+
+The owner's direction of 2026-12-30: "count from session records only; never guess whether a skill is public; when a removal rule could be read two ways, use the reading that removes less; the report gives one line of counts; a skill's own evals do not block deleting that whole skill once approved, while other skills' evals still apply". The agent worded this criterion from that direction and https://github.com/cyber-uni/self-improve/issues/59; the owner has not approved its wording.
+
+Round 1 spec judge (claude-opus-5-6), 2026-12-30, J15: a plugin's install. Wording changed by the agent; the owner has not approved it.
+
+State changed from accepted to assumed, and `Council 2026-12-30` removed from its sources: the owner gave the direction above and never approved this wording.
