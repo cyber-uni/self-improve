@@ -358,6 +358,14 @@ Written 2026-12-28 for reflection#R18: a decision was recorded with a file name 
 
 Written 2026-12-31 by an agent: two of nine `run-decline` eval runs sent empty lists with a rejection, the script refused it, and the run closed without the decline. E73 already limited the refusal to an acceptance and an accepted decision's lines.
 
+## E168
+
+Written 2026-12-31 by an agent: a `run report` chained after a refused `run record` closed the run, so the corrected answer got `no open run`.
+
+## E169
+
+Written 2026-12-31 by an agent with E168, to hold what it must not change.
+
 ## E74
 
 Written 2026-12-28 by an agent for self-improve#31: a run that read part of its sessions marked all of them read.
