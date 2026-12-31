@@ -1,5 +1,35 @@
 # @cyber-uni/self-improve
 
+## 0.4.0
+
+### Minor Changes
+
+- ae01909: `reflect` can propose removing a skill that no session has loaded in a long time. Turn on the new `skillTracking`
+  setting (off by default) to count skill loads from your session records. A removal is proposed only for a skill whose
+  original can be shown to live elsewhere: an unedited `npx skills` install, a plugin that brings only skills, a link or
+  exact copy, or a committed skill marked `metadata.internal: true`. The report counts what was kept and why.
+- 69172da: reflect:
+  
+  - A run stages and commits its changes only when you directly ask; it never pushes, or commits a knowledge-store note.
+  - A merged pull request and the session that did its work count once, and a harness memory counts only when no session shows the same friction. A merged pull request with no known session adds nothing when a session that ran on any day from its first commit to its merge shows the friction. Proposals and decisions keep both, counted or not.
+  - A change to your user-tier settings that live in a git repository is left uncommitted, like a change in the repository.
+  - A line in a folder's instruction file counts as an always-loaded line.
+  - A different repository cloned into the same folder starts a new record.
+  - When a git repository holds the folder of reflect's private records, such as one at your home folder, a run tells you that folder's path so you can exclude it.
+  - Evidence is dated by when the friction was seen, not by a pull request's merge or a file's change, so only friction seen after a rejection raises it again.
+  - A waiting proposal you approved, or whose change an unattended run finds in the files, is kept.
+  - A revert or replacement is drawn against the current lines; a hand edit is shown and removed only when you approve removing it.
+  - Before you approve a recommended tool, nothing the repository lacks is fetched or run.
+  - After records move to the new name, open lessons a 0.1.0 session writes under `retro` are still read, and its other records are named as not read.
+  - A knowledge-store note is only ever superseded.
+  - A secret in a merged pull request or a memory file is not repeated, the same as one in a session or an entry.
+- 88f3621: reflect keeps the text of a change you declined, or one that was reverted or replaced, with what went wrong. A later run does not propose nearly the same change again, and a different one for the same friction says how it differs. A change you ask for yourself is still proposed, naming the earlier decision.
+
+### Patch Changes
+
+- 08511c5: `reflect` no longer proposes removing a skill in several cases where its use was missed, such as a use through a differently named link, through a glob read, or after a reflection that never reported. It also keeps a skill that a script, hook, or CI job in the repository names. A session now counts only for the skills its harness loads. Deleting a whole skill is no longer held back by that skill's own evals.
+- 4b4685a: `reflect` no longer loses a declined proposal when the answer comes with empty `replaced` and `wrote` lists.
+
 ## 0.3.4
 
 ### Patch Changes
