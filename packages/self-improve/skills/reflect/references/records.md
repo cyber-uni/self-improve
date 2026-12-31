@@ -14,7 +14,7 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | `pulls` | the merged pull requests a run that reached its report read |
 | `pullsReadAt` | how far merged pull requests were read: when the last run that read them began |
 | `pending` | by run, the drops and joins its `run save` holds back until its `run report` |
-| `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, undoes, replaced, wrote, sources, models, harnesses, occasions}` |
+| `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, undoes, change, replaced, wrote, harm, sources, models, harnesses, occasions}` |
 | `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, contradictions, undoes, section, hold}`. `hold` is set only once the owner approved it: no unattended run drops it |
 | `handovers` | `{date, friction, change, to, curator, sources}` |
 | `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}`. Also each proposal an unattended run dropped to keep its top three, whole, with `dropped`: when |
@@ -40,7 +40,9 @@ A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry,
 memory file: `{session or entry or failure or pull or memory, date, harness, model, paraphrase}`, a session's with the
 days it `started` and `ended`. `date` is the day the friction was seen. A paraphrase is short, is enough to grade the
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
-`{date, session, model, harness, recurred}`. `replaced` and `wrote` are the text of the lines, one string each, never a file name. `reason` of a rejection is the owner's, or `none given`. A deletion for
+`{date, session, model, harness, recurred}`. `replaced` and `wrote` are the text of the lines, one string each, never a file name. `reason` of a rejection is the owner's, or `none given`, and
+its `change` is the text declined. `harm` is what showed a `reverted` or `replaced` change failed. Both stay as long as
+the decision, so a later run does not draft them again ([choose.md](choose.md)). A deletion for
 having no use also carries `section` (`skill:<name>` or `install:<plugin>@<marketplace>` for a skill). The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,
 `pullsReadAt`, `pending`, and `usage`; do not write them by hand.
 

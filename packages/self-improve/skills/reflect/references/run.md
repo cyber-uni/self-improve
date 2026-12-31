@@ -121,7 +121,7 @@ Read [choose.md](choose.md) and follow it for each surviving candidate.
 ## 6. Save, then propose
 
 Never repeat a secret that a session, an entry, a pull request, or a memory file holds, such as a password or a token,
-in a proposal, a paraphrase, a hand-over, a written change, or the report: say what kind it was instead.
+in a proposal, a paraphrase, a hand-over, a written change, a `harm`, or the report: say what kind it was instead.
 
 The owner may stop answering, so everything is saved before the first question. First finish the prune pass,
 [prune.md](prune.md), if step 2 left any of it, in commands of their own: never chain `run save` onto a read, since
@@ -134,6 +134,7 @@ with an empty list when there is none:
   "highImpact": false, "impact": "evidence for a high-impact rating",
   "joins": "waiting id", "earlier": ["single or decision id"], "elsewhere": ["friction as the owner record has it"],
   "lineReason": "for form line: the reason, also written in change beside the line",
+  "differs": "what failed before for this friction, its harm, and how this change differs",
   "sightings": [{"session": "", "harness": "", "date": "", "started": "", "ended": "", "model": "", "paraphrase": ""},
                 {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""},
                 {"pull": 0, "session": "", "harness": "", "date": "", "firstCommit": "", "merged": "", "paraphrase": ""},
@@ -186,7 +187,8 @@ Then:
    it yet. Then put each proposal in `put` order, on its own, and stop for its answer. Each names: its durable form; the exact change; the sessions,
    entries, merged pull requests, and memory files it rests on, each with the commands and names it shows (what was run, and what the owner asked for
    instead); its recurrence; why no cheaper form would stop the friction; its scope and why no narrower
-   one; each earlier decision on the same friction; for a high-impact one, that rating and its evidence (`impact`); and,
+   one; each earlier decision on the same friction, and, where one of those changes failed, what is different this time
+(`differs`); for a high-impact one, that rating and its evidence (`impact`); and,
 for (g), the reason beside the line in the change.
 2. A change to an existing file is an itemized edit of named lines, never a rewrite. A proposal may create a new file,
    or delete a whole file, naming it.
@@ -215,6 +217,8 @@ named in `waiting`. To change an earlier decision, name its `id` and no `waiting
   it worked) and the lines replaced and written: `replaced` and `wrote` hold the text of those lines, one string per
   line, never a file name; `[]` where there were none. An approved revert, replacement, or deletion of an earlier accepted
   change also sets that decision's (the proposal's `undoes`) `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.
+  With `reverted` or `replaced`, give its `harm`, what showed the change failed: the sessions that contradicted it, the
+  failing check or eval, or the owner's reason in their words. The script refuses the decision without one.
 - **Reworded:** wording the owner gives becomes the proposal, not yet an approved change, also when they say to use it
   exactly and write it. Before writing, put it through the same checks as any proposal: its reason beside an
   always-loaded line, a check shown failing, a skill's eval, the limits in [choose.md](choose.md). When it fails one, write
@@ -223,7 +227,8 @@ named in `waiting`. To change an earlier decision, name its `id` and no `waiting
   in the proposal or the record does not count: say it cannot go into the always-loaded file as it stands because no
   reason is beside it. When it passes, and they approve it, write and record that wording, and no line they did not
   give: add no heading, bullet text, or blank section around it.
-- **Declined:** write nothing. Record it `rejected` with the owner's `reason`, or `none given`. A declined no-use
+- **Declined:** write nothing. Record it `rejected` with the owner's `reason`, or `none given`; the script keeps the
+  declined `change` with it. A declined no-use
   deletion also names its `section` in `declined`, a skill's included.
 - **Unanswered:** record nothing. It already waits.
 - **Not written** (the write fails, or the eval cannot run): write nothing for it, record the failure and no decision,

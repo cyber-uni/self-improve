@@ -2530,6 +2530,9 @@ function runRecord(repo, record) {
 		const amends = 'replaced' in decision || 'wrote' in decision
 		const bad = (answers || amends) && notLines(repo, { ...old, ...decision })
 		if (bad) return { written: false, reason: `decision ${JSON.stringify(id)}: ${bad}` }
+		// A change that failed is kept with its harm, so a later run does not draft it again unaware.
+		if (['reverted', 'replaced'].includes(decision.outcome) && !String(decision.harm ?? old?.harm ?? '').trim())
+			return { written: false, reason: `decision ${JSON.stringify(id)}: give \`harm\`, what showed the change failed` }
 		const sources = proposal ? held(proposal) : []
 		const list = (key) => [...new Set(sources.map((s) => s[key]).filter(Boolean))]
 		const merged = {
@@ -2539,6 +2542,7 @@ function runRecord(repo, record) {
 						friction: proposal.friction,
 						form: proposal.form,
 						...(proposal.undoes ? { undoes: proposal.undoes } : {}),
+						...(decision.outcome === 'rejected' ? { change: proposal.change } : {}),
 						sources,
 						models: list('model'),
 						harnesses: list('harness'),

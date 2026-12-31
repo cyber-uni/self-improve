@@ -1532,14 +1532,40 @@ Council, self-improve#21 comment, 2026-12-30, accepting the recommendations ("ok
 
 Updated through the command: text.
 
+Readiness findings of 2026-12-30, F2 and F5: says that only the matching change is ruled out, as the Council's "drops it or says what is different" speaks of the proposal, and names the recorded reason, since R175 gives a declined change no other harm.
+
 ## R177
 
 The agent's reading of R176 beside R9 and R80: more evidence of a friction does not show that a change which failed would now work, and a declined deletion that returns on a new check is the same change by nature, which R80 already allows.
 
 Updated through the command: text.
 
+Readiness findings of 2026-12-30: F1, a declined replacement is R80's as R80 says, and a no-use deletion R53's; F4, a decision recorded before R175 has no text to match, and R13 still names it.
+
+Updated through the command: text.
+
+Readiness finding of 2026-12-30, closing read: a replacement is exempt only as far as R80 reaches, so the text it writes is still judged against every other failed change.
+
 ## UC1.26
 
 From R176.
 
 Updated through the command: text.
+
+Updated through the command: text.
+
+## R175.1
+
+Added by the code-controller Write of 2026-12-30, on reflection R175.
+
+## R175.2
+
+Added by the code-controller Write of 2026-12-30, on reflection R175.
+
+## R176.1
+
+Added by the code-controller Write of 2026-12-30, on reflection R176.
+
+## R177.1
+
+Added by the code-controller Write of 2026-12-30, on reflection R177.
