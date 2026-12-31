@@ -80,7 +80,7 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail from: R117 -->
   - **UC1.22** (derived) Lines an approved change names were edited after it was drawn: it is not written over the edit, and is shown again (R118).
     <!-- ail from: R118 -->
-  - **UC1.23** (derived) A session or inbox entry read holds a secret: nothing the run proposes, writes, reports, or records repeats it (R119).
+  - **UC1.23** (derived) A session or inbox entry read holds a secret: nothing the run proposes, hands over, writes, reports, or records repeats it (R119).
     <!-- ail from: R119 -->
   - **UC1.24** (derived) Only part of what was listed to read was received: only that is marked read, the report says what was not, and a later run lists it again (R123).
     <!-- ail from: R123 -->
@@ -108,8 +108,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-28 -->
   - **UC6.2** (accepted) The run cannot save its proposals: it stops and reports the failed write.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
-  - **UC6.3** (derived) The run is not inside a git repository, or a source or a record cannot be read: as in a reflection (UC1.1, UC1.10, UC1.15, UC1.16).
-    <!-- ail from: R1 -->
+  - **UC6.3** (derived) The run is not inside a git repository, or a source or a record cannot be read: as in a reflection (UC1.1, UC1.10, UC1.15, UC1.16), except that nothing is handed over: a lesson UC1.16 would hand over is left waiting (R42).
+    <!-- ail from: R1, R42 -->
   <!-- ail sdd.from: a482967 -->
 
 ### **UC7** — Take one high-impact lesson through on its own (A1.1, A1.2)
@@ -134,7 +134,7 @@ The decision graph is in [graph.md](./graph.md).
   - **UC7.3** (accepted) A check drops the lesson: nothing is proposed, and the owner is told why.
     <!-- ail sdd.decided-by: Council 2026-12-25 -->
   - **UC7.4** (accepted) The owner declines the proposal or does not answer it, an approved change cannot be written, the run is not inside a git repository, or a record cannot be read or written: as in a reflection (UC1.8, UC1.9, UC1.14 to UC1.17, UC1.10, UC1.19).
-    <!-- ail sdd.decided-by: Council 2026-12-28 -->
+    <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30 -->
   - **UC7.5** (accepted) The owner does not answer the offer: nothing is recorded, and the lesson can be offered or drawn again.
     <!-- ail sdd.decided-by: Council 2026-12-28 -->
 
@@ -161,21 +161,21 @@ The decision graph is in [graph.md](./graph.md).
 - **R114** (accepted) A waiting proposal whose change the owner approved and that could not be written (R76, R50), or whose change is already in the files, whole or in part, and not recorded (R120), is neither dropped by R43 nor counted among its three. In that ranking, a revert's or replacement's recurrence is the number of occasions that contradicted the change, and a deletion or the usage instruction ranks after every other proposal. Where two rank equal, the one that has waited longer is kept, and between two from the same run either may be. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
 - **R115** (accepted) An offer the owner does not answer records nothing and puts no proposal, and the lesson can be offered again or drawn by the next reflection. (UC7.5, E96)
-  <!-- ail sdd.from: UC7; sdd.decided-by: Council 2026-12-28; sdd.serves: UC7.5 -->
+  <!-- ail from: UC7; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC7.5 -->
 - **R116** (accepted) A deletion, a revert, a replacement, or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which what called for it still holds, with no new evidence needed. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
 - **R117** (accepted) Wording the owner gives for a proposal becomes the proposal: it passes the same checks as any (R14, R50, R67, R85), and on their approval that wording is what is written and recorded. (UC1, E12)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R118** (accepted) An approved change whose named lines were edited after it was drawn is not written over that edit: the owner is shown the change as it would now be, and it is written only on their approval of that. (UC1, E12)
-  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC1 -->
 - **R119** (accepted) No proposal, hand-over, written change, report, or local record repeats a secret, such as a password or a token, that a session or an inbox entry holds. (UC1, E10, E12)
-  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC1 -->
 - **R120** (accepted) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. A later attended run that finds that change already in the files, whole or in part, does not drop it as covered: it shows the owner what is there and what is missing, and records their answer. (UC1.14, E12)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1.14 -->
 - **R121** (accepted) Two runs at once lose none of each other's proposals, decisions, or entries in the owner record. The top three of R43 are ranked over the proposals of both, and one it drops is not lost in this sense. (UC1, UC6.1)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R122** (accepted) Before it ranks them (R43), an unattended run challenges each waiting proposal as R16 says and drops one that no longer survives, naming it and the reason in its report; one R114 protects is kept. (UC6.1, E95)
-  <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
+  <!-- ail from: UC6; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC6.1 -->
 - **R123** (accepted) A run marks as read only what was handed to it, it confirmed as received, and it names as read, part of a session or memory file included; a later run that reaches the sources lists the rest again, and the report says what was not read. (UC1, E97)
   <!-- ail sdd.from: UC1, self-improve#31; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R124** (accepted) The owner can have sessions read again, all of them or those that went on since a date they give: a later run reads each from its start, and no decision, waiting proposal, or other record changes. What is not a date changes nothing. A session read again is the same session: it adds nothing to recurrence, and what it holds is no newer than a rejection, hand-over, or decline made since. (UC1)
@@ -223,8 +223,6 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1.6 -->
 - **R132** (derived) A contradicted change that added a note to the knowledge store is never reverted: the note stays as it is (R64), and the only change proposed for it is a new note that supersedes it. (UC1, E5)
   <!-- ail from: R64, R7; sdd.serves: UC1.6 -->
-- **R133** (assumed) An accepted change none of whose written lines, nor any edit of them, is still in the files is not graded, and the report says it was discarded. (UC1, E4)
-  <!-- ail sdd.serves: UC1 -->
 
 ### Challenge (UC1)
 
@@ -255,8 +253,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.5 -->
 - **R111** (derived) A reflection 0.1.0 ran is still recognized as a reflection in the session record, so R108 holds for what it retold. (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
-- **R135** (derived) A waiting proposal the owner has not approved, whose whole change someone else has since made, is covered (R8): it is not put, and the report names it (R16). One the owner approved is handled as R120 says. (UC1, E7)
-  <!-- ail from: R8, R16, R120; sdd.serves: UC1 -->
+- **R135** (derived) Where the change of a waiting proposal is in the files, whole or in part, an unattended run keeps the proposal (R114, R122). A waiting proposal the owner has not approved, whose whole change someone else has since made, is covered (R8): an attended run does not put it, and the report names it (R16). One the owner approved is handled as R120 says. (UC1, E7, E103, E107)
+  <!-- ail from: R8, R16, R120, R114, R122; sdd.serves: UC1 -->
 
 ### Routing and scope (UC1)
 
@@ -296,8 +294,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.16 -->
 - **R88** (accepted) A run whose write of the owner record fails, adding a friction (R58, R79) or the knowledge store's location (R65), goes on: the lesson it was proposing is proposed, handed over, or kept as it would have been, the failure is recorded as R77 says and reported with its source (R81), and a location not kept is asked for again before the next proposal into the knowledge store. (UC1.17, E57, E64, E68)
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-25; sdd.serves: UC1.17 -->
-- **R137** (assumed) A lesson about one package or folder of the repository is proposed into what guides work there only, such as that folder's instruction file where the harness reads one, rather than the repository-wide instructions, unless a cheaper durable form would stop its friction. (UC1, E10)
-  <!-- ail sdd.serves: UC1 -->
+- **R137** (accepted) A lesson about one package or folder of the repository is proposed into what guides work there only, such as that folder's instruction file where the harness reads one, rather than the repository-wide instructions, unless a cheaper durable form would stop its friction. An instruction line in that folder's file is an always-loaded instruction line, as in the repository-wide file: last in K7's order, and held to R10, R14, and R79. (UC1, E10)
+  <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 
 ### Proposing (UC1)
 
@@ -338,6 +336,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R136** (derived) A type checker's or compiler's settings that an approved check is made in (R126) are part of the agent setup, so editing them changes no file outside it (R17). (UC1, E98)
   <!-- ail from: R126, R17; sdd.serves: UC1 -->
+- **R143** (derived) What R130 bars before approval is fetching or running a tool that would enforce the lesson and that the repository lacks. The tools the run does its own work with, such as git, a forge CLI (R48), or the skill's own script, are not barred. (UC1, E99)
+  <!-- ail from: R130, R48; sdd.serves: UC1 -->
 
 ### Writing and recording (UC1)
 
@@ -367,6 +367,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 - **R110** (derived) A failure the decision record holds with the source `retro`, 0.1.0's name for the skill (R81), counts as one whose source is the reflect skill. (UC1.14)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1.14 -->
+- **R144** (accepted) A merged pull request, or a harness's memory, that shows a friction is shown and kept as a session is: the proposal names it (R13), and the decision keeps a short paraphrase of it with its date and source (R54). (UC1, E10, E12, E13)
+  <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 
 ### Unattended (UC6)
 
@@ -385,12 +387,9 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7 -->
 - **R107** (accepted) A run for one lesson is not a reflection: it does not move when the next one is due, and the next reflection still reads what it has not read. An offer is not limited by the reflection setting's frequency and is not a raise (K18). (UC7, E90)
   <!-- ail sdd.decided-by: Council 2026-12-25; sdd.serves: UC7 -->
-- **R134** (derived) A waiting proposal whose friction the owner declined to turn into a proposal (R105), with no evidence of it dated after the decline, is not put, and is dropped and named in the report. (UC1, UC7.2, E88)
-  <!-- ail from: R105, R16; sdd.serves: UC7.2 -->
+- **R134** (derived) A waiting proposal whose friction the owner declined to turn into a proposal (R105), with no evidence of it dated after the decline, is not put, and is dropped and named in the report, unless an unattended run must keep it (R114, R122), the owner approved it (R135), or the owner now asks for that lesson, which lifts the decline (R105, R106). (UC1, UC7.2, E88, E107)
+  <!-- ail from: R105, R16, R106, R135, R114, R122; sdd.serves: UC7.2 -->
 
 ## Open questions
 
-- Q74: You confirmed UC7.4, R115, R118, R119, and R122 from a one-line summary of each, which the record does not hold. Do the texts as written say what you confirmed? Recommend: confirm them as written. Unsure: a statement recorded as settled may add to your words, and R119 is about secrets.
-- Q75: Does a lesson about one package or folder go to that folder's own setup (R137)? It is assumed.
-- Q76: Is an accepted change that was discarded by hand left ungraded (R133)? It is assumed.
-- Q77: R127 recommends a new tool also where only a hand-written stand-in could enforce the lesson, such as a source-text test in a test runner the repository already has, and limits a lookup's query to the stack and the rule. Do you want both? Recommend: yes, keep R127 as written. Unsure: R127 is settled, its record quotes no words of yours for either, and "suggest setting up one if none found" can also mean the source-text test is proposed.
+

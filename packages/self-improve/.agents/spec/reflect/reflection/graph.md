@@ -21,6 +21,7 @@ flowchart TD
   merge -->|E39 one candidate per friction, with all its evidence| cand{Challenge the candidate}
   cand -->|E7 resolved, covered, or changes nothing| dropped[[Dropped, counted with its reason]]
   cand -->|E8 matches a rejection or an earlier hand-over, no newer evidence| dropped
+  cand -->|E107 with a user, a waiting proposal the owner did not approve: its whole change is in the files, or, with or without a user, the owner declined its lesson with no newer evidence| dropped
   cand -->|E83 matches a waiting proposal| joined[[Joined to that waiting proposal, not proposed beside it]]
   cand -->|E91 no evidence but a reflection retelling the friction: not counted, not kept| dropped
   cand -->|E9 survives| form[Pick the cheapest durable form; recurrence one for its scope rules out an always-loaded line unless high impact]

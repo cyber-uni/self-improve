@@ -8,7 +8,7 @@ Record before 2026-12-24: (assumed, from a482967)
 
 ## K2
 
-From a482967 and 4da2a95; the script form added on review. Council 2026-12-28: "yes to all". Council 2026-12-29, self-improve#23 Q1, on a recommended tool's dev dependency, config, and lockfile entry: "yes to 1,2,3.". Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q22, "ok with others": "reflect may add an approved check to an existing hook or CI workflow", read with its Recommend line, "yes, say so in K2", about "the existing command, hook setup, or CI workflow that an approved check is added to".
+From a482967 and 4da2a95; the script form added on review. Council 2026-12-28: "yes to all". Council 2026-12-29, self-improve#23 Q1, on a recommended tool's dev dependency, config, and lockfile entry: "yes to 1,2,3.". Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q22, "ok with others": "reflect may add an approved check to an existing hook or CI workflow", read with its Recommend line, "yes, say so in K2", about "the existing command, hook setup, or CI workflow that an approved check is added to". Wording only, on a readiness finding of 2026-12-30: the "and" of the wording before the hook and CI clause was added is restored, since without it the tool clause read as customizations made for a check's tool.
 
 ## K3
 
@@ -68,13 +68,11 @@ Council 2026-12-25, Q45 O1 (the owner answered "yes" to P29 and the recommended 
 
 ## K11
 
-From a482967, 397ddd7, f3713fc, c3c3899, and f853138; extended by the Council's answers of 2026-12-24 on what the record holds and on corrupt records, and cut to a definition under P22 ("ok") and P23 ("ok"). Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q20, "ok with others": "each clone keeps its own record, shared by its worktrees", read with its Recommend line, "one record per clone, shared by its worktrees, as built; K11 says that a re-clone or a moved folder starts a new one and the old one stays on disk". Q26: "the decision record stays local and out of git". The newest words rest on a bare ok, so the state is accepted.
+From a482967, 397ddd7, f3713fc, c3c3899, and f853138; extended by the Council's answers of 2026-12-24 on what the record holds and on corrupt records, and cut to a definition under P22 ("ok") and P23 ("ok"). Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). Q20, "ok with others": "each clone keeps its own record, shared by its worktrees", read with its Recommend line, "one record per clone, shared by its worktrees, as built; K11 says that a re-clone or a moved folder starts a new one and the old one stays on disk". Q26: "the decision record stays local and out of git". The newest words rest on a bare ok, so the state is accepted. Council 2026-12-30, in the pod's session: "q28..77:yes". Q30, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "the decision record stays in the user folder, never in the repository, even gitignored. A clone at a new path starts a new record; one at the same path picks up the old one." Accepted, a bare yes. Council 2026-12-30, in the pod's session: "ok", a bare ok to Q33's recommendation: a different repository cloned into the same folder starts a new record when the two share no first commit, and the old one stays on disk. It narrows the earlier words on a clone at the same path.
 
 ## K12
 
-From a482967. The Council accepted the recommended options with "ok with others" (Council 2026-12-24, Q22 O2: an unanswered proposal and one an eval gate stopped are kept as waiting proposals) and answered Q39 with O1 (one whose approved change could not be written is kept too). Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2"; so one saved and not yet put is waiting. It stops waiting when answered, handed over, or no longer surviving, as E43 and R16 say.
-
-Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
+From a482967. The Council accepted the recommended options with "ok with others" (Council 2026-12-24, Q22 O2: an unanswered proposal and one an eval gate stopped are kept as waiting proposals) and answered Q39 with O1 (one whose approved change could not be written is kept too). Council 2026-12-25, S1: "when a run has proposals, it saves all of them as waiting before asking the first, so an owner who leaves mid-run loses none; it records the run as done and marks sessions read only at the report", answered "yes to s1 s2"; so one saved and not yet put is waiting. It stops waiting when answered, handed over, or no longer surviving, as E43 and R16 say. Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok". Council 2026-12-30, in the pod's session: "q28..77:yes". Q28, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "a proposal stays waiting until it is recorded as accepted or rejected." Accepted, a bare yes. The question also named the change that is in the files and not recorded (reflection R120, R114).
 
 ## K13
 
@@ -382,7 +380,7 @@ Written by an agent from the What section and the actor goal it serves, at SDD 0
 
 ## R54
 
-Written by an agent, since the skill committed nothing and the owner reviews a diff the usual way. Council 2026-12-28: "q2 agree". Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). "q23. agree to you" agreed to the unit's counter-proposal, "I disagree: I'd let it commit when you ask directly, and never push or commit to a knowledge store", not to the Recommend line of Q23; it is an exception to R54. Q25 and Q27, "ok with others": "G1 to G9, N3, and R54 stand as written; Q23 adds an exception to R54" and "R54 stays in the project spec". Accepted on bare oks.
+Written by an agent, since the skill committed nothing and the owner reviews a diff the usual way. Council 2026-12-28: "q2 agree". Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). "q23. agree to you" agreed to the unit's counter-proposal, "I disagree: I'd let it commit when you ask directly, and never push or commit to a knowledge store", not to the Recommend line of Q23; it is an exception to R54. Q25 and Q27, "ok with others": "G1 to G9, N3, and R54 stand as written; Q23 adds an exception to R54" and "R54 stays in the project spec". Accepted on bare oks. Council 2026-12-30, in the pod's session: "q28..77:yes". Q31, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "changes to user-tier settings that live in a dotfiles repository are left uncommitted, committed only when the user asks directly, and never pushed." Accepted, a bare yes.
 
 ## R54.1
 
@@ -399,3 +397,19 @@ Edge of the project R54, written 2026-12-29 for self-improve#49: a change of the
 ## R54.4
 
 Edge of the project R54, written 2026-12-29 for self-improve#49: the script writes the repository setting, a checked-in file (script UC2). The reflection spec's own R54 is another criterion, with its edges in that folder.
+
+## K30
+
+From the readiness findings of 2026-12-30. K16 left both open. Memory: per file or per harness; per harness, as files of one memory retell the same sessions. Pull request: count it, or match it as K16 matches an unidentified inbox entry; matched, over the days of its work, since it has no single date and names no harness. A wrong choice moves a count by one.
+
+## R55
+
+Council 2026-12-30, in the pod's session: "ok", a bare ok to Q34's recommendation of yes: when the user's home folder is itself a git repository, the record stays in the user folder and the run tells the user the path so they can exclude it. It keeps K11's place for the record, since ignoring the path is what K11 forbids.
+
+## R55.1
+
+Added by the code-controller Write of 2026-12-30, on the parent R55.
+
+## R55.2
+
+Added by the code-controller Write of 2026-12-30, on the parent R55.

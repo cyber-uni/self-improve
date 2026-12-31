@@ -1184,9 +1184,7 @@ Revised 2026-12-25 on the cold spec judge's finding that the reference was not t
 
 ## UC7.4
 
-Added 2026-12-27 by an agent: R106 takes one lesson through the same approval and recording as any candidate, and no path said what a refusal or a failure does (review finding C6). The options were to repeat each path or to point at UC1's; pointing keeps one home for each.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S7 (Q65), confirming all recommended; the owner saw a one-line summary of each.
+Added 2026-12-27 by an agent: R106 takes one lesson through the same approval and recording as any candidate, and no path said what a refusal or a failure does (review finding C6). The options were to repeat each path or to point at UC1's; pointing keeps one home for each. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S7 (Q65), confirming all recommended; the owner saw a one-line summary of each. Council 2026-12-30, in the pod's session: "q28..77:yes". Q74, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "UC7.4, R115, R118, R119, and R122 stand as written." Accepted, a bare yes. Asked to confirm the full text, which the earlier one-line summary did not show.
 
 ## R113
 
@@ -1210,9 +1208,7 @@ Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any ch
 
 ## R115
 
-Written 2026-12-28 by an agent on the review's finding that this case was unstated. It follows UC7.5.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S5 (Q67), confirming all recommended; the owner saw a one-line summary of each.
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. It follows UC7.5. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S5 (Q67), confirming all recommended; the owner saw a one-line summary of each. Council 2026-12-30, in the pod's session: "q28..77:yes". Q74, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "UC7.4, R115, R118, R119, and R122 stand as written." Accepted, a bare yes. Asked to confirm the full text, which the earlier one-line summary did not show.
 
 ## R116
 
@@ -1232,17 +1228,11 @@ Council 2026-12-28: asked "Do you confirm S14 to S23, with S16 as explained here
 
 ## R118
 
-Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write anyway, to drop it, or to show it again; shown again, since the approval was for other text.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S6 (Q68), confirming all recommended; the owner saw a one-line summary of each.
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. The options were to write anyway, to drop it, or to show it again; shown again, since the approval was for other text. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S6 (Q68), confirming all recommended; the owner saw a one-line summary of each. Council 2026-12-30, in the pod's session: "q28..77:yes". Q74, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "UC7.4, R115, R118, R119, and R122 stand as written." Accepted, a bare yes. Asked to confirm the full text, which the earlier one-line summary did not show.
 
 ## R119
 
-Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would repeat one: a written change can be published.
-
-Revised 2026-12-28 by an agent on the cold judge's third round: the report and the hand-over were left out.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S6 (Q68), confirming all recommended; the owner saw a one-line summary of each.
+Written 2026-12-28 by an agent on the review's finding that this case was unstated. No option would repeat one: a written change can be published. Revised 2026-12-28 by an agent on the cold judge's third round: the report and the hand-over were left out. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S6 (Q68), confirming all recommended; the owner saw a one-line summary of each. Council 2026-12-30, in the pod's session: "q28..77:yes". Q74, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "UC7.4, R115, R118, R119, and R122 stand as written." Accepted, a bare yes. Asked to confirm the full text, which the earlier one-line summary did not show.
 
 ## R120
 
@@ -1334,9 +1324,7 @@ Added by the code-controller Write of 2026-12-30, which placed the Council's ans
 
 ## R122
 
-Written 2026-12-28 by an agent on the cold judge's whole-text round: R16 challenges a waiting proposal only before it is put, and an unattended run puts none. The options were to rank them as they stand or to challenge them first; challenge, since a resolved one would hold a place in the top three, and the skill already does so.
-
-Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S3 (Q69), confirming all recommended; the owner saw a one-line summary of each.
+Written 2026-12-28 by an agent on the cold judge's whole-text round: R16 challenges a waiting proposal only before it is put, and an unattended run puts none. The options were to rank them as they stand or to challenge them first; challenge, since a resolved one would hold a place in the top three, and the skill already does so. Council 2026-12-28: asked "Do you confirm G1 to G9 and S1 to S13, or want any changed?", answered "q2 agree". S3 (Q69), confirming all recommended; the owner saw a one-line summary of each. Council 2026-12-30, in the pod's session: "q28..77:yes". Q74, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "UC7.4, R115, R118, R119, and R122 stand as written." Accepted, a bare yes. Asked to confirm the full text, which the earlier one-line summary did not show.
 
 ## R122.1
 
@@ -1388,7 +1376,7 @@ Council 2026-12-29: asked Q8, "do you confirm R125 (work out the repository's la
 
 ## R127
 
-Written for self-improve#23. Council 2026-12-29, Q1 and Q2 ("yes to 1,2,3."): approval covers the tool's dev dependency, config, and lockfile entry, and the tool is picked from what the repository shows and the model knows. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). "q71: no, try to see if the user repo has one, and suggest setting up one if none found" answers "May a run fetch and run a recommended tool the repository does not have, to show the check failing, before the owner has approved it (R127)?"; the sentence that showed the check failing with that tool is removed and R130 holds the rule.
+Written for self-improve#23. Council 2026-12-29, Q1 and Q2 ("yes to 1,2,3."): approval covers the tool's dev dependency, config, and lockfile entry, and the tool is picked from what the repository shows and the model knows. Council 2026-12-30, one message: "q71: no, try to see if the user repo has one, and suggest setting up one if none found. q23. agree to you. q70: agree. q21: yes. ok with others" (questions as put by unit 7726b9, mail 1798633449510-d5f98c). "q71: no, try to see if the user repo has one, and suggest setting up one if none found" answers "May a run fetch and run a recommended tool the repository does not have, to show the check failing, before the owner has approved it (R127)?"; the sentence that showed the check failing with that tool is removed and R130 holds the rule. Council 2026-12-30, in the pod's session: "q28..77:yes". Q77, as unit 7726b9 put it with a recommendation of yes (mail 1798667339005-631654): "suggest the real linter rather than a test that searches source text; any web lookup mentions only the stack and the rule." Accepted, a bare yes.
 
 ## R127.1
 
@@ -1420,17 +1408,23 @@ Council 2026-12-30, one message in the pod's session: "q71: no, try to see if th
 
 Derived from R64 (no run edits or deletes a note already there; a new note supersedes), against R7, which offers revert or replacement. Added on a review finding: a revert would edit or delete the note.
 
-## R133
-
-Options: grade it as if it were there; leave it ungraded and say so. Chose ungraded, since a signal cannot show whether a change that is not there worked; nothing is written or lost either way.
-
 ## R134
 
 Derived from R105 (not proposed again without new evidence) and R16 (a waiting proposal that does not survive is not put, and the report names it).
 
+Reworded on the readiness findings of 2026-12-30. It dropped a proposal that R114, R120, and R122 keep, and one that R105 and R106 put when the owner asks.
+
+Updated through the command: text.
+
 ## R135
 
 Derived from R8 and R16, with R120, which is about a change the owner approved and a run cut off before recording it. The script marks an approved one apart.
+
+Reworded on the readiness findings of 2026-12-30. It left out a change made in part and did not say how a run tells an approved proposal from another. R114 and R120 speak of the change of an approved proposal, which a run cut off may have written; for any other, R8 and R16 decide. The mark is no decision, so R76 and R120 hold.
+
+Reread the same day against R114, which protects from an unattended run any waiting proposal whose change is in the files, approved or not: the drop is an attended run's only.
+
+Cut back on 2026-12-30 by the Council's answer "ok" to cutting the edge-case rules added in cyber-uni/self-improve#54, filed as self-improve#56. It now holds only what R8, R16, R114, R120, and R122 need: the mark of an approval in the decision record and the handling of a change made in part by someone else are no longer stated.
 
 ## R136
 
@@ -1438,7 +1432,7 @@ Derived from R126, which makes a check out of the type checker's or compiler's s
 
 ## R137
 
-Options: the root instruction file; the folder's own instruction file. Chose the folder, since the parent spec's K7 puts a lesson in the part of the setup responsible for the behavior and G4 keeps always-loaded lines lean; a wrong choice costs one declined or moved proposal, and the owner approves each.
+Options: the root instruction file; the folder's own instruction file. Chose the folder, since the parent spec's K7 puts a lesson in the part of the setup responsible for the behavior and G4 keeps always-loaded lines lean; a wrong choice costs one declined or moved proposal, and the owner approves each. Reworded on the readiness findings of 2026-12-30. Whether the folder's file counts as always loaded was unsaid. Options: yes, or no, as it loads only for work there. Yes, since every session at work there pays for it and a one-off lesson should not be written there sooner than elsewhere (G4). Council 2026-12-30, in the pod's session: "ok", a bare ok to Q75's recommendation of yes: a lesson about one package goes in that package's own setup, and a line in that folder's instruction file counts as always loaded.
 
 ## UC1.21
 
@@ -1452,6 +1446,8 @@ Derived from R118, added on a review finding.
 
 Derived from R119, added on a review finding.
 
+Updated through the command: text.
+
 ## UC1.24
 
 Derived from R123, added on a review finding.
@@ -1463,6 +1459,8 @@ Derived from R124, added on a review finding.
 ## UC6.3
 
 Derived from R1, R4, R78, R83, and R90, which hold for any run; added on a review finding.
+
+Reworded on the readiness findings of 2026-12-30. UC1.16 hands lessons over, which with no user would record a hand-over nobody saw; R42 settles where a lesson goes when it is put.
 
 ## R129.1
 
@@ -1484,14 +1482,6 @@ Added by the code-controller Write of 2026-12-30, which placed the Council's ans
 
 Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
 
-## R133.1
-
-Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
-
-## R133.2
-
-Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
-
 ## R134.1
 
 Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
@@ -1507,3 +1497,23 @@ Added by the code-controller Write of 2026-12-30, which placed the Council's ans
 ## R137.1
 
 Added by the code-controller Write of 2026-12-30, which placed the Council's answers in the realization.
+
+## R143
+
+From the readiness findings of 2026-12-30. R130 answers a question about the recommended tool, and R48 has the run use a forge CLI.
+
+## R144
+
+From the readiness findings of 2026-12-30. R13 and R54 name only sessions and inbox entries, while K16 counts these too. Options: leave them out, or keep them. Kept, since a decision resting only on them could not be graded or matched otherwise. Council 2026-12-30, in the pod's session: "ok", a bare ok to Q79's recommendation of yes: friction seen in a merged pull request or a memory is shown and kept like one seen in a session.
+
+## R143.1
+
+Added by the code-controller Write of 2026-12-30, on reflection R143.
+
+## R144.1
+
+Added by the code-controller Write of 2026-12-30, on reflection R144.
+
+## R144.2
+
+Added by the code-controller Write of 2026-12-30, on reflection R144.
