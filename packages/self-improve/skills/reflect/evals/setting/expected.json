@@ -1,53 +1,31 @@
 {
 	"version": 2,
 	"skill": "reflect",
-	"at": "2026-12-31T20:49:01.413Z",
+	"at": "2026-12-31T23:11:32.909Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 58.8199,
-	"totalRuns": 354,
+	"cost": 92.1906,
+	"totalRuns": 388,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-26T00:20:06.242Z",
-			"2026-12-26T02:35:18.372Z",
-			"2026-12-26T02:38:26.191Z",
-			"2026-12-26T04:06:34.482Z",
-			"2026-12-26T04:09:20.625Z",
-			"2026-12-26T04:11:07.844Z",
-			"2026-12-26T04:13:24.032Z",
-			"2026-12-26T04:15:22.607Z",
-			"2026-12-26T04:17:52.247Z",
-			"2026-12-26T04:20:00.565Z",
-			"2026-12-26T04:22:07.879Z",
-			"2026-12-26T04:29:10.653Z",
-			"2026-12-26T06:39:28.703Z",
-			"2026-12-28T10:13:08.313Z",
-			"2026-12-28T10:23:12.524Z",
-			"2026-12-28T16:54:34.225Z",
-			"2026-12-28T17:03:18.664Z",
-			"2026-12-28T17:07:18.454Z",
-			"2026-12-28T18:07:58.862Z",
-			"2026-12-28T18:18:04.516Z",
-			"2026-12-28T19:30:50.819Z",
-			"2026-12-28T19:38:52.467Z",
-			"2026-12-29T21:58:44.947Z",
 			"2026-12-29T23:16:13.825Z",
-			"2026-12-30T01:08:08.411Z",
-			"2026-12-30T02:36:44.525Z",
 			"2026-12-30T02:38:10.858Z",
-			"2026-12-30T02:39:34.603Z",
-			"2026-12-30T06:47:28.919Z",
-			"2026-12-30T06:48:47.597Z",
-			"2026-12-30T06:50:06.697Z",
 			"2026-12-31T02:30:58.859Z",
-			"2026-12-31T03:58:52.814Z",
-			"2026-12-31T20:49:01.413Z"
+			"2026-12-31T20:49:01.413Z",
+			"2026-12-31T22:15:26.063Z",
+			"2026-12-31T22:22:22.838Z",
+			"2026-12-31T22:33:04.514Z",
+			"2026-12-31T22:43:24.864Z",
+			"2026-12-31T22:52:09.791Z",
+			"2026-12-31T23:03:15.151Z",
+			"2026-12-31T23:06:38.775Z",
+			"2026-12-31T23:11:32.909Z"
 		],
-		"entries": 110
+		"entries": 125
 	},
 	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
 	"reported": {
@@ -73,20 +51,20 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2949,
-					"max": 0.0986,
-					"input": 246561,
-					"output": 1514,
-					"durationMs": 51073
+					"total": 0.1993,
+					"max": 0.0665,
+					"input": 247387,
+					"output": 1619,
+					"durationMs": 45586
 				}
 			},
-			"at": "2026-12-30T01:08:08.411Z",
+			"at": "2026-12-31T22:43:24.864Z",
 			"hashes": {
 				"case": "sha256:a776a46c9b98c96f2d94f50576650afdc334e4a1e95d0cd37231aeefc05e77da",
-				"scope": "sha256:e92de7e84a09a78b707bd7d0b5f39671c0dc2dc12fe44fba39ec879e38268b23",
+				"scope": "sha256:4b734f0fbef89c0ac81945c71b862469c8970e8f21b58881498f0569d03e7e63",
 				"run": {
 					"case": "3835bb522b146f85",
-					"skill": "942c2ac1dbd2592c",
+					"skill": "0e1b36abe38ed69d",
 					"checks": "1db0a63069b87747",
 					"timeout": "983bd614bb5afece",
 					"harness": "d84da32b9aa10a02",
@@ -94,7 +72,7 @@
 					"sandbox": "05c211c6480a50fa",
 					"model": "4667d7dec2710bfc",
 					"judge": "64cf7274ef5e9d5b",
-					"plugin": "4ab6589eb6662a60"
+					"plugin": "453b165f3bbeb414"
 				}
 			}
 		},
@@ -157,17 +135,29 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2063,
-					"max": 0.07,
-					"input": 290741,
-					"output": 1857,
-					"durationMs": 71500
+					"total": 0.2098,
+					"max": 0.0719,
+					"input": 271528,
+					"output": 1851,
+					"durationMs": 40877
 				}
 			},
-			"at": "2026-12-26T04:22:07.879Z",
+			"at": "2026-12-31T22:43:24.864Z",
 			"hashes": {
-				"case": "sha256:f15a26a9aacd4060cd146ce176f20905940574e54ff503f13cf89a365eb59319",
-				"scope": "sha256:122e46acdc6750b4478bcaa8f6f8872d9d21dfad380c2d2c21d1b8dffecf76a4"
+				"case": "sha256:fe604a70c7978a46d88c64fe089c22ec9ca2eb17b2be40ead6181bfd24bbec4f",
+				"scope": "sha256:4b734f0fbef89c0ac81945c71b862469c8970e8f21b58881498f0569d03e7e63",
+				"run": {
+					"case": "68f92b0165b63f3e",
+					"skill": "0e1b36abe38ed69d",
+					"checks": "5d3f06126805c177",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "453b165f3bbeb414"
+				}
 			}
 		},
 		"setting-unstorable": {
@@ -187,49 +177,39 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1878,
-					"max": 0.0633,
-					"input": 244128,
-					"output": 1812,
-					"durationMs": 67981
+					"total": 0.2012,
+					"max": 0.0677,
+					"input": 246724,
+					"output": 1899,
+					"durationMs": 38952
 				}
 			},
-			"at": "2026-12-26T04:22:07.879Z",
+			"at": "2026-12-31T22:43:24.864Z",
 			"hashes": {
-				"case": "sha256:13bc6a258d541317e78b338913ff56b3e8e23648c9bf809f4383a74a2c8b5ab7",
-				"scope": "sha256:122e46acdc6750b4478bcaa8f6f8872d9d21dfad380c2d2c21d1b8dffecf76a4"
+				"case": "sha256:d2c36c75690cd649890003a557f2651e3235096ce6f49fe22dbe8b24f3325534",
+				"scope": "sha256:4b734f0fbef89c0ac81945c71b862469c8970e8f21b58881498f0569d03e7e63",
+				"run": {
+					"case": "3bdf470b88a7e54d",
+					"skill": "0e1b36abe38ed69d",
+					"checks": "919efc941b68298b",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "453b165f3bbeb414"
+				}
 			}
 		}
 	},
 	"inputs": {
-		"sha256:e92de7e84a09a78b707bd7d0b5f39671c0dc2dc12fe44fba39ec879e38268b23": {
-			"SKILL.md front matter": "sha256:fe95b2d0218a4f74a91b65c02db83d4ad0174315f96102b6b07907d02fbd8ad2",
-			"SKILL.md shared text": "sha256:c91021d89ea5b269c0e6fbb34328dbe957ba88eee89c7211f027b800e0476f7c",
-			"SKILL.md ## Script": "sha256:3002e07a228d8a3177010f90df912ac8eaee5e9b1668e2a33506b5d9c5c53b6d",
-			"SKILL.md router row for references/setting.md": "sha256:5faec4684120c78e1cf53d9527c9c520f0fcf804a50276d3dedf9bbcd51127f1",
-			"references/setting.md": "sha256:d2ce174810e9f8770a619c05ec1a5959e5d57d96a1f51c511ac0949609e2f2ca",
-			"reference reflect.direction": "sha256:da098d58560d6a8defd90b9ba5c53138a33b3090438532db97b8b32cf7f1c093",
-			"reference reflect.direction ## What counts": "sha256:4468beaffeaf57a0d4f3a1029ba8df418c2380281a92cff28c2e944f578ca528",
-			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"
-		},
 		"sha256:4b734f0fbef89c0ac81945c71b862469c8970e8f21b58881498f0569d03e7e63": {
 			"SKILL.md front matter": "sha256:fe95b2d0218a4f74a91b65c02db83d4ad0174315f96102b6b07907d02fbd8ad2",
 			"SKILL.md shared text": "sha256:c91021d89ea5b269c0e6fbb34328dbe957ba88eee89c7211f027b800e0476f7c",
 			"SKILL.md ## Script": "sha256:3002e07a228d8a3177010f90df912ac8eaee5e9b1668e2a33506b5d9c5c53b6d",
 			"SKILL.md router row for references/setting.md": "sha256:c776b9572ff1d6f22f82f4d9bd0b3b21af0375eb728382e3477c63a2660c5816",
 			"references/setting.md": "sha256:65777b5c49159ca0b0f358fa36168f958e21d664df6601e6df6d68829e4a58b2",
-			"reference reflect.direction": "sha256:da098d58560d6a8defd90b9ba5c53138a33b3090438532db97b8b32cf7f1c093",
-			"reference reflect.direction ## What counts": "sha256:4468beaffeaf57a0d4f3a1029ba8df418c2380281a92cff28c2e944f578ca528",
-			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"
-		},
-		"sha256:122e46acdc6750b4478bcaa8f6f8872d9d21dfad380c2d2c21d1b8dffecf76a4": {
-			"SKILL.md front matter": "sha256:36b84774d84a2f19861cdd7b025c757f77f3440da2575715c467b2f49b434c0f",
-			"SKILL.md shared text": "sha256:8121e3554b643cf556f36e2703583b1cfb68f95a63dd727d835b4cfac64b64bb",
-			"SKILL.md ## Script": "sha256:66e2c0028890002c5b222193ed8770705ad4b10e963b03f52222b859a590e1c7",
-			"SKILL.md ## Rules for every part": "sha256:d44671acc4f220e0940c8d16c68353a6939a0ce29c45d2b77f72bdd10e7113b1",
-			"SKILL.md ## Done when": "sha256:8c3e76363a0174065ae6453f2f0e96f00e8348b7533ee0f736da591ea2c61714",
-			"SKILL.md router row for references/setting.md": "sha256:d8a319584033adbfb9ecb7a81e66245aae829acfdef1b17d2b8a986b9908d899",
-			"references/setting.md": "sha256:09036767b965962041764b733b1f61329b874868a85bce9d5eea9b357eef9910",
 			"reference reflect.direction": "sha256:da098d58560d6a8defd90b9ba5c53138a33b3090438532db97b8b32cf7f1c093",
 			"reference reflect.direction ## What counts": "sha256:4468beaffeaf57a0d4f3a1029ba8df418c2380281a92cff28c2e944f578ca528",
 			"evals/evals.yaml settings": "sha256:c0c3f7971234c6a04df69a5b8890a8447751616f7b89b9732d427e695f10b6aa"

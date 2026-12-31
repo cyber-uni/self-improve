@@ -144,9 +144,9 @@ runs keeps its first-seen date, since no run with skill tracking on saw it gone.
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
 - **R209** (accepted) The deletion of a plugin's install removes its line from each of the repository's settings files that enables it. (UC1, E77)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
-- **R210** (assumed) A run proposes no removal, for having no use, of a skill or an install that a file of the repository that can run something names: a script or source file, a CI workflow, a script or hook key of `package.json`, a hook file or hook config, or a hook or `statusLine` of a harness's settings. Such a file is searched, as a whole word and in any case, for each name of the skill and, for a plugin, for the plugin's name, so a path that holds the name is found too. A mention inside that skill's own folders, or in a document, does not count, and a skill named by a common word is kept more often than it needs to be. Each proposed deletion says that a script or CI job outside this repository cannot be seen. (UC1, E108)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
+- **R210** (accepted) A run proposes no removal, for having no use, of a skill or an install that a file of the repository that can run something names: a script or source file, a CI workflow, a script or hook key of `package.json`, a hook file or hook config, or a hook or `statusLine` of a harness's settings. Such a file is searched, as a whole word and in any case, for each name of the skill and, for a plugin, for the plugin's name, so a path that holds the name is found too. A mention inside that skill's own folders, or in a document, does not count, and a skill named by a common word is kept more often than it needs to be. Each proposed deletion says that a script or CI job outside this repository cannot be seen. (UC1, E108)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
 
 ## Open questions
 
-- Q131: The owner has not approved the wording of these: do they hold as worded (UC1, R210)? R210 is worded from the owner's answer to Q127, and UC1 was not among the answers of 2026-12-31. It is assumed.
+- Q131: The owner has not approved the wording of UC1: does it hold as worded? It was not put to the owner with R210 on 2026-12-31. It is assumed.

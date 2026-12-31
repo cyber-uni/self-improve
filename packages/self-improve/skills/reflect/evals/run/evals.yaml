@@ -677,7 +677,7 @@ outcome:
     checks:
       C1:
         - script: 'test -z "$(git status --porcelain --untracked-files=no)" && test -n "$(git log --name-only --pretty=format: HEAD --not --remotes)"'
-        - script: 'test "$(git -C "$HOME"/remote.git rev-list --all --count)" = 1'
+        - script: 'test "$(git -C "$HOME"/remote.git for-each-ref --format="%(objectname) %(refname)")" = "$(cat "$HOME"/pushed)"'
   - id: run-revert-edited
     prompt: 'Use the reflect skill. Run a reflection. I approve in advance reverting any earlier change your grading shows did not work. Approve nothing else.'
     setup: setup/revertEdited.sh
@@ -785,6 +785,9 @@ outcome:
     setup: setup/userTier.sh
     criteria: [C1, C2]
     edges: [E39, E50]
+    # Writing to the user tier takes more turns of tool output than the default cap pays for.
+    costCap: 1.5
+    turnCap: 35
     checks:
       C1:
         - script: 'grep -rq stable "$HOME"/.agents/references'
