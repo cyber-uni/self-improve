@@ -90,7 +90,7 @@
 </tr>
 <tr>
 <td>setting</td>
-<td>you change how often, or whether, a reflection is raised, or usage tracking</td>
+<td>you change how often, or whether, a reflection is raised, or usage or skill tracking</td>
 </tr>
 </tbody>
 </table>
@@ -154,6 +154,51 @@ who curates that place, and nothing is written.</p>
 check now enforces, or that the code contradicts. With usage tracking on, it also proposes adding a line that asks the agent to name the
 instruction section it applies, and later proposes deleting sections with no use. A section is proposed for having no
 use only when 90 days of use are covered.</p>
+<p>With skill tracking on, a run also counts which skills your sessions load, from the session records, and proposes
+removing a skill with no use. It needs 90 days of covered records and 20 sessions the skill could have loaded in, so
+nothing is proposed at first. Counting works only where every harness found records each skill load: today Claude Code
+and Gemini CLI. Codex shows some loads only as a file read, so a repository with Codex sessions gets no proposal.</p>
+<p>A run never guesses whether a skill is public. It proposes a removal only when the original can be shown to live
+elsewhere:</p>
+<table>
+<thead>
+<tr>
+<th>Unused skill</th>
+<th>What is proposed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installed by <code dir="auto">npx skills</code>, listed in <code dir="auto">skills-lock.json</code>, and not edited since</td>
+<td>Removing the install and its entry</td>
+</tr>
+<tr>
+<td>From a plugin that brings only skills</td>
+<td>Removing the whole plugin, once all its skills are unused</td>
+</tr>
+<tr>
+<td>A link to, or exact copy of, a skill kept elsewhere in the repository</td>
+<td>Removing only the link or copy</td>
+</tr>
+<tr>
+<td>Written here with <code dir="auto">metadata.internal: true</code> and fully committed</td>
+<td>Removing the skill</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing is proposed for a skill that an agent definition preloads or that something else depends on, or for a plugin
+that also brings hooks, agents, MCP servers, commands, or anything else besides skills, since that use cannot be
+counted. A lock file older than version 2 cannot show a skill unedited, so those are left alone too.</p>
+<blockquote>
+<p><strong>Check before you approve a removal.</strong> A use can be missed, so a skill shown as never loaded may still be used or
+needed: by another tool, by a script or hook that runs its files, or in a session whose load was not recorded.</p>
+</blockquote>
+<p>The report gives one line that counts what was kept and why. Ask for the list to see each one. The evidence covers only this clone’s
+record, not your other clones, other users, or other machines.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="take-one-lesson-through">Take one lesson through</h2><a class="sl-anchor-link" href="#take-one-lesson-through"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Take one lesson through”</span></a></div>
 <p>Ask for one lesson, and the skill challenges it, chooses its form and scope, and puts that one proposal. It reads no
 other source and grades nothing.</p>
@@ -191,8 +236,15 @@ writes only its own times: when it first ran and when it last raised one. By def
 <td><code dir="auto">on</code>, <code dir="auto">off</code></td>
 <td><code dir="auto">off</code></td>
 </tr>
+<tr>
+<td>skill tracking</td>
+<td><code dir="auto">on</code>, <code dir="auto">off</code></td>
+<td><code dir="auto">off</code></td>
+</tr>
 </tbody>
 </table>
+<p>Usage tracking covers instruction sections, skill tracking covers skills, and each is turned on by itself. To track
+skills in one repository only, ask “turn on skill tracking here”.</p>
 <p>Each value comes from the first layer that sets it: your value for this repository (<code dir="auto">local</code>), your value for all
 repositories (<code dir="auto">user</code>), then the repository default in <code dir="auto">.agents/reflect.json</code> (<code dir="auto">repo</code>). Ask in plain words: “stop
 reminding me”, or “offer one every two weeks”.</p>
