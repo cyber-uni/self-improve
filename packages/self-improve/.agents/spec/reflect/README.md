@@ -54,9 +54,9 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
   <!-- ail sdd.from: 258835e -->
-- **K11** (accepted) decision record: the skill's local, untracked record for one repository, kept in the user's folder and never in the repository, not even gitignored, one for each clone and shared by all of that clone's worktrees. A clone at a new path, or a moved folder, starts a new one, and so does a different repository cloned into the same folder, one that shares no first commit with the recorded one; the old one stays on disk. Any other clone at the same path picks up the old one. The criteria that write it say what it holds.
+- **K11** (accepted) decision record: the skill's local, untracked record for one repository, kept in the user's folder and never added to the repository's own files, not even gitignored, and staying in the user's folder where a git repository holds that folder (R55), one for each clone and shared by all of that clone's worktrees. A clone at a new path, or a moved folder, starts a new one, and so does a different repository cloned into the same folder, one that shares no first commit with the recorded one; the old one stays on disk. Any other clone at the same path picks up the old one. The criteria that write it say what it holds.
   <!-- ail from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24, Council 2026-12-30 -->
-- **K12** (accepted) waiting proposal: a proposal kept in the decision record until it is recorded as accepted or rejected, it is handed over, an unattended run drops it (reflection R43), or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), one whose change is in the files and not recorded (reflection R120, R114), or one an eval gate (R50) kept from being written.
+- **K12** (accepted) waiting proposal: a proposal kept in the decision record until it is recorded as accepted or rejected, it is handed over, an unattended run drops it (reflection R43), a run drops it because the owner declined to turn its lesson into a proposal (reflection R134), or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), one whose change is in the files and not recorded (reflection R120, R114), or one an eval gate (R50) kept from being written.
   <!-- ail from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28, Council 2026-12-30 -->
 - **K13** (approved) reflection setting: the choice of mode (off, remind, or offer to start a reflection), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune and skill-usage specs what usage tracking turns on.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
@@ -97,8 +97,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30 -->
 - **K29** (derived) open entry: an entry of the learnings inbox that no run that reached its report has yet drawn on or dropped.
   <!-- ail sdd.from: ebf1dcd -->
-- **K30** (assumed) sighting: one thing K16 counts as showing a friction. All of one harness's memory is one sighting of a friction, however many of its files show it. A merged pull request whose session cannot be identified adds nothing when a counted session between its first commit and its merge shows the same friction, whichever was counted first, and counts once otherwise.
-  <!-- ail -->
+- **K30** (accepted) sighting: one thing K16 counts as showing a friction. All of one harness's memory of a repository's sessions is one sighting of a friction in that repository, however many of its files show it. A merged pull request whose session cannot be identified adds nothing when a counted session that ran on any day from its first commit's to its merge's shows the same friction, whichever was counted first, and counts once otherwise; a session that started before the first commit and went on into those days is one.
+  <!-- ail sdd.decided-by: Council 2026-12-30 -->
 
 ## Goals
 
@@ -123,8 +123,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 ## Non-goals
 
-- **N1** (assumed) Capturing sessions as they happen. The skill installs no hook, and reads sessions only from what a harness or the project already records, after the fact.
-  <!-- ail sdd.from: a482967 -->
+- **N1** (accepted) Capturing sessions as they happen. The skill installs no hook, and reads sessions only from what a harness or the project already records, after the fact; beside those records it reads only its own notes: the learnings inbox (K4), the decision record (K11), and the owner record (K26).
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-30 -->
 - **N2** (assumed) Applying a change without the owner's word on that change. No run, attended or not, writes a change to the
   agent setup that the owner has not approved on its own.
   <!-- ail sdd.from: a482967 -->
@@ -204,13 +204,10 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 - **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it, except that a run stages and commits it when the owner directly asks it to. Even then the run does not push it. A change a run writes to the owner's user-tier settings, such as a customization (K22), that live in a git repository, such as a dotfiles one, is treated the same way. No run commits or pushes a note it adds to a knowledge store (K21), asked or not. (UC*)
   <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: G9 -->
-- **R55** (accepted) Where the user's home folder is itself a git repository, the decision record stays in the user folder all the same, and a run that writes it tells the user its path, so they can exclude it. (UC*)
+- **R55** (accepted) Where a git repository holds the folder that keeps the decision record, such as a home folder that is itself one, the skill's private notes stay in that folder all the same (K11, K26), and a run that writes the decision record tells the user the path of the one folder that holds all of them, the decision record, the learnings inbox, and the owner record, so they can exclude it. (UC*)
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: G9 -->
 
 ## Open questions
-
-- Q29: Is N1's limit, that sessions are read only from what a harness or the project already records, right, given that the skill also reads its own inbox and recorded failures? It is assumed.
-- Q32: Does all of one harness's memory count once for a friction, and does a merged pull request whose session is not known count only when no counted session from the days of its work shows that friction (K30)? It is assumed.
 
 Each child holds its own questions.
 

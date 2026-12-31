@@ -37,7 +37,8 @@ It forgets read positions only: decisions, waiting proposals, and every other re
 session: it counts once, and what it holds is no newer than a rejection, hand-over, or decline made since.
 
 A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, failure, merged pull request, or
-memory file: `{session or entry or failure or pull or memory, date, harness, model, paraphrase}`. A paraphrase is short, is enough to grade the
+memory file: `{session or entry or failure or pull or memory, date, harness, model, paraphrase}`, a session's with the
+days it `started` and `ended`. `date` is the day the friction was seen. A paraphrase is short, is enough to grade the
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
 `{date, session, model, harness, recurred}`. `replaced` and `wrote` are the text of the lines, one string each, never a file name. `reason` of a rejection is the owner's, or `none given`. A deletion for
 having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,

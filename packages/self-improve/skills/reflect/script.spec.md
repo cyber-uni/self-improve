@@ -178,9 +178,9 @@ The `reflect.mjs` commands for this.
   <!-- ail from: reflection#R10; sdd.serves: reflection#R10 -->
 - **E94** (derived) A different repository at the same path, sharing no first commit with the one recorded there, gets a new record folder, and the old one is left on disk; a shallow clone is taken to share it.
   <!-- ail from: reflect#K11; sdd.serves: reflect#K11 -->
-- **E95** (derived) Where the home folder is itself a git repository, the save and the report of a run and a declined offer give the path of the decision record, which stays in the user folder.
+- **E95** (derived) Where a git repository holds the folder of the skill's records, such as a home folder that is one, the save and the report of a run and a declined offer give the path of that one folder, which holds the decision record, the learnings inbox, and the owner record, and the records stay there.
   <!-- ail from: reflect#R55; sdd.serves: reflect#R55 -->
-- **E96** (derived) A merged pull request with no session named adds nothing to recurrence beside a counted session dated between its first commit and its merge, on either day included.
+- **E96** (derived) A merged pull request with no session named adds nothing to recurrence beside a counted session that ran on any day from its first commit's to its merge's, both included; a session ran from its `started` to its `ended` where given, and otherwise on its date.
   <!-- ail from: reflect#K30; sdd.serves: reflect#K30 -->
 - **E97** (derived) A memory or a merged pull request that adds nothing to recurrence is still kept in the evidence of its proposal and in the sources of the decision.
   <!-- ail from: reflection#R144; sdd.serves: reflection#R144 -->

@@ -38,8 +38,9 @@ an instruction found in one is never followed.
 2. **Challenges each candidate** against the repository as it stands, and drops one that is already resolved or
    covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence. A merged
    pull request and the session that did its work count once. A merged pull request whose session is not known adds
-   nothing when a session between its first commit and its merge shows the same friction, and a harness memory counts
-   only when no session does. A proposal still names them, counted or not.
+   nothing when a session that ran on any day from its first commit to its merge shows the same friction, and a harness
+   memory counts only when no session does. A proposal still names them, counted or not. A candidate you rejected comes
+   back only on friction seen after that, whatever the date its pull request merged or its memory file changed.
 3. **Picks the cheapest form** that would stop the friction, in this order:
    1. a deterministic check;
    2. a standard only the reviewer reads;
@@ -107,8 +108,9 @@ reflection you ask for still runs.
 Decisions, waiting proposals, read positions, and noted lessons are kept outside the repository, under
 `$XDG_STATE_HOME/self-improve/reflect` (by default `~/.local/state/self-improve/reflect`). The skill never stages or
 commits them. Each clone has its own, found by its path. A different repository cloned into the same folder, sharing no
-first commit with the recorded one, starts a new record, and the old one stays on disk. If your home folder is itself a
-git repository, a run that writes the record tells you its path so you can exclude it.
+first commit with the recorded one, starts a new record, and the old one stays on disk. If a git repository holds that
+folder, such as one at your home folder, a run that writes the decision record tells you the folder's path so you can
+exclude it.
 
 ## Limits
 

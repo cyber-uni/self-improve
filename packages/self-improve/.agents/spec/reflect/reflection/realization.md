@@ -574,7 +574,7 @@ The realization of the reflection project spec: for each criterion, the pieces t
 
 ## R144
 
-- **R144.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-counted-once`.
+- **R144.1** (derived) owner -> reflect: [reflect UC1](../../../../skills/reflect/reflect.spec.md#uc1--run-a-reflection-a1). Tests: reflect cases `run-counted-once`, `run-seen-date`.
   <!-- ail sdd.from: reflect-skill -->
 - **R144.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC4](../../../../skills/reflect/script.spec.md#uc4--keep-the-records-a1). Tests: vitest tests `tests/reflect-script.test.ts#E97`.
   <!-- ail sdd.from: reflect-script -->

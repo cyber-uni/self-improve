@@ -6,6 +6,7 @@ import {
 	mkdtempSync,
 	readdirSync,
 	readFileSync,
+	realpathSync,
 	rmSync,
 	utimesSync,
 	writeFileSync,
@@ -2166,8 +2167,10 @@ describe('pull requests and memories', () => {
 		['on the day of the merge', daysAgo(2), 1],
 		['before the first commit', daysAgo(7), 2],
 		['after the merge', daysAgo(1), 2],
-	])('E96: an unidentified pull request beside a session %s', (_, date, recurrence) => {
-		expect(recurrenceOf([session('s1', { date }), pull(span)])).toBe(recurrence)
+		['begun before the first commit and going on past it', daysAgo(7), 1, { started: daysAgo(7), ended: daysAgo(5) }],
+		['begun before the first commit and ended before it', daysAgo(7), 2, { started: daysAgo(9), ended: daysAgo(7) }],
+	])('E96: an unidentified pull request beside a session %s', (_, date, recurrence, ran: object = {}) => {
+		expect(recurrenceOf([session('s1', { date, ...ran }), pull(span)])).toBe(recurrence)
 		expect(record().waiting?.[0]?.evidence ?? record().singles[0].source).toHaveLength(2)
 	})
 
@@ -2245,23 +2248,37 @@ describe('a different repository in the same folder', () => {
 	})
 })
 
-describe('a home folder that is a git repository', () => {
-	const excludes = () => expect.arrayContaining([expect.stringContaining(file('record'))])
+describe('a git repository that holds the records', () => {
+	const folder = () => path.join(env.XDG_STATE_HOME as string, 'self-improve', 'reflect')
+	const excludes = () => [expect.stringContaining(`exclude ${realpathSync(folder())} from it`)]
+	const init = (dir: string) => {
+		mkdirSync(dir, { recursive: true })
+		execFileSync('git', ['init', '-q', dir])
+	}
 
-	it('E95: tells the path of the record when a run writes it', () => {
-		execFileSync('git', ['init', '-q', env.HOME as string])
+	it('E95: tells the one folder of the records when a run writes the decision record', () => {
+		init(env.XDG_STATE_HOME as string)
 		start()
-		expect(save().notices).toEqual(excludes())
-		expect(report().notices).toEqual(excludes())
+		expect(save().notices).toEqual(expect.arrayContaining(excludes()))
+		expect(report().notices).toEqual(expect.arrayContaining(excludes()))
 		const declined = reflect(['offer', 'decline'], { input: { friction: 'x', session: 's1' } })
-		expect(declined.notices).toEqual(excludes())
+		expect(declined.notices).toEqual(expect.arrayContaining(excludes()))
 		expect(existsSync(file('record'))).toBe(true)
+		expect(path.dirname(path.dirname(file('record')))).toBe(folder())
 	})
 
-	it('E95: says nothing of it where the home folder is no repository', () => {
+	it('E95: tells it for a repository rooted anywhere above the folder, such as at the home folder', () => {
+		env.XDG_STATE_HOME = path.join(env.HOME as string, '.local', 'state')
+		init(env.HOME as string)
+		start()
+		expect(save().notices).toEqual(excludes())
+	})
+
+	it('E95: says nothing of it where no repository holds the folder, a home repository apart from it included', () => {
+		init(env.HOME as string)
 		start()
 		expect(save().notices).toEqual([])
-		expect(report().notices.join(' ')).not.toContain(file('record'))
+		expect(report().notices.join(' ')).not.toContain('exclude')
 	})
 })
 

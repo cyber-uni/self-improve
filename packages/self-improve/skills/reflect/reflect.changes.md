@@ -247,3 +247,7 @@ From the parent R55: the script gives the path, and the skill says it.
 ## E51
 
 From reflection R144.
+
+## E52
+
+Derived from reflection R144 as the Council's answer to Q81 changed it, and from R9, whose newer evidence that date decides.

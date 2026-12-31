@@ -170,10 +170,20 @@ function claim(file) {
 	writeFileSync(identityFile(identity.dir), `${JSON.stringify({ version: 1, firstCommits })}\n`)
 }
 
-/** What a run that wrote the record says of its place where the home folder is itself a git repository. */
-const homeNotices = (repo) =>
-	existsSync(path.join(HOME, '.git'))
-		? [`Your home folder is a git repository: exclude the decision record from it, at ${repo.record}.`]
+/** Whether a git repository holds the folder, itself or any folder above it. */
+function inRepository(folder) {
+	for (let dir = existsSync(folder) ? realpathSync(folder) : folder; ; dir = path.dirname(dir)) {
+		if (existsSync(path.join(dir, '.git'))) return true
+		if (dir === path.dirname(dir)) return false
+	}
+}
+
+/** What a run that wrote the record says of the records' folder where a git repository holds it. */
+const repositoryNotices = () =>
+	inRepository(STATE)
+		? [
+				`A git repository holds the folder of reflect's private records: exclude ${STATE} from it. That folder holds the decision record, the learnings inbox, and the owner record.`,
+			]
 		: []
 
 const ownerFile = path.join(STATE, 'owner.json')
@@ -688,10 +698,18 @@ function sessions() {
 		// also one already read, while its subagent's file is not.
 		if (spans.length && at <= 0) reflections[session] = spans
 		if (count <= (read[key] ?? 0)) return
+		const times = entries
+			.slice(0, count)
+			.map((entry) => Date.parse(entry?.timestamp))
+			.filter((t) => !Number.isNaN(t))
+		const last = times.length ? new Date(times.reduce((a, b) => Math.max(a, b))).toISOString() : time
 		list.push({
 			harness,
 			key,
 			session,
+			// The days the session ran, for a sighting to give beside the day its friction was seen.
+			started: day(time),
+			ended: day(last),
 			path: file,
 			from: read[key] ?? 0,
 			to: count,
@@ -1258,15 +1276,16 @@ function distinct(sightings) {
 
 /**
  * The sightings recurrence counts. A memory adds nothing beside a counted session, and a merged pull request whose
- * session is unknown adds nothing where a counted session falls between its first commit and its merge.
+ * session is unknown adds nothing where a counted session ran on any day from its first commit's to its merge's.
  */
 function counted(sightings) {
 	const sessions = sightings.filter((s) => s.session && !isMemory(s))
-	const between = (s, from, to) => day(s.date) >= day(from) && day(s.date) <= day(to)
+	// A session ran from `started` to `ended`, where given, and otherwise on the day of its sighting.
+	const ran = (s, from, to) => day(s.started ?? s.date) <= day(to) && day(s.ended ?? s.date) >= day(from)
 	return sightings.filter((s) => {
 		if (isMemory(s)) return !sessions.length
 		if (s.session || !s.pull || !s.firstCommit || !s.merged) return true
-		return !sessions.some((other) => between(other, s.firstCommit, s.merged))
+		return !sessions.some((other) => ran(other, s.firstCommit, s.merged))
 	})
 }
 
@@ -1386,7 +1405,7 @@ function offerDeclineNow(repo, refuse) {
 	} catch (failed) {
 		return refuse(failed.message)
 	}
-	return { written: true, decision, notices: homeNotices(repo) }
+	return { written: true, decision, notices: repositoryNotices() }
 }
 
 /** An answer the run ends on: `say` is the text to report, and nothing else follows. */
@@ -1710,7 +1729,7 @@ function runSave(repo, record, stage) {
 		retold: retellings,
 		dropped: [...dropped],
 		owner: addLessons(lessons),
-		notices: homeNotices(repo),
+		notices: repositoryNotices(),
 	}
 }
 
@@ -1877,7 +1896,7 @@ function runReport(repo, record, stage) {
 	}
 	const notices =
 		setting(repo).value.usageTracking === 'on' ? [] : ['Unused sections were not checked: usage tracking is off.']
-	notices.push(...homeNotices(repo))
+	notices.push(...repositoryNotices())
 	const old = retroRecords(repo)
 	if (old.length) notices.push(`Not read, and left as they are under the old name \`retro\`: ${old.join(', ')}.`)
 	const finish = () => {

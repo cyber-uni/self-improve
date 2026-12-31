@@ -164,14 +164,14 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail from: UC7; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC7.5 -->
 - **R116** (accepted) A deletion, a revert, a replacement, or a usage instruction that an unattended run dropped to keep the top three is proposed or ranked again by any later run in which what called for it still holds, with no new evidence needed. (UC6.1, E95)
   <!-- ail sdd.from: UC6; sdd.decided-by: Council 2026-12-28; sdd.serves: UC6.1 -->
-- **R117** (accepted) Wording the owner gives for a proposal becomes the proposal: it passes the same checks as any (R14, R50, R67, R85), and on their approval that wording is what is written and recorded. (UC1, E12)
-  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
-- **R118** (accepted) An approved change whose named lines were edited after it was drawn is not written over that edit: the owner is shown the change as it would now be, and it is written only on their approval of that. (UC1, E12)
+- **R117** (accepted) Wording the owner gives for a proposal becomes the proposal: it passes the same checks as any (R14, R50, R67, R85), and on their approval that wording is what is written and recorded. (UC1, E101)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC1 -->
+- **R118** (accepted) An approved change whose named lines were edited after it was drawn is not written over that edit: the owner is shown the change as it would now be, and it is written only on their approval of that. (UC1, E102)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC1 -->
 - **R119** (accepted) No proposal, hand-over, written change, report, or local record repeats a secret, such as a password or a token, that a session or an inbox entry holds. (UC1, E10, E12)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC1 -->
-- **R120** (accepted) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. A later attended run that finds that change already in the files, whole or in part, does not drop it as covered: it shows the owner what is there and what is missing, and records their answer. (UC1.14, E12)
-  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1.14 -->
+- **R120** (accepted) A proposal is recorded as accepted only after its change is written, so a run cut off before that leaves it a waiting proposal. A later attended run that finds that change already in the files, whole or in part, does not drop it as covered: it shows the owner what is there and what is missing, and records their answer. (UC1.14, E103)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: UC1.14 -->
 - **R121** (accepted) Two runs at once lose none of each other's proposals, decisions, or entries in the owner record. The top three of R43 are ranked over the proposals of both, and one it drops is not lost in this sense. (UC1, UC6.1)
   <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R122** (accepted) Before it ranks them (R43), an unattended run challenges each waiting proposal as R16 says and drops one that no longer survives, naming it and the reason in its report; one R114 protects is kept. (UC6.1, E95)
@@ -334,9 +334,9 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: self-improve#23; sdd.decided-by: Council 2026-12-29; sdd.serves: UC1 -->
 - **R130** (decided) Before the owner approves a recommended tool (R127), a run fetches and runs no tool the repository lacks: it looks for a tool the repository already has, and, where none is found, suggests setting one up. (UC1, E99)
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R136** (derived) A type checker's or compiler's settings that an approved check is made in (R126) are part of the agent setup, so editing them changes no file outside it (R17). (UC1, E98)
+- **R136** (derived) A check an approved proposal makes in a type checker's or compiler's settings (R126) is one of the agent setup's deterministic checks (K2), so writing it there changes no file outside the agent setup (R17). (UC1, E98)
   <!-- ail from: R126, R17; sdd.serves: UC1 -->
-- **R143** (derived) What R130 bars before approval is fetching or running a tool that would enforce the lesson and that the repository lacks. The tools the run does its own work with, such as git, a forge CLI (R48), or the skill's own script, are not barred. (UC1, E99)
+- **R143** (derived) R130 keeps a run from fetching any tool the repository lacks, and from running one that would enforce the lesson, before the owner approves it. It does not keep a run from running a tool it does its own work with that is already there, such as git, a forge CLI that is set up (R48), or the skill's own script. (UC1, E99)
   <!-- ail from: R130, R48; sdd.serves: UC1 -->
 
 ### Writing and recording (UC1)
@@ -363,11 +363,11 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1 -->
 - **R84** (accepted) A failure whose source is the reflect skill (R81), which the decision record shows recorded before (R77), becomes a candidate of the next run that draws candidates, about how the reflect skill itself behaves: it cites the recorded failures by their dates, alongside any sessions and inbox entries that show the same friction, and its recurrence is counted as K16 says. It is challenged like any candidate and, surviving, routed as R56 says, written into the skill only in the repository that holds the skill's source and handed over elsewhere, naming the skill and where its source lives. (UC1.14, E34, E55)
   <!-- ail sdd.decided-by: Council 2026-12-24; sdd.serves: UC1.14 -->
-- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: all of them, for every repository at once, are moved to the new name once. A due check and the answer to whether an offer may be made (R104) move nothing, and use them where they are, as every run does while they cannot be moved. Where records are already kept under the new name, those are the ones used, and the old ones are left as they are and no longer read. (UC1)
+- **R109** (derived) The decision record, learnings inbox, and owner record that 0.1.0 kept are kept: all of them, for every repository at once, are moved to the new name once. A due check and the answer to whether an offer may be made (R104) move nothing, and use them where they are, as every run does while they cannot be moved. Where records are already kept under the new name, those are the ones used, and the old ones are left as they are and not merged; only an open lesson in them is still read (R131). (UC1)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1 -->
 - **R110** (derived) A failure the decision record holds with the source `retro`, 0.1.0's name for the skill (R81), counts as one whose source is the reflect skill. (UC1.14)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC1.14 -->
-- **R144** (accepted) A merged pull request, or a harness's memory, that shows a friction is shown and kept as a session is: the proposal names it (R13), and the decision keeps a short paraphrase of it with its date and source (R54). (UC1, E10, E12, E13)
+- **R144** (accepted) A merged pull request, or a harness's memory, that shows a friction is shown and kept as a session is: the proposal names it (R13), and the decision keeps a short paraphrase of it with its date and source (R54). That date is when the friction was seen, such as the date of a review comment, not the date of the merge or of the file, and it decides whether the evidence is newer than a rejection (R9). (UC1, E10, E12, E13)
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 
 ### Unattended (UC6)
@@ -392,4 +392,5 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
+- Q80: (kept open by the Council's choice, "yes", Council 2026-12-30) The rules for what a yes to a recommended check tool adds when another check was shown, and what happens when the approved tool's rule cannot be shown failing (R127, R67, R85), were cut to [self-improve#56](https://github.com/cyber-uni/self-improve/issues/56). The Council keeps them in that issue.
 

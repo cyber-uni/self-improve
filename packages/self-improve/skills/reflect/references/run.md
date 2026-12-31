@@ -119,8 +119,8 @@ Read [choose.md](choose.md) and follow it for each surviving candidate.
 
 ## 6. Save, then propose
 
-Never repeat a secret a session or an entry holds, such as a password or a token, in a proposal, a paraphrase, a
-hand-over, a written change, or the report: say what kind it was instead.
+Never repeat a secret that a session, an entry, a pull request, or a memory file holds, such as a password or a token,
+in a proposal, a paraphrase, a hand-over, a written change, or the report: say what kind it was instead.
 
 The owner may stop answering, so everything is saved before the first question. First finish the prune pass,
 [prune.md](prune.md), if step 2 left any of it, in commands of their own: never chain `run save` onto a read, since
@@ -133,7 +133,7 @@ with an empty list when there is none:
   "highImpact": false, "impact": "evidence for a high-impact rating",
   "joins": "waiting id", "earlier": ["single or decision id"], "elsewhere": ["friction as the owner record has it"],
   "lineReason": "for form line: the reason, also written in change beside the line",
-  "sightings": [{"session": "", "harness": "", "date": "", "model": "", "paraphrase": ""},
+  "sightings": [{"session": "", "harness": "", "date": "", "started": "", "ended": "", "model": "", "paraphrase": ""},
                 {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""},
                 {"pull": 0, "session": "", "harness": "", "date": "", "firstCommit": "", "merged": "", "paraphrase": ""},
                 {"memory": "memory file key", "harness": "", "date": "", "paraphrase": ""}]}],
@@ -146,9 +146,13 @@ With usage tracking on, `run save` refuses a run that neither proposes the usage
 `usageInstruction` only when the always-loaded instructions hold it (`loaded`) or the owner declined it (`declined`),
 and otherwise leave it out.
 
+A sighting's `date` is the day the friction was seen, such as the day of a review comment, never the day a pull request
+merged or a memory file changed. That day decides whether it is newer than a rejection. A session's sighting also takes
+`started` and `ended` as `sessions` lists them, and so does a pull request's that names its session.
+
 A merged pull request is given with `pull`, the dates of its `firstCommit` and its merge (`merged`), and, where you
 know it, the `session` that did its work: the two count once. With no session known, it adds nothing when a counted
-session between those dates shows the same friction. A memory file is given with `memory`, never as a `session`: it
+session that ran on any day from the first to the second shows the same friction, one begun earlier included. A memory file is given with `memory`, never as a `session`: it
 counts only when no counted session shows the same friction. Give every pull request and memory file that shows the
 friction, counted or not: the script does the counting and keeps them all as evidence.
 

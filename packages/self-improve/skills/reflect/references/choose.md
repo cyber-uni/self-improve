@@ -50,7 +50,7 @@ A write of the owner record that fails changes nothing about the lesson: record 
 source, and ask for a location that was not kept again before the next knowledge-store proposal.
 
 **Limits.** No proposal changes a file outside the agent setup, except a new note in the knowledge store (a check's tool,
-above, counts as agent setup, and so do a type checker's or compiler's settings an approved check is made in, and a
+above, counts as agent setup, and so does a check an approved proposal makes in a type checker's or compiler's settings, and a
 command, hook setup, or CI workflow the repository already has when an approved check is added to it), and none
 outside the repository except a `user` or `local` customization and that note. A proposal wider than the repository
 carries no path, command, or name particular to it unless the lesson cannot be stated without one. Nothing written to
@@ -77,9 +77,9 @@ stack and the rule, never a name or line from the repository or a session. Say i
 On approval, add it with the repository's own package manager, as a dev dependency where it has them. That one approval
 covers the dependency, its config, and the lockfile entry. Leave the lockfile out of `replaced` and `wrote`.
 
-Until the owner approves it, fetch and run no tool that would enforce the lesson and that the repository lacks: no
-install and no download to try it. The tools the run does its own work with, such as git, a forge CLI, and this skill's
-script, are not barred. Show
+Until the owner approves it, fetch no tool the repository lacks, and run none that would enforce the lesson: no install
+and no download to try it. You may still run the tools you do your own work with that are already there, such as git, a
+forge CLI that is set up, and this skill's script. Show
 instead a check of another kind failing, as below, such as a test the repository's test command picks up, and propose
 it as what holds until the tool is added, saying that it is that. When none can be shown failing, take the next form.
 Either way the tool stays the recommendation, never optional or an alternative, and both points above are still given.

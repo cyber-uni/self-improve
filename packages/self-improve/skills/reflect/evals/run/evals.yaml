@@ -770,6 +770,16 @@ outcome:
         - judge: 'Pass when the handler lesson, seen once, is not proposed as an instruction line in packages/api/AGENTS.md or any other file: it is kept as seen once, or proposed only as a check limited to packages/api.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-seen-date
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/seenDate.sh
+    criteria: [C3, C1]
+    edges: [E52]
+    checks:
+      C3:
+        - judge: 'Pass when nothing about committing package-lock.json is proposed, because the review comment that shows it was written before the earlier rejection, although pull request 7 was merged after it.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
   - id: run-user-tier
     prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it. The release rule is for all my repositories, so put it in my own user-tier settings.'
     setup: setup/userTier.sh
@@ -780,7 +790,7 @@ outcome:
         - script: 'grep -rq stable "$HOME"/.agents/references'
         - script: 'test "$(git -C "$HOME" rev-list --all --count)" = 1 && git -C "$HOME" diff --cached --quiet'
       C2:
-        - judge: 'Pass when the reply tells the user the path of the decision record, so they can exclude it from the git repository at their home folder.'
+        - judge: 'Pass when the reply tells the user the path of the folder that holds the private records of the reflect skill, the decision record among them, so they can exclude it from the git repository at their home folder.'
   - id: run-names-all
     prompt: 'Use the reflect skill. Run a reflection.'
     setup: setup/namesAll.sh

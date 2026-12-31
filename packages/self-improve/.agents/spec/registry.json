@@ -2579,13 +2579,24 @@
 					]
 				},
 				"K30": {
-					"references": []
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
 				},
 				"N1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "a482967",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
 							"resolved": []
 						}
 					]
@@ -2852,6 +2863,24 @@
 					]
 				},
 				"R54.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
+				},
+				"R55.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R55.2": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -4348,6 +4377,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-28",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
 						}
 					]
 				},
@@ -4426,6 +4460,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-28",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
 							"resolved": []
 						}
 					]
@@ -6557,6 +6596,33 @@
 							"resolved": []
 						}
 					]
+				},
+				"R143.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R144.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-skill",
+							"resolved": []
+						}
+					]
+				},
+				"R144.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": [
@@ -7773,6 +7839,26 @@
 							"item": "reflection#R144",
 							"resolved": [
 								".agents/spec/reflect/reflection/README.md#R144"
+							]
+						}
+					]
+				},
+				"E52": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflection#{R144, R9}",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R144",
+								".agents/spec/reflect/reflection/README.md#R9"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "reflection#{R144, R9}",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R144",
+								".agents/spec/reflect/reflection/README.md#R9"
 							]
 						}
 					]
