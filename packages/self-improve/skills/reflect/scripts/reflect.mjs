@@ -665,6 +665,17 @@ function reflectionSpans(entries) {
 	return spans
 }
 
+/** When each of these spans of lines ran, from its first line that has a time to its last. */
+function timesOf(entries, spans) {
+	return spans.flatMap(({ from, to }) => {
+		const times = entries
+			.slice(from - 1, to)
+			.map((entry) => Date.parse(entry?.timestamp))
+			.filter((time) => !Number.isNaN(time))
+		return times.length ? [[Math.min(...times), Math.max(...times)]] : []
+	})
+}
+
 /** A session file's lines (messages): what the positions count. */
 function entriesOf(harness, file) {
 	if (harness !== 'gemini-cli' || file.endsWith('.jsonl')) return jsonLines(file)
@@ -701,7 +712,7 @@ function sessions(visit) {
 		// A subagent's lines are numbered apart from its session's, so only the session's own file places a sighting,
 		// also one already read, while its subagent's file is not.
 		if (spans.length && at <= 0) reflections[session] = spans
-		visit?.({ harness, file, session, entries: entries.slice(0, count), spans, time })
+		visit?.({ harness, file, session, entries: entries.slice(0, count), all: entries, spans, time, sub: at > 0 })
 		if (count <= (read[key] ?? 0)) return
 		const times = entries
 			.slice(0, count)
@@ -1189,6 +1200,29 @@ function listed(text, key) {
 		.filter(Boolean)
 }
 
+/**
+ * Every word a frontmatter block declares under a key, whatever its form: inline, a list, a list of maps, or a map.
+ * It takes more than the names, which only keeps more.
+ */
+function declared(text, key) {
+	const lines = text.split(/\r?\n/)
+	return lines.flatMap((line, i) => {
+		const head = line.match(new RegExp(`^([ \\t]*)["']?${key}["']?:(.*)$`))
+		if (!head) return []
+		const block = [head[2]]
+		for (const next of lines.slice(i + 1)) {
+			const indent = next.length - next.trimStart().length
+			if (next.trim() && indent <= head[1].length && !next.trimStart().startsWith('-')) break
+			block.push(next)
+		}
+		return block
+			.join('\n')
+			.split(/[\s,[\]{}"'#|>]+/)
+			.map((word) => word.replace(/:$/, ''))
+			.filter((word) => word && word !== '-')
+	})
+}
+
 const entriesIn = (dir) => {
 	try {
 		return readdirSync(dir)
@@ -1203,7 +1237,7 @@ function skillsIn(folder) {
 		const file = path.join(folder, name, 'SKILL.md')
 		if (!existsSync(file)) return []
 		const text = frontmatter(file)
-		return [{ name, names: union([name], listed(text, 'name')), depends: listed(text, 'dependencies') }]
+		return [{ name, names: union([name], listed(text, 'name')), depends: declared(text, 'dependencies') }]
 	})
 }
 
@@ -1222,6 +1256,10 @@ const PLAIN =
 const COUNTED_APART = ['hooks', 'agents', '.mcp.json']
 const OTHER_PARTS = ['commands', 'mcpServers', 'lspServers', 'outputStyles', 'monitors', 'themes', 'channels', 'bin']
 
+/** Whether a folder a manifest names for skills holds nothing but skills and documents. */
+const onlySkills = (folder) =>
+	entriesIn(folder).every((name) => name.endsWith('.md') || existsSync(path.join(folder, name, 'SKILL.md')))
+
 /** What an install brings besides skills, or why it cannot be looked into; nothing when it brings only skills. */
 function besides(dir) {
 	const names = entriesIn(dir)
@@ -1231,8 +1269,14 @@ function besides(dir) {
 		.map((file) => readJson(file))
 	if (!names.length || !manifests.length || manifests.some((m) => !m)) return { unknown: true }
 	const pack = names.includes('package.json') ? readJson(path.join(dir, 'package.json')) : {}
+	const skillFolders = manifests
+		.flatMap((m) => [m.skills ?? []].flat())
+		.filter((at) => typeof at === 'string')
+		.map((at) => path.resolve(dir, at))
+	const plain = (name) =>
+		PLAIN.test(name) || (skillFolders.includes(path.resolve(dir, name)) && onlySkills(path.join(dir, name)))
 	const parts = [
-		...names.filter((name) => COUNTED_APART.includes(name) || !PLAIN.test(name)),
+		...names.filter((name) => COUNTED_APART.includes(name) || !plain(name)),
 		...[...manifests, pack ?? { bin: true }].flatMap((m) =>
 			['hooks', 'agents', ...OTHER_PARTS, 'main', 'exports'].filter((key) => m[key] !== undefined),
 		),
@@ -1295,10 +1339,19 @@ const folderName = (name) =>
 		.replace(/^[.-]+|[.-]+$/g, '')
 		.slice(0, 255)
 
+/** The files of the repository, at any depth, that these patterns name and git does not ignore. */
+function repoFiles(root, ...patterns) {
+	const listing = git('-C', root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard', ...patterns)
+	return (listing ?? '').split('\0').filter(Boolean)
+}
+
+/** Whether a repository path is an agent definition in a harness's folder, at any depth. */
+const agentDefinition = (file) =>
+	file.split('/').some((part, i, parts) => SKILL_FOLDERS.includes(part) && parts[i + 1] === 'agents')
+
 /** The skill files the repository keeps outside the folders a harness loads skills from. */
 function ownSkills(root) {
-	const listing = git('-C', root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '*SKILL.md')
-	return (listing ?? '').split('\0').filter((file) => path.posix.basename(file) === 'SKILL.md' && !loadedFrom(file))
+	return repoFiles(root, '*SKILL.md').filter((file) => path.posix.basename(file) === 'SKILL.md' && !loadedFrom(file))
 }
 
 /** The digests of those skills that have a folder of their own. */
@@ -1335,6 +1388,9 @@ function internal(file) {
 	return false
 }
 
+const unreadable = { kept: 'its contents cannot be found', label: 'in plugins that cannot be read' }
+const outside = { kept: 'it is linked outside the repository', label: 'linked outside the repository' }
+
 /**
  * What of one of the repository's skills may be proposed for removal: only what has its original elsewhere. Gives the
  * paths to remove, or why the skill is kept.
@@ -1347,24 +1403,31 @@ function removable(root, entries, lock, sources) {
 	if (locked !== undefined) {
 		const hash = lock.version === 2 ? lock.skills[locked]?.computedHash : undefined
 		const unedited = hash && entries.every((e) => lockDigest(e.real) === hash)
-		if (!unedited) return { kept: 'it cannot be shown unedited since `npx skills` installed it' }
+		if (!unedited)
+			return {
+				kept: 'it cannot be shown unedited since `npx skills` installed it',
+				label: 'installed and not shown unedited',
+			}
 		const remove = entries.map(at)
+		// A path outside the repository is not one a removal can name.
+		if (remove.includes(undefined)) return outside
 		return { remove: [...new Set(remove)], lock: locked }
 	}
 	const remove = []
-	let kept = 'its original cannot be shown to live elsewhere'
+	let kept = { kept: 'its original cannot be shown to live elsewhere', label: 'written here' }
 	for (const entry of entries) {
 		const real = inRepo(root, entry.real)
 		if (entry.link) {
-			if (real) remove.push(at(entry))
+			if (real && at(entry)) remove.push(at(entry))
+			else kept = outside
 		} else if (real && loadedFrom(real) && sources().has(digest(entry.real))) {
 			remove.push(real)
 		} else if (real && internal(path.join(entry.real, 'SKILL.md'))) {
 			if (committed(root, real)) remove.push(real)
-			else kept = 'it is written here and not committed'
+			else kept = { kept: 'it is written here and not committed', label: 'written here and not committed' }
 		}
 	}
-	return remove.length ? { remove: [...new Set(remove)] } : { kept }
+	return remove.length ? { remove: [...new Set(remove)] } : kept
 }
 
 /** The Markdown files under a folder. What is not a folder, or cannot be read, holds none. */
@@ -1380,6 +1443,16 @@ const namedAgents = (dir, ...manifests) =>
 	[path.join(dir, 'agents'), ...manifests.flatMap((m) => [m?.agents ?? []].flat())]
 		.filter((at) => typeof at === 'string')
 		.map((at) => path.resolve(dir, at))
+
+/** The skills a plugin brings, in its `skills` folder and those its manifests name. */
+function pluginSkills(dir, ...manifests) {
+	const folders = union(
+		['skills'],
+		manifests.flatMap((m) => [m?.skills ?? []].flat()),
+	)
+	const found = folders.flatMap((folder) => skillsIn(path.resolve(dir, folder)))
+	return [...new Map(found.map((s) => [s.name, s])).values()]
+}
 
 /**
  * The repository's skills, those of the plugins its settings enable, and what each declares it needs. A plugin's
@@ -1442,7 +1515,8 @@ function inventory(repo) {
 		const manifest = readJson(path.join(dir, '.claude-plugin', 'plugin.json'))
 		const open = readJson(path.join(dir, 'plugin.json'))
 		agentFolders.push(...namedAgents(dir, manifest, open))
-		needs.push({ from: dir, on: [manifest?.dependencies, open?.dependencies].flat() })
+		const theirs = pluginSkills(dir, manifest, open).flatMap((s) => s.depends)
+		needs.push({ from: dir, on: [...theirs, ...[manifest?.dependencies, open?.dependencies].flat()] })
 	}
 	for (const [id, on] of Object.entries(enabled)) {
 		if (on !== true) continue
@@ -1450,22 +1524,25 @@ function inventory(repo) {
 		const all = [installed[id] ?? []].flat()
 		const dir = (all.find((i) => roots.includes(i.projectPath)) ?? all.find((i) => !i.projectPath))?.installPath
 		if (!dir || !existsSync(dir)) {
-			installs.push({ id: `install:${id}`, plugin, skills: [], kept: 'its contents cannot be found' })
+			installs.push({ id: `install:${id}`, plugin, skills: [], ...unreadable })
 			continue
 		}
 		const manifest = readJson(path.join(dir, '.claude-plugin', 'plugin.json')) ?? {}
 		const open = readJson(path.join(dir, 'plugin.json')) ?? {}
-		const folders = union(['skills'], [manifest.skills ?? [], open.skills ?? []].flat())
-		const found = folders.flatMap((folder) => skillsIn(path.resolve(dir, folder)))
-		const skills = [...new Map(found.map((s) => [s.name, s])).values()]
+		const skills = pluginSkills(dir, manifest, open)
 		const extra = besides(dir)
 		installs.push({
 			id: `install:${id}`,
 			plugin,
 			skills: skills.map((s) => ({ key: `${plugin}:${s.name}`, names: s.names })),
-			...(extra
-				? { kept: extra.unknown ? 'its contents cannot be found' : `it also brings ${extra.parts.join(', ')}` }
-				: {}),
+			...(!extra
+				? {}
+				: extra.unknown
+					? unreadable
+					: {
+							kept: `it also brings ${extra.parts.join(', ')}`,
+							label: `in plugins that also bring ${extra.parts.join(', ')}`,
+						}),
 		})
 		agentFolders.push(...namedAgents(dir, manifest, open))
 		needs.push({
@@ -1473,19 +1550,23 @@ function inventory(repo) {
 			on: [...skills.flatMap((s) => s.depends), ...[manifest.dependencies, open.dependencies].flat()],
 		})
 	}
-	// A plugin the repository publishes declares what it needs too.
-	for (const folder of ['.', ...entriesIn(path.join(repo.root, 'packages')).map((name) => `packages/${name}`)]) {
-		const manifest = readJson(path.join(repo.root, folder, 'plugin.json'))
-		if (manifest?.dependencies) needs.push({ from: folder, on: [manifest.dependencies].flat() })
-	}
-	for (const file of ownSkills(root)) {
-		needs.push({ from: file, on: listed(frontmatter(path.join(root, file)), 'dependencies') })
+	// Every skill and plugin manifest the repository holds, at any depth, declares what it needs too.
+	for (const file of repoFiles(root, '*SKILL.md', '*plugin.json')) {
+		const name = path.posix.basename(file)
+		if (name === 'SKILL.md')
+			needs.push({ from: file, on: declared(frontmatter(path.join(root, file)), 'dependencies') })
+		if (name !== 'plugin.json') continue
+		const manifest = readJson(path.join(root, file))
+		if (manifest?.dependencies) needs.push({ from: file, on: [manifest.dependencies].flat() })
 	}
 	const preloads = []
-	const definitions = [...new Set(agentFolders)].flatMap((at) => (at.endsWith('.md') ? [at] : markdownIn(at)))
+	const nested = repoFiles(root, '*.md')
+		.filter(agentDefinition)
+		.map((file) => path.join(root, file))
+	const definitions = [...agentFolders.flatMap((at) => (at.endsWith('.md') ? [at] : markdownIn(at))), ...nested]
 	for (const file of new Set(definitions)) {
 		// A skill an agent definition preloads is loaded without a call the record is known to show.
-		preloads.push({ from: file, on: listed(frontmatter(file), 'skills') })
+		preloads.push({ from: file, on: declared(frontmatter(file), 'skills') })
 	}
 	return { installs, needs, preloads }
 }
@@ -1493,7 +1574,8 @@ function inventory(repo) {
 /** The names a declaration of dependencies gives: a string, `{name, marketplace}`, or a map by name. */
 const dependencyNames = (declared) =>
 	declared.flatMap((d) => {
-		if (typeof d === 'string') return [d]
+		// `name@marketplace` or `name@version` names `name` too.
+		if (typeof d === 'string') return d.indexOf('@') > 0 ? [d, d.slice(0, d.indexOf('@'))] : [d]
 		if (!isObject(d)) return []
 		if (typeof d.name !== 'string') return Object.keys(d)
 		return [d.name, ...(d.marketplace ? [`${d.name}@${d.marketplace}`] : [])]
@@ -1508,9 +1590,27 @@ function depended(install, needs) {
 	return needs.some(({ from, on }) => from !== install.id && dependencyNames(on).some((name) => wanted.has(name)))
 }
 
-const READ = /\b(?:cat|sed|head|tail|less|more|nl|bat)\b[^;|&\n]*?([^/\\\s'"]+)[\\/]SKILL\.md/g
+const READS = /\b(?:cat|sed|head|tail|less|more|nl|bat)\b/
 const readOf = (file) => String(file ?? '').match(/([^/\\]+)[\\/]SKILL\.md$/)?.[1]
-const shellReads = (command) => [...String(command ?? '').matchAll(READ)].map((m) => m[1])
+
+/** The skill files a shell command that reads names, a bare `SKILL.md` by the folder it is read from. */
+function shellReads(command, cwd) {
+	const text = String(command ?? '')
+	if (!READS.test(text)) return []
+	const found = [...text.matchAll(/([^/\\\s'"=;|&]+)[\\/]SKILL\.md\b/g)].map((m) => m[1])
+	if (/(?<![\\/\w.-])SKILL\.md\b/.test(text)) {
+		const moves = [...text.matchAll(/\b(?:cd|pushd)\s+(?:--\s+)?["']?([^\s"';&|]+)/g)].map((m) => m[1])
+		for (const dir of [cwd, ...moves].filter(Boolean)) {
+			found.push(
+				String(dir)
+					.replace(/[\\/]+$/, '')
+					.split(/[\\/]/)
+					.pop(),
+			)
+		}
+	}
+	return found
+}
 
 /** The skill names one call of a tool loads, in the shapes the harnesses record one. */
 function callLoads(name, input) {
@@ -1523,11 +1623,11 @@ function callLoads(name, input) {
 	}
 	if (name === 'Skill' || name === 'activate_skill') return [args?.skill ?? args?.name].filter(Boolean)
 	if (/^(Read|read_file|read_many_files)$/.test(name)) {
-		return [args?.file_path ?? args?.absolute_path ?? args?.path].map(readOf).filter(Boolean)
+		return [args?.file_path, args?.absolute_path, args?.path, args?.paths].flat().map(readOf).filter(Boolean)
 	}
 	if (/bash|shell|exec|command/i.test(name)) {
 		const command = [args?.command ?? args?.cmd ?? given].flat().join(' ')
-		return shellReads(command)
+		return shellReads(command, args?.workdir ?? args?.cwd)
 	}
 	return []
 }
@@ -1617,21 +1717,38 @@ function skillUsage(repo, record, stage, data, persist) {
 	const read = new Map()
 	const oldest = {}
 	const failed = new Set()
-	const listing = sessions(({ harness, session, entries, spans, time }) => {
+	const reflected = new Map()
+	const subagents = []
+	const listing = sessions(({ harness, session, entries, all, spans, time, sub }) => {
 		const at = new Date(time)
 		if (!oldest[harness] || at < oldest[harness]) oldest[harness] = at
 		const seen = read.get(session) ?? { id: session, date: at.toISOString(), used: new Set() }
+		if (sub) subagents.push({ session, entries, spans })
+		else reflected.set(session, timesOf(all, spans))
 		entries.forEach((entry, i) => {
 			const stamp = new Date(entry?.timestamp ?? at)
 			if (stamp > new Date(seen.date)) seen.date = stamp.toISOString()
 			// What a reflection reads of a skill, as its prune pass does, is no use of it.
-			if (spans.some((s) => i + 1 >= s.from && i + 1 <= s.to)) return
+			if (sub || spans.some((s) => i + 1 >= s.from && i + 1 <= s.to)) return
 			for (const name of lineLoads(entry)) seen.used.add(name)
 		})
 		read.set(session, seen)
 	})
 	if (listing.error || listing.corrupt) return { error: listing.error ?? listing.reason }
 	for (const problem of listing.notRead) failed.add(problem.harness)
+	// A subagent's lines are numbered apart, so the time places them: one a reflection started reads for that
+	// reflection. A line with no time, or past the reflection's end, is a use.
+	for (const { session, entries, spans } of subagents) {
+		const during = (entry) =>
+			(reflected.get(session) ?? []).some(
+				([from, to]) => Date.parse(entry?.timestamp) >= from && Date.parse(entry.timestamp) <= to,
+			)
+		const started = during(entries.find((entry) => !Number.isNaN(Date.parse(entry?.timestamp))))
+		entries.forEach((entry, i) => {
+			if (spans.some((s) => i + 1 >= s.from && i + 1 <= s.to) || (started && during(entry))) return
+			for (const name of lineLoads(entry)) read.get(session).used.add(name)
+		})
+	}
 
 	const byId = new Map(skills.sessions.map((s) => [s.id, s]))
 	for (const session of read.values()) {
@@ -1677,7 +1794,10 @@ function skillUsage(repo, record, stage, data, persist) {
 	const inWindow = skills.sessions.filter((s) => new Date(s.date) >= since)
 	if (!inWindow.length) return withheld('no session was read in the last 90 days')
 
-	/** The count of sessions a skill was available to and not used in long enough, or nothing while it is not unused. */
+	/**
+	 * Nothing while the skill is not unused. Else the count its evidence gives: the sessions of the last 90 days it was
+	 * available to, the span the evidence names.
+	 */
 	const unused = (key, declined) => {
 		if (new Date(skills.skills[key].firstSeen) > since) return undefined
 		if (inWindow.some((s) => s.used.includes(key))) return undefined
@@ -1686,7 +1806,7 @@ function skillUsage(repo, record, stage, data, persist) {
 			.sort((a, b) => new Date(a.date) - new Date(b.date))
 		if (available.length < MIN_SESSIONS) return undefined
 		if (available.slice(-MIN_SESSIONS).some((s) => s.used.includes(key))) return undefined
-		return available.length
+		return inWindow.filter((s) => s.available.includes(key)).length
 	}
 	const eligible = []
 	const kept = []
@@ -1705,25 +1825,13 @@ function skillUsage(repo, record, stage, data, persist) {
 		const hidden = !install.skills.length && install.kept === 'its contents cannot be found'
 		if (!hidden && !counts.some((c) => c !== undefined)) continue
 		const stale = counts.filter((c) => c !== undefined).length
-		const plugins = Boolean(install.plugin)
 		// Every reason goes in the list; the report's line counts each kept skill under the first one only.
 		const reasons = []
 		if (depended(install, preloads))
 			reasons.push({ reason: 'an agent definition preloads it', label: 'preloaded by agents' })
 		if (depended(install, needs))
 			reasons.push({ reason: 'something else declares it needs it', label: 'needed by something else' })
-		if (install.kept) {
-			const label = !plugins
-				? install.kept.includes('npx skills')
-					? 'installed and not shown unedited'
-					: install.kept.includes('committed')
-						? 'written here and not committed'
-						: 'written here'
-				: install.kept.startsWith('it also brings ')
-					? `in plugins that also bring ${install.kept.slice('it also brings '.length)}`
-					: 'in plugins that cannot be read'
-			reasons.push({ reason: install.kept, label })
-		}
+		if (install.kept) reasons.push({ reason: install.kept, label: install.label })
 		if (counts.includes(undefined)) reasons.push({ reason: 'it brings a skill that is not unused' })
 		if (reasons.length) keep(install.id, reasons.map((r) => r.reason).join('; '), reasons[0].label, stale)
 		else if (counts.length) propose(install, counts)
@@ -2164,11 +2272,11 @@ function runSave(repo, record, stage) {
 	}
 	// A skill's deletion rests on the counts alone, so only one the script found unused may be proposed or put.
 	const checked = stage.usage?.skillsChecked
+	if (!stage.one && !checked && setting(repo).value.skillTracking === 'on')
+		return refuse('skill tracking is on: run `usage skills --run <id>`, then save again with every candidate')
+	const unfit = candidates.find((c) => SKILL_KEY.test(c.section ?? '') && !checked?.includes(c.section))
+	if (unfit) return refuse(`${unfit.section}: \`usage skills\` did not give it as unused, so it is not proposed`)
 	if (!stage.one) {
-		if (!checked && setting(repo).value.skillTracking === 'on')
-			return refuse('skill tracking is on: run `usage skills --run <id>`, then save again with every candidate')
-		const unfit = candidates.find((c) => SKILL_KEY.test(c.section ?? '') && !checked?.includes(c.section))
-		if (unfit) return refuse(`${unfit.section}: \`usage skills\` did not give it as unused, so it is not proposed`)
 		for (const w of waiting) {
 			if (SKILL_KEY.test(w.section ?? '') && !w.hold && !inFiles.includes(w.id) && !checked?.includes(w.section))
 				dropped.add(w.id)

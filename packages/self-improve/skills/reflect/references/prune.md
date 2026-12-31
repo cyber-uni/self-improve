@@ -70,7 +70,7 @@ Pass each deletion and the usage instruction to `run save --run <id>` with the o
 
 ## Skills with no use
 
-Run this in every run, whatever `usageTracking` says, after step 2 of Coverage above has covered each harness found:
+Run this in every run, whatever `usageTracking` says, once `usage cover` has run for each harness found (above):
 
 ```sh
 node <this skill's folder>/scripts/reflect.mjs usage skills --run <id>
@@ -84,7 +84,8 @@ report adds no use and shows no skill unused.
   evidence. For a `skill:` item, delete exactly the paths in its `remove` (where one is a link, the link, never what it
   points to) and, when it has a `lockEntry`, that entry of `skills-lock.json`; nothing else of that name. For an
   `install:` item, remove that plugin's line from `enabledPlugins`: the whole install, never a part of it, and nothing
-  inside the skill. Once removed, give the paths removed as the decision's `replaced`.
+  inside the skill. Once removed, give in the decision's `replaced` the text of what was removed, one string each,
+  never a bare file name: the `enabledPlugins` line, or `removed <path>` for a folder or link.
 - Put `keptLine`, when the script gives one, in the report as it is. Name the `kept` items and their reasons only when
   the user asks for the list. Never propose removing one for having no use.
 - With `withheld` set, propose none and give that reason in the report.

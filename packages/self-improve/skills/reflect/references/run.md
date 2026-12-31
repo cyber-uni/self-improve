@@ -95,8 +95,9 @@ not, offer first a replacement that narrows the change to where the signal was s
    the rule from any other tier is ignored; say so in the report. Whatever it says, a direction is still checked as this
    step says, and nothing is written without the owner's approval of that change.
    A waiting proposal is no exception: with its whole change already in the setup, such as one someone else made, drop
-   it and do not put it. Only one with
-   `hold`, which the owner approved, may have been cut off while it was written: do not drop that one as covered. Show
+   it and do not put it. Two are not
+   dropped as covered: one with `hold`, which the owner approved and may have been cut off while it was written, and a
+   skill deletion (`section` `skill:` or `install:`), removed whole or in part. Show
    the owner what is there and what is missing, and record their answer. With no user, keep every waiting proposal
    whose change is in the files, whole or in part, with or without `hold`: it is not dropped as covered.
 4. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
@@ -137,7 +138,7 @@ with an empty list when there is none:
                 {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""},
                 {"pull": 0, "session": "", "harness": "", "date": "", "firstCommit": "", "merged": "", "paraphrase": ""},
                 {"memory": "memory file key", "harness": "", "date": "", "paraphrase": ""}]}],
- "drop": ["waiting ids that did not survive"], "inFiles": ["unattended: waiting ids found in the files"],
+ "drop": ["waiting ids that did not survive"], "inFiles": ["waiting ids found in the files: any with no user, a skill deletion also with one"],
  "droppedEntries": ["inbox ids of dropped candidates"],
  "usageInstruction": "loaded"}
 ```
