@@ -211,6 +211,8 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 - Q29: Is N1's limit, that sessions are read only from what a harness or the project already records, right, given that the skill also reads its own inbox and recorded failures? It is assumed.
 - Q32: Does all of one harness's memory count once for a friction, and does a merged pull request whose session is not known count only when no counted session from the days of its work shows that friction (K30)? It is assumed.
+- Q35: R55 tells you the record's path when your home folder is a git repository. Does it also do so when another git repository holds the folder that keeps the record, such as one rooted below your home folder? Recommend: yes, say it of any git repository that holds that folder, since the paraphrases could be committed there all the same. Unsure: you said ok to a recommendation that named only the home folder, while the question asked about a repository that holds the user folder.
+- Q36: When R55 tells you a path to exclude, does it cover only the decision record, or also the learnings inbox kept with it (K4) and the owner record (K26), which holds frictions from every repository? Recommend: tell the one folder that holds all three. Unsure: the earlier question asked only about the decision record, and this adds to a settled statement.
 
 Each child holds its own questions.
 

@@ -392,4 +392,6 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
+- Q80: The rules for what a yes to a recommended check tool adds when another check was shown, and what happens when the approved tool's rule cannot be shown failing (R127, R67, R85), were cut to [self-improve#56](https://github.com/cyber-uni/self-improve/issues/56). Is this spec meant to be ready with both left unsaid? Recommend: yes, keep them in that issue and mark this question kept open. Unsure: two builders can still write different things on your yes, and only you can accept that.
+- Q81: R144 keeps a pull request or a harness's memory with its date. Which date decides whether it is newer evidence than a rejection (R9): when the friction was seen, such as the date of the review comment, or the date of the merge or of the file? Recommend: when the friction was seen. Unsure: your ok to R144 did not cover which date.
 
