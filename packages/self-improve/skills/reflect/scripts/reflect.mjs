@@ -2049,11 +2049,14 @@ function skillUsage(repo, record, stage, data, persist) {
 // Each run has its own stage, so two runs at once on one repository never take each other's.
 const stageFile = (repo, id) => path.join(repo.runs, `${id}.json`)
 
-/** The run of this id, started and not yet at its report. */
-function openRun(repo, id) {
+/**
+ * The run of this id, started and not yet at its report. With `reported`, also one past its report that was kept for a
+ * refused answer.
+ */
+function openRun(repo, id, { reported = false } = {}) {
 	if (!/^[0-9a-f]{8}$/.test(id ?? '')) return undefined
 	const stage = load(stageFile(repo, id), {})
-	return stage.data?.id === id ? stage.data : undefined
+	return stage.data?.id === id && (reported || !stage.data.reported) ? stage.data : undefined
 }
 
 const noRun = () => ({ error: opt.run ? `no open run ${opt.run}` : 'give --run, the id `run start` returned' })
@@ -2693,12 +2696,22 @@ function notLines(repo, { replaced, wrote }) {
 	if (file) return `${JSON.stringify(file)} names a file: give the lines of it that were replaced and written`
 }
 
-/** Writes answers, hand-overs, occasions, and failures as they happen, so a run cut short keeps them. */
+/**
+ * Records a run's answers. A refused one keeps the run's stage past its report, so the corrected answer is still taken
+ * under the same `--run`: the report may follow the refusal before anyone reads it.
+ */
 function runRecord(repo, record) {
+	const stage = openRun(repo, opt.run, { reported: true })
+	if (opt.run && !stage) return { written: false, reason: noRun().error }
+	const result = writeAnswers(repo, record, stage)
+	if (!result.written && stage && !stage.refused) save(stageFile(repo, stage.id), { ...stage, refused: true })
+	return result
+}
+
+/** Writes answers, hand-overs, occasions, and failures as they happen, so a run cut short keeps them. */
+function writeAnswers(repo, record, stage) {
 	const { value, error } = input()
 	if (error) return { written: false, reason: error }
-	const stage = openRun(repo, opt.run)
-	if (opt.run && !stage) return { written: false, reason: noRun().error }
 	const all = record.waiting ?? []
 	// An unattended run that reported since may have dropped a proposal this run is putting; the answer still counts.
 	const set = (record.singles ?? []).filter((s) => s.dropped)
@@ -2866,7 +2879,8 @@ function runReport(repo, record, stage) {
 	const finish = () => {
 		const closed = closeEntries(repo, closing)
 		try {
-			rmSync(stageFile(repo, stage.id))
+			if (stage.refused) save(stageFile(repo, stage.id), { ...stage, reported: true })
+			else rmSync(stageFile(repo, stage.id))
 		} catch {}
 		return closed
 	}

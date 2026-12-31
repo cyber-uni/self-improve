@@ -822,6 +822,59 @@ describe('answers, marks, and what an owner who leaves keeps', () => {
 		expect(record().decisions).toMatchObject([{ id: b, outcome: 'accepted', wrote: ['say b'] }])
 	})
 
+	/** A run that has put its two proposals and not yet reported, so its answers carry `--run`. */
+	const putting = () => {
+		start()
+		return save({ candidates: [line('a', ['1', '2']), line('b', ['3', '4'])] }).put.map(
+			(p: { id: string }) => p.id,
+		) as [string, string]
+	}
+	const record$ = (input: unknown, id = runId) => reflect(['run', 'record', '--run', id], { input })
+	const answering = (id: string, outcome: string, lines: object = {}) => ({
+		decisions: [{ waiting: id, outcome, ...lines }],
+		answered: [id],
+	})
+
+	it.each([
+		['an approval with empty lists', 'accepted', { replaced: [], wrote: [] }, { replaced: [], wrote: ['say a'] }],
+		['a rejection naming a file', 'rejected', { wrote: ['AGENTS.md'] }, {}],
+	])('E168: records %s once corrected, after the report', (_, outcome, bad, good) => {
+		put(path.join(repo, 'AGENTS.md'), 'old line\n')
+		const [a, b] = putting()
+		expect(record$(answering(a, outcome, bad)).written).toBe(false)
+		expect(report().recorded).toBe(true)
+		expect(record$(answering(a, outcome, good)).written).toBe(true)
+		expect(record()).toMatchObject({ waiting: [{ id: b }], decisions: [{ id: a, outcome }] })
+	})
+
+	it('E168: still reports such a run only once', () => {
+		const [a] = putting()
+		record$(answering(a, 'accepted'))
+		report()
+		expect(report().error).toBe(`no open run ${runId}`)
+		expect(save().error).toBe(`no open run ${runId}`)
+	})
+
+	it('E169: closes a run with no refused answer at its report', () => {
+		const [a, b] = putting()
+		expect(record$(answering(a, 'rejected')).written).toBe(true)
+		report()
+		expect(record$(answering(b, 'rejected')).reason).toBe(`no open run ${runId}`)
+	})
+
+	it('E169: leaves a later run unaffected by an answer never corrected', () => {
+		const [a] = putting()
+		record$(answering(a, 'accepted'))
+		report()
+		const earlier = runId
+		start()
+		expect(runId).not.toBe(earlier)
+		expect(save().saved).toBe(true)
+		expect(record$(answering(a, 'rejected')).written).toBe(true)
+		expect(report().recorded).toBe(true)
+		expect(record$(answering(a, 'rejected')).reason).toBe(`no open run ${runId}`)
+	})
+
 	it('E110: keeps the text of a declined change in its decision', () => {
 		const [a] = both()
 		answer({ decisions: [{ waiting: a, outcome: 'rejected', reason: 'too broad' }], answered: [a] })
