@@ -80,17 +80,7 @@ From a482967. The Council accepted the recommended options with "ok with others"
 
 ## K13
 
-Record before 2026-12-24: (assumed, from 258835e)
-
-Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council first asked "what do you mean?" and then answered "o3": both a per-repository user-local value and an all-repositories user-local value exist, the one for this repository winning, then the one for all repositories, then the repository default, then R39's default. The wording is the agent's. Usage tracking was added to the setting by P15: the Council said "keep it optional" and "agree with your recommendation" (off unless the retro setting turns it on). Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-24, P22 ("ok"): apply the judge's round-2 fixes that change no behavior, listed for review afterwards. Finding F34 (C7): K13 restated R38, R39, R44 and omitted R52; trimmed to the term and links. Updated through the command: text.
-
-Council 2026-12-24, P23 (the owner answered "ok" to P23 and the recommended option on all nine round-3 cards): apply the round-3 judge's wording fixes to settled statements, which change no behavior. Finding F59 (C7): the criteria list left out R70, R73, R75; it now points to the specs. Updated through the command: text. Updated through the command: text.
-
-Council 2026-12-25, P33: shown the whole statement with the change, "approve the K13 wording". The Council approved this wording, so the state is approved. Finding F133 (C7): the skill-usage split left K13 naming only the prune spec.
+Council 2026-12-24: to Q33 the Council asked "what do you mean?" and then answered "o3", giving the three layers; usage tracking was added by P15, "keep it optional" and "agree with your recommendation". Council 2026-12-25, P33: the Council said "approve the K13 wording" to the wording that named what usage tracking turns on. On 2026-12-30 the coordinating session 7726b9, not the owner, added skill tracking under P2, which lets it settle wording (mail 1798680119246-1e0b30, as relayed): "Add skill tracking (on or off) to K13 beside usage tracking, and say the skill-usage spec sets what skill tracking turns on and the prune spec what usage tracking turns on." This matches skill-usage R152 and R154, which the owner accepted ("ok with others" to Q49, and "q52: yes"). The new words rest on an ok to a proposal, so the statement is accepted.
 
 ## K14
 

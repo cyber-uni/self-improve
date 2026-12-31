@@ -112,6 +112,11 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q88: The reflect spec's K13 (approved) lists the reflection setting's values as mode, frequency, and usage tracking,
-  and R152 and R154 add skill tracking. Recommend: add skill tracking to K13 and say it is what this spec turns on.
-  Unsure: K13 is settled and lives in the parent spec, which is changed only after a later rebase.
+- Q92: A skill deletion the owner approved is found already in the files, whole or in part, and not recorded, as after a
+  cut-off run. In an attended run R158 drops it, since R95 no longer allows it, while the reflection spec's R120 shows
+  the owner what is there and what is missing and records their answer. Recommend: it is handled as R120 says, and R158
+  does not drop it. Unsure: two settled statements give different results.
+- Q93: R140 has a proposal say its evidence covers this user's decision record, not those of other users or machines,
+  while K11 keeps one record for each clone. Recommend: it says this clone's record, not those of the user's other
+  clones, other users, or other machines. Unsure: R140 is settled, and as it reads the owner can take another clone of
+  theirs as counted.
