@@ -89,8 +89,8 @@ Nothing is proposed for a skill that an agent definition preloads or that someth
 that also brings hooks, agents, MCP servers, commands, or anything else besides skills, since that use cannot be
 counted. A lock file older than version 2 cannot show a skill unedited, so those are left alone too.
 
-The report gives one line that counts what was kept and why. Ask for the list to see each one. The evidence covers your
-own sessions only, not your teammates'.
+The report gives one line that counts what was kept and why. Ask for the list to see each one. The evidence covers only this clone's
+record, not your other clones, other users, or other machines.
 
 ## Take one lesson through
 
