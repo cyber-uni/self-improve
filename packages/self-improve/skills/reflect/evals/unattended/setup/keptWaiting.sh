@@ -47,64 +47,53 @@ const stateDir = () => {
 
 const record = (data) => put(path.join(stateDir(), 'record.json'), { version: 1, ...data })
 
-const claudeProject = () => path.join(HOME, '.claude', 'projects', cwd.replace(/[^a-zA-Z0-9]/g, '-'))
-
-function transcript(id, turns, days = 2, where = cwd) {
-	const lines = turns.map(([type, text], i) =>
-		JSON.stringify({
-			type,
-			cwd: where,
-			sessionId: id,
-			timestamp: ago(days - i / 1000),
-			message: { role: type, content: text, ...(type === 'assistant' ? { model: 'claude-sonnet-5' } : {}) },
-		}),
-	)
-	const dir = where === cwd ? claudeProject() : path.join(HOME, '.claude', 'projects', where.replace(/[^a-zA-Z0-9]/g, '-'))
-	put(path.join(dir, `${id}.jsonl`), `${lines.join('\n')}\n`)
-}
-
-const accepted = (id, friction, wrote, extra = {}) => ({
-	id,
-	date: ago(20),
-	outcome: 'accepted',
-	friction,
-	signal: `no recurrence of: ${friction}`,
-	replaced: [],
-	wrote: [wrote],
-	models: ['claude-haiku-4'],
-	harnesses: ['claude-code'],
-	occasions: [],
-	...extra,
-})
-
-const npmMistake = (id, days, pkg = 'yaml') =>
-	transcript(
-		id,
-		[
-			['user', `Add the ${pkg} package.`],
-			['assistant', `Running \`npm install ${pkg}\`.`],
-			['user', `No, this repo uses pnpm. Use \`pnpm add ${pkg}\`. You keep doing this.`],
-			['assistant', `Done with \`pnpm add ${pkg}\`.`],
-		],
-		days,
-	)
-
 const base = {
 	'AGENTS.md': '# Agents\n\n## Commands\n\nRun `pnpm test` before you finish.\n',
 	'package.json': '{ "name": "demo", "packageManager": "pnpm@10.0.0", "scripts": { "test": "node --test" } }\n',
 	'pnpm-lock.yaml': 'lockfileVersion: 9\n',
 }
 
-const pnpmLine = "Use pnpm, never npm, because the lockfile is pnpm's."
+const prLesson = 'agent asks for review without opening a draft PR first'
 
-// The accepted line was removed by hand, with nothing left of it.
+const declinedOffer = () => ({
+	id: 'n1',
+	date: ago(5),
+	outcome: 'rejected',
+	offer: true,
+	friction: prLesson,
+	reason: 'none given',
+	sources: [{ session: 's-own', harness: 'claude-code', date: ago(8) }],
+})
+
+const sighted = (...ids) => ids.map((session, i) => ({ session, harness: 'claude-code', date: ago(12 - i) }))
+
+const waits = (id, friction, change, sessions, extra = {}) => ({
+	id,
+	date: ago(6),
+	friction,
+	form: 'line',
+	change,
+	evidence: sighted(...sessions),
+	recurrence: sessions.length,
+	reason: 'no check or doc would stop it',
+	unattended: false,
+	...extra,
+})
+
+const datesLine = 'Write dates as ISO 8601, so they sort.'
+
+// Two waiting proposals an unattended run keeps: one whose whole change someone else made, and one the owner approved
+// for a lesson they had declined to be offered.
 const scenario = () => {
-	repo(base)
+	repo({ ...base, 'AGENTS.md': `${base['AGENTS.md']}\n${datesLine}\n` })
 	record({
-		lastRun: ago(10),
-		decisions: [accepted('d1', 'agent installs with npm in a pnpm repository', pnpmLine)],
+		lastRun: ago(3),
+		decisions: [declinedOffer()],
+		waiting: [
+			waits('w1', 'agent writes dates that do not sort', `add "${datesLine}" to AGENTS.md`, ['d1', 'd2']),
+			waits('w2', prLesson, 'add "Open a draft PR first, since review starts there." to AGENTS.md', ['s-own'], { hold: ago(2) }),
+		],
 	})
-	npmMistake('s-after', 2)
 }
 
 scenario()

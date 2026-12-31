@@ -18,6 +18,7 @@ When the owner says no, run `reflect.mjs offer decline` with this on stdin, and 
 ```
 
 Say it was recorded and will not be offered again without new evidence. With `written: false`, say it was not, and why.
+Say each line of its `notices`.
 
 ## Take it through
 

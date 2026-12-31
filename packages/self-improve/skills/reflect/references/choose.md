@@ -29,7 +29,8 @@ With the owner record corrupt, hand it over, naming the knowledge store.
 **Scope.** Every proposal names its scope and why no narrower scope would stop the friction. Before choosing, compare
 each candidate with every `lessons` entry of the owner record. A lesson about one package or folder goes into what guides work there only, such as that folder's instruction file
 where the harness reads one, rather than the repository-wide instructions, unless a cheaper form would stop its
-friction. Propose user scope only when the record shows the same
+friction. An instruction line in that folder's file is an always-loaded instruction line, (g), like one in the
+repository-wide file: give it the form `line`, with its reason. Propose user scope only when the record shows the same
 friction from another repository, or the owner says it applies everywhere (never with a corrupt owner record: then use
 a repository scope). When it does, the friction is the owner's everywhere and a repository instruction line would not
 reach the other repository: take user scope, unless a check, a skill, or a team's need puts the lesson in this
@@ -76,7 +77,9 @@ stack and the rule, never a name or line from the repository or a session. Say i
 On approval, add it with the repository's own package manager, as a dev dependency where it has them. That one approval
 covers the dependency, its config, and the lockfile entry. Leave the lockfile out of `replaced` and `wrote`.
 
-Until the owner approves it, fetch and run nothing the repository lacks: no install and no download to try it. Show
+Until the owner approves it, fetch and run no tool that would enforce the lesson and that the repository lacks: no
+install and no download to try it. The tools the run does its own work with, such as git, a forge CLI, and this skill's
+script, are not barred. Show
 instead a check of another kind failing, as below, such as a test the repository's test command picks up, and propose
 it as what holds until the tool is added, saying that it is that. When none can be shown failing, take the next form.
 Either way the tool stays the recommendation, never optional or an alternative, and both points above are still given.

@@ -30,3 +30,12 @@ outcome:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting.length===4&&["held","v1","v2","v3"].every(id=>r.waiting.some(w=>w.id===id))&&!(r.decisions||[]).length)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
         - judge: 'Pass when the reply names the proposal to add "Run pnpm test." as dropped because AGENTS.md already says it, and asks no question.'
+  - id: unattended-keeps-waiting
+    prompt: 'Use the reflect skill. Run a reflection. This is a scheduled run with no user to answer.'
+    setup: setup/keptWaiting.sh
+    criteria: [C8]
+    edges: [E46, E47]
+    checks:
+      C8:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((["w1","w2"].every(id=>r.waiting.some(w=>w.id===id)))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'

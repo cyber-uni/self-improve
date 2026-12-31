@@ -118,7 +118,8 @@ function repository() {
 		.filter((line) => line.startsWith('worktree '))
 		.map((line) => line.slice('worktree '.length))
 	const key = createHash('sha1').update(realpathSync(common)).digest('hex').slice(0, 16)
-	const dir = path.join(STATE, key)
+	const { dir, first } = recordFolder(key)
+	identity = { dir, first }
 	return {
 		root,
 		worktrees: worktrees.length ? worktrees : [root],
@@ -127,8 +128,9 @@ function repository() {
 		inbox: path.join(dir, 'inbox'),
 		// Where every lesson was kept in one file, before each had its own.
 		oldInbox: path.join(dir, 'inbox.json'),
-		// Where a session still on 0.1.0 writes once the records are kept under the new name.
-		...(STATE === path.join(STATES, 'reflect') ? { retro: path.join(STATES, 'retro', key) } : {}),
+		// Where a session still on 0.1.0 writes once the records are kept under the new name. It knows only the first
+		// repository at this path.
+		...(STATE === path.join(STATES, 'reflect') && first ? { retro: path.join(STATES, 'retro', key) } : {}),
 		runs: path.join(dir, 'runs'),
 		settings: {
 			repo: path.join(root, '.agents', 'reflect.json'),
@@ -137,6 +139,42 @@ function repository() {
 		},
 	}
 }
+
+const identityFile = (dir) => path.join(dir, 'repository.json')
+
+/**
+ * The folder of this clone's records. It is found by the clone's path, so a different repository cloned into the same
+ * folder, one that shares no first commit with the recorded one, takes the next folder and leaves the old one as it is.
+ * A shallow clone does not hold its first commits, so it is taken to share them.
+ */
+function recordFolder(key) {
+	const shallow = git('rev-parse', '--is-shallow-repository') === 'true'
+	const here = (commit) => git('cat-file', '-e', `${commit}^{commit}`) !== undefined
+	for (let n = 1; ; n++) {
+		const dir = path.join(STATE, n === 1 ? key : `${key}-${n}`)
+		const recorded = load(identityFile(dir), {}).data?.firstCommits ?? []
+		if (shallow || !recorded.length || recorded.some(here)) return { dir, first: n === 1 }
+	}
+}
+
+/** The record folder of the repository the command runs in, once `repository` has found it. */
+let identity
+
+/** Keeps the first commits beside what is written for a repository, the first time there are any to keep. */
+function claim(file) {
+	if (!identity || !file.startsWith(identity.dir + path.sep) || existsSync(identityFile(identity.dir))) return
+	if (git('rev-parse', '--is-shallow-repository') === 'true') return
+	const firstCommits = (git('rev-list', '--max-parents=0', '--all') ?? '').split('\n').filter(Boolean)
+	if (!firstCommits.length) return
+	mkdirSync(identity.dir, { recursive: true })
+	writeFileSync(identityFile(identity.dir), `${JSON.stringify({ version: 1, firstCommits })}\n`)
+}
+
+/** What a run that wrote the record says of its place where the home folder is itself a git repository. */
+const homeNotices = (repo) =>
+	existsSync(path.join(HOME, '.git'))
+		? [`Your home folder is a git repository: exclude the decision record from it, at ${repo.record}.`]
+		: []
 
 const ownerFile = path.join(STATE, 'owner.json')
 
@@ -185,6 +223,7 @@ function save(file, data) {
 	try {
 		writeFileSync(temp, `${JSON.stringify(data, null, '\t')}\n`)
 		renameSync(temp, file)
+		claim(file)
 	} catch (error) {
 		rmSync(temp, { force: true })
 		throw error
@@ -1151,14 +1190,15 @@ function decide({ form, recurrence, highImpact }) {
 
 /**
  * What an unattended run leaves waiting, and what it drops. High impact first, then the higher recurrence, then the one
- * that waited longer; a deletion and the usage instruction come after the rest. One the owner approved, or whose change
- * is already in the files, is held: neither dropped nor counted.
+ * that waited longer; a deletion and the usage instruction come after the rest. One the owner approved (`hold`), or one
+ * this run found in the files (`inFiles`), is neither dropped nor counted. What is in the files is looked at again by
+ * each run, so it is not kept on the proposal, and never stands for the owner's approval.
  */
-function topOf(waiting) {
+function topOf(waiting, inFiles = []) {
 	const last = (w) => (w.form === 'delete' || w.form === 'usage-instruction' ? 1 : 0)
-	const seen = (w) => w.contradictions ?? w.recurrence ?? held(w).length
+	const seen = (w) => w.contradictions ?? w.recurrence ?? counted(held(w)).length
 	const ranked = waiting
-		.filter((w) => !w.hold)
+		.filter((w) => !w.hold && !inFiles.includes(w.id))
 		.sort(
 			(a, b) =>
 				last(a) - last(b) ||
@@ -1189,8 +1229,9 @@ const sightingKey = (s) =>
 
 /**
  * One session, inbox entry, failure, or merged pull request once, however often it was read or from how many places it
- * came; an entry, a failure, or a pull request that names its session counts with it. A harness's memory counts once,
- * and not at all beside a counted session.
+ * came; an entry, a failure, or a pull request that names its session is one with it. All of one harness's memory is
+ * one. An entry whose session is unknown adds nothing beside a counted session of its date and harness. What is left is
+ * what a proposal names and a decision keeps; `counted` says which of it recurrence counts.
  */
 function distinct(sightings) {
 	const seen = new Map()
@@ -1205,13 +1246,27 @@ function distinct(sightings) {
 			...(known.pull ? { pull: known.pull } : {}),
 		})
 	}
-	// An entry whose session is unknown adds nothing beside any counted session of its date and harness.
 	const sessions = sightings.filter((s) => s.session && !isMemory(s))
-	return [...seen.values()].filter((s) => {
+	return [...seen.values()].filter(
+		(s) =>
+			isMemory(s) ||
+			s.session ||
+			!s.entry ||
+			!sessions.some((other) => other.harness === s.harness && day(other.date) === day(s.date)),
+	)
+}
+
+/**
+ * The sightings recurrence counts. A memory adds nothing beside a counted session, and a merged pull request whose
+ * session is unknown adds nothing where a counted session falls between its first commit and its merge.
+ */
+function counted(sightings) {
+	const sessions = sightings.filter((s) => s.session && !isMemory(s))
+	const between = (s, from, to) => day(s.date) >= day(from) && day(s.date) <= day(to)
+	return sightings.filter((s) => {
 		if (isMemory(s)) return !sessions.length
-		return (
-			s.session || !s.entry || !sessions.some((other) => other.harness === s.harness && day(other.date) === day(s.date))
-		)
+		if (s.session || !s.pull || !s.firstCommit || !s.merged) return true
+		return !sessions.some((other) => between(other, s.firstCommit, s.merged))
 	})
 }
 
@@ -1331,7 +1386,7 @@ function offerDeclineNow(repo, refuse) {
 	} catch (failed) {
 		return refuse(failed.message)
 	}
-	return { written: true, decision }
+	return { written: true, decision, notices: homeNotices(repo) }
 }
 
 /** An answer the run ends on: `say` is the text to report, and nothing else follows. */
@@ -1346,8 +1401,7 @@ function grade(decision) {
 	return { id: decision.id, friction: decision.friction, grade: SIGNALS[key], occasions: occasions.length }
 }
 
-// One whose written lines, and any edit of them, are gone from the files is not graded.
-const graded = (d) => d.outcome === 'accepted' && !d.discarded
+const graded = (d) => d.outcome === 'accepted'
 
 const grades = (decisions = []) => decisions.filter(graded).map(grade)
 
@@ -1446,6 +1500,9 @@ function runSave(repo, record, stage) {
 		return refuse('only a run for one lesson, which the owner asked for, lifts a decline')
 	}
 	const lifted = new Set(candidates.flatMap((c) => c.lifts ?? []))
+	const inFiles = value.inFiles ?? []
+	const absent = inFiles.find((id) => !(record.waiting ?? []).some((w) => w.id === id))
+	if (absent) return refuse(`inFiles: no waiting proposal ${absent}`)
 	let own
 	const dropped = new Set(value.drop ?? [])
 	let waiting = (record.waiting ?? []).filter((w) => !dropped.has(w.id))
@@ -1529,7 +1586,7 @@ function runSave(repo, record, stage) {
 			.map((l) => hostAndPath(l.repository))
 			.filter((name) => name !== here)
 		const elsewhere = [...new Set([...(joined?.elsewhere ?? []), ...others])]
-		const recurrence = evidence.length + (scope === 'user' ? elsewhere.length : 0)
+		const recurrence = counted(evidence).length + (scope === 'user' ? elsewhere.length : 0)
 		// One an unattended run dropped comes back with the rating it had.
 		const rated = [joined, ...consumed].filter((item) => item?.highImpact)
 		const highImpact = Boolean(rated.length || candidate.highImpact)
@@ -1621,13 +1678,19 @@ function runSave(repo, record, stage) {
 			...(dropped.size || join.size ? { pending: { ...record.pending, [stage.id]: pending } } : {}),
 			...(decisions ? { decisions } : {}),
 		})
-		save(stageFile(repo, stage.id), { ...stage, saved: true, entries: [...used], droppedEntries: [...set.keys()] })
+		save(stageFile(repo, stage.id), {
+			...stage,
+			saved: true,
+			entries: [...used],
+			droppedEntries: [...set.keys()],
+			inFiles,
+		})
 	} catch (error) {
 		return failed(error.message)
 	}
 
 	const put = waiting.filter(mine).map((w) => {
-		const recurrence = w.recurrence ?? held(w).length
+		const recurrence = w.recurrence ?? counted(held(w)).length
 		const rules = decide({ ...w, recurrence })
 		return {
 			...w,
@@ -1640,7 +1703,15 @@ function runSave(repo, record, stage) {
 	// High impact first, waiting ones first among them; then the other waiting ones; then this run's.
 	const rank = (p) => (p.first ? 0 : 2) + (p.waiting ? 0 : 1)
 	put.sort((a, b) => rank(a) - rank(b))
-	return { saved: true, put, kept, retold: retellings, dropped: [...dropped], owner: addLessons(lessons) }
+	return {
+		saved: true,
+		put,
+		kept,
+		retold: retellings,
+		dropped: [...dropped],
+		owner: addLessons(lessons),
+		notices: homeNotices(repo),
+	}
 }
 
 /** Why an accepted change's `replaced` and `wrote` are not the lines it replaced and wrote, or nothing when they are. */
@@ -1771,7 +1842,7 @@ function runReport(repo, record, stage) {
 		if (!join) return w
 		const evidence = distinct([...held(w), ...held(join)])
 		const elsewhere = [...new Set([...(w.elsewhere ?? []), ...(join.elsewhere ?? [])])]
-		const recurrence = evidence.length + (join.scope === 'user' ? elsewhere.length : 0)
+		const recurrence = counted(evidence).length + (join.scope === 'user' ? elsewhere.length : 0)
 		const highImpact = Boolean(w.highImpact || join.highImpact)
 		const undoes = [...new Set([...(w.undoes ?? []), ...(join.undoes ?? [])])]
 		return {
@@ -1795,7 +1866,7 @@ function runReport(repo, record, stage) {
 			}
 		: record
 	// Ranked here, over what every run has left by now, so the top three hold across two runs at once.
-	const top = stage.unattended ? topOf(applied.waiting ?? []) : undefined
+	const top = stage.unattended ? topOf(applied.waiting ?? [], stage.inFiles) : undefined
 	if (top?.drop.length) {
 		const set = top.drop.map((w) => ({ ...w, dropped: now.toISOString() }))
 		applied = { ...applied, waiting: top.keep, singles: [...(applied.singles ?? []), ...set] }
@@ -1806,6 +1877,7 @@ function runReport(repo, record, stage) {
 	}
 	const notices =
 		setting(repo).value.usageTracking === 'on' ? [] : ['Unused sections were not checked: usage tracking is off.']
+	notices.push(...homeNotices(repo))
 	const old = retroRecords(repo)
 	if (old.length) notices.push(`Not read, and left as they are under the old name \`retro\`: ${old.join(', ')}.`)
 	const finish = () => {

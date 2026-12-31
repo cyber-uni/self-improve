@@ -194,6 +194,8 @@ Written 2026-12-29 by an agent for self-improve#23, for R127 and R128.
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R54.
 
+Extended on the parent R54.
+
 ## E40
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R129.
@@ -201,6 +203,8 @@ Written 2026-12-30 by a code-controller Write that placed the Council's answers,
 ## E41
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R130.
+
+Narrowed on reflection R143.
 
 ## E42
 
@@ -214,17 +218,17 @@ Written 2026-12-30 by a code-controller Write that placed the Council's answers,
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R132.
 
-## E45
-
-Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R133.
-
 ## E46
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R134.
 
+The exceptions reflection R134 names.
+
 ## E47
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R135.
+
+Follows reflection R135 as reworded.
 
 ## E48
 
@@ -233,3 +237,13 @@ Written 2026-12-30 by a code-controller Write that placed the Council's answers,
 ## E49
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R137.
+
+Follows reflection R137 as reworded.
+
+## E50
+
+From the parent R55: the script gives the path, and the skill says it.
+
+## E51
+
+From reflection R144.

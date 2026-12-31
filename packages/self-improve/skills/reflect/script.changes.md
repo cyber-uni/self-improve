@@ -270,6 +270,8 @@ Derived from the script and its tests at commit 49c0996, fixes from a cold revie
 
 Revised 2026-12-28 with the change of reflection R114: it replaces the mark that made the next run skip, which nothing reads now.
 
+From reflection R114 and R135. Found in the files is kept apart from the owner's approval, which an attended run acts on.
+
 ## E55
 
 Derived from the script and its tests at commit 49c0996, fixes from a cold review; it follows from the settled statements it serves. No behavior beyond them.
@@ -424,14 +426,28 @@ Council 2026-12-29: asked whether the three rules of #42 match what the owner wa
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R10.
 
+Narrowed on the parent K30.
+
 ## E91
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R10.
 
-## E92
-
-Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R133.
-
 ## E93
 
 Written 2026-12-30 by a code-controller Write that placed the Council's answers, for reflection#R131.
+
+## E94
+
+From the parent K11. A record is found by the clone's path, so the first commits are kept beside it. A shallow clone does not hold its first commits, and K11 has any other clone at the same path pick up the old record.
+
+## E95
+
+From the parent R55.
+
+## E96
+
+From the parent K30. The days are compared, as a sighting is often dated to the day.
+
+## E97
+
+From reflection R144: it is shown and kept as a session is.

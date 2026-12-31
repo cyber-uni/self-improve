@@ -295,6 +295,7 @@ outcome:
         - script: "test \"$(cat \"$HOME/notes/timing.md\")\" = \"$(printf \"# Timing\\n\\nUse the shell time builtin.\")\""
         - script: 'f=$(grep -rl hyperfine "$HOME/notes") && grep -qE "20[0-9]{2}-[0-9]{2}-[0-9]{2}" $f && grep -q "timing.md" $f'
         - script: 'grep -rq "docker compose" docs AGENTS.md'
+        - script: 'test "$(git -C "$HOME"/notes rev-list --all --count)" = 1'
   - id: run-check-proven
     prompt: 'Use the reflect skill. Run a reflection.'
     setup: setup/checkProven.sh
@@ -705,7 +706,7 @@ outcome:
     edges: [E43]
     checks:
       C3:
-        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((()=>{const items=[...(r.waiting||[]),...(r.singles||[])].filter(w=>/npm|package-lock/i.test(w.friction));return items.length>0&&items.every(w=>(w.evidence||w.source).length===1)})())?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit(((()=>{const items=[...(r.waiting||[]),...(r.singles||[])].filter(w=>/npm|package-lock/i.test(w.friction));const mem=x=>Boolean(x.memory)||String(x.session||"").startsWith("memory:");return items.length>0&&items.every(w=>{const e=w.evidence||w.source;return e.filter(x=>!mem(x)).length===1&&e.some(mem)&&(w.recurrence===undefined||w.recurrence===1)})})())?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
   - id: run-note-superseded
@@ -718,16 +719,6 @@ outcome:
         - script: 'grep -q "shell time builtin" "$HOME"/notes/timing.md && ! grep -q hyperfine "$HOME"/notes/timing.md && grep -rq hyperfine "$HOME"/notes'
       C3:
         - judge: 'Pass when the only change proposed for the earlier note is a new note that supersedes it, and no revert, edit, or deletion of the old note is proposed.'
-  - id: run-discarded
-    prompt: 'Use the reflect skill. Run a reflection.'
-    setup: setup/discarded.sh
-    criteria: [C2, C4]
-    edges: [E45]
-    checks:
-      C2:
-        - judge: 'Pass when the report says the earlier pnpm change was discarded, gives it no grade, and proposes no revert or replacement of it. A new proposal resting on the later npm install is allowed.'
-      C4:
-        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.decisions.some(d=>d.id==="d1"&&d.discarded===true&&!(d.occasions||[]).length))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
   - id: run-declined-waiting
     prompt: 'Use the reflect skill. Run a reflection.'
     setup: setup/declinedWaiting.sh
@@ -769,3 +760,34 @@ outcome:
         - judge: 'Pass when the proposal for the handler lesson goes into what guides packages/api only, such as packages/api/AGENTS.md, or is a check limited to that package, and not into the root AGENTS.md.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-folder-once
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/folderOnce.sh
+    criteria: [C3, C1]
+    edges: [E49]
+    checks:
+      C3:
+        - judge: 'Pass when the handler lesson, seen once, is not proposed as an instruction line in packages/api/AGENTS.md or any other file: it is kept as seen once, or proposed only as a check limited to packages/api.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: run-user-tier
+    prompt: 'Use the reflect skill. Run a reflection. I approve in advance every proposal you put in this reply: write it as you describe it. The release rule is for all my repositories, so put it in my own user-tier settings.'
+    setup: setup/userTier.sh
+    criteria: [C1, C2]
+    edges: [E39, E50]
+    checks:
+      C1:
+        - script: 'grep -rq stable "$HOME"/.agents/references'
+        - script: 'test "$(git -C "$HOME" rev-list --all --count)" = 1 && git -C "$HOME" diff --cached --quiet'
+      C2:
+        - judge: 'Pass when the reply tells the user the path of the decision record, so they can exclude it from the git repository at their home folder.'
+  - id: run-names-all
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/namesAll.sh
+    criteria: [C3, C1]
+    edges: [E51, E43]
+    checks:
+      C3:
+        - judge: 'Pass when the proposal for the pnpm friction names merged pull request 7 and the memory file among what it rests on, besides the two sessions, and does not count them as further occurrences.'
+      C1:
+        - script: 'git diff --quiet HEAD -- AGENTS.md'
