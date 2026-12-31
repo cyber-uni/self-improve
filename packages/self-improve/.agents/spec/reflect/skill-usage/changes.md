@@ -94,7 +94,7 @@ The owner was asked on 2026-12-30, as one question with three recommendations, a
 
 ## R158
 
-Agent reading: a waiting deletion is put only while it still qualifies, so a used skill is not approved for deletion on stale evidence. On 2026-12-30 the owner typed "q53: I see. of course. q54: agree. q55: ok. q52: yes"; the coordinating session relayed the wording asked (mail 1798667339008-9b388d, as it reported it). For Q82 it was that the assumed details hold as the spec lists them, answered "yes", an ok to a proposal, so accepted. The Q83 and Q85 wording, never proposed, adds R142 and R161 to the list.
+Agent reading of when a waiting skill deletion is still put: only while it still qualifies, so a used skill is not approved for deletion on stale evidence. On 2026-12-30 the owner typed "q52: yes", an ok to the readings asked, so accepted. The Q83 and Q85 wording, never proposed, added R142 and R161 to the list. Settled on 2026-12-30 by the coordinating session 7726b9 under P2, not by the owner (mail 1798681725712-34ee72, as relayed; this writer did not read the mail). "Q92: yes. An approved skill deletion found in the files and not recorded follows reflection R120: the run shows what is there and what is missing and records the answer." It keeps the proposal, removes nothing more, and matches R120, which the Council accepted.
 
 ## R159
 
@@ -114,7 +114,7 @@ Agent reading: something depended on from outside its install is not removed, si
 
 ## R140
 
-Agent reading: the decision record is local to one user (K11), so the proposal says how far its evidence reaches. On 2026-12-30 the owner typed "q53: I see. of course. q54: agree. q55: ok. q52: yes"; the coordinating session relayed the wording asked (mail 1798667339008-9b388d, as it reported it). For Q82 it was that the assumed details hold as the spec lists them, answered "yes", an ok to a proposal, so accepted.
+Agent reading: the decision record is local, so the proposal says how far its evidence reaches. On 2026-12-30 the owner typed "q52: yes", an ok to the readings asked, so accepted. Settled on 2026-12-30 by the coordinating session 7726b9 under P2, not by the owner (mail 1798681725712-34ee72, as relayed; this writer did not read the mail). "Q93: yes, wording: this clone's record, not the user's other clones, other users, or other machines." K11 keeps one record for each clone.
 
 ## R141
 

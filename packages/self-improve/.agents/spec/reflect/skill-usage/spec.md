@@ -51,6 +51,13 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Criteria
 
+**How these criteria are verified.** What the script decides is tested by the deterministic tests in
+[`reflect-script.test.ts`](../../../../tests/reflect-script.test.ts) (describe `skill usage`). Of what the agent judges
+or words, the eval cases `prune-skill-unused` and `prune-skill-install-kept` of the
+[prune evals](../../../../skills/reflect/evals/prune/evals.yaml) check that an unused skill is proposed with its count
+and covered span, that a used skill is not proposed, and that the counts line is given; the rest of the agent's part
+has no eval yet.
+
 - **R94** (accepted) With skill tracking on, a run counts each skill use (K31) in the sessions it reads and adds it to the decision record, with the counted sessions each skill was available to load in, and records when a run with skill tracking on first saw each skill; a counted use stays counted after the harness's transcript of it expires. A read of a skill's file counts as a load where the harness's record shows that load no other way. Counting begins with the first run that counts skill uses. With skill tracking off, a run counts no use. (UC1, E75, E76)
   <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30; sdd.serves: UC1 -->
 - **R95** (accepted) With skill tracking on, a skill of the repository is proposed for deletion on its own for having no use only when it was first seen at least 90 days ago, the first run that counted skill uses ran at least 90 days ago, skill uses have been counted for all of the last 90 days with at least one session in them read, no use of it was counted in those days, it has been available to load in at least 20 counted sessions, and no use of it was counted in the last 20 of them. Once the owner declined its deletion, it is proposed again only when all of this holds over days and sessions counted after the decline. R96 can still withhold it, and so can R155, R156, R139, R142, and R161. The proposal gives its count and the span it covers, and describes it as not cited rather than as not followed. (UC1, UC1.1, UC1.3, E77, E78)
@@ -75,8 +82,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R157** (accepted) A run treats an invalid or unreadable skill tracking value as R87 treats usage tracking's. (UC1, E104)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R158** (accepted) A waiting skill deletion survives the challenge of R16 only while skill tracking is on and R93, R95, R96, R155, R156, R139, R142, and R161 still allow it. (UC1, E110)
-  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
+- **R158** (accepted) A waiting skill deletion survives the challenge of R16 only while skill tracking is on and R93, R95, R96, R155, R156, R139, R142, and R161 still allow it. An approved deletion found already in the files, whole or in part, and not recorded is instead handled as reflection R120 says. (UC1, E110)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30, Council 2026-12-28; sdd.serves: UC1 -->
 - **R159** (accepted) With skill tracking off, every run's report, a run for one lesson included, says that unused skills were not checked, because skill tracking is off. (UC1, E76)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R160** (accepted) By default the report gives one line that counts, by reason, the unused skills that R155, R156, R139, R142, or R161 keeps, and says the list can be asked for, rather than naming each. (UC1, E108, E105)
@@ -85,8 +92,8 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R139** (accepted) A run proposes no removal, for having no use, of a skill or an install that any other skill or plugin in the repository, installed or its own, and outside that install, declares as a dependency. (UC1, E108)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R140** (accepted) A proposal to delete a skill for having no use says its evidence covers only the sessions read into this user's decision record, not those of other users or machines. (UC1, E77)
-  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
+- **R140** (accepted) A proposal to delete a skill for having no use says its evidence covers only the sessions read into this clone's decision record, not those of the user's other clones, other users, or other machines. (UC1, E77)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30, Council 2026-12-24; sdd.serves: UC1 -->
 - **R141** (accepted) In a run with no user, a skill deletion is left as a waiting proposal, as R42 leaves the other prune deletions. (UC1, E77)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R142** (accepted) A run proposes removal, for having no use, only of a skill whose original can be shown to live elsewhere, and never guesses whether a skill is public. It can be shown for a skill installed by `npx skills`, listed in `skills-lock.json`, and shown not edited since; a plugin that brings only skills, as a whole; a link to, or exact copy of, a skill kept elsewhere in the repository, and then only the link or copy is removed; and a skill written here with `metadata.internal: true` in its frontmatter and no uncommitted changes. Any other skill, in any folder, is never proposed. R155, R156, R139, and R161 still withhold. (UC1, UC1.5, E105)
@@ -112,11 +119,4 @@ The decision graph is in [graph.md](./graph.md).
 
 ## Open questions
 
-- Q92: A skill deletion the owner approved is found already in the files, whole or in part, and not recorded, as after a
-  cut-off run. In an attended run R158 drops it, since R95 no longer allows it, while the reflection spec's R120 shows
-  the owner what is there and what is missing and records their answer. Recommend: it is handled as R120 says, and R158
-  does not drop it. Unsure: two settled statements give different results.
-- Q93: R140 has a proposal say its evidence covers this user's decision record, not those of other users or machines,
-  while K11 keeps one record for each clone. Recommend: it says this clone's record, not those of the user's other
-  clones, other users, or other machines. Unsure: R140 is settled, and as it reads the owner can take another clone of
-  theirs as counted.
+None open.

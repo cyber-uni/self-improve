@@ -460,6 +460,8 @@ Council 2026-12-25, S5 accepted ("s4 s5 ok"): settled by the pod within the limi
 
 Council 2026-12-28, reflection Q64: "The new one can combine with the old one and choose the top 3 suggestions and drop the others." The limit was then put as for unattended runs only, ranked high-impact first and then most often seen, with a dropped one able to return; the owner answered "ok".
 
+Settled on 2026-12-30 by the coordinating session 7726b9 under P2, not by the owner (mail 1798681725712-34ee72, as relayed; this writer did not read the mail). "R42: yes, wording: add skill-usage R95 and R93 to its left-waiting list. R141 already says it."
+
 ## R43
 
 Record before 2026-12-24: (assumed, from a482967, serves UC6.1)

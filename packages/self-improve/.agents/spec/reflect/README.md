@@ -21,8 +21,9 @@ what agents left for it, draws candidate lessons from that, and challenges each 
 dropping what is resolved, covered, or not needed. It proposes each survivor on its own, in the cheapest form that
 would stop the friction recurring, with the evidence and the reason, and writes only what the owner approves. It keeps
 a local record of every decision, so a later run can tell whether an accepted change worked and does not raise a
-rejected one again without new evidence. It also proposes removing guidance a check now enforces, the code no longer supports, or, where the
-owner turns usage tracking on, no session has used in a long time.
+rejected one again without new evidence. It also proposes removing guidance a check now enforces, the code no longer supports, or no
+session has used in a long time: instructions where the owner turns usage tracking on, and skills where the owner turns
+skill tracking on.
 
 It decides when a reflection is due, from the owner's setting and its record of the last run, so an agent finishing
 a task can say so or offer to start one, at the pace the owner set and not more.
@@ -200,7 +201,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Criteria
 
-**How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested, except [skill-usage](./skill-usage/spec.md), which names them once its open questions are answered. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
+**How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
 
 - **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it, except that a run stages and commits it when the owner directly asks it to. Even then the run does not push it. A change a run writes to the owner's user-tier settings, such as a customization (K22), that live in a git repository, such as a dotfiles one, is treated the same way. No run commits or pushes a note it adds to a knowledge store (K21), asked or not. (UC*)
   <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: G9 -->
