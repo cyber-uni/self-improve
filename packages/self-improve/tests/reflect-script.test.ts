@@ -2473,6 +2473,31 @@ describe('skill usage', () => {
 		expect(save().put).toEqual([])
 	})
 
+	it.each([[['--unattended']], [[]]])('keeps a waiting skill deletion a run %j found in the files', (flags) => {
+		skill('deploy')
+		write({ waiting: [{ id: 'w', friction: 'unused', form: 'delete', section: 'skill:deploy', evidence: [] }] })
+		start(...flags)
+		usage()
+		expect(save({ inFiles: ['w'] }).dropped).toEqual([])
+	})
+
+	it('records an approved removal of a link alone', () => {
+		skillAt('skills', 'linked')
+		mkdirSync(path.join(repo, '.claude', 'skills'), { recursive: true })
+		const link = path.join(repo, '.claude', 'skills', 'linked')
+		symlinkSync(path.join(repo, 'skills', 'linked'), link)
+		tracking()
+		commit()
+		history(['linked'])
+		start()
+		usage()
+		const deletion = { friction: 'linked is unused', form: 'delete', section: 'skill:linked', sightings: [] }
+		const id = save({ candidates: [deletion] }).put[0].id
+		rmSync(link)
+		const decision = { waiting: id, outcome: 'accepted', replaced: ['.claude/skills/linked'], wrote: [] }
+		expect(answer({ decisions: [decision], answered: [id] }).written).toBe(true)
+	})
+
 	it('proposes a plugin of skills only as its whole install, and leaves one that brings more', () => {
 		plugin('pure', { 'skills/a/SKILL.md': '', 'skills/b/SKILL.md': '', 'README.md': '' })
 		plugin('hooked', { 'skills/c/SKILL.md': '', 'hooks/hooks.json': {} })

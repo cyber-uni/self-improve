@@ -1723,7 +1723,7 @@ function skillUsage(repo, record, stage, data, persist) {
 			from: day(since),
 			to: day(now),
 			describeAs: 'not cited',
-			say: `${names.join(', ')}: loaded 0 times in ${count} sessions from ${day(since)} to ${day(now)}. Not cited, which does not show it was not followed. This covers only the sessions read into your own record, not those of other users or machines.`,
+			say: `${names.join(', ')}: loaded 0 times in ${count} sessions from ${day(since)} to ${day(now)}. Not cited, which does not show it was not followed. This covers only the sessions read into this clone's record, not your other clones, other users, or other machines.`,
 		})
 	}
 }
@@ -2145,7 +2145,8 @@ function runSave(repo, record, stage) {
 		const unfit = candidates.find((c) => SKILL_KEY.test(c.section ?? '') && !checked?.includes(c.section))
 		if (unfit) return refuse(`${unfit.section}: \`usage skills\` did not give it as unused, so it is not proposed`)
 		for (const w of waiting) {
-			if (SKILL_KEY.test(w.section ?? '') && !w.hold && !checked?.includes(w.section)) dropped.add(w.id)
+			if (SKILL_KEY.test(w.section ?? '') && !w.hold && !inFiles.includes(w.id) && !checked?.includes(w.section))
+				dropped.add(w.id)
 		}
 		waiting = waiting.filter((w) => !dropped.has(w.id))
 	}

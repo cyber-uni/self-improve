@@ -84,10 +84,12 @@ report adds no use and shows no skill unused.
   evidence. For a `skill:` item, delete exactly the paths in its `remove` (where one is a link, the link, never what it
   points to) and, when it has a `lockEntry`, that entry of `skills-lock.json`; nothing else of that name. For an
   `install:` item, remove that plugin's line from `enabledPlugins`: the whole install, never a part of it, and nothing
-  inside the skill.
+  inside the skill. Once removed, give the paths removed as the decision's `replaced`.
 - Put `keptLine`, when the script gives one, in the report as it is. Name the `kept` items and their reasons only when
   the user asks for the list. Never propose removing one for having no use.
 - With `withheld` set, propose none and give that reason in the report.
-- `stale` lists waiting skill deletions that no longer qualify: `run save` drops them. Report them as dropped.
+- `stale` lists waiting skill deletions that no longer qualify: `run save` drops them. Report them as dropped. One
+  whose removal is already in the files, whole or in part, is not dropped, with or without a user: pass its id in
+  `inFiles`, and follow run.md step 3 to show what is there and what is missing and record the answer.
 - Say any `notices` in the report.
 
