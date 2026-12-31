@@ -1521,3 +1521,25 @@ Added by the code-controller Write of 2026-12-30, on reflection R144.
 ## R144.2
 
 Added by the code-controller Write of 2026-12-30, on reflection R144.
+
+## R175
+
+Council, self-improve#21 comment, 2026-12-30, accepting the recommendations ("ok with others"): "the declined or reverted text, and the harm it caused, go in the existing local decision record, kept as long as the decision itself." The kinds of harm are from the issue's text: "The harm can be a contradicted grade, a failing check or eval, or the owner's own reason."
+
+## R176
+
+Council, self-improve#21 comment, 2026-12-30, accepting the recommendations ("ok with others"): "the agent judges whether a new proposal matches a failed one, then drops it or says what is different."
+
+Updated through the command: text.
+
+## R177
+
+The agent's reading of R176 beside R9 and R80: more evidence of a friction does not show that a change which failed would now work, and a declined deletion that returns on a new check is the same change by nature, which R80 already allows.
+
+Updated through the command: text.
+
+## UC1.26
+
+From R176.
+
+Updated through the command: text.

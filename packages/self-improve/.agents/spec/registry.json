@@ -4944,6 +4944,80 @@
 						}
 					]
 				},
+				"R175": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "self-improve#21",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R176": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "self-improve#21",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R177": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R176",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R176"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R80",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R80"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R9",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R9"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#UC1"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -5212,6 +5286,17 @@
 						}
 					]
 				},
+				"UC1.26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R176",
+							"resolved": [
+								".agents/spec/reflect/reflection/README.md#R176"
+							]
+						}
+					]
+				},
 				"UC6": {
 					"references": []
 				},
@@ -5348,6 +5433,9 @@
 				"R140",
 				"R141",
 				"R142",
+				"R145",
+				"R146",
+				"R147",
 				"UC2",
 				"UC2.1",
 				"UC2.2",

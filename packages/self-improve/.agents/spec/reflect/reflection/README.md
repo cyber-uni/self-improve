@@ -86,6 +86,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail from: R123 -->
   - **UC1.25** (derived) The owner asked for sessions to be read again: the run reads them from their start, and they add nothing to recurrence (R124).
     <!-- ail from: R124 -->
+  - **UC1.26** (derived) A change nearly the same as a declined or reverted one: not proposed, and named with its harm; one proposed for the same friction says what is different (R176).
+    <!-- ail from: R176 -->
   <!-- ail sdd.from: a482967 -->
 
 ### **UC6** — Run a reflection with no user (A6.1, A1.2)
@@ -180,6 +182,12 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: UC1, self-improve#31; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R124** (accepted) The owner can have sessions read again, all of them or those that went on since a date they give: a later run reads each from its start, and no decision, waiting proposal, or other record changes. What is not a date changes nothing. A session read again is the same session: it adds nothing to recurrence, and what it holds is no newer than a rejection, hand-over, or decline made since. (UC1)
   <!-- ail sdd.from: UC1, self-improve#31; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
+- **R175** (accepted) The decision record keeps, as long as the decision itself, the text of a declined proposal's change beside its reason, and, for an accepted change that is reverted or replaced, beside the lines it wrote (R18), the harm it caused: the occasions that contradicted it, a failing check or eval, or the owner's reason. (UC1.6, UC1.8, E5, E13)
+  <!-- ail from: self-improve#21; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
+- **R176** (accepted) Before it proposes a change, a run judges whether it matches one the decision record holds as declined, reverted, or replaced (R175). A change it judges nearly the same is not proposed, and the report names the earlier one and its harm; a change it proposes for the same friction as an earlier one names it and its harm and says what is different. (UC1.26, E130, E131)
+  <!-- ail from: self-improve#21; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
+- **R177** (derived) Newer evidence of the friction (R9) does not make a change differ, so it does not let one R176 judges nearly the same be proposed. A deletion or a revert is not judged this way: R80 says when a declined one comes back. (UC1.26, E130)
+  <!-- ail from: R176, R80, R9; sdd.serves: UC1 -->
 
 ### Reading (UC1)
 
