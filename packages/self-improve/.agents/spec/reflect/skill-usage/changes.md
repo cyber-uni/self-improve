@@ -512,6 +512,8 @@ On 2026-12-31 the owner typed, as relayed by the coordinating session, "q127 no.
 
 On 2026-12-31 the owner typed, as relayed by the coordinating session, "q127 no. should exclude them. give them benefit of doubt. ok with others". Q127 asked whether a skill that only a script or CI job uses is left to be proposed, and recommended leaving it. The owner refused that: such a skill is kept. That behavior is the owner's direction. The agent worded the criterion, including which files are searched and how, from what was built; the owner has not approved its wording, so it is assumed.
 
+Later on 2026-12-31 the owner was asked Q131 for R210, as relayed by the coordinating session: "Do you approve the wording of the new Q127 rule? It says a skill named by a script, hook, or CI job in the repository isn't suggested for removal, that mentions in documents don't count, and that each suggestion says outside jobs can't be seen." The owner typed "yes to both, raise the eval limit to $120". State changed from assumed to accepted, and `Council 2026-12-31` added to its sources. UC1 was not asked and stays assumed.
+
 ## R210.1
 
 Derived from how the change for https://github.com/cyber-uni/self-improve/issues/59 splits the criterion between the `reflect` skill and its script.
