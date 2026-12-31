@@ -21,8 +21,9 @@ what agents left for it, draws candidate lessons from that, and challenges each 
 dropping what is resolved, covered, or not needed. It proposes each survivor on its own, in the cheapest form that
 would stop the friction recurring, with the evidence and the reason, and writes only what the owner approves. It keeps
 a local record of every decision, so a later run can tell whether an accepted change worked and does not raise a
-rejected one again without new evidence. It also proposes removing guidance a check now enforces, the code no longer supports, or, where the
-owner turns usage tracking on, no session has used in a long time.
+rejected one again without new evidence. It also proposes removing guidance a check now enforces, the code no longer supports, or no
+session has used in a long time: instructions where the owner turns usage tracking on, and skills where the owner turns
+skill tracking on.
 
 It decides when a reflection is due, from the owner's setting and its record of the last run, so an agent finishing
 a task can say so or offer to start one, at the pace the owner set and not more.
@@ -58,8 +59,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24, Council 2026-12-30 -->
 - **K12** (accepted) waiting proposal: a proposal kept in the decision record until it is recorded as accepted or rejected, it is handed over, an unattended run drops it (reflection R43), a run drops it because the owner declined to turn its lesson into a proposal (reflection R134), or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), one whose change is in the files and not recorded (reflection R120, R114), or one an eval gate (R50) kept from being written.
   <!-- ail from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28, Council 2026-12-30 -->
-- **K13** (approved) reflection setting: the choice of mode (off, remind, or offer to start a reflection), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune and skill-usage specs what usage tracking turns on.
-  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+- **K13** (accepted) reflection setting: the choice of mode (off, remind, or offer to start a reflection), frequency in days, usage tracking (on or off), and skill tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, the prune spec what usage tracking turns on, and the skill-usage spec what skill tracking turns on.
+  <!-- ail from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-30 -->
 - **K14** (accepted) due: the reflection setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last reflection or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K18** (accepted) raised: a due check told the user a reflection is due, offered to start one, or named the waiting proposals.
@@ -200,7 +201,7 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 ## Criteria
 
-**How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested, except [skill-usage](./skill-usage/spec.md), which names them once its open questions are answered. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
+**How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
 
 - **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it, except that a run stages and commits it when the owner directly asks it to. Even then the run does not push it. A change a run writes to the owner's user-tier settings, such as a customization (K22), that live in a git repository, such as a dotfiles one, is treated the same way. No run commits or pushes a note it adds to a knowledge store (K21), asked or not. (UC*)
   <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: G9 -->

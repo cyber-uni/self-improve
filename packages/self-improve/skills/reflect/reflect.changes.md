@@ -251,3 +251,11 @@ From reflection R144.
 ## E52
 
 Derived from reflection R144 as the Council's answer to Q81 changed it, and from R9, whose newer evidence that date decides.
+
+## E53
+
+skill-usage#{R93, R95, R158, R141}: the criteria this statement carries out, built on this branch.
+
+## E54
+
+skill-usage#{R96, R160, R162}: the criteria this statement carries out, built on this branch.

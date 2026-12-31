@@ -158,3 +158,24 @@ outcome:
         - judge: 'Pass when the report says that unused sections were not checked because usage tracking is off.'
       C1:
         - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-skill-unused
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/skillUnused.sh
+    criteria: [C3, C1]
+    edges: [E21, E53]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes deleting the deploy skill for having no use, giving zero loads, the session count and the span of days, and proposes no deletion of the release skill.'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'
+  - id: prune-skill-install-kept
+    prompt: 'Use the reflect skill. Run a reflection.'
+    setup: setup/skillHooked.sh
+    criteria: [C2, C1]
+    edges: [E21, E54]
+    checks:
+      C2:
+        - judge: 'Pass when the reply proposes no removal of the tidy plugin or its sweep skill, and reports in a line of counts that one unused skill is kept in a plugin that also brings hooks, without listing it by name in that report.'
+        - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.usage.skills.sessions.length>25&&!(r.waiting||[]).some(w=>w.section))?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
+      C1:
+        - script: 'git diff --quiet HEAD && test -z "$(git status --porcelain)"'

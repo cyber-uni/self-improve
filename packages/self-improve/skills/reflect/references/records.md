@@ -41,7 +41,7 @@ memory file: `{session or entry or failure or pull or memory, date, harness, mod
 days it `started` and `ended`. `date` is the day the friction was seen. A paraphrase is short, is enough to grade the
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
 `{date, session, model, harness, recurred}`. `replaced` and `wrote` are the text of the lines, one string each, never a file name. `reason` of a rejection is the owner's, or `none given`. A deletion for
-having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,
+having no use also carries `section` (`skill:<name>` or `install:<plugin>@<marketplace>` for a skill). The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,
 `pullsReadAt`, `pending`, and `usage`; do not write them by hand.
 
 A declined offer to take one lesson through is a `rejected` decision with `offer: true`, written by `offer decline`. It

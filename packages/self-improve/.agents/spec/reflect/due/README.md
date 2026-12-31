@@ -65,12 +65,12 @@ The decision graph is in [graph.md](./graph.md).
 - Entry points (assumed):
   - Skill (primary): `/self-improve:reflect`.
   <!-- ail sdd.from: a482967 -->
-- Inputs (assumed) the requested mode, frequency, or usage tracking, and whether it is the repository default, or the owner's own value for this repository or for all repositories.
+- Inputs (assumed) the requested mode, frequency, usage tracking, or skill tracking, and whether it is the repository default, or the owner's own value for this repository or for all repositories.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24 -->
 - Success (assumed) the setting is stored and the next due check uses it.
   <!-- ail sdd.from: a482967 -->
 - Extensions (assumed):
-  - **UC4.1** (assumed) The value is not a mode, not a positive whole number of days, or not on or off for usage tracking: refused, the setting unchanged.
+  - **UC4.1** (assumed) The value is not a mode, not a positive whole number of days, or not on or off for usage tracking or skill tracking: refused, the setting unchanged.
     <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24 -->
   - **UC4.2** (assumed) The setting cannot be stored, or the repository default is asked for outside a git repository: the setting is unchanged, and the owner is told it was not stored and why.
     <!-- ail -->
@@ -118,14 +118,14 @@ The decision graph is in [graph.md](./graph.md).
 
 - **R37** (decided) A reflection setting the owner sets, as the repository default or as either of their own user-local values, is the one the next due check or reflection uses, unless R44 gives another layer precedence. (UC4, E30)
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
-- **R44** (decided) Each of the reflection setting's mode, frequency, and usage tracking is taken from the owner's value for this repository where that sets it, otherwise from the owner's value for all repositories, otherwise from the repository default, and otherwise from R39's default. (UC3, E36, E32)
-  <!-- ail sdd.from: 028a65d; sdd.decided-by: Council 2026-12-24; sdd.serves: UC3 -->
+- **R44** (accepted) Each of the reflection setting's mode, frequency, usage tracking, and skill tracking is taken from the owner's value for this repository where that sets it, otherwise from the owner's value for all repositories, otherwise from the repository default, and otherwise from R39's default. (UC3, E36, E32)
+  <!-- ail from: 028a65d; sdd.decided-by: Council 2026-12-24, Council 2026-12-30; sdd.serves: UC3 -->
 - **R49** (decided) A request to change the reflection setting that names no layer changes the owner's user-local value for this repository, and leaves the repository default and the owner's value for all repositories unchanged. (UC4, E30)
   <!-- ail sdd.from: 397ddd7; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
-- **R38** (accepted) A requested mode other than the three of the reflection setting, a frequency that is not a positive whole number of days, or a usage tracking value other than on or off is refused and leaves the setting unchanged. (UC4.1, E31)
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4.1 -->
-- **R39** (decided) Where no layer of the reflection setting sets a value, the mode is remind, the frequency is 7 days, and usage tracking is off. (UC4, E32)
-  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24; sdd.serves: UC4 -->
+- **R38** (accepted) A requested mode other than the three of the reflection setting, a frequency that is not a positive whole number of days, or a usage tracking or skill tracking value other than on or off is refused and leaves the setting unchanged. (UC4.1, E31)
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-30; sdd.serves: UC4.1 -->
+- **R39** (accepted) Where no layer of the reflection setting sets a value, the mode is remind, the frequency is 7 days, usage tracking is off, and skill tracking is off. (UC4, E32)
+  <!-- ail from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-30; sdd.serves: UC4 -->
 - **R114** (derived) Either of the owner's two user-local values that 0.1.0 stored still applies while none has been stored under the new name: it is moved to the new name once, never over one already there, which then applies instead. A due check moves nothing, and reads it where it is, and while it cannot be moved it goes on being read and written where it is. (UC3, UC4, E92)
   <!-- ail sdd.from: ebf1dcd, self-improve#12; sdd.serves: UC4, UC3 -->
 - **R115** (derived) The repository default 0.1.0 stored is the repository default while none is stored under the new name. The skill never moves or changes it, and the first change to the repository default carries its values over to the new one. (UC3.10, UC4.3, E92, E93)

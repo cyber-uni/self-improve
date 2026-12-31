@@ -8,6 +8,7 @@ metadata:
   ail.implements.prune: ../../.agents/spec/reflect/prune/spec.md
   ail.implements.inbox: ../../.agents/spec/reflect/inbox/spec.md
   ail.implements.reflect: ../../.agents/spec/reflect/README.md
+  ail.implements.skill-usage: ../../.agents/spec/reflect/skill-usage/spec.md
 ---
 
 # reflect: the script
@@ -48,7 +49,7 @@ The `reflect.mjs` commands for this.
 - **E9** (derived) Waiting proposals are named instead of a new reflection, even before one is due.
   <!-- ail sdd.from: due#R31; sdd.serves: due#R31 -->
 - **E10** (derived) An invalid value or unreadable layer falls back to the next layer and then the default, and is reported unless the mode is off or the check is silenced.
-  <!-- ail sdd.from: due#R35, prune#R87; sdd.serves: due#R35, prune#R87 -->
+  <!-- ail from: due#R35, prune#R87, skill-usage#R157; sdd.serves: due#R35, prune#R87, skill-usage#R157 -->
 
 ### **UC2** — Read and store the setting (A1)
 <!-- ail -->
@@ -57,10 +58,10 @@ The `reflect.mjs` commands for this.
 The `reflect.mjs` commands for this.
 
 - **E11** (derived) Each value comes from the local, then user, then repository layer, then the default, and a change with no layer named is stored in the local one.
-  <!-- ail sdd.from: due#{R44, R49}; sdd.serves: due#{R44, R49} -->
-- **E12** (derived) With no layer set the mode is remind, the frequency 7 days, and usage tracking off.
+  <!-- ail from: due#{R44, R49}, skill-usage#R154; sdd.serves: due#{R44, R49}, skill-usage#R154 -->
+- **E12** (derived) With no layer set the mode is remind, the frequency 7 days, and usage tracking and skill tracking off.
   <!-- ail sdd.from: due#R39; sdd.serves: due#R39 -->
-- **E13** (derived) A mode, frequency, or usage value outside the allowed ones is refused and changes nothing.
+- **E13** (derived) A mode, frequency, usage tracking, or skill tracking value outside the allowed ones is refused and changes nothing.
   <!-- ail sdd.from: due#R38; sdd.serves: due#R38 -->
 - **E14** (derived) A change that cannot be stored says why and leaves the file as it is.
   <!-- ail sdd.from: due#R74; sdd.serves: due#R74 -->
@@ -258,6 +259,28 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
 - **E89** (accepted) Nothing is refused for a change whose signal was seen or cannot be told yet, one already reverted, replaced, or deleted, or in a run for one lesson.
   <!-- ail sdd.from: reflection#R7; sdd.decided-by: Council 2026-12-29; sdd.serves: reflection#R7 -->
+- **E98** (derived) A skill use is counted from the session record alone, in each shape it shows a load, a failed attempt included; a list of the skills on offer and what a reflection reads count none, and with skill tracking off none is counted.
+  <!-- ail from: skill-usage#{R94, R75, R148, R152}; sdd.serves: skill-usage#{R94, R75, R148, R152} -->
+- **E99** (derived) A name a harness shows, plugin-qualified or not, counts for every skill it fits.
+  <!-- ail from: skill-usage#{R138, R149}; sdd.serves: skill-usage#{R138, R149} -->
+- **E100** (derived) A skill is eligible only after 90 days and 20 counted sessions with no use, a save that deletes any other skill is refused, and after a declined deletion only what follows the decline counts.
+  <!-- ail from: skill-usage#R95; sdd.serves: skill-usage#R95 -->
+- **E101** (derived) No skill is eligible while a harness's record does not show every load or leaves any of the 90 days uncovered, and time read with skill tracking off is covered once a run with it on reads it again.
+  <!-- ail from: skill-usage#{R96, R97, R153}; sdd.serves: skill-usage#{R96, R97, R153} -->
+- **E102** (derived) With skill tracking on, a save before the skills were checked is refused; a waiting skill deletion that no longer qualifies is dropped, unless the run found its removal in the files.
+  <!-- ail from: skill-usage#R158; sdd.serves: skill-usage#R158 -->
+- **E103** (derived) A plugin that brings only skills is eligible as its whole install, once all of them are unused; one that brings anything else, or cannot be looked into, is kept.
+  <!-- ail from: skill-usage#{R93, R155, R156}; sdd.serves: skill-usage#{R93, R155, R156} -->
+- **E104** (derived) A skill or install is kept when another skill or plugin of the repository, or one a harness loads for it, declares it as a dependency, in any form a declaration takes, or an agent definition preloads it, one a plugin manifest names included.
+  <!-- ail from: skill-usage#{R139, R161, R146, R145}; sdd.serves: skill-usage#{R139, R161, R146, R145} -->
+- **E105** (derived) Of the repository's own skills, only a link to or exact copy of one kept elsewhere, one `npx skills` installed and unedited, or a committed internal one is eligible.
+  <!-- ail from: skill-usage#{R142, R150}; sdd.serves: skill-usage#{R142, R150} -->
+- **E106** (derived) One line counts each kept unused skill once, under one reason, and the list gives every reason an item is kept.
+  <!-- ail from: skill-usage#{R160, R151, R162, R147}; sdd.serves: skill-usage#{R160, R151, R162, R147} -->
+- **E107** (derived) Each eligible item's evidence says it covers only the sessions read into this clone's record.
+  <!-- ail from: skill-usage#R140; sdd.serves: skill-usage#R140 -->
+- **E108** (derived) The report of every run with skill tracking off gives the line that says unused skills were not checked.
+  <!-- ail from: skill-usage#R159; sdd.serves: skill-usage#R159 -->
 
 ## Decision graph
 
@@ -358,4 +381,15 @@ flowchart TD
   s3([UC4]) -->|E95| t95[Test 95]
   s3([UC4]) -->|E96| t96[Test 96]
   s3([UC4]) -->|E97| t97[Test 97]
+  s5([UC6]) -->|E98| t98[Test 98]
+  s5([UC6]) -->|E99| t99[Test 99]
+  s5([UC6]) -->|E100| t100[Test 100]
+  s5([UC6]) -->|E101| t101[Test 101]
+  s5([UC6]) -->|E102| t102[Test 102]
+  s5([UC6]) -->|E103| t103[Test 103]
+  s5([UC6]) -->|E104| t104[Test 104]
+  s5([UC6]) -->|E105| t105[Test 105]
+  s5([UC6]) -->|E106| t106[Test 106]
+  s5([UC6]) -->|E107| t107[Test 107]
+  s5([UC6]) -->|E108| t108[Test 108]
 ```
