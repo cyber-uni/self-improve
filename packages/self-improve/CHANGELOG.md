@@ -1,5 +1,11 @@
 # @cyber-uni/self-improve
 
+## 0.4.1
+
+### Patch Changes
+
+- 9babfda: `reflect` no longer loses an answer when recording it is refused and the run is reported before it is recorded again.
+
 ## 0.4.0
 
 ### Minor Changes
