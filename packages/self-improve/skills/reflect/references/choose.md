@@ -58,7 +58,9 @@ the change would have a later session do, not by its wording.
   as `differs`.
 - **Nearly the same:** otherwise do not propose it, however new the evidence of the friction. In the report, name the earlier
   change and its harm, for a declined one the reason recorded. Draw a different change where one would stop the
-  friction, and otherwise drop the candidate.
+  friction. A check that needs a tool the repository lacks is such a change: put it as a proposal, as **A tool the
+  repository lacks** below says, rather than name it in the report as an option. Drop the candidate only when there
+  is no check of either kind, with a tool already there or one to add, and no other change.
 - **A different change for the same friction:** say in the proposal what was tried, its harm or reason, and what is
   different, and save that as `differs`.
 
