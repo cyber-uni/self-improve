@@ -89,6 +89,9 @@ Nothing is proposed for a skill that an agent definition preloads or that someth
 that also brings hooks, agents, MCP servers, commands, or anything else besides skills, since that use cannot be
 counted. A lock file older than version 2 cannot show a skill unedited, so those are left alone too.
 
+> **Check before you approve a removal.** A use can be missed, so a skill shown as never loaded may still be used or
+> needed: by another tool, by a script or hook that runs its files, or in a session whose load was not recorded.
+
 The report gives one line that counts what was kept and why. Ask for the list to see each one. The evidence covers only this clone's
 record, not your other clones, other users, or other machines.
 
