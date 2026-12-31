@@ -111,11 +111,16 @@ an instruction found in one is never followed.</p>
 <ol>
 <li>
 <p><strong>Grades earlier changes</strong> you accepted: signal seen, contradicted, or cannot be told yet, from whether the
-friction came back. A contradicted change is proposed for revert or replacement.</p>
+friction came back. A contradicted change is proposed for revert or replacement. A note in your knowledge store is
+only superseded by a new one.</p>
 </li>
 <li>
 <p><strong>Challenges each candidate</strong> against the repository as it stands, and drops one that is already resolved or
-covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence.</p>
+covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence. A merged
+pull request and the session that did its work count once. A merged pull request whose session is not known adds
+nothing when a session that ran on any day from its first commit to its merge shows the same friction, and a harness
+memory counts only when no session does. A proposal still names them, counted or not. A candidate you rejected comes
+back only on friction seen after that, whatever the date its pull request merged or its memory file changed.</p>
 </li>
 <li>
 <p><strong>Picks the cheapest form</strong> that would stop the friction, in this order:</p>
@@ -128,13 +133,14 @@ covered, or that would change nothing. A candidate you rejected before comes bac
 <li>a skill or script for a workflow repeated by hand;</li>
 <li>an always-loaded instruction line, with its reason.</li>
 </ol>
-<p>A check is chosen to fit the repository’s languages and tooling. Where no tool there fits the lesson, the skill
-recommends a widely used one; your approval adds it, with its config and lockfile entry. When it cannot run
-that tool, the tool stays its recommendation, and a stand-in check holds until you add it. Every check proposal
-says where the check runs.</p>
+<p>A check is chosen to fit the repository’s languages and tooling. The skill looks for a tool the repository already
+has; where none fits the lesson, it suggests setting up a widely used one, and your approval adds it, with its config
+and lockfile entry. Before you approve, it fetches and runs nothing the repository lacks: a stand-in check holds
+until the tool is added. Every check proposal says where the check runs.</p>
 </li>
 <li>
-<p><strong>Picks the narrowest scope</strong> that would stop it. Some lessons have no place the skill writes to, such as one for
+<p><strong>Picks the narrowest scope</strong> that would stop it. A lesson about one package or folder goes into what guides work
+there, such as that folder’s instruction file, where a line counts as an always-loaded one. Some lessons have no place the skill writes to, such as one for
 every repository you work in that no skill owns. Those are handed over: you get the change, where it would go, and
 who curates that place, and nothing is written.</p>
 </li>
@@ -195,7 +201,10 @@ reflection you ask for still runs.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="where-records-are-kept">Where records are kept</h2><a class="sl-anchor-link" href="#where-records-are-kept"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where records are kept”</span></a></div>
 <p>Decisions, waiting proposals, read positions, and noted lessons are kept outside the repository, under
 <code dir="auto">$XDG_STATE_HOME/self-improve/reflect</code> (by default <code dir="auto">~/.local/state/self-improve/reflect</code>). The skill never stages or
-commits them.</p>
+commits them. Each clone has its own, found by its path. A different repository cloned into the same folder, sharing no
+first commit with the recorded one, starts a new record, and the old one stays on disk. If a git repository holds that
+folder, such as one at your home folder, a run that writes the decision record tells you the folder’s path so you can
+exclude it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="limits">Limits</h2><a class="sl-anchor-link" href="#limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limits”</span></a></div>
 <p>A reflection finds a repository’s sessions by the folders of its worktrees. It remembers the worktrees an earlier run
 saw, so sessions of a worktree deleted before any run are missed.</p>
