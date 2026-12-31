@@ -28,7 +28,7 @@
 
 | Spec | Sections | Statements | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- | --- |
-| README.md | all | all | claude-sonnet-5-6 | 2026-12-28 | 3f3283a | statements:README.md@9a034af2244d |
+| README.md | all | R38, R39, R44, UC4.1 | claude-opus-5-6 | 2026-12-30 | e40e962 | statements:README.md@9bbfa0117604 |
 
 ## Reader runs
 

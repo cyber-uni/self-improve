@@ -64,6 +64,10 @@ Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harn
 
 Round-7 cold judge (claude-sonnet-5-6), finding F106 (C5): aligned with R38.
 
+The owner was asked on 2026-12-30, as one question with three recommendations, and answered "ok with others" (others = every question not answered by name; relayed by the coordinating session, and also recorded on https://github.com/cyber-uni/self-improve/issues/5). The recommendation accepted for Q49 of skill-usage, word for word: "Its own setting, off by default, so you can turn it on for one repository." Skill tracking takes on or off.
+
+Q5 of this spec was settled on 2026-12-30 by the coordinating session 7726b9, not by the owner, under P2, which it reports the Council accepted with "yes" in its session (mail 1798680119246-1e0b30, as relayed; this writer did not read the mail). Word for word: "I settle both under P2, which the Council accepted with "yes" in my session: they only settle wording. Record them as settled by the coordinating session under P2, not as the Council's own answer. ... Q5 in due: yes, UC4 and UC4.1 read right with skill tracking added." The state stays assumed, since a delegate's answer is not the Council's.
+
 ## R27
 
 Record before 2026-12-24: (assumed, from a482967, serves UC3.5)
@@ -186,11 +190,7 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 ## R44
 
-Record before 2026-12-24: (assumed, from 028a65d, serves UC3)
-
-Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council first asked "what do you mean?" and then answered "o3": both a per-repository user-local value and an all-repositories user-local value exist, the one for this repository winning, then the one for all repositories, then the repository default, then R39's default. The wording is the agent's. Usage tracking was added to the setting by P15: the Council said "keep it optional" and "agree with your recommendation" (off unless the retro setting turns it on). Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+Council 2026-12-24: to Q33 the Council asked "what do you mean?" and then answered "o3": the owner's value for this repository wins, then for all repositories, then the repository default, then R39's default. Usage tracking was added by P15: "keep it optional" and "agree with your recommendation". Q30 O2 with P17 ("yes") raised it to directed. On 2026-12-30 the owner typed "q52: yes" to the readings that include skill-usage R131, so skill tracking takes the same layers; that part rests on an ok to a proposal, so the statement is accepted.
 
 ## R49
 
@@ -204,21 +204,11 @@ Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's
 
 ## R38
 
-Record before 2026-12-24: (assumed, from a482967, serves UC4.1)
-
-Revised by a subagent on 2026-12-24 from the Council's words: "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation", the recommendation being P15: usage tracking (R51, R52) and proposing deletion for disuse (R53) are optional, off unless the retro setting turns them on; R70 still applies when on. The wording is the agent's. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
-
-Council 2026-12-25, Q46 O1 (the owner answered "yes" to P29 and the recommended option on Q45 to Q48): a statement takes the state of its weakest part. Finding F107: refusing a bad mode or frequency rests only on the bare P17 yes, so it is accepted.
+From "a lot of the harnesses already report that. So we might not need to include that in the retro skill, but maybe not. Maybe it's still valuable to keep that, but keep it optional." and "agree with your recommendation" (P15); Q30 O2 with P17 ("yes"); Q46 O1 (answered "yes") made it accepted, since refusing a bad mode or frequency rests only on the bare yes (F107). On 2026-12-30 the owner was asked one question with three recommendations and answered "ok with others" (relayed by the coordinating session; also on https://github.com/cyber-uni/self-improve/issues/5). For Q49 the recommendation accepted was "Its own setting, off by default, so you can turn it on for one repository." So a skill tracking value other than on or off is refused too.
 
 ## R39
 
-Record before 2026-12-24: (assumed, from 258835e, serves UC4)
-
-Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council first asked "what do you mean?" and then answered "o3": both a per-repository user-local value and an all-repositories user-local value exist, the one for this repository winning, then the one for all repositories, then the repository default, then R39's default. The wording is the agent's. Usage tracking was added to the setting by P15: the Council said "keep it optional" and "agree with your recommendation" (off unless the retro setting turns it on). Updated through the command: text; added sdd.decided-by Council 2026-12-24.
-
-Council 2026-12-24, Q30 O2 with P17 ("yes"): the statement carries the Council's answers given this session (see its earlier paragraphs), so its state is raised to directed. Updated through the command: state assumed to directed.
+Council 2026-12-24: to Q33 the Council asked "what do you mean?" and then answered "o3": the owner's value for this repository wins, then for all repositories, then the repository default, then R39's default. Usage tracking was added by P15: "keep it optional" and "agree with your recommendation". Q30 O2 with P17 ("yes") raised it to directed. On 2026-12-30 the owner was asked one question with three recommendations and answered "ok with others" (relayed by the coordinating session; also on https://github.com/cyber-uni/self-improve/issues/5). For Q49 the recommendation accepted was "Its own setting, off by default, so you can turn it on for one repository." So skill tracking is off where no layer sets it. A statement takes the state of its weakest part (Q46), and the skill tracking part rests on an ok to a proposal, so it is accepted.
 
 ## UC3
 
@@ -255,6 +245,10 @@ Record before 2026-12-24: Success (assumed, from a482967)
 Record before 2026-12-24: Extensions (assumed, from a482967)
 
 Revised by a subagent on 2026-12-24 from the Council's words: to Q33 the Council first asked "what do you mean?" and then answered "o3": both a per-repository user-local value and an all-repositories user-local value exist, the one for this repository winning, then the one for all repositories, then the repository default, then R39's default. The wording is the agent's. Usage tracking was added to the setting by P15: the Council said "keep it optional" and "agree with your recommendation" (off unless the retro setting turns it on). Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+The owner was asked on 2026-12-30, as one question with three recommendations, and answered "ok with others" (others = every question not answered by name; relayed by the coordinating session, and also recorded on https://github.com/cyber-uni/self-improve/issues/5). The recommendation accepted for Q49 of skill-usage, word for word: "Its own setting, off by default, so you can turn it on for one repository." Skill tracking is a value the owner can set.
+
+Q5 of this spec was settled on 2026-12-30 by the coordinating session 7726b9, not by the owner, under P2, which it reports the Council accepted with "yes" in its session (mail 1798680119246-1e0b30, as relayed; this writer did not read the mail). Word for word: "I settle both under P2, which the Council accepted with "yes" in my session: they only settle wording. Record them as settled by the coordinating session under P2, not as the Council's own answer. ... Q5 in due: yes, UC4 and UC4.1 read right with skill tracking added." The state stays assumed, since a delegate's answer is not the Council's.
 
 ## UC3.8
 

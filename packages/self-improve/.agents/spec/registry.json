@@ -246,6 +246,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
 						}
 					]
 				},
@@ -267,6 +272,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
 						}
 					]
 				},
@@ -287,6 +297,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
 							"resolved": []
 						}
 					]
@@ -6645,7 +6660,7 @@
 		},
 		".agents/spec/reflect/skill-usage/spec.md": {
 			"statements": {
-				"K28": {
+				"K30": {
 					"references": []
 				},
 				"R75": {
@@ -6660,6 +6675,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
 							"resolved": []
 						}
 					]
@@ -6677,6 +6697,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
 						}
 					]
 				},
@@ -6692,6 +6717,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
 							"resolved": []
 						}
 					]
@@ -6709,6 +6739,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
 						}
 					]
 				},
@@ -6725,6 +6760,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
 						}
 					]
 				},
@@ -6740,6 +6780,498 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R129": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R130": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R131": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R132": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R133": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R134": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R135": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R136": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R137": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R138": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R139": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R140": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R141": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R142": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R143": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R144": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R145": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R146": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R147": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R148": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R149": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R150": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"R151": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
 							"resolved": []
 						}
 					]
@@ -6761,14 +7293,47 @@
 				},
 				"UC1.3": {
 					"references": []
+				},
+				"UC1.4": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"UC1.5": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
+				},
+				"UC1.6": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-30",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": [
 				"K1",
+				"K28",
 				"R1",
 				"R98",
-				"R99"
+				"R99",
+				"R100"
 			]
+		},
+		".agents/spec/reflect/skill-usage/verdicts.md": {
+			"statements": {},
+			"retired": []
 		},
 		".agents/spec/reflect/verdicts.md": {
 			"statements": {},
