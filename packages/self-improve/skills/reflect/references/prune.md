@@ -65,7 +65,29 @@ With it `on`:
    evidence. With `withheld` set, propose none and give that
    reason, naming the harness or span, in the report.
 
-A skill or an install of skills with no use is out of scope here.
-
 Pass each deletion and the usage instruction to `run save --run <id>` with the other candidates (run.md step 6), with form
 `delete` or `usage-instruction`, and `section` for a no-use deletion. The counts and spans are stored at `run report --run <id>`.
+
+## Skills with no use
+
+Run this in every run, whatever `usageTracking` says, after step 2 of Coverage above has covered each harness found:
+
+```sh
+node <this skill's folder>/scripts/reflect.mjs usage skills --run <id>
+```
+
+The script reads `skillTracking`, counts the skill loads in the session records itself, and says what may be proposed.
+It needs no usage instruction, and you count nothing by hand. Session records are its one source: a harness's own usage
+report adds no use and shows no skill unused.
+
+- Propose each `eligible` item on its own, form `delete`, with its `section` as given and its `say` line as its
+  evidence. For a `skill:` item, delete exactly the paths in its `remove` (where one is a link, the link, never what it
+  points to) and, when it has a `lockEntry`, that entry of `skills-lock.json`; nothing else of that name. For an
+  `install:` item, remove that plugin's line from `enabledPlugins`: the whole install, never a part of it, and nothing
+  inside the skill.
+- Put `keptLine`, when the script gives one, in the report as it is. Name the `kept` items and their reasons only when
+  the user asks for the list. Never propose removing one for having no use.
+- With `withheld` set, propose none and give that reason in the report.
+- `stale` lists waiting skill deletions that no longer qualify: `run save` drops them. Report them as dropped.
+- Say any `notices` in the report.
+

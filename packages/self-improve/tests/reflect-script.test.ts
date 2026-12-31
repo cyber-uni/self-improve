@@ -1,4 +1,5 @@
 import { execFile, execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import {
 	chmodSync,
 	existsSync,
@@ -8,6 +9,7 @@ import {
 	readFileSync,
 	realpathSync,
 	rmSync,
+	symlinkSync,
 	utimesSync,
 	writeFileSync,
 } from 'node:fs'
@@ -244,12 +246,22 @@ describe('setting', () => {
 		repoSetting({ mode: 'offer', frequencyDays: 30, usageTracking: 'on' })
 		expect(reflect(['setting', 'set', '--layer', 'user', '--frequency', '14']).stored).toBe(true)
 		expect(reflect(['setting', 'set', '--mode', 'off']).layer).toBe('local')
-		expect(reflect(['setting']).value).toEqual({ mode: 'off', frequencyDays: 14, usageTracking: 'on' })
+		expect(reflect(['setting']).value).toEqual({
+			mode: 'off',
+			frequencyDays: 14,
+			usageTracking: 'on',
+			skillTracking: 'off',
+		})
 		expect(JSON.parse(readFileSync(path.join(repo, '.agents', 'reflect.json'), 'utf8')).mode).toBe('offer')
 	})
 
 	it('E12: defaults to remind, 7 days, off', () => {
-		expect(reflect(['setting']).value).toEqual({ mode: 'remind', frequencyDays: 7, usageTracking: 'off' })
+		expect(reflect(['setting']).value).toEqual({
+			mode: 'remind',
+			frequencyDays: 7,
+			usageTracking: 'off',
+			skillTracking: 'off',
+		})
 	})
 
 	it.each([
@@ -257,10 +269,16 @@ describe('setting', () => {
 		['--frequency', '0'],
 		['--frequency', '1.5'],
 		['--usage', 'yes'],
+		['--skills', 'yes'],
 	])('E13: refuses %s %s and changes nothing', (flag, value) => {
 		reflect(['setting', 'set', '--mode', 'offer'])
 		expect(reflect(['setting', 'set', flag, value]).stored).toBe(false)
-		expect(reflect(['setting']).value).toEqual({ mode: 'offer', frequencyDays: 7, usageTracking: 'off' })
+		expect(reflect(['setting']).value).toEqual({
+			mode: 'offer',
+			frequencyDays: 7,
+			usageTracking: 'off',
+			skillTracking: 'off',
+		})
 	})
 
 	it('E14: says why a setting was not stored', () => {
@@ -1099,14 +1117,15 @@ describe('what needs no judgment', () => {
 	})
 
 	it('R99: says unused sections were not checked, only with usage tracking off', () => {
-		expect(finish().notices).toEqual(['Unused sections were not checked: usage tracking is off.'])
+		const skills = 'Unused skills were not checked: skill tracking is off.'
+		expect(finish().notices).toEqual(['Unused sections were not checked: usage tracking is off.', skills])
 		start('--one')
 		save()
-		expect(report().notices).toHaveLength(1)
+		expect(report().notices).toHaveLength(2)
 		repoSetting({ usageTracking: 'on' })
 		start()
 		save({ usageInstruction: 'loaded' })
-		expect(report().notices).toEqual([])
+		expect(report().notices).toEqual([skills])
 		start()
 		const instruction = { friction: 'uses are not named', form: 'usage-instruction', sightings: [] }
 		expect(save({ candidates: [instruction] }).put).toMatchObject([{ mayAlwaysLoaded: true }])
@@ -2315,4 +2334,295 @@ describe('what a session still on 0.1.0 writes after the move', () => {
 		expect(reflect(['inbox', 'list']).entries).toEqual([])
 		expect(readFileSync(old, 'utf8')).toBe(before)
 	})
+})
+
+describe('skill usage', () => {
+	const projects = () => path.join(env.HOME as string, '.claude', 'projects')
+	const slug = () => realpathSync(repo).replace(/[^a-zA-Z0-9]/g, '-')
+	const transcript = (id: string, days: number, ...messages: object[]) =>
+		put(
+			path.join(projects(), slug(), `${id}.jsonl`),
+			[{ type: 'user', message: { role: 'user', content: 'hi' } }, ...messages]
+				.map((m) => JSON.stringify({ cwd: realpathSync(repo), timestamp: daysAgo(days), ...m }))
+				.join('\n'),
+		)
+	const call = (name: string, input: object) => ({
+		type: 'assistant',
+		message: { role: 'assistant', content: [{ type: 'tool_use', name, input }] },
+	})
+	const typed = (content: string) => ({ type: 'user', message: { role: 'user', content } })
+	const commit = () => {
+		execFileSync('git', ['add', '-A'], { cwd: repo })
+		execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'skills'], { cwd: repo })
+	}
+	const skillAt = (at: string, name: string, head = '') =>
+		put(path.join(repo, at, name, 'SKILL.md'), `---\nname: ${name}\n${head}---\n${name}\n`)
+	/** A committed skill written here and marked internal, which may be proposed. */
+	function skill(name: string) {
+		skillAt('.claude/skills', name, 'metadata:\n  internal: true\n')
+		commit()
+	}
+	/** A plugin the repository's settings enable, installed with these files. */
+	function plugin(name: string, files: Record<string, unknown>) {
+		const dir = path.join(base, 'plugins', name)
+		put(path.join(dir, '.claude-plugin', 'plugin.json'), { name })
+		for (const [at, content] of Object.entries(files)) put(path.join(dir, at), content)
+		const settings = path.join(repo, '.claude', 'settings.json')
+		const enabled = existsSync(settings) ? JSON.parse(readFileSync(settings, 'utf8')).enabledPlugins : {}
+		put(settings, { enabledPlugins: { ...enabled, [`${name}@mk`]: true } })
+		const manifest = path.join(env.HOME as string, '.claude', 'plugins', 'installed_plugins.json')
+		const all = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')).plugins : {}
+		put(manifest, { version: 2, plugins: { ...all, [`${name}@mk`]: [{ installPath: dir }] } })
+	}
+	const tracking = () => put(path.join(repo, '.agents', 'reflect.json'), { skillTracking: 'on' })
+	const usage = () => reflect(['usage', 'skills', '--run', runId])
+	/** A record of 120 days of counting, with 20 sessions each skill was available to and not used in. */
+	function history(keys: string[], over: object = {}) {
+		write({
+			usage: {
+				coverage: {},
+				sessions: [],
+				sections: {},
+				skills: {
+					countingSince: daysAgo(120),
+					coverage: { 'claude-code': [{ from: daysAgo(120), to: daysAgo(3), covered: true, loads: 'recorded' }] },
+					skills: Object.fromEntries(keys.map((key) => [key, { firstSeen: daysAgo(120) }])),
+					declined: {},
+					sessions: Array.from({ length: 20 }, (_, i) => ({
+						id: `old${i}`,
+						date: daysAgo(40 + i),
+						available: keys,
+						used: [],
+					})),
+					...over,
+				},
+			},
+		})
+		transcript('recent', 4)
+	}
+	const eligible = () => usage().eligible.map((e: { section: string }) => e.section)
+
+	it('counts no use and proposes no skill with skill tracking off', () => {
+		skill('deploy')
+		history(['deploy'])
+		write({ usage: {} })
+		transcript('s', 1, call('Skill', { skill: 'deploy' }))
+		start()
+		expect(usage()).toMatchObject({ tracking: 'off', eligible: [], withheld: 'skill tracking is off' })
+		save()
+		report()
+		expect(record().usage?.skills).toBeUndefined()
+	})
+
+	it('counts each way a session record shows a load, and nothing that only lists or reflects', () => {
+		for (const name of ['tool', 'slash', 'read', 'shell', 'listed', 'reflected']) skill(name)
+		tracking()
+		transcript(
+			's1',
+			1,
+			call('Skill', { skill: 'tool' }),
+			typed('<command-name>/slash</command-name>'),
+			call('Read', { file_path: '/x/.claude/skills/read/SKILL.md' }),
+			call('Bash', { command: 'cat .claude/skills/shell/SKILL.md' }),
+			{ type: 'attachment', attachment: { type: 'skill_listing', content: '<command-name>/listed</command-name>' } },
+			typed('self-improve:reflect-run:0123abcd'),
+			call('Skill', { skill: 'reflected' }),
+			typed('self-improve:reflect-end:0123abcd'),
+		)
+		start()
+		usage()
+		save()
+		report()
+		const counted = record().usage.skills.sessions.find((s: { id: string }) => s.id === 's1')
+		expect(counted.used.sort()).toEqual(['read', 'shell', 'slash', 'tool'])
+	})
+
+	it('proposes a skill unused long enough, and saves no other skill deletion', () => {
+		skill('deploy')
+		skill('release')
+		tracking()
+		history(['deploy', 'release'])
+		transcript('new', 2, call('Skill', { skill: 'release' }))
+		start()
+		const found = usage()
+		expect(found.eligible).toMatchObject([{ section: 'skill:deploy', uses: 0, describeAs: 'not cited' }])
+		const deletion = { friction: 'deploy is unused', form: 'delete', section: 'skill:release', sightings: [] }
+		expect(save({ candidates: [deletion] })).toMatchObject({ saved: false })
+		const saved = save({ candidates: [{ ...deletion, section: 'skill:deploy' }] })
+		expect(saved.put).toHaveLength(1)
+		answer({
+			decisions: [{ waiting: saved.put[0].id, outcome: 'rejected' }],
+			answered: [saved.put[0].id],
+			declined: ['skill:deploy'],
+		})
+		report()
+		start()
+		expect(eligible()).toEqual([])
+	})
+
+	it('saves nothing with skill tracking on until the skills were checked', () => {
+		tracking()
+		start()
+		expect(save()).toMatchObject({ saved: false, reason: expect.stringContaining('usage skills') })
+	})
+
+	it('drops a waiting skill deletion once it no longer qualifies', () => {
+		skill('deploy')
+		write({ waiting: [{ id: 'w', friction: 'unused', form: 'delete', section: 'skill:deploy', evidence: [] }] })
+		start()
+		expect(save().put).toEqual([])
+	})
+
+	it('proposes a plugin of skills only as its whole install, and leaves one that brings more', () => {
+		plugin('pure', { 'skills/a/SKILL.md': '', 'skills/b/SKILL.md': '', 'README.md': '' })
+		plugin('hooked', { 'skills/c/SKILL.md': '', 'hooks/hooks.json': {} })
+		plugin('commands', { 'skills/d/SKILL.md': '', 'commands/go.md': '' })
+		plugin('noskills', { 'hooks/hooks.json': {} })
+		plugin('gone', {})
+		rmSync(path.join(base, 'plugins', 'gone'), { recursive: true })
+		tracking()
+		history(['pure:a', 'pure:b', 'hooked:c', 'commands:d'])
+		start()
+		const found = usage()
+		expect(found.eligible).toMatchObject([{ section: 'install:pure@mk', skills: ['pure:a', 'pure:b'] }])
+		expect(found.kept).toEqual([
+			{ install: 'install:hooked@mk', reason: 'it also brings hooks' },
+			{ install: 'install:commands@mk', reason: 'it also brings commands' },
+			{ install: 'install:gone@mk', reason: 'its contents cannot be found' },
+		])
+		transcript('new', 2, call('Skill', { skill: 'pure:a' }))
+		expect(usage()).toMatchObject({ eligible: [] })
+	})
+
+	it('takes `internal` only directly under `metadata`', () => {
+		skillAt('.claude/skills', 'nested', 'metadata:\n  other:\n    internal: true\n')
+		skillAt('.claude/skills', 'later', 'metadata:\n  owner: me\n\n  internal: true\n')
+		commit()
+		tracking()
+		history(['nested', 'later'])
+		start()
+		expect(eligible()).toEqual(['skill:later'])
+	})
+
+	it('counts skills where an agents folder is a file or holds a dead link', () => {
+		skill('deploy')
+		put(path.join(repo, '.claude', 'agents'), '')
+		mkdirSync(path.join(repo, '.github', 'agents'), { recursive: true })
+		symlinkSync(path.join(repo, 'gone'), path.join(repo, '.github', 'agents', 'gone.md'))
+		tracking()
+		history(['deploy'])
+		start()
+		expect(eligible()).toEqual(['skill:deploy'])
+	})
+
+	it.each([['.claude'], ['.github']])('leaves a skill an agent definition under %s preloads', (folder) => {
+		skill('deploy')
+		put(path.join(repo, folder, 'agents', 'team', 'ops.md'), '---\nname: ops\nskills:\n  - deploy\n---\n')
+		tracking()
+		history(['deploy'])
+		start()
+		expect(usage()).toMatchObject({ eligible: [], kept: [{ install: 'skill:deploy' }] })
+		expect(usage().keptLine).toContain('1 preloaded by agents')
+	})
+
+	it('proposes only the link or the exact copy of a skill kept elsewhere in the repository', () => {
+		skillAt('skills', 'linked')
+		skillAt('skills', 'copied')
+		skillAt('.claude/skills', 'copied')
+		skillAt('.claude/skills', 'own')
+		skillAt(path.join('..', 'outside'), 'away')
+		symlinkSync(path.join(repo, 'skills', 'linked'), path.join(repo, '.claude', 'skills', 'linked'))
+		symlinkSync(path.join(repo, '..', 'outside', 'away'), path.join(repo, '.claude', 'skills', 'away'))
+		tracking()
+		commit()
+		history(['linked', 'copied', 'own', 'away'])
+		start()
+		const found = usage()
+		expect(found.eligible).toMatchObject([
+			{ section: 'skill:copied', remove: ['.claude/skills/copied'] },
+			{ section: 'skill:linked', remove: ['.claude/skills/linked'] },
+		])
+		expect(found.keptLine).toBe('2 unused skills kept: 2 written here. Ask for the list.')
+	})
+
+	it('judges a skill behind a linked parent folder where it really is', () => {
+		skillAt('skills', 'shipped')
+		mkdirSync(path.join(repo, '.claude'), { recursive: true })
+		symlinkSync(path.join(repo, 'skills'), path.join(repo, '.claude', 'skills'))
+		tracking()
+		commit()
+		history(['shipped'])
+		start()
+		expect(usage()).toMatchObject({ eligible: [], kept: [{ install: 'skill:shipped' }] })
+	})
+
+	it.each([
+		['an untracked file', () => put(path.join(repo, '.claude', 'skills', 'deploy', 'notes.md'), 'x')],
+		[
+			'an ignored file',
+			() => {
+				put(path.join(repo, '.git', 'info', 'exclude'), '*.log\n')
+				put(path.join(repo, '.claude', 'skills', 'deploy', 'run.log'), 'x')
+			},
+		],
+	])('keeps an internal skill that has %s', (_, arrange) => {
+		skill('deploy')
+		tracking()
+		history(['deploy'])
+		arrange()
+		start()
+		expect(usage()).toMatchObject({
+			eligible: [],
+			keptLine: '1 unused skill kept: 1 written here and not committed. Ask for the list.',
+		})
+	})
+
+	// The lock's hash: each file in byte order as its path, its length, and its content with LF line ends.
+	const lockHash = (files: [string, string][]) => {
+		const hash = createHash('sha256')
+		for (const [at, content] of files) hash.update(`${at}\0${content.length}\0${content}`)
+		return hash.digest('hex')
+	}
+
+	it.each([
+		['as installed', 2, 'body\n', ['skill:vendored']],
+		['edited', 2, 'other\n', []],
+		['under a lock version with no comparable hash', 1, 'body\n', []],
+	])('judges a skill `npx skills` installed, %s', (_, version, content, expected) => {
+		const dir = path.join(repo, '.agents', 'skills', 'vendored')
+		put(path.join(dir, 'SKILL.md'), 'body\r\n')
+		put(path.join(dir, 'refs', 'a.md'), content)
+		put(path.join(dir, 'metadata.json'), {})
+		mkdirSync(path.join(repo, '.claude', 'skills'), { recursive: true })
+		symlinkSync(dir, path.join(repo, '.claude', 'skills', 'vendored'))
+		const computedHash = lockHash([
+			['SKILL.md', 'body\n'],
+			['refs/a.md', 'body\n'],
+		])
+		put(path.join(repo, 'skills-lock.json'), { version, skills: { vendored: { computedHash } } })
+		tracking()
+		history(['vendored'])
+		start()
+		const found = usage()
+		expect(found.eligible.map((e: { section: string }) => e.section)).toEqual(expected)
+		if (expected.length) {
+			expect(found.eligible[0]).toMatchObject({
+				lockEntry: 'vendored',
+				remove: ['.claude/skills/vendored', '.agents/skills/vendored'],
+			})
+		}
+	})
+
+	it.each([
+		['a harness whose record shows only some loads', () => put(codex(), { payload: { cwd: realpathSync(repo) } })],
+		['a gap in the covered span', () => history(['deploy'], { coverage: {} })],
+	])('proposes no skill with %s', (_, arrange) => {
+		skill('deploy')
+		tracking()
+		history(['deploy'])
+		arrange()
+		start()
+		expect(usage()).toMatchObject({ eligible: [], withheld: expect.any(String) })
+	})
+	const codex = () => path.join(env.HOME as string, '.codex', 'sessions', 'r.jsonl')
 })

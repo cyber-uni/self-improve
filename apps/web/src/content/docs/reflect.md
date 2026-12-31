@@ -13,7 +13,7 @@ The skill sends each request to one part:
 | one | you ask for one lesson to be taken through now, or answer an offer to turn a lesson into a proposal |
 | note | a lesson noticed in a session is to be kept for the next reflection |
 | read again | you want sessions already read to be read again |
-| setting | you change how often, or whether, a reflection is raised, or usage tracking |
+| setting | you change how often, or whether, a reflection is raised, or usage or skill tracking |
 
 ## A reflection
 
@@ -69,6 +69,29 @@ check now enforces, or that the code contradicts. With usage tracking on, it als
 instruction section it applies, and later proposes deleting sections with no use. A section is proposed for having no
 use only when 90 days of use are covered.
 
+With skill tracking on, a run also counts which skills your sessions load, from the session records, and proposes
+removing a skill with no use. It needs 90 days of covered records and 20 sessions the skill could have loaded in, so
+nothing is proposed at first. Counting works only where every harness found records each skill load: today Claude Code
+and Gemini CLI. Codex shows some loads only as a file read, so a repository with Codex sessions gets no proposal.
+
+A run never guesses whether a skill is public. It proposes a removal only when the original can be shown to live
+elsewhere:
+
+| Unused skill | What is proposed |
+| --- | --- |
+| Installed by `npx skills`, listed in `skills-lock.json`, and not edited since | Removing the install and its entry |
+| From a plugin that brings only skills | Removing the whole plugin, once all its skills are unused |
+| A link to, or exact copy of, a skill kept elsewhere in the repository | Removing only the link or copy |
+| Written here with `metadata.internal: true` and fully committed | Removing the skill |
+| Anything else | Nothing |
+
+Nothing is proposed for a skill that an agent definition preloads or that something else depends on, or for a plugin
+that also brings hooks, agents, MCP servers, commands, or anything else besides skills, since that use cannot be
+counted. A lock file older than version 2 cannot show a skill unedited, so those are left alone too.
+
+The report gives one line that counts what was kept and why. Ask for the list to see each one. The evidence covers your
+own sessions only, not your teammates'.
+
 ## Take one lesson through
 
 Ask for one lesson, and the skill challenges it, chooses its form and scope, and puts that one proposal. It reads no
@@ -95,6 +118,10 @@ writes only its own times: when it first ran and when it last raised one. By def
 | mode | `off`, `remind`, `offer` | `remind` |
 | frequency | whole days | 7 |
 | usage tracking | `on`, `off` | `off` |
+| skill tracking | `on`, `off` | `off` |
+
+Usage tracking covers instruction sections, skill tracking covers skills, and each is turned on by itself. To track
+skills in one repository only, ask "turn on skill tracking here".
 
 Each value comes from the first layer that sets it: your value for this repository (`local`), your value for all
 repositories (`user`), then the repository default in `.agents/reflect.json` (`repo`). Ask in plain words: "stop

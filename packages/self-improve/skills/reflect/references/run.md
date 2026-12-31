@@ -142,7 +142,7 @@ with an empty list when there is none:
  "usageInstruction": "loaded"}
 ```
 
-With usage tracking on, `run save` refuses a run that neither proposes the usage instruction nor has it waiting. Give
+With skill tracking on, `run save` refuses a run that has not run `usage skills` ([prune.md](prune.md)). With usage tracking on, `run save` refuses a run that neither proposes the usage instruction nor has it waiting. Give
 `usageInstruction` only when the always-loaded instructions hold it (`loaded`) or the owner declined it (`declined`),
 and otherwise leave it out.
 
@@ -223,7 +223,7 @@ named in `waiting`. To change an earlier decision, name its `id` and no `waiting
   reason is beside it. When it passes, and they approve it, write and record that wording, and no line they did not
   give: add no heading, bullet text, or blank section around it.
 - **Declined:** write nothing. Record it `rejected` with the owner's `reason`, or `none given`. A declined no-use
-  deletion also names its section in `declined`.
+  deletion also names its `section` in `declined`, a skill's included.
 - **Unanswered:** record nothing. It already waits.
 - **Not written** (the write fails, or the eval cannot run): write nothing for it, record the failure and no decision,
   leave it waiting, and report what failed and its source.

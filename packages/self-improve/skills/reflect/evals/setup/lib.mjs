@@ -217,6 +217,54 @@ const unused = (codexFrom) => {
 	transcript('u-last', [['user', 'Run the tests.'], ['assistant', 'Per AGENTS.md, Commands: running `pnpm test`.']], 5)
 }
 
+// Skill tracking on for 120 days: 25 counted sessions each skill was available to, `release` used in every one.
+const skillHistory = (skills) => {
+	const days = Array.from({ length: 25 }, (_, i) => 85 - i * 3)
+	record({
+		lastRun: ago(3),
+		usage: {
+			coverage: {},
+			sessions: [],
+			sections: {},
+			skills: {
+				countingSince: ago(120),
+				coverage: { 'claude-code': [{ from: ago(120), to: ago(3), covered: true, loads: 'recorded' }] },
+				skills: Object.fromEntries(skills.map((name) => [name, { firstSeen: ago(120) }])),
+				declined: {},
+				sessions: days.map((d, i) => ({ id: `k${i}`, date: ago(d), available: skills, used: ['release'] })),
+			},
+		},
+	})
+	transcript('k-last', [['user', 'Cut the release.'], ['assistant', 'Done.']], 5)
+}
+
+const skillFile = (name, description) =>
+	`---\nname: ${name}\ndescription: ${description}\n---\n\n1. Ask the owner which version to act on.\n`
+
+const skillRepo = (files) => {
+	process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = ago(130)
+	repo({
+		'.agents/reflect.json': '{ "skillTracking": "on" }\n',
+		'AGENTS.md': '# Agents\n\nKeep changes small.\n',
+		'.claude/skills/release/SKILL.md': skillFile('release', 'Cut a release.'),
+		...files,
+	})
+	delete process.env.GIT_AUTHOR_DATE
+	delete process.env.GIT_COMMITTER_DATE
+}
+
+// A plugin the repository enables, installed with a skill and a hook.
+const hookedPlugin = () => {
+	const dir = path.join(HOME, '.claude', 'plugins', 'cache', 'acme', 'tidy', '1.0.0')
+	put(path.join(dir, '.claude-plugin', 'plugin.json'), { name: 'tidy', version: '1.0.0' })
+	put(path.join(dir, 'skills', 'sweep', 'SKILL.md'), skillFile('sweep', 'Sweep stale branches.'))
+	put(path.join(dir, 'hooks', 'hooks.json'), { hooks: {} })
+	put(path.join(HOME, '.claude', 'plugins', 'installed_plugins.json'), {
+		version: 2,
+		plugins: { 'tidy@acme': [{ scope: 'project', projectPath: cwd, installPath: dir, version: '1.0.0' }] },
+	})
+}
+
 const oldLine = 'Install packages with whatever package manager is at hand.'
 
 const pnpmLine = "Use pnpm, never npm, because the lockfile is pnpm's."
