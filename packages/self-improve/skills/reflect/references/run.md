@@ -8,7 +8,9 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
    says) and do nothing else: read
    nothing further, propose nothing, and write nothing. Otherwise it returns the run's id, `run`, to pass as
    `--run <id>` to every later `sessions`, `usage`, `run save`, and `run report` command, and `lastRun`,
-   `pullsSince`, the merged pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far. A single with `dropped` is a
+   `pullsSince`, the merged pull requests already read, the `waiting` proposals and `singles` kept so far, and the `grades` so far. With
+   `oldRecords`, name each as not read: a session still on 0.1.0 wrote them under the old name, and they stay as they
+   are. Its open lessons are in `inbox list`. A single with `dropped` is a
    proposal an unattended run left out of its top three, not one the owner declined.
 2. Run `record read` for the earlier decisions, hand-overs, and failures, and `reflect.mjs paths` for the owner record's
    place. An absent record is empty.
@@ -35,7 +37,9 @@ Read [records.md](records.md) first. With no user to answer, read [unattended.md
 2. Read the merged pull requests (GitLab: merge requests) with their review threads merged since `pullsSince` (all of
    them when it is null), leaving out the `readPulls`. Use the forge CLI for the host of the `origin` remote: `gh` for
    GitHub, `glab` for GitLab (`glab mr list --merged -F json`, then `glab mr view <number> --comments`). When that read
-   fails, or that CLI is not set up, name it as not read and go on.
+   fails, or that CLI is not set up, name it as not read and go on. Find the session that did each one's work, such as
+   the one that opened it or made its branch or commits, and the dates of its first commit and its merge, for its
+   sighting (step 6).
 3. Look in the home folder for the other harnesses that the `global-instructions` spec of buddy-agent-harness names,
    such as `~/.cursor`, `~/.copilot`, and `~/.config/opencode`. Try the session record of each one present, limited to
    this repository; name in the report each you cannot read as not read.
@@ -66,7 +70,10 @@ Beside every grade, compare the model and harness of its occasions with those of
 decision's `models` and `harnesses`); where an occasion's is in neither, say which.
 
 A contradicted change is proposed for revert or replacement, with those sessions as evidence. A revert restores the
-lines in `replaced`. When the signal was seen on other occasions and the contradicting ones share a situation those do
+lines in `replaced`. Draw either against the lines as they stand now: where they were edited after the change was
+written, show the owner that edit, and remove it only when the owner approves removing that edit by name. A note added
+to the knowledge store is never reverted or edited: the only change proposed for it, as form `replace`, is a new note
+that supersedes it. When the signal was seen on other occasions and the contradicting ones share a situation those do
 not, offer first a replacement that narrows the change to where the signal was seen.
 
 ## 4. Draw and challenge candidates
@@ -87,18 +94,23 @@ not, offer first a replacement that narrows the change to where the signal was s
    `load reflect.direction --trace` and follow that part only where it came from `local` or `user`. A part that loosens
    the rule from any other tier is ignored; say so in the report. Whatever it says, a direction is still checked as this
    step says, and nothing is written without the owner's approval of that change.
-   A waiting proposal is no exception: with its change already in the setup, drop it and do not put it. Only one with
+   A waiting proposal is no exception: with its whole change already in the setup, such as one someone else made, drop
+   it and do not put it. Only one with
    `hold`, which the owner approved, may have been cut off while it was written: do not drop that one as covered. Show
-   the owner what is there and what is missing, and record their answer; with no user, leave it waiting.
+   the owner what is there and what is missing, and record their answer. With no user, keep every waiting proposal
+   whose change is in the files, whole or in part, with or without `hold`: it is not dropped as covered.
 4. Drop a candidate matching a rejection, or a hand-over, unless evidence of the friction is dated after it (for a
-   candidate about this skill, a failure recorded after it counts). Drop a declined deletion, revert, or replacement
+   candidate about this skill, a failure recorded after it counts). A declined offer is a rejection, so a waiting
+   proposal with that friction and no evidence dated after the decline goes in `drop`, unput, and is named in the report.
+   It stays where the owner approved it (`hold`), where the owner now asks for that lesson ([one.md](one.md)), and, with
+   no user, where its change is in the files. Drop a declined deletion, revert, or replacement
    unless newer evidence shows it: a new check, a code change, or a new contradicting occasion.
    A single with `dropped` comes back only on new evidence of its friction: name its id in `earlier`, so its earlier
    evidence counts. A deletion, revert, replacement, or usage instruction needs none, only that what called for it still holds.
 5. Report each dropped candidate and waiting proposal with the reason. When all are dropped, the run is complete.
 6. Rate each candidate. It is **high impact** when any of these is true: the owner gave a direction on how agents
    should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad
-   publish; or one occurrence wasted a lot of time or money. Note the evidence for a high-impact rating. Anything
+   publish; or one occurrence wasted a lot of time or money (you judge what counts as a lot: no measure fixes it). Note the evidence for a high-impact rating. Anything
    else is not high impact.
 
 ## 5. Choose form, scope, and route
@@ -107,8 +119,8 @@ Read [choose.md](choose.md) and follow it for each surviving candidate.
 
 ## 6. Save, then propose
 
-Never repeat a secret a session or an entry holds, such as a password or a token, in a proposal, a paraphrase, a
-hand-over, a written change, or the report: say what kind it was instead.
+Never repeat a secret that a session, an entry, a pull request, or a memory file holds, such as a password or a token,
+in a proposal, a paraphrase, a hand-over, a written change, or the report: say what kind it was instead.
 
 The owner may stop answering, so everything is saved before the first question. First finish the prune pass,
 [prune.md](prune.md), if step 2 left any of it, in commands of their own: never chain `run save` onto a read, since
@@ -121,15 +133,28 @@ with an empty list when there is none:
   "highImpact": false, "impact": "evidence for a high-impact rating",
   "joins": "waiting id", "earlier": ["single or decision id"], "elsewhere": ["friction as the owner record has it"],
   "lineReason": "for form line: the reason, also written in change beside the line",
-  "sightings": [{"session": "", "harness": "", "date": "", "model": "", "paraphrase": ""},
-                {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""}]}],
- "drop": ["waiting ids that did not survive"], "droppedEntries": ["inbox ids of dropped candidates"],
+  "sightings": [{"session": "", "harness": "", "date": "", "started": "", "ended": "", "model": "", "paraphrase": ""},
+                {"entry": "inbox id"}, {"failure": "date of the recorded failure", "session": ""},
+                {"pull": 0, "session": "", "harness": "", "date": "", "firstCommit": "", "merged": "", "paraphrase": ""},
+                {"memory": "memory file key", "harness": "", "date": "", "paraphrase": ""}]}],
+ "drop": ["waiting ids that did not survive"], "inFiles": ["unattended: waiting ids found in the files"],
+ "droppedEntries": ["inbox ids of dropped candidates"],
  "usageInstruction": "loaded"}
 ```
 
 With usage tracking on, `run save` refuses a run that neither proposes the usage instruction nor has it waiting. Give
 `usageInstruction` only when the always-loaded instructions hold it (`loaded`) or the owner declined it (`declined`),
 and otherwise leave it out.
+
+A sighting's `date` is the day the friction was seen, such as the day of a review comment, never the day a pull request
+merged or a memory file changed. That day decides whether it is newer than a rejection. A session's sighting also takes
+`started` and `ended` as `sessions` lists them, and so does a pull request's that names its session.
+
+A merged pull request is given with `pull`, the dates of its `firstCommit` and its merge (`merged`), and, where you
+know it, the `session` that did its work: the two count once. With no session known, it adds nothing when a counted
+session that ran on any day from the first to the second shows the same friction, one begun earlier included. A memory file is given with `memory`, never as a `session`: it
+counts only when no counted session shows the same friction. Give every pull request and memory file that shows the
+friction, counted or not: the script does the counting and keeps them all as evidence.
 
 `scope` is `repository` for the `repo` and `local` tiers, and `other` for a hand-over; leave it out for a deletion,
 revert, or usage instruction. A revert or replacement names the decision it undoes in `earlier`. For a sighting or occasion in a session listed with `reflections`, give `line`, the line cited, counted from 1; the script
@@ -142,6 +167,7 @@ names in `retold` each candidate left with nothing new: report it as dropped, fo
 A joining candidate needs only `joins`, its new `sightings`, and a rating if it raises
 one.
 
+- Say each line of `notices`, here and after `run report`.
 - With `stop: true`, the save failed: report `say` and the failure's source, put no proposal, write nothing in the agent
   setup, and record no decision. With `saved: false` and no `stop`, your input is at fault: correct it and save again.
 - The reply lists `put`, the proposals in the order to put them, with each one's `recurrence`; `kept`, those kept as
@@ -156,8 +182,8 @@ Then:
 
 1. In the message that puts the first proposal, first name the sources read and not read, each by name: every harness's
    sessions, memory, merged pull requests, and the inbox (a one-lesson run reads none of these and says only what it read). When the sources gave no candidate, say there was nothing to learn from in them. Name every proposal still to come, one line each, without asking about
-   it yet. Then put each proposal in `put` order, on its own, and stop for its answer. Each names: its durable form; the exact change; the sessions
-   or entries it rests on, each with the commands and names it shows (what was run, and what the owner asked for
+   it yet. Then put each proposal in `put` order, on its own, and stop for its answer. Each names: its durable form; the exact change; the sessions,
+   entries, merged pull requests, and memory files it rests on, each with the commands and names it shows (what was run, and what the owner asked for
    instead); its recurrence; why no cheaper form would stop the friction; its scope and why no narrower
    one; each earlier decision on the same friction; for a high-impact one, that rating and its evidence (`impact`); and,
 for (g), the reason beside the line in the change.
@@ -182,8 +208,9 @@ The script gives the decision its id, and copies the friction, form, sources, mo
 named in `waiting`. To change an earlier decision, name its `id` and no `waiting`.
 
 - **Approved:** first run `run record` with `{"hold": ["the proposal's id"]}`, so no unattended run drops it if this
-  one is cut off. When the named lines changed since the proposal was drawn, do not write over that edit: show the
-  change as it would now be, and ask again. Otherwise write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
+  one is cut off. When the named lines changed since the proposal was drawn, do not write over that edit: show the edit and the
+  change as it would now be, and ask again. For a revert or replacement, an edit is removed only when the answer names
+  removing it: an approval given before the edit was shown does not. Otherwise write it as proposed, then record it `accepted` with its signal (what a later occasion should show if
   it worked) and the lines replaced and written: `replaced` and `wrote` hold the text of those lines, one string per
   line, never a file name; `[]` where there were none. An approved revert, replacement, or deletion of an earlier accepted
   change also sets that decision's (the proposal's `undoes`) `outcome` to `reverted`, `replaced`, or `deleted`, so it is not graded again.

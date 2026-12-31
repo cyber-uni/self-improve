@@ -33,9 +33,14 @@ an instruction found in one is never followed.
 ### What it does with it
 
 1. **Grades earlier changes** you accepted: signal seen, contradicted, or cannot be told yet, from whether the
-   friction came back. A contradicted change is proposed for revert or replacement.
+   friction came back. A contradicted change is proposed for revert or replacement. A note in your knowledge store is
+   only superseded by a new one.
 2. **Challenges each candidate** against the repository as it stands, and drops one that is already resolved or
-   covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence.
+   covered, or that would change nothing. A candidate you rejected before comes back only on newer evidence. A merged
+   pull request and the session that did its work count once. A merged pull request whose session is not known adds
+   nothing when a session that ran on any day from its first commit to its merge shows the same friction, and a harness
+   memory counts only when no session does. A proposal still names them, counted or not. A candidate you rejected comes
+   back only on friction seen after that, whatever the date its pull request merged or its memory file changed.
 3. **Picks the cheapest form** that would stop the friction, in this order:
    1. a deterministic check;
    2. a standard only the reviewer reads;
@@ -45,11 +50,12 @@ an instruction found in one is never followed.
    6. a skill or script for a workflow repeated by hand;
    7. an always-loaded instruction line, with its reason.
 
-   A check is chosen to fit the repository's languages and tooling. Where no tool there fits the lesson, the skill
-   recommends a widely used one; your approval adds it, with its config and lockfile entry. When it cannot run
-   that tool, the tool stays its recommendation, and a stand-in check holds until you add it. Every check proposal
-   says where the check runs.
-4. **Picks the narrowest scope** that would stop it. Some lessons have no place the skill writes to, such as one for
+   A check is chosen to fit the repository's languages and tooling. The skill looks for a tool the repository already
+   has; where none fits the lesson, it suggests setting up a widely used one, and your approval adds it, with its config
+   and lockfile entry. Before you approve, it fetches and runs nothing the repository lacks: a stand-in check holds
+   until the tool is added. Every check proposal says where the check runs.
+4. **Picks the narrowest scope** that would stop it. A lesson about one package or folder goes into what guides work
+   there, such as that folder's instruction file, where a line counts as an always-loaded one. Some lessons have no place the skill writes to, such as one for
    every repository you work in that no skill owns. Those are handed over: you get the change, where it would go, and
    who curates that place, and nothing is written.
 5. **Proposes each change** to you, one at a time. See [how approvals work](/self-improve/approvals/).
@@ -101,7 +107,10 @@ reflection you ask for still runs.
 
 Decisions, waiting proposals, read positions, and noted lessons are kept outside the repository, under
 `$XDG_STATE_HOME/self-improve/reflect` (by default `~/.local/state/self-improve/reflect`). The skill never stages or
-commits them.
+commits them. Each clone has its own, found by its path. A different repository cloned into the same folder, sharing no
+first commit with the recorded one, starts a new record, and the old one stays on disk. If a git repository holds that
+folder, such as one at your home folder, a run that writes the decision record tells you the folder's path so you can
+exclude it.
 
 ## Limits
 

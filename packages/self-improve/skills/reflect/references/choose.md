@@ -27,7 +27,10 @@ date and sources. Never edit, delete, or search existing notes; name a note it s
 With the owner record corrupt, hand it over, naming the knowledge store.
 
 **Scope.** Every proposal names its scope and why no narrower scope would stop the friction. Before choosing, compare
-each candidate with every `lessons` entry of the owner record. Propose user scope only when the record shows the same
+each candidate with every `lessons` entry of the owner record. A lesson about one package or folder goes into what guides work there only, such as that folder's instruction file
+where the harness reads one, rather than the repository-wide instructions, unless a cheaper form would stop its
+friction. An instruction line in that folder's file is an always-loaded instruction line, (g), like one in the
+repository-wide file: give it the form `line`, with its reason. Propose user scope only when the record shows the same
 friction from another repository, or the owner says it applies everywhere (never with a corrupt owner record: then use
 a repository scope). When it does, the friction is the owner's everywhere and a repository instruction line would not
 reach the other repository: take user scope, unless a check, a skill, or a team's need puts the lesson in this
@@ -47,7 +50,8 @@ A write of the owner record that fails changes nothing about the lesson: record 
 source, and ask for a location that was not kept again before the next knowledge-store proposal.
 
 **Limits.** No proposal changes a file outside the agent setup, except a new note in the knowledge store (a check's tool,
-above, counts as agent setup), and none
+above, counts as agent setup, and so does a check an approved proposal makes in a type checker's or compiler's settings, and a
+command, hook setup, or CI workflow the repository already has when an approved check is added to it), and none
 outside the repository except a `user` or `local` customization and that note. A proposal wider than the repository
 carries no path, command, or name particular to it unless the lesson cannot be stated without one. Nothing written to
 the setup or the knowledge store paraphrases a session; cite a session by date and harness.
@@ -59,9 +63,11 @@ repository does not declare or configure is not there, even where this machine h
 would stop the friction: the type checker's or compiler's settings; a linter's rule, or a CI job; a test in its test
 runner. Keep prose for a lesson that needs judgment.
 
-**A tool the repository lacks.** A tool fits when it can enforce the lesson as its own rule or setting. A test you
+**A tool the repository lacks.** Look first for a tool the repository already has. A tool fits when it can enforce the
+lesson as its own rule or setting. A test you
 write that searches source text is only a stand-in: an existing test runner does not make it fit, nor cheaper. When no
-tool there fits, do not settle for a prose line or a stand-in. Propose a check with one widely used tool for that stack,
+tool there fits, do not settle for a prose line or a stand-in: suggest setting one up, as a check with one widely used
+tool for that stack,
 picked from what the repository shows and what you know. No web lookup is needed; when you make one, search only for the
 stack and the rule, never a name or line from the repository or a session. Say in the proposal:
 
@@ -71,9 +77,12 @@ stack and the rule, never a name or line from the repository or a session. Say i
 On approval, add it with the repository's own package manager, as a dev dependency where it has them. That one approval
 covers the dependency, its config, and the lockfile entry. Leave the lockfile out of `replaced` and `wrote`.
 
-Show it failing as below, running it without adding it to the repository, such as from a temporary folder. When it
-cannot be run, the tool stays the recommendation: never offer it as optional or as an alternative. Propose the stand-in
-you can show failing as what holds until the tool is added, say that it is that, and still give both points above.
+Until the owner approves it, fetch no tool the repository lacks, and run none that would enforce the lesson: no install
+and no download to try it. You may still run the tools you do your own work with that are already there, such as git, a
+forge CLI that is set up, and this skill's script. Show
+instead a check of another kind failing, as below, such as a test the repository's test command picks up, and propose
+it as what holds until the tool is added, saying that it is that. When none can be shown failing, take the next form.
+Either way the tool stays the recommendation, never optional or an alternative, and both points above are still given.
 
 **Where it runs.** Every check proposal says where the check runs: the test command, a hook, or CI. Adding it to one the
 repository already has is part of the change. Create no new hook system or CI workflow; when nothing there would run the

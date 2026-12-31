@@ -1,6 +1,7 @@
 # Records
 
-Three stores, all outside the repository. Read with `record read`, `owner read`, and `inbox list`. A run writes the
+Three stores, all outside the repository. A different repository cloned into the same folder, sharing no first commit
+with the one recorded there, starts a new decision record and inbox; the old ones stay on disk. Read with `record read`, `owner read`, and `inbox list`. A run writes the
 decision record through `run save`, `run record`, and `run report` ([run.md](run.md)); `record write` and
 `owner write` take JSON on stdin and replace each top-level key passed. A `corrupt` or `notRead` answer means the
 store exists and cannot be read: leave the file untouched, never repair or delete it.
@@ -14,7 +15,7 @@ store exists and cannot be read: leave the file untouched, never repair or delet
 | `pullsReadAt` | how far merged pull requests were read: when the last run that read them began |
 | `pending` | by run, the drops and joins its `run save` holds back until its `run report` |
 | `decisions` | `{id, date, outcome: accepted or rejected or reverted or replaced or deleted or lifted, friction, reason, signal, form, undoes, replaced, wrote, sources, models, harnesses, occasions}` |
-| `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, contradictions, undoes, section, hold}`. `hold` is set once the owner approved it or its change was found in the files: no unattended run drops it |
+| `waiting` | waiting proposals: `{id, date, friction, form, change, evidence, reason, scope, highImpact, impact, recurrence, contradictions, undoes, section, hold}`. `hold` is set only once the owner approved it: no unattended run drops it |
 | `handovers` | `{date, friction, change, to, curator, sources}` |
 | `singles` | candidates seen once that only an always-loaded line would stop: `{id, friction, date, source}`. Also each proposal an unattended run dropped to keep its top three, whole, with `dropped`: when |
 | `failures` | `{date, operation, cause, source: harness or reflect or unknown, detail}` |
@@ -35,8 +36,9 @@ It forgets read positions only: decisions, waiting proposals, and every other re
 `reset`; with `reset: false`, say why. Then the next run lists them; offer to run one. A session read again is the same
 session: it counts once, and what it holds is no newer than a rejection, hand-over, or decline made since.
 
-A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, or failure:
-`{session or entry or failure, date, harness, model, paraphrase}`. A paraphrase is short, is enough to grade the
+A sighting, in `evidence`, `source`, and `sources`, is one session, inbox entry, failure, merged pull request, or
+memory file: `{session or entry or failure or pull or memory, date, harness, model, paraphrase}`, a session's with the
+days it `started` and `ended`. `date` is the day the friction was seen. A paraphrase is short, is enough to grade the
 decision and match a later candidate without the transcript, and is never loaded as instructions. `occasions` is
 `{date, session, model, harness, recurred}`. `replaced` and `wrote` are the text of the lines, one string each, never a file name. `reason` of a rejection is the owner's, or `none given`. A deletion for
 having no use also carries `section`. The script keeps `firstDueCheck`, `lastRaised`, `lastRun`, `sessions`, `pulls`,

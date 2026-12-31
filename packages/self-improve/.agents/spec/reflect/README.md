@@ -21,7 +21,7 @@ what agents left for it, draws candidate lessons from that, and challenges each 
 dropping what is resolved, covered, or not needed. It proposes each survivor on its own, in the cheapest form that
 would stop the friction recurring, with the evidence and the reason, and writes only what the owner approves. It keeps
 a local record of every decision, so a later run can tell whether an accepted change worked and does not raise a
-rejected one again. It also proposes removing guidance a check now enforces, the code no longer supports, or, where the
+rejected one again without new evidence. It also proposes removing guidance a check now enforces, the code no longer supports, or, where the
 owner turns usage tracking on, no session has used in a long time.
 
 It decides when a reflection is due, from the owner's setting and its record of the last run, so an agent finishing
@@ -31,8 +31,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 
 - **K1** (assumed) harness: a coding-agent runtime with its own skill discovery location.
   <!-- ail sdd.from: a482967 -->
-- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier, and, for a check's tool the owner approves adding (R127), its dev dependency, config, and lockfile entry.
-  <!-- ail sdd.from: a482967, 4da2a95, self-improve#23; sdd.decided-by: Council 2026-12-28, Council 2026-12-29 -->
+- **K2** (accepted) agent setup: what guides the repository's agents: its instruction files, skills, deterministic checks (lint rules, tests, CI jobs), standards a reviewer reads, docs the agent reads, and scripts it keeps for a workflow agents would repeat by hand, in the repository, plus the customizations (K22) of the skills it uses, at any tier, and, for a check's tool the owner approves adding (R127), its dev dependency, config, and lockfile entry, and, for adding an approved check to it (R128), a command, hook setup, or CI workflow the repository already has.
+  <!-- ail from: a482967, 4da2a95, self-improve#23; sdd.decided-by: Council 2026-12-28, Council 2026-12-29, Council 2026-12-30 -->
 - **K3** (assumed) session record: what is already recorded of past agent work in the repository without a hook: a harness's
   transcripts and built-in memories of sessions run in it, and the project's own work log where it keeps one, such as
   merged pull requests with their review threads.
@@ -54,10 +54,10 @@ a task can say so or offer to start one, at the pace the owner set and not more.
 - **K10** (approved) signal: what a later run should see in the session record or the repository, on an occasion of the change
   (K17), if an accepted change worked.
   <!-- ail sdd.from: 258835e -->
-- **K11** (decided) decision record: the skill's local, untracked record for one repository, kept per user outside the repository and shared by all its worktrees. The criteria that write it say what it holds.
-  <!-- ail sdd.from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24 -->
-- **K12** (accepted) waiting proposal: a proposal kept in the decision record until the owner answers it, it is handed over, an unattended run drops it (reflection R43), or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), or one an eval gate (R50) kept from being written.
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28 -->
+- **K11** (accepted) decision record: the skill's local, untracked record for one repository, kept in the user's folder and never added to the repository's own files, not even gitignored, and staying in the user's folder where a git repository holds that folder (R55), one for each clone and shared by all of that clone's worktrees. A clone at a new path, or a moved folder, starts a new one, and so does a different repository cloned into the same folder, one that shares no first commit with the recorded one; the old one stays on disk. Any other clone at the same path picks up the old one. The criteria that write it say what it holds.
+  <!-- ail from: 397ddd7, f3713fc, c3c3899, f853138; sdd.decided-by: Council 2026-12-24, Council 2026-12-30 -->
+- **K12** (accepted) waiting proposal: a proposal kept in the decision record until it is recorded as accepted or rejected, it is handed over, an unattended run drops it (reflection R43), a run drops it because the owner declined to turn its lesson into a proposal (reflection R134), or it no longer survives challenge: one an unattended run left, one an attended run has kept and not yet put (R20), one put to the owner and not answered, one whose approved change could not be written (R76), one whose change is in the files and not recorded (reflection R120, R114), or one an eval gate (R50) kept from being written.
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-28, Council 2026-12-30 -->
 - **K13** (approved) reflection setting: the choice of mode (off, remind, or offer to start a reflection), frequency in days, and usage tracking (on or off), set in three layers: a repository default checked in for the team, the owner's user-local value for all their repositories, and the owner's user-local value for this repository. The due spec sets its valid values, defaults, and precedence, and the prune and skill-usage specs what usage tracking turns on.
   <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **K14** (accepted) due: the reflection setting's mode is not off, the environment opt-out (K27) is not set, the frequency has passed since the last reflection or, where none has run in the repository, since the first due check, and the frequency has passed since a due check last raised, if one has.
@@ -66,8 +66,8 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: b1d3461; sdd.decided-by: Council 2026-12-24 -->
 - **K15** (assumed) unattended run: a run with no user to answer, such as a headless or scheduled invocation.
   <!-- ail sdd.from: a482967 -->
-- **K16** (accepted) recurrence: the number of separate sessions, inbox entries, and recorded failures of the reflect skill (R84) that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first. When user scope is being chosen for a friction (R58), a sighting of it in another repository that the owner record (K26) holds counts too; it adds nothing at a repository scope.
-  <!-- ail sdd.from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+- **K16** (accepted) recurrence: the number of separate sessions, inbox entries, recorded failures of the reflect skill (R84), merged pull requests, and harness memories that show the same friction, those the decision record keeps from earlier runs included, counted after the candidates that show it are combined into one. A learnings-inbox entry and the session it was left in count as one, and so do a recorded failure and the session it happened in, and a merged pull request and the session that did its work; where an entry's session cannot be identified, the entry adds nothing when any counted session of the same date and harness shows the same friction, whichever was counted first. A harness's memory adds nothing when a counted session shows the same friction, and counts once otherwise. When user scope is being chosen for a friction (R58), a sighting of it in another repository that the owner record (K26) holds counts too; it adds nothing at a repository scope.
+  <!-- ail from: 258835e; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-30 -->
 - **K17** (approved) occasion: a session, after an accepted change was written, in which the situation that change addresses
   arose, so that the friction could have recurred.
   <!-- ail sdd.from: 258835e -->
@@ -93,44 +93,45 @@ a task can say so or offer to start one, at the pace the owner set and not more.
   <!-- ail sdd.from: 4da2a95; sdd.decided-by: Council 2026-12-25 -->
 - **K27** (accepted) environment opt-out: the environment variable `REFLECT_OFF`. It is set when its value is not empty and is neither `0` nor `false`.
   <!-- ail sdd.from: conclusion; sdd.decided-by: Council 2026-12-24 -->
-- **K28** (accepted) high impact: a lesson for which any of these is true: the owner gave a direction on how agents should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad publish; or one occurrence wasted a lot of time or money. Any other lesson is not high impact.
-  <!-- ail sdd.decided-by: Council 2026-12-25 -->
+- **K28** (accepted) high impact: a lesson for which any of these is true: the owner gave a direction on how agents should work, rather than correcting one slip; the harm is hard to undo, such as lost work, leaked data, or a bad publish; or one occurrence wasted a lot of time or money. The agent judges what counts as a lot of time or money; no measure fixes it. Any other lesson is not high impact.
+  <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30 -->
 - **K29** (derived) open entry: an entry of the learnings inbox that no run that reached its report has yet drawn on or dropped.
   <!-- ail sdd.from: ebf1dcd -->
+- **K30** (accepted) sighting: one thing K16 counts as showing a friction. All of one harness's memory of a repository's sessions is one sighting of a friction in that repository, however many of its files show it. A merged pull request whose session cannot be identified adds nothing when a counted session that ran on any day from its first commit's to its merge's shows the same friction, whichever was counted first, and counts once otherwise; a session that started before the first commit and went on into those days is one.
+  <!-- ail sdd.decided-by: Council 2026-12-30 -->
 
 ## Goals
 
 - **G1** (accepted) Friction that recurs across a repository's agent sessions stops recurring, through a change to the agent setup.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.1 -->
 - **G2** (accepted) Nothing in the agent setup changes without the owner's approval of that change.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.2 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.2 -->
 - **G3** (accepted) The owner hears that a reflection is due at the pace they set, and not otherwise.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.3 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.3 -->
 - **G4** (accepted) Always-loaded instructions stay lean: a lesson goes to the cheapest form that would stop its friction, and outgrown guidance is proposed for removal.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.4 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.4 -->
 - **G5** (accepted) A later reflection can tell whether an accepted change worked, and does not raise a rejected one again without new evidence.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A4.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A4.1 -->
 - **G6** (accepted) An agent can leave a lesson it notices for the next reflection, without changing the agent setup itself.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A3.2 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A3.2 -->
 - **G7** (accepted) Each lesson reaches only whom it concerns, and one for a wider group goes through whoever curates that place.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A1.6 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A1.6 -->
 - **G8** (accepted) A reflection can run with no user and leave its proposals for the owner.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A6.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A6.1 -->
 - **G9** (accepted) The shared setup changes only by edits a team member can review, and none of them paraphrases anyone's session.
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: A5.1 -->
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: A5.1 -->
 
 ## Non-goals
 
-- **N1** (assumed) Capturing sessions as they happen. The skill installs no hook and reads only what a harness or the project
-  already records, after the fact.
-  <!-- ail sdd.from: a482967 -->
+- **N1** (accepted) Capturing sessions as they happen. The skill installs no hook, and reads sessions only from what a harness or the project already records, after the fact; beside those records it reads only its own notes: the learnings inbox (K4), the decision record (K11), and the owner record (K26).
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-30 -->
 - **N2** (assumed) Applying a change without the owner's word on that change. No run, attended or not, writes a change to the
   agent setup that the owner has not approved on its own.
   <!-- ail sdd.from: a482967 -->
 - **N3** (accepted) Telling an agent when to check whether a reflection is due. That instruction is the Reflections addition of [`enhance`](https://github.com/repobuddy/buddy-agent-harness/blob/main/packages/buddy-agent-harness/.agents/spec/enhance/README.md) (its N14, R98); this skill answers the check.
-  <!-- ail sdd.from: a482967; sdd.decided-by: Council 2026-12-28 -->
-- **N4** (assumed) Committing the decision record. It stays local and untracked.
-  <!-- ail sdd.from: a482967 -->
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-28, Council 2026-12-30 -->
+- **N4** (accepted) Committing the decision record. It stays local and untracked.
+  <!-- ail from: a482967; sdd.decided-by: Council 2026-12-30 -->
 - **N5** (assumed) Fixing the work a session got wrong. A defect in the product is not a lesson about the agent setup; the run
   changes only what guides later sessions.
   <!-- ail sdd.from: a482967 -->
@@ -201,12 +202,12 @@ Each child spec holds its use cases and their criteria, and reads with the terms
 
 **How these criteria are verified.** A criterion is checked by a deterministic test where a test fully covers it, and by an eval run of the skill against a fixture repository only where the agent's judgment or wording is under test. Each child names which of its criteria are tested, except [skill-usage](./skill-usage/spec.md), which names them once its open questions are answered. What needs no judgment, such as saving, counting, joining, marking read, and recording runs and failed writes, is in the [script spec](../../../skills/reflect/script.spec.md), each statement of which a test verifies.
 
-- **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it. (UC*)
-  <!-- ail sdd.decided-by: Council 2026-12-28; sdd.serves: G9 -->
+- **R54** (accepted) A change a run writes to the repository is left uncommitted for the owner to review and commit; no run stages, commits, or pushes it, except that a run stages and commits it when the owner directly asks it to. Even then the run does not push it. A change a run writes to the owner's user-tier settings, such as a customization (K22), that live in a git repository, such as a dotfiles one, is treated the same way. No run commits or pushes a note it adds to a knowledge store (K21), asked or not. (UC*)
+  <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30; sdd.serves: G9 -->
+- **R55** (accepted) Where a git repository holds the folder that keeps the decision record, such as a home folder that is itself one, the skill's private notes stay in that folder all the same (K11, K26), and a run that writes the decision record tells the user the path of the one folder that holds all of them, the decision record, the learnings inbox, and the owner record, so they can exclude it. (UC*)
+  <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: G9 -->
 
 ## Open questions
-
-None open.
 
 Each child holds its own questions.
 

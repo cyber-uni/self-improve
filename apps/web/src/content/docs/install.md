@@ -50,3 +50,6 @@ dependency, but only Claude Code installs a declared dependency. On Cursor, Code
 The skill was named `retro`. Your settings and records move to the new names on first use. A checked-in
 `.agents/retro.json` is still read; rename it to `.agents/reflect.json` when you like. `RETRO_OFF` no longer opts
 out: set `REFLECT_OFF` instead.
+
+If a session still on 0.1.0 writes under the old names after the move, only its open lessons are read. Its other
+records are left as they are, and the report names them.

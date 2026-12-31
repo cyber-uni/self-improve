@@ -7,6 +7,7 @@ metadata:
   ail.implements.due: ../../.agents/spec/reflect/due/README.md
   ail.implements.prune: ../../.agents/spec/reflect/prune/spec.md
   ail.implements.inbox: ../../.agents/spec/reflect/inbox/spec.md
+  ail.implements.reflect: ../../.agents/spec/reflect/README.md
 ---
 
 # reflect: the script
@@ -90,6 +91,8 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: inbox#R91; sdd.serves: inbox#R91 -->
 - **E69** (derived) One lesson that cannot be read or is not recognized is named and left as it is, and stops neither the others from being listed nor a new one from being kept.
   <!-- ail sdd.from: inbox#R92; sdd.serves: inbox#R92 -->
+- **E93** (derived) Once records are kept under the new name, only the open lessons written under `retro` are read, a lesson closed there is closed under the new name, nothing old is changed, and the run start and the report name the other old records as not read.
+  <!-- ail from: reflection#R131; sdd.serves: reflection#R131 -->
 
 ### **UC4** — Keep the records (A1)
 <!-- ail -->
@@ -145,7 +148,7 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: reflection#{R18, R54}; sdd.serves: reflection#{R18, R54} -->
 - **E53** (derived) The mark for merged pull requests moves only when the run says their read succeeded.
   <!-- ail sdd.from: reflection#R2; sdd.serves: reflection#R2 -->
-- **E54** (derived) That ranking puts high-impact proposals first, then the higher recurrence, for a revert or replacement the occasions that contradicted the change, then the one that waited longer; a deletion and the usage instruction come last. One marked as held, because the owner approved it or its change is already in the files, is neither dropped nor counted.
+- **E54** (derived) That ranking puts high-impact proposals first, then the higher recurrence, for a revert or replacement the occasions that contradicted the change, then the one that waited longer; a deletion and the usage instruction come last. One marked as held, because the owner approved it, is neither dropped nor counted, and so is one the unattended run's save names in `inFiles`, its change found in the files: that holds for that run only and marks nothing on the proposal.
   <!-- ail sdd.from: reflection#{R43, R50, R76}; sdd.serves: reflection#{R43, R50, R76} -->
 - **E55** (derived) A run's drops and joins take effect only at its report, so one that ends before leaves every waiting proposal and kept candidate as it was; an answer to a joined proposal counts the evidence joined to it.
   <!-- ail sdd.from: reflection#R20; sdd.serves: reflection#R20 -->
@@ -169,6 +172,18 @@ The `reflect.mjs` commands for this.
   <!-- ail sdd.from: prune#R52; sdd.decided-by: Council 2026-12-29; sdd.serves: prune#R52 -->
 - **E86** (accepted) Neither usage tracking off nor a run for one lesson is refused for the usage instruction.
   <!-- ail sdd.from: prune#{R52, R99}, reflection#R106; sdd.decided-by: Council 2026-12-29; sdd.serves: prune#R52 -->
+- **E90** (derived) A sighting of a merged pull request counts once with the session named as doing its work, also in recurrence, and on its own where none is named, except as E96 says.
+  <!-- ail from: reflection#R10; sdd.serves: reflection#R10 -->
+- **E91** (derived) A memory file adds nothing to recurrence beside a counted session, and the memory files of one harness count once where no session shows the friction.
+  <!-- ail from: reflection#R10; sdd.serves: reflection#R10 -->
+- **E94** (derived) A different repository at the same path, sharing no first commit with the one recorded there, gets a new record folder, and the old one is left on disk; a shallow clone is taken to share it.
+  <!-- ail from: reflect#K11; sdd.serves: reflect#K11 -->
+- **E95** (derived) Where a git repository holds the folder of the skill's records, such as a home folder that is one, the save and the report of a run and a declined offer give the path of that one folder, which holds the decision record, the learnings inbox, and the owner record, and the records stay there.
+  <!-- ail from: reflect#R55; sdd.serves: reflect#R55 -->
+- **E96** (derived) A merged pull request with no session named adds nothing to recurrence beside a counted session that ran on any day from its first commit's to its merge's, both included; a session ran from its `started` to its `ended` where given, and otherwise on its date.
+  <!-- ail from: reflect#K30; sdd.serves: reflect#K30 -->
+- **E97** (derived) A memory or a merged pull request that adds nothing to recurrence is still kept in the evidence of its proposal and in the sources of the decision.
+  <!-- ail from: reflection#R144; sdd.serves: reflection#R144 -->
 
 ### **UC5** — List unread sessions (A1)
 <!-- ail -->
@@ -336,4 +351,11 @@ flowchart TD
   s3([UC4]) -->|E87| t87[Test 87]
   s3([UC4]) -->|E88| t88[Test 88]
   s3([UC4]) -->|E89| t89[Test 89]
+  s3([UC4]) -->|E90| t90[Test 90]
+  s3([UC4]) -->|E91| t91[Test 91]
+  s2([UC3]) -->|E93| t93[Test 93]
+  s3([UC4]) -->|E94| t94[Test 94]
+  s3([UC4]) -->|E95| t95[Test 95]
+  s3([UC4]) -->|E96| t96[Test 96]
+  s3([UC4]) -->|E97| t97[Test 97]
 ```

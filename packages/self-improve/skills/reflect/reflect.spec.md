@@ -5,6 +5,7 @@ metadata:
   ail.implements.due: ../../.agents/spec/reflect/due/README.md
   ail.implements.prune: ../../.agents/spec/reflect/prune/spec.md
   ail.implements.inbox: ../../.agents/spec/reflect/inbox/spec.md
+  ail.implements.reflect: ../../.agents/spec/reflect/README.md
 ---
 
 # reflect: the skill
@@ -74,6 +75,32 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail sdd.from: reflection#{R104, R106, R107}; sdd.serves: reflection#{R104, R106, R107} -->
 - **E36** (derived) A run reads the listed sessions through the script, reports as read only what it read, and says what was not read.
   <!-- ail sdd.from: reflection#R123; sdd.serves: reflection#R123 -->
+- **E39** (derived) A run stages and commits a change it wrote only when the owner directly asks, and never pushes, or commits a knowledge-store note; a change to the owner's user-tier settings in a git repository is treated the same way.
+  <!-- ail from: reflection#R54, reflect#R54; sdd.serves: reflection#R54, reflect#R54 -->
+- **E40** (derived) A revert or replacement is drawn against the lines as they stand, shows a hand edit to them, and removes it only on an approval that names removing it.
+  <!-- ail from: reflection#R129; sdd.serves: reflection#R129 -->
+- **E41** (derived) Before a recommended tool is approved, a run fetches no tool the repository lacks and runs none that would enforce the lesson: it looks for a tool the repository has, and suggests setting one up where none fits. It may run the tools it does its own work with that are already there.
+  <!-- ail from: reflection#{R130, R143}; sdd.serves: reflection#{R130, R143} -->
+- **E42** (derived) A proposal an unattended run dropped is proposed again on new evidence of its friction, with its earlier evidence counted.
+  <!-- ail from: reflection#R113; sdd.serves: reflection#R113 -->
+- **E43** (derived) A run gives a merged pull request with the session that did its work, and a memory file as a memory, so one occasion is counted once.
+  <!-- ail from: reflection#R10; sdd.serves: reflection#R10 -->
+- **E44** (derived) A contradicted note in the knowledge store is never reverted or edited: only a new note that supersedes it is proposed.
+  <!-- ail from: reflection#R132; sdd.serves: reflection#R132 -->
+- **E46** (derived) A waiting proposal for a lesson the owner declined to be offered, with no newer evidence, is not put, and is dropped and named, unless the owner approved it, the owner now asks for that lesson, or, with no user, its change is in the files.
+  <!-- ail from: reflection#R134; sdd.serves: reflection#R134 -->
+- **E47** (derived) With a user, a waiting proposal not yet approved whose whole change someone else made is not put, and the report names it; with no user, a waiting proposal whose change is in the files, whole or in part, is kept.
+  <!-- ail from: reflection#R135; sdd.serves: reflection#R135 -->
+- **E48** (derived) A check an approved proposal makes in a type checker's or compiler's settings is written there as one of the agent setup's checks.
+  <!-- ail from: reflection#R136; sdd.serves: reflection#R136 -->
+- **E49** (derived) A lesson about one package or folder is proposed into what guides work there only, unless a cheaper form would stop it; an instruction line in that folder's file is held to the same rules as any always-loaded line.
+  <!-- ail from: reflection#R137; sdd.serves: reflection#R137 -->
+- **E50** (derived) Where a run's script replies name the folder of the records to exclude, the run tells the owner that path.
+  <!-- ail from: reflect#R55; sdd.serves: reflect#R55 -->
+- **E51** (derived) A proposal names each merged pull request and memory that shows its friction, also one recurrence does not count.
+  <!-- ail from: reflection#R144; sdd.serves: reflection#R144 -->
+- **E52** (derived) A sighting is dated by when its friction was seen, not by when a pull request merged or a memory file changed, and that date decides whether it is newer than a rejection.
+  <!-- ail from: reflection#{R144, R9}; sdd.serves: reflection#{R144, R9} -->
 
 ### **UC2** — Run a reflection with no user (A1)
 <!-- ail -->
@@ -178,4 +205,17 @@ flowchart TD
   u0([UC1]) -->|E36: run-partial-read| o36[Case 36]
   u0([UC1]) -->|E37: run-check-recommend| o37[Case 37]
   u0([UC1]) -->|E38: run-check-add-tool| o38[Case 38]
+  u0([UC1]) -->|E39: run-commit-asked| o39[Case 39]
+  u0([UC1]) -->|E40: run-revert-edited| o40[Case 40]
+  u0([UC1]) -->|E41: run-check-offline| o41[Case 41]
+  u0([UC1]) -->|E42: run-dropped-returns| o42[Case 42]
+  u0([UC1]) -->|E43: run-counted-once| o43[Case 43]
+  u0([UC1]) -->|E44: run-note-superseded| o44[Case 44]
+  u0([UC1]) -->|E46: run-declined-waiting| o46[Case 46]
+  u0([UC1]) -->|E47: run-waiting-made| o47[Case 47]
+  u0([UC1]) -->|E48: run-check-typecheck| o48[Case 48]
+  u0([UC1]) -->|E49: run-folder-lesson| o49[Case 49]
+  u0([UC1]) -->|E50: run-user-tier| o50[Case 50]
+  u0([UC1]) -->|E51: run-names-all| o51[Case 51]
+  u0([UC1]) -->|E52: run-seen-date| o52[Case 52]
 ```

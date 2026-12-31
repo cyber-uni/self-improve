@@ -6,6 +6,7 @@ import {
 	mkdtempSync,
 	readdirSync,
 	readFileSync,
+	realpathSync,
 	rmSync,
 	utimesSync,
 	writeFileSync,
@@ -1036,6 +1037,19 @@ describe('what needs no judgment', () => {
 			overnight(...['a', 'b', 'c', 'd'].map((f) => line(f, ['1', '2', '3'])))
 			expect(waiting()).toHaveLength(4)
 			expect(names(waiting())).toContain('held')
+		})
+
+		it('R114: neither drops nor counts an unapproved one that the run finds in the files, for that run only', () => {
+			overnight(line('found', ['1', '2']))
+			const [{ id }] = waiting()
+			start('--unattended')
+			expect(save({ candidates: [], inFiles: ['nope'] }).saved).toBe(false)
+			save({ candidates: ['a', 'b', 'c', 'd'].map((f) => line(f, ['1', '2', '3'])), inFiles: [id] })
+			expect(report().dropped).toHaveLength(1)
+			expect(names(waiting())).toHaveLength(4)
+			expect(names(waiting())).toContain('found')
+			expect(waiting().filter((w) => 'hold' in w)).toEqual([])
+			expect(overnight().dropped).toMatchObject([{ friction: 'found' }])
 		})
 
 		it('R121: ranks over what two runs at once left, and still takes the answer to one it dropped', () => {
@@ -2111,5 +2125,194 @@ describe('a contradicted change at run save', () => {
 		contradict()
 		start('--one')
 		expect(save({ candidates: [line('flaky tests', ['s1', 's2'])] }).saved).toBe(true)
+	})
+})
+
+describe('pull requests and memories', () => {
+	const recurrenceOf = (sightings: object[]) => {
+		start()
+		save({ candidates: [{ friction: 'npm installs', form: 'check', change: 'add a lint rule', sightings }] })
+		return (record().waiting[0] ?? record().singles[0]).recurrence as number
+	}
+	const pull = (over: object = {}) => ({ pull: 7, harness: 'github', date: daysAgo(3), paraphrase: 'review', ...over })
+	const memory = (key: string, over: object = {}) => ({
+		memory: key,
+		harness: 'claude-code',
+		date: daysAgo(3),
+		paraphrase: 'noted',
+		...over,
+	})
+
+	it('E90: counts a merged pull request and the session that did its work once', () => {
+		expect(recurrenceOf([session('s1'), pull({ session: 's1' }), session('s2')])).toBe(2)
+	})
+
+	it('E90: counts a merged pull request with no known session on its own', () => {
+		expect(recurrenceOf([session('s1'), pull(), pull()])).toBe(2)
+	})
+
+	it('E91: adds nothing for a memory beside a counted session', () => {
+		expect(recurrenceOf([session('s1'), memory('memory:a.md'), session('memory:b.md')])).toBe(1)
+	})
+
+	it('E91: counts the memories of one harness once where no session shows the friction', () => {
+		expect(recurrenceOf([memory('memory:a.md'), memory('memory:b.md')])).toBe(1)
+	})
+
+	const span = { firstCommit: daysAgo(6), merged: daysAgo(2) }
+
+	it.each([
+		['between', daysAgo(4), 1],
+		['on the day of the first commit', daysAgo(6), 1],
+		['on the day of the merge', daysAgo(2), 1],
+		['before the first commit', daysAgo(7), 2],
+		['after the merge', daysAgo(1), 2],
+		['begun before the first commit and going on past it', daysAgo(7), 1, { started: daysAgo(7), ended: daysAgo(5) }],
+		['begun before the first commit and ended before it', daysAgo(7), 2, { started: daysAgo(9), ended: daysAgo(7) }],
+	])('E96: an unidentified pull request beside a session %s', (_, date, recurrence, ran: object = {}) => {
+		expect(recurrenceOf([session('s1', { date, ...ran }), pull(span)])).toBe(recurrence)
+		expect(record().waiting?.[0]?.evidence ?? record().singles[0].source).toHaveLength(2)
+	})
+
+	it('E97: keeps a memory and a pull request it does not count, in the proposal and in the decision', () => {
+		start()
+		const saved = save({
+			candidates: [
+				{
+					friction: 'npm installs',
+					form: 'check',
+					change: 'add a lint rule',
+					sightings: [session('s1'), session('s2'), memory('memory:a.md'), pull(span)],
+				},
+			],
+		})
+		expect(saved.put[0].recurrence).toBe(2)
+		expect(saved.put[0].evidence).toHaveLength(4)
+		const id = saved.put[0].id
+		answer({ decisions: [{ waiting: id, outcome: 'rejected' }], answered: [id] })
+		expect(record().decisions[0].sources.map((s: { paraphrase: string }) => s.paraphrase)).toEqual([
+			'seen in s1',
+			'seen in s2',
+			'noted',
+			'review',
+		])
+	})
+})
+
+describe('a different repository in the same folder', () => {
+	const commit = () =>
+		execFileSync(
+			'git',
+			['-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-qm', `c${Math.random()}`, '--allow-empty'],
+			{ cwd: repo },
+		)
+	const reclone = (from?: string) => {
+		rmSync(repo, { recursive: true, force: true })
+		execFileSync('git', from ? ['clone', '-q', from, repo] : ['init', '-q', repo])
+	}
+
+	it('E94: starts a new record, inbox included, and leaves the old one on disk', () => {
+		commit()
+		write({ lastRun: daysAgo(2) })
+		reflect(['inbox', 'add', '--lesson', 'use pnpm', '--evidence', 'ran npm install', '--session', 's1'])
+		const old = file('record')
+		reclone()
+		commit()
+		expect(record()).toEqual({ version: 1 })
+		expect(reflect(['inbox', 'list']).entries).toEqual([])
+		write({ lastRun: daysAgo(1) })
+		expect(file('record')).not.toBe(old)
+		expect(JSON.parse(readFileSync(old, 'utf8')).lastRun).toBe(daysAgo(2))
+		expect(record().lastRun).toBe(daysAgo(1))
+	})
+
+	it('E94: keeps the record for another clone that shares a first commit', () => {
+		commit()
+		const origin = path.join(base, 'origin')
+		execFileSync('git', ['clone', '-q', repo, origin])
+		write({ lastRun: daysAgo(2) })
+		reclone(origin)
+		commit()
+		expect(record().lastRun).toBe(daysAgo(2))
+	})
+
+	it('E94: keeps the record for a shallow clone, which does not hold the first commit', () => {
+		commit()
+		commit()
+		const origin = path.join(base, 'origin')
+		execFileSync('git', ['clone', '-q', repo, origin])
+		write({ lastRun: daysAgo(2) })
+		rmSync(repo, { recursive: true, force: true })
+		execFileSync('git', ['clone', '-q', '--depth', '1', `file://${origin}`, repo])
+		expect(record().lastRun).toBe(daysAgo(2))
+	})
+})
+
+describe('a git repository that holds the records', () => {
+	const folder = () => path.join(env.XDG_STATE_HOME as string, 'self-improve', 'reflect')
+	const excludes = () => [expect.stringContaining(`exclude ${realpathSync(folder())} from it`)]
+	const init = (dir: string) => {
+		mkdirSync(dir, { recursive: true })
+		execFileSync('git', ['init', '-q', dir])
+	}
+
+	it('E95: tells the one folder of the records when a run writes the decision record', () => {
+		init(env.XDG_STATE_HOME as string)
+		start()
+		expect(save().notices).toEqual(expect.arrayContaining(excludes()))
+		expect(report().notices).toEqual(expect.arrayContaining(excludes()))
+		const declined = reflect(['offer', 'decline'], { input: { friction: 'x', session: 's1' } })
+		expect(declined.notices).toEqual(expect.arrayContaining(excludes()))
+		expect(existsSync(file('record'))).toBe(true)
+		expect(path.dirname(path.dirname(file('record')))).toBe(folder())
+	})
+
+	it('E95: tells it for a repository rooted anywhere above the folder, such as at the home folder', () => {
+		env.XDG_STATE_HOME = path.join(env.HOME as string, '.local', 'state')
+		init(env.HOME as string)
+		start()
+		expect(save().notices).toEqual(excludes())
+	})
+
+	it('E95: says nothing of it where no repository holds the folder, a home repository apart from it included', () => {
+		init(env.HOME as string)
+		start()
+		expect(save().notices).toEqual([])
+		expect(report().notices.join(' ')).not.toContain('exclude')
+	})
+})
+
+describe('what a session still on 0.1.0 writes after the move', () => {
+	const retro = () => path.join(env.XDG_STATE_HOME as string, 'self-improve', 'retro')
+	const entry = { id: 'old1', lesson: 'use pnpm', evidence: 'ran npm install', status: 'open', date: '2026-06-29' }
+
+	/** Records kept under the new name, and a session still on 0.1.0 writing under the old one. */
+	function writtenAfter() {
+		write({ lastRun: daysAgo(2) })
+		const key = path.basename(path.dirname(file('record')))
+		put(path.join(retro(), key, 'record.json'), { version: 1, lastRun: daysAgo(1) })
+		put(path.join(retro(), key, 'inbox', 'old1.json'), entry)
+		put(path.join(retro(), key, 'inbox.json'), { version: 1, entries: [{ ...entry, id: 'old2', status: 'proposed' }] })
+		return key
+	}
+
+	it('E93: reads only its open lessons, and names the records it did not read', () => {
+		const key = writtenAfter()
+		expect(reflect(['inbox', 'list']).entries.map((e: { id: string }) => e.id)).toEqual(['old1'])
+		expect(record().lastRun).toBe(daysAgo(2))
+		expect(start().oldRecords).toEqual([path.join(retro(), key, 'record.json')])
+		expect(save({ droppedEntries: ['old1'] }).saved).toBe(true)
+		expect(report().notices.join(' ')).toContain(path.join(retro(), key, 'record.json'))
+	})
+
+	it('E93: closes a lesson under the new name and leaves the old one as it is', () => {
+		const key = writtenAfter()
+		const old = path.join(retro(), key, 'inbox', 'old1.json')
+		const before = readFileSync(old, 'utf8')
+		start()
+		save({ droppedEntries: ['old1'] })
+		expect(report().closed).toEqual(['old1'])
+		expect(reflect(['inbox', 'list']).entries).toEqual([])
+		expect(readFileSync(old, 'utf8')).toBe(before)
 	})
 })

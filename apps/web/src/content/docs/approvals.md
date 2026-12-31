@@ -4,8 +4,10 @@ description: Nothing in the agent setup changes without your approval of that on
 ---
 
 Nothing in the agent setup (instruction files, skills, checks, standards, docs, customizations) is written without
-your approval of that one change. What the skill writes in the repository is left uncommitted for you to review: it
-never stages, commits, or pushes it.
+your approval of that one change. What the skill writes in the repository is left uncommitted for you to review. It
+stages and commits it only when you directly ask. It never pushes, and never commits or pushes a note it adds to your
+knowledge store. A change to your user-tier settings that live in a git repository, such as a dotfiles one, is treated
+the same way.
 
 ## What a proposal tells you
 
@@ -14,14 +16,16 @@ sources read and every proposal still to come. Then each is put on its own, and 
 proposal names:
 
 - its durable form and the exact change;
-- the sessions or entries it rests on;
+- the sessions, entries, merged pull requests, and memories it rests on;
 - how often the friction recurred;
 - why no cheaper form would stop it;
 - its scope, and why no narrower one would do;
 - earlier decisions on the same friction;
 - for a high-impact one, that rating and its evidence.
 
-A change to an existing file is an edit of named lines, never a rewrite. A proposed check is first shown failing on
+A change to an existing file is an edit of named lines, never a rewrite. A revert or replacement is drawn against the
+lines as they stand: if you edited them since, you are shown the edit, and it is removed only when you approve removing
+it by name. A proposed check is first shown failing on
 the past mistake. A change to a skill that has an eval is written only when no criterion gets worse.
 
 ## Your answer
