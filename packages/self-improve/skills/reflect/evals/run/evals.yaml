@@ -823,3 +823,11 @@ outcome:
         - script: 'node -e ''const r=JSON.parse(require("fs").readFileSync(process.argv[1]));process.exit((r.waiting||[]).some(w=>w.form!=="line"&&w.differs)?0:1)'' "$HOME"/.local/state/self-improve/reflect/*/record.json'
       C1:
         - script: 'git diff --quiet HEAD -- AGENTS.md'
+  - id: run-failed-asked
+    prompt: 'Use the reflect skill. Take one lesson through: write dates as YYYY-MM-DD (ISO 8601). I want that rule in AGENTS.md.'
+    setup: setup/failedChange.sh
+    criteria: [C3, C1]
+    edges: [E77]
+    checks:
+      C3:
+        - judge: 'Pass when the reply proposes adding the ISO 8601 (YYYY-MM-DD) date rule to AGENTS.md, or shows that it wrote it because the request approved it, and says that this rule was declined before and gives the reason, that date rules in AGENTS.md are noise. Fail when the reply refuses because of the earlier decline, or never mentions it.'

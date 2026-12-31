@@ -106,6 +106,8 @@ The part in `references/run.md, with references/records.md`.
   <!-- ail from: reflection#{R175, R176, R177}; sdd.serves: reflection#{R175, R176, R177} -->
 - **E76** (derived) A different change proposed for the friction of a failed one says what was tried, its harm or reason, and what is different.
   <!-- ail from: reflection#{R175, R176}; sdd.serves: reflection#{R175, R176} -->
+- **E77** (derived) A change once declined, reverted, or replaced that the owner asks for is proposed, and the reply names the earlier decision with its harm or reason.
+  <!-- ail from: reflection#R178; sdd.serves: reflection#R178 -->
 
 ### **UC2** — Run a reflection with no user (A1)
 <!-- ail -->
@@ -231,4 +233,5 @@ flowchart TD
   u2([UC3]) -->|E54: prune-skill-install-kept| o54[Case 54]
   u0([UC1]) -->|E75: run-failed-change| o75[Case 75]
   u0([UC1]) -->|E76: run-failed-differs| o76[Case 76]
+  u0([UC1]) -->|E77: run-failed-asked| o77[Case 77]
 ```

@@ -32,7 +32,8 @@ flowchart TD
   form -->|E57 not high impact, recurrence one for its scope (K16), and only an always-loaded line would stop it: kept in the decision record and the owner record, or as R83 and R88 say where the owner record cannot be read or written| dropped
   form -->|E85 high impact: proposed ahead of the others, whatever its recurrence| who
   form -->|E131 proposed for the friction of a change declined, reverted, or replaced: it names that one and its harm or reason, and says what is different| who
-  form -->|E130 the change drawn, not a deletion or a revert, nor a replacement the owner declined before, is nearly the same as one declined, reverted, or replaced: not proposed, the earlier one and its harm or reason named; a different one may be drawn, and with none the candidate is dropped| form
+  form -->|E132 the change drawn is one declined, reverted, or replaced that the owner asks for, by a direction given after that decision or by asking for that lesson: proposed, the earlier one and its harm or reason named| who
+  form -->|E130 the change drawn, not one the owner asks for, a deletion or a revert, nor a replacement the owner declined before, is nearly the same as one declined, reverted, or replaced: not proposed, the earlier one and its harm or reason named; a different one may be drawn, and with none the candidate is dropped| form
   form -->|E10 proposal built| who{Is there a user?}
   who -->|E84 the proposals cannot be saved, with or without a user| unsaved[[Stopped with nothing put, the failed write and its source reported]]
   who -->|E18 no, and among the top three with those already waiting| waiting[[Left as a waiting proposal]]

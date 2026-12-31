@@ -53,7 +53,10 @@ source, and ask for a location that was not kept again before the next knowledge
 `rejected` decision's `change` and `reason`, and a `reverted` or `replaced` decision's `wrote` and `harm`. Judge by what
 the change would have a later session do, not by its wording.
 
-- **Nearly the same:** do not propose it, however new the evidence of the friction. In the report, name the earlier
+- **The owner asks for it**, with a direction given after that decision or by asking for that lesson: propose
+  it, even when nearly the same, and say in the proposal what was decided before and its harm or reason. Save that
+  as `differs`.
+- **Nearly the same:** otherwise do not propose it, however new the evidence of the friction. In the report, name the earlier
   change and its harm, for a declined one the reason recorded. Draw a different change where one would stop the
   friction, and otherwise drop the candidate.
 - **A different change for the same friction:** say in the proposal what was tried, its harm or reason, and what is

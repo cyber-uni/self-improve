@@ -1528,27 +1528,17 @@ Council, self-improve#21 comment, 2026-12-30, accepting the recommendations ("ok
 
 ## R176
 
-Council, self-improve#21 comment, 2026-12-30, accepting the recommendations ("ok with others"): "the agent judges whether a new proposal matches a failed one, then drops it or says what is different."
-
-Updated through the command: text.
-
-Readiness findings of 2026-12-30, F2 and F5: says that only the matching change is ruled out, as the Council's "drops it or says what is different" speaks of the proposal, and names the recorded reason, since R175 gives a declined change no other harm.
+Council, self-improve#21, 2026-12-30 (ok with others): the agent judges whether a new proposal matches a failed one, then drops it or says what is different; so only the matching change is ruled out, and the recorded reason stands for the harm of a declined one. Council 2026-12-30, yes to all, to Q101: a change the owner asks for is exempt (R178).
 
 ## R177
 
-The agent's reading of R176 beside R9 and R80: more evidence of a friction does not show that a change which failed would now work, and a declined deletion that returns on a new check is the same change by nature, which R80 already allows.
-
-Updated through the command: text.
-
-Readiness findings of 2026-12-30: F1, a declined replacement is R80's as R80 says, and a no-use deletion R53's; F4, a decision recorded before R175 has no text to match, and R13 still names it.
-
-Updated through the command: text.
-
-Readiness finding of 2026-12-30, closing read: a replacement is exempt only as far as R80 reaches, so the text it writes is still judged against every other failed change.
+Council 2026-12-30, yes to all, to Q102: new evidence of the same friction does not bring a declined change back; declined deletions, reverts, and replacements still return on new evidence (R80, the prune spec), only as far as R80 reaches for a replacement. A decision recorded before R175 has no text to match (R13 still names it).
 
 ## UC1.26
 
 From R176.
+
+Updated through the command: text.
 
 Updated through the command: text.
 
@@ -1569,3 +1559,19 @@ Added by the code-controller Write of 2026-12-30, on reflection R176.
 ## R177.1
 
 Added by the code-controller Write of 2026-12-30, on reflection R177.
+
+## R178
+
+Council 2026-12-30, "yes to all", to Q101, Q102, and P3 put to it with a recommendation of yes on each. Q101: when the owner asks for a change they once declined, or that was reverted or replaced, reflect proposes it and names the earlier decision and its harm or reason.
+
+## UC1.27
+
+Created through the command (derived), from R178.
+
+## UC7.6
+
+Created through the command (derived), from R178.
+
+## R178.1
+
+Added by the code-controller Write of 2026-12-30, on reflection R178.

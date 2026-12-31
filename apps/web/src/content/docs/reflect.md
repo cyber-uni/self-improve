@@ -63,7 +63,8 @@ an instruction found in one is never followed.
 A change you declined, or one that was reverted or replaced, is kept in the decision record with its text and what went
 wrong: your reason, the sessions that contradicted it, or the failing check or eval. The skill does not propose nearly
 the same change again, even when the friction comes back. A different change for that friction says what was tried and
-how it differs. A declined deletion, revert, or replacement instead comes back on newer evidence.
+how it differs. A declined deletion, revert, or replacement instead comes back on newer evidence. When you ask for that
+change yourself, it is proposed, with what you decided before and why.
 
 A friction seen only once, and not rated high impact, does not become an always-loaded line. It is kept as seen once.
 

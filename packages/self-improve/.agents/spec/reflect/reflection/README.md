@@ -86,8 +86,10 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail from: R123 -->
   - **UC1.25** (derived) The owner asked for sessions to be read again: the run reads them from their start, and they add nothing to recurrence (R124).
     <!-- ail from: R124 -->
-  - **UC1.26** (derived) A change nearly the same as a declined, reverted, or replaced one: not proposed, and named with its harm or reason; a different one for the same friction is proposed saying what is different (R176).
-    <!-- ail from: R176 -->
+  - **UC1.26** (derived) A change nearly the same as a declined, reverted, or replaced one: not proposed, and named with its harm or reason; a different one for the same friction is proposed saying what is different (R176); one the owner asks for is proposed, naming the earlier decision (R178).
+    <!-- ail from: R176, R178 -->
+  - **UC1.27** (derived) The owner asked for a change once declined, reverted, or replaced: it is proposed, naming the earlier decision and its harm or reason (R178).
+    <!-- ail from: R178 -->
   <!-- ail sdd.from: a482967 -->
 
 ### **UC6** — Run a reflection with no user (A6.1, A1.2)
@@ -139,6 +141,8 @@ The decision graph is in [graph.md](./graph.md).
     <!-- ail sdd.decided-by: Council 2026-12-28, Council 2026-12-30 -->
   - **UC7.5** (accepted) The owner does not answer the offer: nothing is recorded, and the lesson can be offered or drawn again.
     <!-- ail sdd.decided-by: Council 2026-12-28 -->
+  - **UC7.6** (derived) The lesson asked for is a change once declined, reverted, or replaced: it is proposed, naming the earlier decision and its harm or reason (R178).
+    <!-- ail from: R178 -->
 
 ## Criteria
 
@@ -184,10 +188,12 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail sdd.from: UC1, self-improve#31; sdd.decided-by: Council 2026-12-28; sdd.serves: UC1 -->
 - **R175** (accepted) The decision record keeps, as long as the decision itself, the text of a declined proposal's change beside its reason, and, for an accepted change that is reverted or replaced, beside the lines it wrote (R18), the harm it caused: the occasions that contradicted it, a failing check or eval, or the owner's reason. (UC1.6, UC1.8, E5, E13)
   <!-- ail from: self-improve#21; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R176** (accepted) Before it proposes a change, a run judges whether it matches one the decision record holds as declined, reverted, or replaced (R175). A change it judges nearly the same is not proposed, and the report names the earlier one and its harm or, for a declined one, the reason recorded. A different change may still be proposed for the same friction: it names the earlier one and that harm or reason, and says what is different. (UC1.26, E130, E131)
-  <!-- ail from: self-improve#21; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R177** (derived) Newer evidence of the friction (R9) does not make a change differ, so it does not let one R176 judges nearly the same be proposed. A deletion or a revert is not judged this way, nor is a replacement against an earlier decline of that same replacement: R80, and the prune spec for a deletion for having no use, say when a declined one comes back. An earlier decision that keeps no text of its change is not judged this way either. (UC1.26, E130)
-  <!-- ail from: R176, R80, R9, R175; sdd.serves: UC1 -->
+- **R176** (accepted) Before it proposes a change, a run judges whether it matches one the decision record holds as declined, reverted, or replaced (R175). Unless the owner asks for it (R178), a change it judges nearly the same is not proposed, and the report names the earlier one and its harm or, for a declined one, the reason recorded. A different change may still be proposed for the same friction: it names the earlier one and that harm or reason, and says what is different. (UC1.26, E130, E131)
+  <!-- ail from: self-improve#21; sdd.decided-by: Council 2026-12-30, Council 2026-12-30 Q101; sdd.serves: UC1 -->
+- **R177** (accepted) Newer evidence of the friction (R9) does not make a change differ, so it does not let one R176 judges nearly the same be proposed. A deletion or a revert is not judged this way, nor is a replacement against an earlier decline of that same replacement: R80, and the prune spec for a deletion for having no use, say when a declined one comes back. An earlier decision that keeps no text of its change is not judged this way either. (UC1.26, E130)
+  <!-- ail from: R176, R80, R9, R175; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
+- **R178** (accepted) A change the owner asks for after it was declined, reverted, or replaced, by a direction given after that decision or by asking for that lesson (UC7), is not held back by R176: it is proposed, and names the earlier decision and its harm or reason. (UC1.27, UC7.6, E132)
+  <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1, UC7 -->
 
 ### Reading (UC1)
 
@@ -401,4 +407,3 @@ The decision graph is in [graph.md](./graph.md).
 ## Open questions
 
 - Q80: (kept open by the Council's choice, "yes", Council 2026-12-30) The rules for what a yes to a recommended check tool adds when another check was shown, and what happens when the approved tool's rule cannot be shown failing (R127, R67, R85), were cut to [self-improve#56](https://github.com/cyber-uni/self-improve/issues/56). The Council keeps them in that issue.
-- Q101: The owner declined a change, or one was reverted or replaced, and the owner later asks for that very change: they give a direction for it, or ask for that lesson to be taken through (UC7). R176 and R177 keep it from being proposed. Should it be proposed? Recommend: yes, naming the earlier decision and its harm or reason, as R105 lets an owner lift a declined offer: the run is not unaware of the failure, and the owner asked. Unsure: R176 and R177 as written refuse it, and no words of the Council settle a request of the owner's own.
