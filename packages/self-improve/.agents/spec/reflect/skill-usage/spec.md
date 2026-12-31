@@ -31,9 +31,9 @@ The decision graph is in [graph.md](./graph.md).
   <!-- ail -->
 - Entry points (assumed) Skill (primary): `/self-improve:reflect`, as part of each run.
   <!-- ail -->
-- Inputs (assumed) the repository's skills, the reflection setting's skill tracking, what each skill's install brings, and the skill uses the decision record has counted.
+- Inputs (assumed) the repository's skills, the reflection setting's skill tracking, what each skill's install brings, the repository's files that can run something, and the skill uses the decision record has counted.
   <!-- ail -->
-- Success (assumed) each skill unused over a long tracked span is proposed for deletion on its own, with the usage that shows it, except that a skill installed with others is proposed only as the removal of that whole install once every skill it brings is unused (R93), and nothing is proposed where R155, R156, R139, R142, R161, or R207 withholds it.
+- Success (assumed) each skill unused over a long tracked span is proposed for deletion on its own, with the usage that shows it, except that a skill installed with others is proposed only as the removal of that whole install once every skill it brings is unused (R93), and nothing is proposed where R155, R156, R139, R142, R161, R207, or R210 withholds it.
   <!-- ail -->
 - Extensions:
   - **UC1.1** (accepted) A skill was first seen, or skill uses have been counted, less than 90 days ago, or it has been available in fewer than 20 counted sessions: it is not proposed for having no use.
@@ -59,16 +59,15 @@ and covered span, that a used skill is not proposed, and that the counts line is
 skill with an eval of its own is deleted once approved (reflection R50); the rest of the agent's part
 has no eval yet.
 
-**Limits.** Two cases are left as they are, and the owner's approval of every removal is what guards them. First, a
-skill whose files are used with no load, such as a script a CI job runs from its folder, is counted as not used: the
-session records are the one source of uses (R75), and they do not tell such a use from an edit or a listing of the same
-files; finding it would mean reading the repository for mentions, which is a new rule. Second, a skill removed and
-restored between two runs keeps its first-seen date, since no run
-with skill tracking on saw it gone.
+**Limits.** Two cases are left as they are, and the owner's approval of every removal is what guards them. First, a use
+by a script or CI job is not counted as a use (R75), and R210 keeps only a skill that the repository's own files name:
+a job outside the repository, the user's own hooks outside it, a glob such as `.claude/skills/*/x.sh` that names no
+skill, and a runnable file of a kind R210 does not list are not seen. Second, a skill removed and restored between two
+runs keeps its first-seen date, since no run with skill tracking on saw it gone.
 
-- **R94** (accepted) With skill tracking on, a run counts each skill use (K31) in the sessions it reads and adds it to the decision record, with the counted sessions each skill was available to load in, and records when a run with skill tracking on first saw each skill; a counted use stays counted after the harness's transcript of it expires. A read of a skill's file counts as a load where the harness's record shows that load no other way. Counting begins with the first run that counts skill uses. With skill tracking off, a run counts no use. (UC1, E75, E76)
-  <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30; sdd.serves: UC1 -->
-- **R95** (accepted) With skill tracking on, a skill of the repository is proposed for deletion on its own for having no use only when it was first seen at least 90 days ago, the first run that counted skill uses ran at least 90 days ago, skill uses have been counted for all of the last 90 days with at least one session in them read, no use of it was counted in those days, it has been available to load in at least 20 counted sessions, and no use of it was counted in the last 20 of them. Once the owner declined its deletion, it is proposed again only when all of this holds over days and sessions counted after the decline. R96 can still withhold it, and so can R155, R156, R139, R142, R161, and R207. The proposal gives its count and the span it covers, and describes it as not cited rather than as not followed. (UC1, UC1.1, UC1.3, E77, E78)
+- **R94** (accepted) With skill tracking on, a run counts each skill use (K31) in the sessions it reads and adds it to the decision record, with the counted sessions each skill was available to load in, and records when a run with skill tracking on first saw each skill; a counted use stays counted after the harness's transcript of it expires. A read of one skill's file counts as a use in every harness, a read to edit the skill included. Counting begins with the first run that counts skill uses. With skill tracking off, a run counts no use. (UC1, E75, E76)
+  <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30, Council 2026-12-31; sdd.serves: UC1 -->
+- **R95** (accepted) With skill tracking on, a skill of the repository is proposed for deletion on its own for having no use only when it was first seen at least 90 days ago, the first run that counted skill uses ran at least 90 days ago, skill uses have been counted for all of the last 90 days with at least one session in them read, no use of it was counted in those days, it has been available to load in at least 20 counted sessions, and no use of it was counted in the last 20 of them. Once the owner declined its deletion, it is proposed again only when all of this holds over days and sessions counted after the decline. R96 can still withhold it, and so can R155, R156, R139, R142, R161, R207, and R210. The proposal gives its count and the span it covers, and describes it as not cited rather than as not followed. (UC1, UC1.1, UC1.3, E77, E78)
   <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30; sdd.serves: UC1 -->
 - **R96** (accepted) A run proposes no deletion of a skill for having no use unless, for every harness whose session record for this repository a run has found, readable or not, the whole 90 days is covered (R153) by a record that shows skill loads as recorded (R97): one where they are inferred or unknown covers none of the span, though a use it does show is counted. The report names the harness or the uncovered span as the reason. (UC1.2, E79)
   <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30; sdd.serves: UC1 -->
@@ -76,7 +75,7 @@ with skill tracking on saw it gone.
   <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30; sdd.serves: UC1 -->
 - **R75** (accepted) With skill tracking on, a run counts each harness's skill loads from its session record, which is its one source of skill uses: it adds no use from a harness's own report of skill usage, and what such a report shows or leaves out removes no use and covers no span (R153). (UC1, E75)
   <!-- ail sdd.decided-by: Council 2026-12-24, Council 2026-12-30; sdd.serves: UC1 -->
-- **R93** (accepted) For a skill installed in this repository from elsewhere that is unused as R95 says, the deletion proposed is the removal of the repository's install of it, its entry or its copy; nothing inside the skill is edited (R56). Where the skill was installed as part of a plugin or package that brings other skills, its removal is proposed only when every skill that install brings is unused as R95 says, and then as the removal of the whole install. No removal is proposed where R155, R156, R139, R142, R161, or R207 withholds it. (UC1, E77, E74, E108)
+- **R93** (accepted) For a skill installed in this repository from elsewhere that is unused as R95 says, the deletion proposed is the removal of the repository's install of it, its entry or its copy; nothing inside the skill is edited (R56). Where the skill was installed as part of a plugin or package that brings other skills, its removal is proposed only when every skill that install brings is unused as R95 says, and then as the removal of the whole install. No removal is proposed where R155, R156, R139, R142, R161, R207, or R210 withholds it. (UC1, E77, E74, E108)
   <!-- ail sdd.decided-by: Council 2026-12-25, Council 2026-12-30; sdd.serves: UC1 -->
 - **R152** (accepted) Skill tracking is a setting of its own, on or off and off by default, apart from usage tracking, which covers only instruction sections: turning either on or off leaves the other as it is, and the owner can turn skill tracking on for one repository. With skill tracking off, a run counts no skill use and proposes no skill for having no use. (UC1, E76)
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
@@ -90,11 +89,11 @@ with skill tracking on saw it gone.
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R157** (accepted) A run treats an invalid or unreadable skill tracking value as R87 treats usage tracking's. (UC1, E104)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R158** (accepted) A waiting skill deletion survives the challenge of R16 only while skill tracking is on and R93, R95, R96, R155, R156, R139, R142, R161, and R207 still allow it. An approved deletion found already in the files, whole or in part, and not recorded is instead handled as reflection R120 says. (UC1, E110)
+- **R158** (accepted) A waiting skill deletion survives the challenge of R16 only while skill tracking is on and R93, R95, R96, R155, R156, R139, R142, R161, R207, and R210 still allow it. An approved deletion found already in the files, whole or in part, and not recorded is instead handled as reflection R120 says. (UC1, E110)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30, Council 2026-12-28; sdd.serves: UC1 -->
 - **R159** (accepted) With skill tracking off, every run's report, a run for one lesson included, says that unused skills were not checked, because skill tracking is off. (UC1, E76)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R160** (accepted) By default the report gives one line that counts, by reason, the unused skills that R155, R156, R139, R142, R161, or R207 keeps, and says the list can be asked for, rather than naming each. (UC1, E108, E105)
+- **R160** (accepted) By default the report gives one line that counts, by reason, the unused skills that R155, R156, R139, R142, R161, R207, or R210 keeps, and says the list can be asked for, rather than naming each. (UC1, E108, E105)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R138** (accepted) A use recorded under any name the harness shows for a skill, such as its plugin-qualified name, counts for that skill, and for each such skill where the name fits more than one; a renamed skill is first seen by the run that first sees its new name. (UC1, E75)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
@@ -104,7 +103,7 @@ with skill tracking on saw it gone.
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30, Council 2026-12-24; sdd.serves: UC1 -->
 - **R141** (accepted) In a run with no user, a skill deletion is left as a waiting proposal, as R42 leaves the other prune deletions. (UC1, E77)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
-- **R142** (accepted) A run proposes removal, for having no use, only of a skill whose original can be shown to live elsewhere, and never guesses whether a skill is public. It can be shown for a skill installed by `npx skills`, listed in `skills-lock.json`, and shown not edited since; a plugin that brings only skills, as a whole; a link to, or exact copy of, a skill kept elsewhere in the repository, and then only the link or copy is removed; and a skill written here with `metadata.internal: true` in its frontmatter and no uncommitted changes. Any other skill, in any folder, is never proposed. R155, R156, R139, R161, and R207 still withhold. (UC1, UC1.5, E105)
+- **R142** (accepted) A run proposes removal, for having no use, only of a skill whose original can be shown to live elsewhere, and never guesses whether a skill is public. It can be shown for a skill installed by `npx skills`, listed in `skills-lock.json`, and shown not edited since; a plugin that brings only skills, as a whole; a link to, or exact copy of, a skill kept elsewhere in the repository, and then only the link or copy is removed; and a skill written here with `metadata.internal: true` in its frontmatter and no uncommitted changes. Any other skill, in any folder, is never proposed. R155, R156, R139, R161, R207, and R210 still withhold. (UC1, UC1.5, E105)
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 - **R161** (accepted) A run never proposes, for having no use, removing a skill that an agent definition preloads, or an install that brings such a skill. (UC1, UC1.6, E108)
   <!-- ail sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
@@ -125,30 +124,29 @@ with skill tracking on saw it gone.
 - **R151** (accepted) The line of R160 counts each kept skill once, under one of its reasons, so the counts add up to its total; the list of R162 gives every reason. (UC1, E105)
   <!-- ail from: UC1; sdd.decided-by: Council 2026-12-30; sdd.serves: UC1 -->
 
-- **R200** (assumed) A counted session makes a skill available to load only where that session's harness loads the folder the skill was found in: [Claude Code](https://code.claude.com/docs/en/skills) loads `.claude` and the plugins the repository's settings enable, [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) `.gemini` and `.agents`, and [Codex](https://learn.chatgpt.com/docs/build-skills) `.agents` and also `.codex`, which its documentation does not list. A skill no harness with a counted session loads is never proposed for having no use. (UC1, E75)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R201** (assumed) Of the span R153 records, a harness's record is taken to reach back, in place of the oldest session R73 names, only to the earliest time any of its sessions still on record last went on, subagent files aside, so one session that only started long ago covers no time since the last run. (UC1, E79)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R202** (assumed) A use under any name a skill's folder goes by, such as a differently named link to it or the name of the folder a link leads to, counts for every name of that folder. (UC1, E75)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R203** (assumed) A reflection that never reported hides no use: what follows its start is counted. What the running reflection itself reads stays uncounted. (UC1, E75)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R204** (assumed) A name a session loaded is kept even when no skill of that name is present, so it counts once the skill is here. (UC1, E75)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R205** (assumed) A skill that a run with skill tracking on found gone is first seen anew by the run that finds it again, and no session before that counts as evidence that it went unused. (UC1, E75)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R206** (assumed) A read of skill files by a pattern, such as `cat .claude/skills/*/SKILL.md`, counts, where R94 counts a read of a skill's file, as a use of every skill the pattern can name. (UC1, E75)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R207** (assumed) A run proposes no removal, for having no use, of a plugin that holds a skill file anywhere but in a folder directly under its `skills` folder or directly under a folder its manifest names for skills, since its uses are not counted, or whose files it cannot walk. (UC1, E108)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R208** (assumed) R139 reads the dependencies of the user's own skills and of the plugins the user enabled for every repository too, and takes every part of a declared form such as `name@marketplace` or `owner/repo@skill` as a name that may be meant. (UC1, E108)
-  <!-- ail from: UC1; sdd.serves: UC1 -->
-- **R209** (assumed) The deletion of a plugin's install removes its line from each of the repository's settings files that enables it. (UC1, E77)
+- **R200** (accepted) A counted session makes a skill available to load only where that session's harness loads the folder the skill was found in: [Claude Code](https://code.claude.com/docs/en/skills) loads `.claude` and the plugins the repository's settings enable, [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) `.gemini` and `.agents`, and [Codex](https://learn.chatgpt.com/docs/build-skills) `.agents` and also `.codex`, which its documentation does not list. A skill no harness with a counted session loads is never proposed for having no use. (UC1, E75)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R201** (accepted) Of the span R153 records, a harness's record is taken to reach back, in place of the oldest session R73 names, only to the earliest time any of its sessions still on record last went on, subagent files aside, so one session that only started long ago covers no time since the last run. (UC1, E79)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R202** (accepted) A use under any name a skill's folder goes by, such as a differently named link to it or the name of the folder a link leads to, counts for every name of that folder. (UC1, E75)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R203** (accepted) A reflection that never reported hides no use: what follows its start is counted. A reflection that did report hides every skill load between its start and its report, one the user asked for included. What the running reflection itself reads stays uncounted. (UC1, E75)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R204** (accepted) A name a session loaded is kept even when no skill of that name is present, so it counts once the skill is here. (UC1, E75)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R205** (accepted) A skill that a run with skill tracking on found gone is first seen anew by the run that finds it again, and no session before that counts as evidence that it went unused. (UC1, E75)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R206** (accepted) A read of skill files by a pattern, such as `cat .claude/skills/*/SKILL.md`, counts, where R94 counts a read of a skill's file, as a use of every skill the pattern can name. (UC1, E75)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R207** (accepted) A run proposes no removal, for having no use, of a plugin that holds a skill file anywhere but in a folder directly under its `skills` folder or directly under a folder its manifest names for skills, since its uses are not counted, or whose files it cannot walk. (UC1, E108)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R208** (accepted) R139 reads the dependencies of the user's own skills and of the plugins the user enabled for every repository too, and takes every part of a declared form such as `name@marketplace` or `owner/repo@skill` as a name that may be meant. (UC1, E108)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R209** (accepted) The deletion of a plugin's install removes its line from each of the repository's settings files that enables it. (UC1, E77)
+  <!-- ail from: UC1; sdd.decided-by: Council 2026-12-31; sdd.serves: UC1 -->
+- **R210** (assumed) A run proposes no removal, for having no use, of a skill or an install that a file of the repository that can run something names: a script or source file, a CI workflow, a script or hook key of `package.json`, a hook file or hook config, or a hook or `statusLine` of a harness's settings. Such a file is searched, as a whole word and in any case, for each name of the skill and, for a plugin, for the plugin's name, so a path that holds the name is found too. A mention inside that skill's own folders, or in a document, does not count, and a skill named by a common word is kept more often than it needs to be. Each proposed deletion says that a script or CI job outside this repository cannot be seen. (UC1, E108)
   <!-- ail from: UC1; sdd.serves: UC1 -->
 
 ## Open questions
 
-- Q125: (R203) Does a reflection that did report hide every skill load between its start and its report, one the user asked for included? Hidden, a skill the user used then can be proposed for removal; counted, a reflection's own reads keep every skill it opens. Recommend: hide them, as built, and say so in R203. Unsure: it removes more than the other reading.
-- Q126: (R94) Does a read of one skill's file count as a use in a harness whose record shows loads as recorded, such as Claude Code? Counted, a read keeps the skill; not counted, the skill can be proposed. Recommend: count it in every harness, as built. Unsure: a read to edit a skill then counts too.
-- Q127: (the Limits paragraph) Is a skill that only a script or CI job uses left to be proposed? Left, approving it can break that job; kept, the run has to search the repository for mentions. Recommend: leave it, and have each proposal say that a use with no load is not seen. Unsure: the approval is then the one guard.
-- Q130: The owner gave the direction these are worded from and has approved none of their wording: do they hold as worded (UC1, R200, R201, R202, R203, R204, R205, R206, R207, R208, R209)? It is assumed.
+- Q131: The owner has not approved the wording of these: do they hold as worded (UC1, R210)? R210 is worded from the owner's answer to Q127, and UC1 was not among the answers of 2026-12-31. It is assumed.

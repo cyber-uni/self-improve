@@ -196,7 +196,9 @@ for (g), the reason beside the line in the change.
    approval, run the eval on the changed skill and compare: write only when no criterion is worse. A criterion worse:
    write nothing, keep the proposal waiting, record no decision, and name the criterion. An eval that cannot be run: as
    under "Not written". Deleting a whole skill, or a whole install, runs no eval of a skill it deletes, since none of
-   that skill is left to test, so such an eval is never one that cannot be run; other skills' evals still apply.
+   that skill is left to test, so such an eval is never one that cannot be run; the evals of each skill that declares a
+   dependency on a deleted one, and of each other skill the same change edits, still apply. Removing only a link to a
+   skill, or a copy of it, runs none of its evals, since the original is unchanged.
 
 ## 7. Write, record, report
 

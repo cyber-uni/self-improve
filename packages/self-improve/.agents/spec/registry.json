@@ -3522,6 +3522,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-28",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
 						}
 					]
 				},
@@ -7357,6 +7362,15 @@
 							"resolved": []
 						}
 					]
+				},
+				"R210.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reflect-script",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -7425,6 +7439,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-30",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
 							"resolved": []
 						}
 					]
@@ -7999,6 +8018,11 @@
 							]
 						},
 						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
@@ -8015,6 +8039,11 @@
 							"resolved": [
 								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -8035,6 +8064,11 @@
 							]
 						},
 						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
@@ -8051,6 +8085,11 @@
 							"resolved": [
 								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -8071,6 +8110,11 @@
 							]
 						},
 						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
@@ -8087,6 +8131,11 @@
 							"resolved": [
 								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -8107,6 +8156,11 @@
 							]
 						},
 						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
@@ -8123,6 +8177,11 @@
 							"resolved": [
 								".agents/spec/reflect/skill-usage/spec.md#UC1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -8143,6 +8202,11 @@
 							]
 						},
 						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "UC1",
 							"resolved": [
@@ -8152,6 +8216,29 @@
 					]
 				},
 				"R209": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#UC1"
+							]
+						}
+					]
+				},
+				"R210": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -11804,6 +11891,24 @@
 							"item": "skill-usage#R209",
 							"resolved": [
 								".agents/spec/reflect/skill-usage/spec.md#R209"
+							]
+						}
+					]
+				},
+				"E166": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill-usage#R210",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#R210"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "skill-usage#R210",
+							"resolved": [
+								".agents/spec/reflect/skill-usage/spec.md#R210"
 							]
 						}
 					]

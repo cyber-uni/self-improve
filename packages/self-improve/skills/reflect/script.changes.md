@@ -553,3 +553,7 @@ skill-usage#{R205}: the sessions before a skill came back are no evidence.
 ## E165
 
 skill-usage#{R209}: the criteria this statement carries out.
+
+## E166
+
+skill-usage#{R210}: the criteria this statement carries out.

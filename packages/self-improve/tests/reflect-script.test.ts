@@ -2712,6 +2712,50 @@ describe('skill usage', () => {
 		expect(usage().eligible).toMatchObject([{ settings: ['.claude/settings.json', '.claude/settings.local.json'] }])
 	})
 
+	it.each([
+		[
+			'a CI workflow',
+			'.github/workflows/ci.yml',
+			'jobs:\n  a:\n    steps:\n      - run: ./.claude/skills/deploy/go.sh\n',
+		],
+		['a package.json script', 'package.json', '{"scripts":{"ship":"claude -p /deploy"}}'],
+		['a script file', 'tools/ship.sh', 'bash "$SKILLS/deploy/go.sh"\n'],
+		['a hook script', '.husky/pre-push', 'run-skill deploy\n'],
+		['a settings hook', '.claude/settings.local.json', '{"hooks":{"Stop":[{"hooks":[{"command":"x deploy"}]}]}}'],
+	])('E166: keeps a skill that only %s uses', (_, file, text) => {
+		skill('deploy')
+		skill('spare')
+		put(path.join(repo, ...file.split('/')), text)
+		tracking()
+		history(['deploy', 'spare'])
+		start()
+		expect(eligible()).toEqual(['skill:spare'])
+		expect(usage().keptLine).toContain('1 named by a script or CI job')
+		expect(usage().keptLine).not.toContain('deploy')
+		expect(usage().eligible[0].say).toContain('outside this repository')
+	})
+
+	it('E166: does not count a mention in the skill folder, a document, or a longer name', () => {
+		skill('deploy')
+		put(path.join(repo, '.claude', 'skills', 'deploy', 'go.sh'), '# deploy\n')
+		put(path.join(repo, 'docs', 'deploy.md'), 'run deploy\n')
+		put(path.join(repo, 'package.json'), '{"name":"deploy","scripts":{"a":"deploy-all"}}')
+		commit()
+		tracking()
+		history(['deploy'])
+		start()
+		expect(eligible()).toEqual(['skill:deploy'])
+	})
+
+	it('E166: keeps a plugin whose skill a CI workflow names', () => {
+		plugin('pure', { 'skills/a/SKILL.md': '' })
+		put(path.join(repo, '.github', 'workflows', 'ci.yml'), 'run: claude -p /pure:a\n')
+		tracking()
+		history(['pure:a'])
+		start()
+		expect(eligible()).toEqual([])
+	})
+
 	it('E105: takes `internal` only directly under `metadata`', () => {
 		skillAt('.claude/skills', 'nested', 'metadata:\n  other:\n    internal: true\n')
 		skillAt('.claude/skills', 'later', 'metadata:\n  owner: me\n\n  internal: true\n')

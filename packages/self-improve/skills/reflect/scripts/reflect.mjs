@@ -1497,6 +1497,56 @@ function shareNames(skills) {
 	for (const skill of skills) skill.names = union(skill.names, names.get(skill.real))
 }
 
+const SCRIPT_FILE =
+	/\.(?:sh|bash|zsh|fish|ps1|psm1|bat|cmd|py|rb|pl|php|js|cjs|mjs|jsx|ts|cts|mts|tsx|go|rs|mk)$|(?:^|\/)(?:(?:GNU)?[Mm]akefile|[Jj]ustfile|Taskfile\.ya?ml|Rakefile|Dockerfile)$/
+const CI_AND_HOOK_FILE =
+	/^\.(?:github\/(?:workflows|actions)|circleci|buildkite|husky|githooks)\/|^(?:\.gitlab-ci\.yml|azure-pipelines\.yml|bitbucket-pipelines\.yml|Jenkinsfile)$|(?:^|\/)(?:\.?lefthook(?:-local)?\.ya?ml|\.pre-commit-config\.yaml|hooks\.json)$|(?:^|\/)hooks\/[^/]+$/
+const HOOK_SETTINGS = /(?:^|\/)\.(?:claude|gemini|cursor|codex)\/settings(?:\.local)?\.json$/
+
+/** The text of a repository file that can run something: the part of it that does, where the rest only declares. */
+function runText(root, file) {
+	const full = path.join(root, file)
+	try {
+		if (path.posix.basename(file) === 'package.json') {
+			const pack = readJson(full)
+			return JSON.stringify(['scripts', 'lint-staged', 'husky', 'simple-git-hooks'].map((key) => pack?.[key] ?? null))
+		}
+		// A settings file also lists the enabled plugins, which is not a use of one.
+		if (HOOK_SETTINGS.test(file))
+			return JSON.stringify([readJson(full)?.hooks ?? null, readJson(full)?.statusLine ?? null])
+		const text = readFileSync(full, 'utf8')
+		const bare = !path.posix.basename(file).includes('.')
+		return SCRIPT_FILE.test(file) ||
+			(CI_AND_HOOK_FILE.test(file) && !file.endsWith('.md')) ||
+			(bare && text.startsWith('#!'))
+			? text
+			: ''
+	} catch {
+		return ''
+	}
+}
+
+/** The scripts, hooks, and CI jobs of the repository, whose use of a skill no session record shows. */
+function runners(root) {
+	// Git ignores the local settings file, and its hooks run all the same.
+	const files = union(repoFiles(root), ['.claude/settings.local.json', '.gemini/settings.local.json'])
+	return files.map((file) => ({ file, text: runText(root, file) })).filter((runner) => runner.text)
+}
+
+/**
+ * Whether a script, hook, or CI job outside an install's own folders names it or one of its skills, by name or path.
+ * A name that is a common word matches too often, which only keeps more.
+ */
+function namedByRunner(install, runners) {
+	const names = [...(install.plugin ? [install.plugin] : []), ...install.skills.flatMap((s) => s.names)].map((name) =>
+		name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+	)
+	if (!names.length) return false
+	const word = new RegExp(`(?<![\\w-])(?:${names.join('|')})(?![\\w-])`, 'i')
+	const own = (file) => install.folders.some((folder) => file === folder || file.startsWith(`${folder}/`))
+	return runners.some(({ file, text }) => !own(file) && word.test(text))
+}
+
 /**
  * The repository's skills, those of the plugins its settings enable, and what each declares it needs. A plugin's
  * skills are one install; every other skill is its own.
@@ -1543,6 +1593,7 @@ function inventory(repo) {
 	for (const skill of local.values()) {
 		installs.push({
 			id: `skill:${skill.name}`,
+			folders: skill.entries.flatMap((e) => [e.path, e.real].map((at) => inRepo(root, at))).filter(Boolean),
 			skills: [
 				{
 					key: skill.name,
@@ -1591,7 +1642,7 @@ function inventory(repo) {
 		const all = [installed[id] ?? []].flat()
 		const dir = (all.find((i) => roots.includes(i.projectPath)) ?? all.find((i) => !i.projectPath))?.installPath
 		if (!dir || !existsSync(dir)) {
-			installs.push({ id: `install:${id}`, plugin, skills: [], ...unreadable })
+			installs.push({ id: `install:${id}`, plugin, folders: [], skills: [], ...unreadable })
 			continue
 		}
 		const manifest = readJson(path.join(dir, '.claude-plugin', 'plugin.json')) ?? {}
@@ -1613,6 +1664,7 @@ function inventory(repo) {
 		installs.push({
 			id: `install:${id}`,
 			plugin,
+			folders: [inRepo(root, realpathSync(dir))].filter(Boolean),
 			settings: settings[id],
 			skills: skills.map((s) => ({
 				key: `${plugin}:${s.name}`,
@@ -1652,7 +1704,7 @@ function inventory(repo) {
 	const aliases = all.flatMap((skill) => skill.reals.map((real) => ({ real, names: skill.names, skill })))
 	shareNames(aliases)
 	for (const { skill, names } of aliases) skill.names = union(skill.names, names)
-	return { installs, needs, preloads }
+	return { installs, needs, preloads, runners: runners(root) }
 }
 
 /** The names a declaration of dependencies gives: a string, `{name, marketplace}`, or a map by name. */
@@ -1811,7 +1863,7 @@ function skillUsage(repo, record, stage, data, persist) {
 		}
 		return done({ withheld: 'skill tracking is off' })
 	}
-	const { installs, needs, preloads } = inventory(repo)
+	const { installs, needs, preloads, runners } = inventory(repo)
 	const skills = { countingSince: now.toISOString(), coverage: {}, sessions: [], skills: {}, declined: {}, ...before }
 	skills.skills = { ...skills.skills }
 	const all = installs.flatMap((install) => install.skills.map((skill) => ({ install, skill })))
@@ -1961,6 +2013,8 @@ function skillUsage(repo, record, stage, data, persist) {
 			reasons.push({ reason: 'an agent definition preloads it', label: 'preloaded by agents' })
 		if (depended(install, needs))
 			reasons.push({ reason: 'something else declares it needs it', label: 'needed by something else' })
+		if (namedByRunner(install, runners))
+			reasons.push({ reason: 'a script, hook, or CI job names it', label: 'named by a script or CI job' })
 		if (install.kept) reasons.push({ reason: install.kept, label: install.label })
 		if (counts.includes(undefined)) reasons.push({ reason: 'it brings a skill that is not unused' })
 		if (reasons.length) keep(install.id, reasons.map((r) => r.reason).join('; '), reasons[0].label, stale)
@@ -1987,7 +2041,7 @@ function skillUsage(repo, record, stage, data, persist) {
 			from: day(since),
 			to: day(now),
 			describeAs: 'not cited',
-			say: `${names.join(', ')}: loaded 0 times in ${count} sessions from ${day(since)} to ${day(now)}. Not cited, which does not show it was not followed. This covers only the sessions read into this clone's record, not your other clones, other users, or other machines.`,
+			say: `${names.join(', ')}: loaded 0 times in ${count} sessions from ${day(since)} to ${day(now)}. Not cited, which does not show it was not followed. This covers only the sessions read into this clone's record, not your other clones, other users, or other machines. A script or CI job outside this repository that uses it cannot be seen.`,
 		})
 	}
 }

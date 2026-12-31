@@ -235,3 +235,8 @@ The realization of the skill-usage project spec: for each criterion, the pieces 
   <!-- ail from: reflect-skill -->
 - **R209.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E165`.
   <!-- ail from: reflect-script -->
+
+## R210
+
+- **R210.1** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E166`.
+  <!-- ail from: reflect-script -->

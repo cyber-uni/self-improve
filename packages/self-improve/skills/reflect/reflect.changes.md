@@ -60,6 +60,8 @@ Written for the eval case `run-eval-gate` from the project criteria R50, R76.
 
 reflection#{R50}: an eval of a wholly deleted skill gates nothing.
 
+reflection#{R50}: the evals of dependents and of other edited skills still gate.
+
 ## E14
 
 Written for the eval case `run-write-record` from the project criteria R18, R19, R20, R21, R54, R80, R59.

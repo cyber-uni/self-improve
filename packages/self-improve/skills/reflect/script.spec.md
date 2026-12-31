@@ -307,6 +307,8 @@ The `reflect.mjs` commands for this.
   <!-- ail from: skill-usage#R205; sdd.serves: skill-usage#R205 -->
 - **E165** (derived) An eligible install names each of the repository's settings files that enables it.
   <!-- ail from: skill-usage#R209; sdd.serves: skill-usage#R209 -->
+- **E166** (derived) A skill or plugin that a script, hook, or CI file of the repository names is kept and counted as named by a script or CI job; a mention in its own folders, in a document, or inside a longer name does not count.
+  <!-- ail from: skill-usage#R210; sdd.serves: skill-usage#R210 -->
 
 ## Decision graph
 
@@ -431,4 +433,5 @@ flowchart TD
   s5([UC6]) -->|E163| t163[Test 163]
   s5([UC6]) -->|E164| t164[Test 164]
   s5([UC6]) -->|E165| t165[Test 165]
+  s5([UC6]) -->|E166| t166[Test 166]
 ```
