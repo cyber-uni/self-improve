@@ -1295,13 +1295,17 @@ const folderName = (name) =>
 		.replace(/^[.-]+|[.-]+$/g, '')
 		.slice(0, 255)
 
-/** The digests of the skills the repository keeps outside the folders a harness loads skills from. */
-function originals(root) {
+/** The skill files the repository keeps outside the folders a harness loads skills from. */
+function ownSkills(root) {
 	const listing = git('-C', root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '*SKILL.md')
+	return (listing ?? '').split('\0').filter((file) => path.posix.basename(file) === 'SKILL.md' && !loadedFrom(file))
+}
+
+/** The digests of those skills that have a folder of their own. */
+function originals(root) {
 	return new Set(
-		(listing ?? '')
-			.split('\0')
-			.filter((file) => path.posix.basename(file) === 'SKILL.md' && !loadedFrom(file) && file.includes('/'))
+		ownSkills(root)
+			.filter((file) => file.includes('/'))
 			.map((file) => digest(path.join(root, path.posix.dirname(file))))
 			.filter(Boolean),
 	)
@@ -1371,6 +1375,12 @@ const markdownIn = (dir, depth = 0) =>
 		return depth < 4 ? markdownIn(full, depth + 1) : []
 	})
 
+/** The agent definitions a plugin's manifests name beyond its `agents` folder. */
+const namedAgents = (dir, ...manifests) =>
+	[path.join(dir, 'agents'), ...manifests.flatMap((m) => [m?.agents ?? []].flat())]
+		.filter((at) => typeof at === 'string')
+		.map((at) => path.resolve(dir, at))
+
 /**
  * The repository's skills, those of the plugins its settings enable, and what each declares it needs. A plugin's
  * skills are one install; every other skill is its own.
@@ -1429,9 +1439,10 @@ function inventory(repo) {
 	for (const [id, on] of Object.entries(readJson(path.join(claude, 'settings.json'))?.enabledPlugins ?? {})) {
 		const dir = on === true && [installed[id] ?? []].flat().find((i) => !i.projectPath)?.installPath
 		if (!dir || id in enabled) continue
-		agentFolders.push(path.join(dir, 'agents'))
 		const manifest = readJson(path.join(dir, '.claude-plugin', 'plugin.json'))
-		needs.push({ from: dir, on: [manifest?.dependencies ?? []].flat() })
+		const open = readJson(path.join(dir, 'plugin.json'))
+		agentFolders.push(...namedAgents(dir, manifest, open))
+		needs.push({ from: dir, on: [manifest?.dependencies, open?.dependencies].flat() })
 	}
 	for (const [id, on] of Object.entries(enabled)) {
 		if (on !== true) continue
@@ -1456,7 +1467,7 @@ function inventory(repo) {
 				? { kept: extra.unknown ? 'its contents cannot be found' : `it also brings ${extra.parts.join(', ')}` }
 				: {}),
 		})
-		agentFolders.push(path.join(dir, 'agents'))
+		agentFolders.push(...namedAgents(dir, manifest, open))
 		needs.push({
 			from: `install:${id}`,
 			on: [...skills.flatMap((s) => s.depends), ...[manifest.dependencies, open.dependencies].flat()],
@@ -1467,13 +1478,26 @@ function inventory(repo) {
 		const manifest = readJson(path.join(repo.root, folder, 'plugin.json'))
 		if (manifest?.dependencies) needs.push({ from: folder, on: [manifest.dependencies].flat() })
 	}
+	for (const file of ownSkills(root)) {
+		needs.push({ from: file, on: listed(frontmatter(path.join(root, file)), 'dependencies') })
+	}
 	const preloads = []
-	for (const file of [...new Set(agentFolders)].flatMap((folder) => markdownIn(folder))) {
+	const definitions = [...new Set(agentFolders)].flatMap((at) => (at.endsWith('.md') ? [at] : markdownIn(at)))
+	for (const file of new Set(definitions)) {
 		// A skill an agent definition preloads is loaded without a call the record is known to show.
 		preloads.push({ from: file, on: listed(frontmatter(file), 'skills') })
 	}
 	return { installs, needs, preloads }
 }
+
+/** The names a declaration of dependencies gives: a string, `{name, marketplace}`, or a map by name. */
+const dependencyNames = (declared) =>
+	declared.flatMap((d) => {
+		if (typeof d === 'string') return [d]
+		if (!isObject(d)) return []
+		if (typeof d.name !== 'string') return Object.keys(d)
+		return [d.name, ...(d.marketplace ? [`${d.name}@${d.marketplace}`] : [])]
+	})
 
 /** Whether what something declares it needs names this install or one of its skills. */
 function depended(install, needs) {
@@ -1481,7 +1505,7 @@ function depended(install, needs) {
 		...(install.plugin ? [install.plugin, install.id.slice('install:'.length)] : []),
 		...install.skills.flatMap((s) => (install.plugin ? [s.key, ...s.names] : s.names)),
 	])
-	return needs.some(({ from, on }) => from !== install.id && on.some((name) => wanted.has(name)))
+	return needs.some(({ from, on }) => from !== install.id && dependencyNames(on).some((name) => wanted.has(name)))
 }
 
 const READ = /\b(?:cat|sed|head|tail|less|more|nl|bat)\b[^;|&\n]*?([^/\\\s'"]+)[\\/]SKILL\.md/g
@@ -1566,7 +1590,8 @@ function skillUsage(repo, record, stage, data, persist) {
 		})
 	}
 	const span = (spans, oldest, more) => {
-		const last = spans.at(-1)?.to
+		// Time noted as read with tracking off is covered once a run with it on reads it again.
+		const last = spans.filter((s) => s.covered).at(-1)?.to
 		const from = last && oldest <= new Date(last) ? last : oldest.toISOString()
 		return [...spans, { from, to: now.toISOString(), ...more }]
 	}
@@ -1681,11 +1706,13 @@ function skillUsage(repo, record, stage, data, persist) {
 		if (!hidden && !counts.some((c) => c !== undefined)) continue
 		const stale = counts.filter((c) => c !== undefined).length
 		const plugins = Boolean(install.plugin)
-		if (depended(install, preloads)) {
-			keep(install.id, 'an agent definition preloads it', 'preloaded by agents', stale)
-		} else if (depended(install, needs)) {
-			keep(install.id, 'something else declares it needs it', 'needed by something else', stale)
-		} else if (install.kept) {
+		// Every reason goes in the list; the report's line counts each kept skill under the first one only.
+		const reasons = []
+		if (depended(install, preloads))
+			reasons.push({ reason: 'an agent definition preloads it', label: 'preloaded by agents' })
+		if (depended(install, needs))
+			reasons.push({ reason: 'something else declares it needs it', label: 'needed by something else' })
+		if (install.kept) {
 			const label = !plugins
 				? install.kept.includes('npx skills')
 					? 'installed and not shown unedited'
@@ -1695,13 +1722,11 @@ function skillUsage(repo, record, stage, data, persist) {
 				: install.kept.startsWith('it also brings ')
 					? `in plugins that also bring ${install.kept.slice('it also brings '.length)}`
 					: 'in plugins that cannot be read'
-			keep(install.id, install.kept, label, stale)
-		} else if (!counts.length) {
-		} else if (counts.includes(undefined)) {
-			keep(install.id, 'it brings a skill that is not unused')
-		} else {
-			propose(install, counts)
+			reasons.push({ reason: install.kept, label })
 		}
+		if (counts.includes(undefined)) reasons.push({ reason: 'it brings a skill that is not unused' })
+		if (reasons.length) keep(install.id, reasons.map((r) => r.reason).join('; '), reasons[0].label, stale)
+		else if (counts.length) propose(install, counts)
 	}
 	const total = [...counted.values()].reduce((sum, n) => sum + n, 0)
 	const reasons = [...counted].map(([label, n]) => `${n} ${label}`).join(', ')

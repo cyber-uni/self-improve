@@ -760,6 +760,10 @@ Derived from how the retro skill was split into the skill and its script, by the
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.
 
+## R42.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
 ## R43.1
 
 Derived from how the retro skill was split into the skill and its script, by the code-controller Write of 2026-12-25.

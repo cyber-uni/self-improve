@@ -6,6 +6,7 @@ metadata:
   ail.implements.prune: ../../.agents/spec/reflect/prune/spec.md
   ail.implements.inbox: ../../.agents/spec/reflect/inbox/spec.md
   ail.implements.reflect: ../../.agents/spec/reflect/README.md
+  ail.implements.skill-usage: ../../.agents/spec/reflect/skill-usage/spec.md
 ---
 
 # reflect: the skill
@@ -125,6 +126,10 @@ The part in `references/prune.md`.
   <!-- ail sdd.from: prune#{R26, R86}; sdd.serves: prune#{R26, R86} -->
 - **E21** (derived) With usage tracking on, the usage instruction is proposed where missing, uses are counted, and no section is proposed for no use while a harness span is uncovered.
   <!-- ail sdd.from: prune#{R51, R52, R53, R70, R73, R87}; sdd.serves: prune#{R51, R52, R53, R70, R73, R87} -->
+- **E53** (derived) A prune pass checks the skills through the script, puts each eligible one on its own as a deletion with its usage line, removes on approval only what the script names, and nothing inside a skill, and handles a waiting one whose removal is already in the files.
+  <!-- ail from: skill-usage#{R93, R95, R158, R141}; sdd.serves: skill-usage#{R93, R95, R158, R141} -->
+- **E54** (derived) A run's report gives the kept line and the reason skills are withheld, and names each kept one only when the user asks.
+  <!-- ail from: skill-usage#{R96, R160, R162}; sdd.serves: skill-usage#{R96, R160, R162} -->
 
 ### **UC4** — Answer a due check (A1)
 <!-- ail -->
@@ -218,4 +223,6 @@ flowchart TD
   u0([UC1]) -->|E50: run-user-tier| o50[Case 50]
   u0([UC1]) -->|E51: run-names-all| o51[Case 51]
   u0([UC1]) -->|E52: run-seen-date| o52[Case 52]
+  u2([UC3]) -->|E53: prune-skill-unused| o53[Case 53]
+  u2([UC3]) -->|E54: prune-skill-install-kept| o54[Case 54]
 ```

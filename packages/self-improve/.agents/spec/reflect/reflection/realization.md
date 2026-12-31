@@ -150,6 +150,8 @@ The realization of the reflection project spec: for each criterion, the pieces t
 
 - **R42.1** (derived) scheduler -> reflect: [reflect UC2](../../../../skills/reflect/reflect.spec.md#uc2--run-a-reflection-with-no-user-a1). Tests: reflect cases `unattended-all-kinds`.
   <!-- ail sdd.from: reflect-skill -->
+- **R42.2** (derived) reflect -> script `skills/reflect/scripts`: [script UC6](../../../../skills/reflect/script.spec.md#uc6--count-uses-a1). Tests: vitest tests `tests/reflect-script.test.ts#E102`.
+  <!-- ail sdd.from: reflect-script -->
 
 ## R43
 

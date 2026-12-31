@@ -46,17 +46,25 @@ Written for the tests titled `E10` from the project criteria R35.
 
 The same fallback and notices serve a retrospective reading the setting (prune R87); a trace added, no behavior change.
 
+skill-usage#R157: an invalid skill tracking value falls back the same way.
+
 ## E11
 
 Written for the tests titled `E11` from the project criteria R44, R49.
+
+skill-usage#R154: skill tracking takes the same three layers.
 
 ## E12
 
 Written for the tests titled `E12` from the project criteria R39.
 
+due#R39 now names skill tracking: off by default.
+
 ## E13
 
 Written for the tests titled `E13` from the project criteria R38.
+
+due#R38 now names skill tracking.
 
 ## E14
 
@@ -451,3 +459,47 @@ From the parent K30. The days are compared, as a sighting is often dated to the 
 ## E97
 
 From reflection R144: it is shown and kept as a session is.
+
+## E98
+
+skill-usage#{R94, R75, R148, R152}: the criteria this statement carries out, built on this branch.
+
+## E99
+
+skill-usage#{R138, R149}: the criteria this statement carries out, built on this branch.
+
+## E100
+
+skill-usage#{R95}: the criteria this statement carries out, built on this branch.
+
+## E101
+
+skill-usage#{R96, R97, R153}: the criteria this statement carries out, built on this branch.
+
+## E102
+
+skill-usage#{R158}: the criteria this statement carries out, built on this branch.
+
+## E103
+
+skill-usage#{R93, R155, R156}: the criteria this statement carries out, built on this branch.
+
+## E104
+
+skill-usage#{R139, R161, R146, R145}: the criteria this statement carries out, built on this branch.
+
+## E105
+
+skill-usage#{R142, R150}: the criteria this statement carries out, built on this branch.
+
+## E106
+
+skill-usage#{R160, R151, R162, R147}: the criteria this statement carries out, built on this branch.
+
+## E107
+
+skill-usage#{R140}: the criteria this statement carries out, built on this branch.
+
+## E108
+
+skill-usage#{R159}: the criteria this statement carries out, built on this branch.

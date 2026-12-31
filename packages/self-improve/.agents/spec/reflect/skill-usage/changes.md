@@ -167,3 +167,175 @@ Agent reading of R142 (F34 to F37): the options were the reading that proposes m
 ## R151
 
 Agent reading (F38): each kept skill is counted once, as in the example the owner was shown, whose counts add up. On 2026-12-30 the owner typed "yes" to the questions as the coordinating session relayed them, recommending yes on each (mail 1798679685583-9550f4, as it reported it; this writer did not read the mail). Reading that "yes" as approving the relayed wording is the agent's; an ok to a proposal, so accepted. For Q89 it was "where a removal rule could be read two ways, the reading that removes less applies (R150), and each kept skill is counted under one reason (R151)."
+
+## R94.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R94.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R95.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R95.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R96.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R96.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R97.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R75.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R93.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R93.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R152.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R152.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R152.3
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R153.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R154.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R154.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R155.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R156.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R157.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R157.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R158.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R158.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R159.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R159.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R160.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R160.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R138.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R139.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R140.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R140.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R141.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R141.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R142.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R161.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R162.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R162.2
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R145.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R146.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R147.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R148.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R149.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R150.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
+
+## R151.1
+
+Derived from how this branch's build splits skill removal between the `reflect` skill and its script, by the code-controller Write of 2026-12-30.
